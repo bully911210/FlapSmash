@@ -113,6 +113,24 @@ def sheet(file, names, manifest):
         save(n, tight(img.crop(b)), manifest, 512)
 
 
+def turn_hue(img, degrees):
+    """Same turn as the game's sprite material (YIQ), so an icon shows the exact colours the bird will wear."""
+    a = np.asarray(img).astype(np.float32) / 255
+    to = np.array([[.299, .587, .114], [.596, -.274, -.322], [.211, -.523, .312]], np.float32)
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    spin = np.array([[1, 0, 0], [0, c, -s], [0, s, c]], np.float32)
+    rgb = a[..., :3] @ (np.linalg.inv(to) @ spin @ to).T
+    return Image.fromarray((np.concatenate([rgb.clip(0, 1), a[..., 3:]], -1) * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def skins(manifest):
+    """One icon per bird colour, listed in the catalog."""
+    bird = Image.open(RAW / "bird_body.png").convert("RGBA")
+    for reward in json.loads((ROOT / "Content/Data/Catalog.json").read_text(encoding="utf8"))["rewards"]:
+        if reward["kind"] == "skin":
+            save(reward["icon"], turn_hue(bird, reward["hue"]), manifest, 256)
+
+
 def font(manifest):
     img = Image.open(RAW / "font.png").convert("RGBA")
     cells = {}
@@ -208,6 +226,9 @@ def main():
         save(n, Image.open(RAW / f"{n}.png").convert("RGBA"), m)     # poses keep their shared framing
     kits(m)
     sheet("props", ["slingshot", "barrel", "feather_fire", "feather_ice", "feather_bolt", "feather_gold"], m)
+    sheet("gadgets", ["pad", "portal", "egg", "balloon", "helmet", "chest"], m)
+    sheet("hats", ["hat_crown", "hat_wizard", "hat_pirate", "hat_viking", "hat_tophat", "hat_aviator"], m)
+    skins(m)
     if (RAW / "ui.png").exists():
         sheet("ui", ["star", "star_empty", "ring", "button", "panel", "feather"], m)
     if (RAW / "font.png").exists():

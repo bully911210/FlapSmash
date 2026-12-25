@@ -28,6 +28,7 @@ namespace
 AAutoPlayer::AAutoPlayer()
 {
 	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bTickEvenWhenPaused = true;
 }
 
 void AAutoPlayer::ReadPlan(const FString& Text)
@@ -49,6 +50,9 @@ void AAutoPlayer::BeginPlay()
 	const TCHAR* Command = FCommandLine::Get();
 	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
 	FParse::Value(Command, TEXT("Level="), LevelIndex);
+	LevelIndex = FMath::Clamp(LevelIndex, 0, Mode->AllLevels().Num() - 1);
+	FParse::Value(Command, TEXT("ShowScreen="), ShowScreen);
+	FParse::Value(Command, TEXT("Page="), ShowPage);
 	FParse::Value(Command, TEXT("Snap="), SnapEvery);
 	bTour = FParse::Param(Command, TEXT("Tour"));
 	bMouse = FParse::Param(Command, TEXT("Mouse"));
@@ -93,7 +97,7 @@ void AAutoPlayer::BeginPlay()
 		FParse::Value(Command, TEXT("Shots="), Limit);
 		Shots.SetNum(FMath::Clamp(Limit, 1, Shots.Num()));
 	}
-	if (!bTour)
+	if (!bTour && ShowScreen.IsEmpty())
 	{
 		Mode->StartLevel(LevelIndex);
 	}
@@ -131,6 +135,14 @@ bool AAutoPlayer::ShouldFlap(const FShot& Shot)
 		if (Def && X + 90.f > Spot.X && X < Goal.X)
 		{
 			Goal = FVector2D(X, Def->GapZ + Gate->GetActorLocation().Z);
+		}
+	}
+	// A portal ahead that comes before the next gate is the first thing to aim for.
+	for (const FPortalDef& Portal : Mode->Level().Portals)
+	{
+		if (Portal.X > Spot.X && Portal.X < Goal.X)
+		{
+			Goal = FVector2D(Portal.X, Portal.Z);
 		}
 	}
 	if (Goal.X == UE_BIG_NUMBER)
@@ -199,6 +211,59 @@ void AAutoPlayer::Quit()
 	UE_LOG(LogAutoPlay, Display, TEXT("AUTOPLAY DONE level=%d shots=%d wins=%d winsWithoutFlaps=%d"), LevelIndex, Shots.Num(), Wins, WinsWithoutFlaps);
 	Current = Shots.Num();
 	UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
+}
+
+void AAutoPlayer::TickShowScreen()
+{
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	APlayerController* Player = GetWorld()->GetFirstPlayerController();
+	AFlapHUD* Hud = Player ? Cast<AFlapHUD>(Player->GetHUD()) : nullptr;
+	if (!Hud)
+	{
+		return;
+	}
+	const double Now = FPlatformTime::Seconds();
+	const bool bPause = ShowScreen == TEXT("pause");
+	if (ShowOpenedAt == 0.0)
+	{
+		ShowOpenedAt = Now;
+		if (bPause)
+		{
+			Mode->StartLevel(LevelIndex);
+		}
+		else if (ShowScreen == TEXT("locker"))
+		{
+			Mode->ShowLocker();
+		}
+		else
+		{
+			Mode->ShowMap();
+			Hud->OpenPage(ShowPage);
+		}
+	}
+	else if (ShowShotAt == 0.0)
+	{
+		if (!bPause || Now - ShowOpenedAt > 1.5)
+		{
+			if (bPause)
+			{
+				Mode->SetPaused(true);
+			}
+			ShowShotAt = Now + 2.5;
+		}
+	}
+	else if (!bShowTaken && Now >= ShowShotAt)
+	{
+		bShowTaken = true;
+		FScreenshotRequest::RequestScreenshot(FPaths::ScreenShotDir() / FString::Printf(TEXT("Screen_%s_%d"), *ShowScreen, ShowPage), true, false);
+	}
+	else if (bShowTaken && Now >= ShowShotAt + 1.0) // Gives the picture time to be written.
+	{
+		UE_LOG(LogAutoPlay, Display, TEXT("AUTOPLAY DONE screen=%s page=%d"), *ShowScreen, ShowPage);
+		ShowScreen.Reset();
+		Current = Shots.Num() + 1;
+		UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
+	}
 }
 
 void AAutoPlayer::FinishShot()
@@ -308,6 +373,15 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 	{
 		return;
 	}
+	if (!ShowScreen.IsEmpty())
+	{
+		TickShowScreen();
+		return;
+	}
+	if (Mode->IsPaused())
+	{
+		return;
+	}
 	if (SnapEvery > 0.f && Mode->RealClock >= SnapDue)
 	{
 		if (SnapCount == 0)
@@ -334,7 +408,11 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 	case EFlapState::Map:
 		if (Mode->StateClock > MapSeconds)
 		{
-			ClickButton(Mode->AllLevels()[LevelIndex].Name);
+			const FLevelDef& Wanted = Mode->AllLevels()[LevelIndex];
+			const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+			const AFlapHUD* Hud = Cast<AFlapHUD>(Player->GetHUD());
+			// Turns to the level's chapter first when its card is on another page.
+			ClickButton(Hud && Hud->ButtonSpot(Wanted.Name).X < 0.f ? Wanted.Chapter : Wanted.Name);
 		}
 		break;
 	case EFlapState::Intro:
@@ -386,6 +464,8 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 			}
 		}
 		break;
+	case EFlapState::Locker:
+		break;
 	case EFlapState::Settling:
 		if ((bPlan || RandomLeft > 0) && !bCounted)
 		{
@@ -421,7 +501,7 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 		if (bPlan && Mode->StateClock > (Mode->State == EFlapState::Won ? WonSeconds : LostSeconds))
 		{
 			FinishShot();
-			ClickButton(Mode->State == EFlapState::Lost ? TEXT("TRY AGAIN") : LevelIndex + 1 < Mode->AllLevels().Num() ? TEXT("NEXT WORLD") : TEXT("WORLDS"));
+			ClickButton(Mode->State == EFlapState::Lost ? TEXT("TRY AGAIN") : LevelIndex + 1 < Mode->AllLevels().Num() ? TEXT("NEXT LEVEL") : TEXT("MAP"));
 			if (!bMouse)
 			{
 				Quit();

@@ -1,0 +1,209 @@
+{
+	"name": "The Frozen Throne",
+	"world": "frost",
+	"hint": "He jumps when you hit him",
+	"chapter": "Frostfall",
+	"look": {
+		"hue": 20,
+		"saturation": 0.8,
+		"skyTint": "98A8E0",
+		"midTint": "90A0D8",
+		"groundTint": "A0B0D0",
+		"air": "stars",
+		"glow": "B0C8FF",
+		"dust": "A8B8F0",
+		"shade": "02041A",
+		"rayStrength": 0.05,
+		"bFlip": false,
+		"skyShift": -850,
+		"midShift": 400,
+		"midLift": 0,
+		"midScale": 1.02
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "hat-wizard",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 790,
+			"gapZ": 510,
+			"gapSize": 425,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1430,
+			"gapZ": 900,
+			"gapSize": 575,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 680
+		}
+	],
+	"winds": [
+		{
+			"x": 1100,
+			"width": 300,
+			"height": 1150,
+			"lift": 1.71
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1895,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2225,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2060,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "king",
+			"x": 2060,
+			"z": 395.0,
+			"width": 250,
+			"height": 250
+		},
+		{
+			"material": "target",
+			"x": 2060,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2350,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2650,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2500,
+			"z": 245.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2500,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_frost",
+			"x": -567,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 535,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 937,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1330,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1796,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 3027,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1614,
+			"z": -40,
+			"height": 110,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -860,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2500,
+			"z": 396
+		},
+		{
+			"x": 2850,
+			"z": 126
+		},
+		{
+			"x": 2060,
+			"z": 396
+		}
+	],
+	"eggs": [
+		{
+			"x": 1660,
+			"z": 1288
+		}
+	]
+}

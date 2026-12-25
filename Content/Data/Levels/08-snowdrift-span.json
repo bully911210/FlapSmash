@@ -1,0 +1,204 @@
+{
+	"name": "Snowdrift Span",
+	"world": "frost",
+	"hint": "The wind will lift you",
+	"chapter": "Frostfall",
+	"look": {
+		"hue": 0,
+		"saturation": 0.6,
+		"skyTint": "F8FBFF",
+		"midTint": "E8F0FF",
+		"groundTint": "F0F8FF",
+		"air": "snow",
+		"glow": "E8F8FF",
+		"dust": "FFFFFF",
+		"shade": "203050",
+		"rayStrength": 0.08,
+		"bFlip": true,
+		"skyShift": -750,
+		"midShift": 50,
+		"midLift": 25,
+		"midScale": 1.2
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "lucky-egg",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 850,
+			"gapZ": 510,
+			"gapSize": 439,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1400,
+			"gapZ": 890,
+			"gapSize": 589,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 680
+		}
+	],
+	"winds": [
+		{
+			"x": 1100,
+			"width": 300,
+			"height": 1150,
+			"lift": 1.73
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1875,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 2325,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 2100,
+			"z": 251.0,
+			"width": 500,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2100,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2100,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2453,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "ice",
+			"x": 2453,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "target",
+			"x": 2453,
+			"z": 333.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_frost",
+			"x": -554,
+			"z": 0,
+			"height": 290,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 390,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 857,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1779,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 2361,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 3007,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -501,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 590,
+			"z": -40,
+			"height": 170,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1630,
+			"z": -40,
+			"height": 140,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -840,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 2726,
+			"z": 500
+		}
+	]
+}

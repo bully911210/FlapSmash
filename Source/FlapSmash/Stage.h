@@ -19,10 +19,10 @@ class AGate : public AActor
 public:
 	AGate();
 	virtual void Tick(float DeltaSeconds) override;
-	void Setup(const FGateDef& InDef, const FString& World);
+	void Setup(const FGateDef& InDef, const FString& World, const FLookDef& Look = FLookDef());
 
 private:
-	UBoxComponent* AddPillar(const FString& World, float FromZ, float ToZ, bool bHanging);
+	UBoxComponent* AddPillar(const FString& World, const FLookDef& Look, float FromZ, float ToZ, bool bHanging);
 	FGateDef Def;
 	float Clock = 0.f;
 };

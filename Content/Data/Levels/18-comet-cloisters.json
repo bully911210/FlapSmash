@@ -1,0 +1,241 @@
+{
+	"name": "Comet Cloisters",
+	"world": "cosmos",
+	"hint": "Portals and balloons",
+	"chapter": "Starfall",
+	"look": {
+		"hue": -10,
+		"saturation": 1.1,
+		"skyTint": "FFF0C0",
+		"midTint": "FFE4A8",
+		"groundTint": "FFECC0",
+		"air": "petals",
+		"glow": "FFD060",
+		"dust": "FFE8B0",
+		"shade": "301800",
+		"rayStrength": 0.26,
+		"bFlip": true,
+		"skyShift": -300,
+		"midShift": -750,
+		"midLift": 200,
+		"midScale": 1.16
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "hat-tophat",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 800,
+			"gapZ": 570,
+			"gapSize": 372,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1450,
+			"gapZ": 930,
+			"gapSize": 522,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 700
+		}
+	],
+	"portals": [
+		{
+			"x": 1120,
+			"z": 330,
+			"toX": 1680,
+			"toZ": 980
+		}
+	],
+	"blocks": [
+		{
+			"material": "target",
+			"x": 1950,
+			"z": 593.0,
+			"width": 146,
+			"height": 146,
+			"float": 51
+		},
+		{
+			"material": "target",
+			"x": 1950,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2117,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2417,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2267,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2267,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2137,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 2397,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 2267,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2267,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2267,
+			"z": 615.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2584,
+			"z": 553.0,
+			"width": 146,
+			"height": 146,
+			"float": 51
+		},
+		{
+			"material": "target",
+			"x": 2584,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_cosmos",
+			"x": -582,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 503,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1298,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1830,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2317,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2927,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -590,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 573,
+			"z": -40,
+			"height": 165,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1649,
+			"z": -40,
+			"height": 115,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -940,
+			"z": -430,
+			"height": 800,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1130,
+			"z": 896
+		}
+	]
+}

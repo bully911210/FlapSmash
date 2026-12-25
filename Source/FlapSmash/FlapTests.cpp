@@ -28,6 +28,7 @@ bool FFlapRulesTest::RunTest(const FString&)
 	TestTrue(TEXT("A tiny pull does not launch"), FlapRules::LaunchVelocity(FVector2D(5.f, 5.f)).IsZero());
 	TestEqual(TEXT("A light knock does nothing"), FlapRules::Damage(500.f, 3), 0.f);
 	TestTrue(TEXT("Saved flaps hit harder"), FlapRules::Damage(9000.f, 2) > FlapRules::Damage(9000.f, 0));
+	TestTrue(TEXT("A heavier feather hits harder"), FlapRules::FlapBonus(2, FlapRules::HeavyFeather) > FlapRules::FlapBonus(2));
 	TestEqual(TEXT("Winning with the last bird is one star"), FlapRules::Stars(0), 1);
 	TestEqual(TEXT("Stars stop at three"), FlapRules::Stars(9), 3);
 	return true;
@@ -62,15 +63,29 @@ bool FFlapLevelDataTest::RunTest(const FString&)
 	TestFalse(TEXT("A gap below the ground is refused"), LevelIsValid(
 		TEXT(R"({"name":"L","world":"w","slingZ":350,"flaps":2,"gates":[{"x":1,"gapZ":100,"gapSize":300}],"blocks":[)") + Block + TEXT("]}"), Bad));
 
+	Bad = FLevelDef();
+	TestFalse(TEXT("A portal that leads nowhere is refused"), LevelIsValid(
+		TEXT(R"({"name":"L","world":"w","slingZ":350,"flaps":2,"portals":[{"x":900,"z":500,"toX":950,"toZ":500}],"blocks":[)") + Block + TEXT("]}"), Bad));
+	Bad = FLevelDef();
+	TestFalse(TEXT("A pad with no spring is refused"), LevelIsValid(
+		TEXT(R"({"name":"L","world":"w","slingZ":350,"flaps":2,"pads":[{"x":900,"speed":0}],"blocks":[)") + Block + TEXT("]}"), Bad));
+	Bad = FLevelDef();
+	TestFalse(TEXT("Two golden eggs are refused"), LevelIsValid(
+		TEXT(R"({"name":"L","world":"w","slingZ":350,"flaps":2,"eggs":[{"x":1,"z":9},{"x":2,"z":9}],"blocks":[)") + Block + TEXT("]}"), Bad));
+
 	FCatalog Catalog;
 	TArray<FLevelDef> Levels;
 	FString Error;
 	const bool bLoaded = LevelData::LoadAll(Catalog, Levels, Error);
 	TestTrue(TEXT("The shipped data loads: ") + Error, bLoaded);
-	TestEqual(TEXT("There are four levels"), Levels.Num(), 4);
+	TestEqual(TEXT("There are 25 levels"), Levels.Num(), 25);
+	TSet<FString> Prizes;
 	for (const FLevelDef& L : Levels)
 	{
-		TestTrue(L.Name + TEXT(" has its own reward"), Catalog.FindReward(L.RewardId) != nullptr);
+		TestTrue(L.Name + TEXT(" has a reward of its own"), Catalog.FindReward(L.RewardId) && !Prizes.Contains(L.RewardId));
+		TestFalse(L.Name + TEXT(" belongs to a chapter"), L.Chapter.IsEmpty());
+		TestEqual(L.Name + TEXT(" hides one golden egg"), L.Eggs.Num(), 1);
+		Prizes.Add(L.RewardId);
 	}
 	return true;
 }

@@ -9,6 +9,7 @@
 #include "FlapPlayerController.h"
 #include "FlapRules.h"
 #include "FlapSave.h"
+#include "Gadgets.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/CommandLine.h"
 #include "Pieces.h"
@@ -20,7 +21,6 @@ namespace
 {
 	constexpr float IntroSeconds = 2.1f;
 	constexpr float LeftEdge = -430.f;
-	constexpr float RingReach = 125.f;
 	const FLinearColor Cream(1.f, 0.93f, 0.76f);
 	const FLinearColor Gold(1.f, 0.72f, 0.16f);
 	const FLinearColor Fire(1.f, 0.36f, 0.07f);
@@ -30,6 +30,11 @@ namespace
 
 	FLinearColor Hex(const FString& Color) { return FLinearColor(FColor::FromHex(Color)); }
 	FVector ToWorld(const FVector2D& Spot, float Y = 0.f) { return FVector(Spot.X, Y, Spot.Y); }
+	EFx TrailFx(const FString& Name)
+	{
+		return Name == TEXT("star") ? EFx::Star : Name == TEXT("glow") ? EFx::Glow : Name == TEXT("shard") ? EFx::Shard
+			: Name == TEXT("feather") ? EFx::Feather : Name == TEXT("ring") ? EFx::Ring : EFx::Dot;
+	}
 	FLinearColor PowerColor(const FString& Power)
 	{
 		return Power == TEXT("comet") ? Fire : Power == TEXT("frost") ? Ice : Power == TEXT("thunder") ? Volt : Gold;
@@ -69,6 +74,7 @@ void AFlapGameMode::StartPlay()
 		Progress = NewObject<UFlapSave>(this);
 	}
 	EquippedId = Progress->Equipped;
+	UArt::Get(this).SetVolumes(Progress->MusicVolume, Progress->SoundVolume);
 	Stage = GetWorld()->SpawnActor<AStage>();
 	ShowTitle();
 	if (bAutoPlay)
@@ -98,6 +104,7 @@ TArray<ABlock*> AFlapGameMode::Blocks() const
 
 void AFlapGameMode::ClearLevel()
 {
+	SetPaused(false);
 	SlowLeft = 0.f;
 	UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 	for (AActor* Actor : LevelActors)
@@ -109,6 +116,8 @@ void AFlapGameMode::ClearLevel()
 	}
 	LevelActors.Reset();
 	Rings.Reset();
+	Pads.Reset();
+	Portals.Reset();
 	Blasts.Reset();
 	Popups.Reset();
 	Bird = nullptr;
@@ -123,12 +132,27 @@ void AFlapGameMode::ShowTitle()
 
 void AFlapGameMode::ShowMap()
 {
-	if (State != EFlapState::Title)
+	if (State != EFlapState::Title && State != EFlapState::Locker)
 	{
-		StartLevel(0);
+		StartLevel(LevelIndex); // Stays in the world the player was in.
 	}
 	Enter(EFlapState::Map);
 	Stage->Frame(SlingSpot() + FVector2D(1250.f, 420.f), 2600.f, 2.f);
+}
+
+void AFlapGameMode::ShowLocker()
+{
+	Enter(EFlapState::Locker);
+}
+
+void AFlapGameMode::SetPaused(bool bPause)
+{
+	bPause &= IsPlaying() && State != EFlapState::Won && State != EFlapState::Lost;
+	if (bPaused != bPause)
+	{
+		bPaused = bPause;
+		UGameplayStatics::SetGamePaused(this, bPause);
+	}
 }
 
 void AFlapGameMode::StartLevel(int32 Index)
@@ -150,7 +174,7 @@ void AFlapGameMode::StartLevel(int32 Index)
 	for (const FGateDef& GateDef : Def.Gates)
 	{
 		AGate* Gate = GetWorld()->SpawnActor<AGate>();
-		Gate->Setup(GateDef, Def.World);
+		Gate->Setup(GateDef, Def.World, Def.Look);
 		LevelActors.Add(Gate);
 	}
 	for (const FBlockDef& BlockDef : Def.Blocks)
@@ -164,15 +188,25 @@ void AFlapGameMode::StartLevel(int32 Index)
 	}
 	for (const FRingDef& RingDef : Def.Rings)
 	{
-		AActor* Holder = GetWorld()->SpawnActor<AActor>();
-		USceneComponent* Root = NewObject<USceneComponent>(Holder);
-		Holder->SetRootComponent(Root);
-		Root->RegisterComponent();
-		Holder->SetActorLocation(FVector(RingDef.X, 0.f, RingDef.Z));
-		USprite* Sprite = USprite::Add(Holder, TEXT("ring"), FVector2D(0.f, 235.f), Layer::Target);
-		Sprite->Set(TEXT("Glow"), 1.2f);
-		LevelActors.Add(Holder);
-		Rings.Add({ Sprite, FVector2D(RingDef.X, RingDef.Z) });
+		AddRing(RingDef, false);
+	}
+	for (const FRingDef& EggDef : Def.Eggs)
+	{
+		AddRing(EggDef, true);
+	}
+	for (const FPadDef& PadDef : Def.Pads)
+	{
+		APad* Pad = GetWorld()->SpawnActor<APad>();
+		Pad->Setup(PadDef, Def.Look);
+		Pads.Add(Pad);
+		LevelActors.Add(Pad);
+	}
+	for (const FPortalDef& PortalDef : Def.Portals)
+	{
+		APortal* Portal = GetWorld()->SpawnActor<APortal>();
+		Portal->Setup(PortalDef);
+		Portals.Add(Portal);
+		LevelActors.Add(Portal);
 	}
 	SpawnBird();
 	Enter(EFlapState::Intro);
@@ -190,7 +224,7 @@ void AFlapGameMode::SkipIntro()
 
 void AFlapGameMode::NextLevel()
 {
-	if (LevelIndex + 1 >= Levels.Num())
+	if (LevelIndex + 1 >= Levels.Num() || !IsOpen(LevelIndex + 1))
 	{
 		ShowMap();
 		return;
@@ -201,12 +235,13 @@ void AFlapGameMode::NextLevel()
 void AFlapGameMode::SpawnBird()
 {
 	Bird = GetWorld()->SpawnActor<ABird>(ToWorld(SlingSpot()), FRotator::ZeroRotator);
-	Bird->FlapsLeft = Level().Flaps;
+	Bird->FlapsLeft = Level().Flaps + (HasPerk(TEXT("flap")) ? 1 : 0);
+	WearOutfit();
 	LevelActors.Add(Bird);
 	Pull = FVector2D::ZeroVector;
 	bPowerReady = Equipped() != nullptr;
 	ActivePower.Reset();
-	FlightTime = RestTime = PowerTime = 0.f;
+	FlightTime = RestTime = PowerTime = GadgetRest = 0.f;
 	Combo = 0;
 	TrailSpot = SlingSpot();
 	Bird->OnKnock = [this](const FHitResult& Hit, float Knock) { OnKnock(Hit, Knock); };
@@ -219,28 +254,6 @@ void AFlapGameMode::RetireBird()
 	LevelActors.Remove(Bird);
 	Bird->Destroy();
 	Bird = nullptr;
-}
-
-int32 AFlapGameMode::BestStars(const FLevelDef& L) const { return Progress ? Progress->BestStars.FindRef(L.Name) : 0; }
-
-bool AFlapGameMode::Owns(const FString& RewardId) const { return Progress && Progress->UnlockedRewards.Contains(RewardId); }
-
-void AFlapGameMode::Equip(const FString& RewardId)
-{
-	if (Owns(RewardId) || !bPersist)
-	{
-		EquippedId = Progress->Equipped = RewardId;
-		bPowerReady = Bird && ActivePower.IsEmpty() && State <= EFlapState::Aiming;
-		Save();
-	}
-}
-
-void AFlapGameMode::Save()
-{
-	if (bPersist && !UGameplayStatics::SaveGameToSlot(Progress, UFlapSave::Slot, 0))
-	{
-		UE_LOG(LogFlap, Error, TEXT("Could not save progress"));
-	}
 }
 
 float AFlapGameMode::KingHealth() const
@@ -402,7 +415,7 @@ void AFlapGameMode::UsePower(const FVector2D& AimAt)
 	}
 	else
 	{
-		Bird->FlapsLeft = Level().Flaps + 1;
+		Bird->FlapsLeft = Level().Flaps + 1 + (HasPerk(TEXT("flap")) ? 1 : 0);
 		Bird->SetVelocity(FVector2D(FMath::Max(Bird->Velocity().X, 900.0), 520.f));
 		Stage->Fx->Feathers(At, 18, 700.f);
 	}
@@ -448,6 +461,8 @@ void AFlapGameMode::DrawTrail(float DeltaSeconds)
 {
 	const FVector2D Now = Bird->Spot();
 	constexpr float Step = 26.f;
+	const FRewardDef* Trail = Worn(TEXT("trail"));
+	const EFx Kind = Trail ? TrailFx(Trail->Particle) : EFx::Dot;
 	if (FVector2D::Distance(Now, TrailSpot) > 900.f)
 	{
 		TrailSpot = Now;
@@ -460,7 +475,27 @@ void AFlapGameMode::DrawTrail(float DeltaSeconds)
 		Dot.StartSize = 74.f;
 		Dot.EndSize = 6.f;
 		Dot.Color = FLinearColor(1.f, 0.96f, 0.86f, 0.30f);
+		if (!Trail)
+		{
+			Stage->Fx->Emit(EFx::Dot, Dot);
+			continue;
+		}
+		const FLinearColor Color = Hex(Trail->Color);
+		Dot.Color = Color.CopyWithNewOpacity(0.28f);
 		Stage->Fx->Emit(EFx::Dot, Dot);
+		if (FMath::RandHelper(Kind == EFx::Ring || Kind == EFx::Feather ? 4 : 2) == 0)
+		{
+			const float Bright = Kind == EFx::Star || Kind == EFx::Glow || Kind == EFx::Ring ? 1.7f : 1.f;
+			Dot.Position += FVector2D(FMath::FRandRange(-26.f, 26.f), FMath::FRandRange(-26.f, 26.f));
+			Dot.Velocity = Bird->Velocity() * 0.06f + FVector2D(FMath::FRandRange(-50.f, 50.f), FMath::FRandRange(-60.f, 40.f));
+			Dot.Life = FMath::FRandRange(0.6f, 1.1f);
+			Dot.StartSize = Kind == EFx::Ring ? 46.f : FMath::FRandRange(34.f, 74.f);
+			Dot.EndSize = Kind == EFx::Ring ? 150.f : 8.f;
+			Dot.Spin = FMath::FRandRange(-220.f, 220.f);
+			Dot.Gravity = Kind == EFx::Shard || Kind == EFx::Feather ? 160.f : 0.f;
+			Dot.Color = FLinearColor(Color.R * Bright, Color.G * Bright, Color.B * Bright, 0.85f);
+			Stage->Fx->Emit(Kind, Dot);
+		}
 	}
 }
 
@@ -488,35 +523,6 @@ void AFlapGameMode::OnKnock(const FHitResult& Hit, float Knock)
 	if (!Cast<ABlock>(Other))
 	{
 		Art.Play(TEXT("stone"), 0.55f * Power, 1.2f);
-	}
-}
-
-void AFlapGameMode::UpdateRings()
-{
-	for (FRing& Ring : Rings)
-	{
-		if (!Ring.Sprite.IsValid())
-		{
-			continue;
-		}
-		const float Bob = FMath::Sin(RealClock * 2.f + Ring.At.X) * 14.f;
-		Ring.Sprite->Pose(FVector2D(0.f, Bob), FMath::Sin(RealClock * 1.3f) * 4.f, FVector2D(1.f + FMath::Sin(RealClock * 3.f) * 0.05f, 1.f));
-		if (FMath::RandHelper(5) == 0)
-		{
-			Stage->Fx->Sparkle(Ring.At + FVector2D(FMath::FRandRange(-60.f, 60.f), FMath::FRandRange(-110.f, 110.f)), Gold, 1, 40.f);
-		}
-		if (State == EFlapState::Flying && Bird && FVector2D::Distance(Bird->Spot(), Ring.At) < RingReach)
-		{
-			Ring.Sprite->SetVisibility(false);
-			Ring.Sprite.Reset();
-			++Bird->FlapsLeft;
-			Score += 250;
-			Bird->SetVelocity(Bird->Velocity() * 1.08f);
-			UArt::Get(this).Play(TEXT("ring"));
-			Stage->Fx->Sparkle(Ring.At, Gold, 22, 620.f);
-			Stage->Fx->Explosion(Ring.At, 120.f, Gold);
-			Popup(Ring.At + FVector2D(0.f, 150.f), TEXT("+1 FLAP"), Gold, 64.f);
-		}
 	}
 }
 
@@ -571,6 +577,16 @@ void AFlapGameMode::HandleBlockHit(ABlock* Block, float Damage, bool bByBird)
 	if (ActivePower == TEXT("phoenix") && bByBird)
 	{
 		Damage *= 2.f;
+	}
+	if (bByBird && Bird && HasPerk(TEXT("feather")))
+	{
+		Damage *= FlapRules::FlapBonus(Bird->FlapsLeft, FlapRules::HeavyFeather) / FlapRules::FlapBonus(Bird->FlapsLeft);
+	}
+	if (Block->bFloating)
+	{
+		Stage->Fx->Puff(Block->Spot() + FVector2D(0.f, 170.f), FLinearColor(1.f, 0.75f, 0.7f, 0.8f), 8, 300.f, 110.f);
+		UArt::Get(this).Play(TEXT("click"), 1.f, 0.7f);
+		Block->Drop();
 	}
 	LastHitAt = RealClock;
 	if (Block->Kind == EBlockKind::King)
@@ -685,8 +701,10 @@ void AFlapGameMode::BreakBlock(ABlock* Block)
 	}
 }
 
-void AFlapGameMode::Blast(const FBlast& B)
+void AFlapGameMode::Blast(const FBlast& Planned)
 {
+	FBlast B = Planned;
+	B.Radius *= HasPerk(TEXT("blast")) ? FlapRules::BigBlast : 1.f;
 	UArt::Get(this).Play(TEXT("boom"));
 	Stage->Fx->Explosion(B.At, B.Radius, B.Color);
 	Stage->Shake(0.75f);
@@ -727,7 +745,15 @@ void AFlapGameMode::Win(const FVector2D& LastSpot)
 		if (bPersist) // The bot always plays as a new player.
 		{
 			Progress->UnlockedRewards.Add(Reward->Id);
-			EquippedId = Progress->Equipped = Reward->Id;
+			if (Reward->Kind == TEXT("power"))
+			{
+				EquippedId = Progress->Equipped = Reward->Id;
+			}
+			else if (Reward->Kind != TEXT("perk"))
+			{
+				Progress->Worn.Add(Reward->Kind, Reward->Id); // Put on at once, so the player sees the prize.
+				WearOutfit();
+			}
 		}
 	}
 	Save();
@@ -794,6 +820,7 @@ void AFlapGameMode::Tick(float DeltaSeconds)
 		}
 	}
 	UpdateRings();
+	UpdateGadgets();
 	UpdateFear();
 	Stage->DrawSling(SlingSpot(), Bird && State != EFlapState::Flying ? Bird->Spot() : SlingSpot(), Bird && State == EFlapState::Aiming && Pull.Size() > 5.f);
 

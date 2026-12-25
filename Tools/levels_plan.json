@@ -1,0 +1,1263 @@
+{
+	"levels": [
+		{
+			"file": "01-skyreach-meadows.json",
+			"name": "Skyreach Meadows",
+			"chapter": "Skyreach",
+			"world": "meadow",
+			"hint": "Flap to thread the ruins",
+			"rewardId": "ember-comet",
+			"seed": 101,
+			"ideas": [
+				"gates"
+			],
+			"landscape": "morning",
+			"base": {
+				"name": "Skyreach Meadows",
+				"world": "meadow",
+				"hint": "Flap to thread the ruins",
+				"flaps": 3,
+				"birds": 3,
+				"rewardId": "ember-comet",
+				"slingX": 0,
+				"slingZ": 310,
+				"gates": [
+					{
+						"x": 820,
+						"gapZ": 500.0,
+						"gapSize": 380,
+						"travel": 0,
+						"seconds": 0
+					},
+					{
+						"x": 1380,
+						"gapZ": 850.0,
+						"gapSize": 600
+					}
+				],
+				"rings": [
+					{
+						"x": 1110,
+						"z": 640
+					}
+				],
+				"blocks": [
+					{
+						"material": "wood",
+						"x": 1980.0,
+						"z": 113.0,
+						"width": 50,
+						"height": 226
+					},
+					{
+						"material": "wood",
+						"x": 2280.0,
+						"z": 113.0,
+						"width": 50,
+						"height": 226
+					},
+					{
+						"material": "wood",
+						"x": 2130,
+						"z": 251.0,
+						"width": 374,
+						"height": 50
+					},
+					{
+						"material": "target",
+						"x": 2130,
+						"z": 73.0,
+						"width": 146,
+						"height": 146
+					},
+					{
+						"material": "target",
+						"x": 2130,
+						"z": 349.0,
+						"width": 146,
+						"height": 146
+					},
+					{
+						"material": "wood",
+						"x": 2500,
+						"z": 65,
+						"width": 130,
+						"height": 130
+					},
+					{
+						"material": "wood",
+						"x": 2500,
+						"z": 195,
+						"width": 130,
+						"height": 130
+					},
+					{
+						"material": "target",
+						"x": 2500,
+						"z": 333.0,
+						"width": 146,
+						"height": 146
+					}
+				],
+				"decos": [
+					{
+						"sprite": "deco1_meadow",
+						"x": -330,
+						"z": 0,
+						"height": 210,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_meadow",
+						"x": 331,
+						"z": 0,
+						"height": 240,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_meadow",
+						"x": 600,
+						"z": 0,
+						"height": 190,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_meadow",
+						"x": 1101,
+						"z": 0,
+						"height": 280,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_meadow",
+						"x": 1730,
+						"z": 0,
+						"height": 260,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_meadow",
+						"x": 2781,
+						"z": 0,
+						"height": 300,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_meadow",
+						"x": 2960,
+						"z": 0,
+						"height": 230,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_meadow",
+						"x": -560,
+						"z": -40,
+						"height": 220,
+						"layer": 1,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_meadow",
+						"x": 1625,
+						"z": -40,
+						"height": 170,
+						"layer": 1,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_meadow",
+						"x": -820,
+						"z": -420,
+						"height": 900,
+						"layer": 2,
+						"spin": 0
+					}
+				]
+			},
+			"eggs": [
+				{
+					"x": 2720,
+					"z": 620
+				}
+			]
+		},
+		{
+			"file": "02-petal-passage.json",
+			"name": "Petal Passage",
+			"chapter": "Skyreach",
+			"world": "meadow",
+			"hint": "Thread the gate then drop",
+			"rewardId": "hat-pirate",
+			"seed": 102,
+			"complexity": 0.1,
+			"ideas": [
+				"rings"
+			],
+			"structures": [
+				"hut",
+				"solo"
+			],
+			"landscape": "dawn",
+			"gates": 1
+		},
+		{
+			"file": "03-windmill-walk.json",
+			"name": "Windmill Walk",
+			"chapter": "Skyreach",
+			"world": "meadow",
+			"hint": "Golden hoops give a flap back",
+			"rewardId": "trail-petal",
+			"seed": 103,
+			"complexity": 0.2,
+			"ideas": [
+				"rings"
+			],
+			"structures": [
+				"tower",
+				"pyramid",
+				"hut"
+			],
+			"landscape": "noon"
+		},
+		{
+			"file": "04-bouncing-brook.json",
+			"name": "Bouncing Brook",
+			"chapter": "Skyreach",
+			"world": "meadow",
+			"hint": "Fall on the pad to bounce!",
+			"rewardId": "extra-flap",
+			"seed": 104,
+			"complexity": 0.3,
+			"ideas": [
+				"pads"
+			],
+			"structures": [
+				"hut",
+				"hut"
+			],
+			"landscape": "lagoon"
+		},
+		{
+			"file": "05-the-meadow-monarch.json",
+			"name": "The Meadow Monarch",
+			"chapter": "Skyreach",
+			"world": "meadow",
+			"hint": "Hit the king three times",
+			"rewardId": "hat-crown",
+			"seed": 105,
+			"complexity": 0.3,
+			"ideas": [
+				"king",
+				"pads"
+			],
+			"structures": [],
+			"landscape": "rosefire",
+			"gates": 2,
+			"birds": 4
+		},
+		{
+			"file": "06-frostfall-caverns.json",
+			"name": "Frostfall Caverns",
+			"chapter": "Frostfall",
+			"world": "frost",
+			"hint": "Ride the rising wind",
+			"rewardId": "frost-burst",
+			"seed": 106,
+			"ideas": [
+				"wind"
+			],
+			"landscape": "glacier",
+			"base": {
+				"name": "Frostfall Caverns",
+				"world": "frost",
+				"hint": "Ride the rising wind",
+				"flaps": 3,
+				"birds": 3,
+				"rewardId": "frost-burst",
+				"slingX": 0,
+				"slingZ": 310,
+				"gates": [
+					{
+						"x": 1330,
+						"gapZ": 920.0,
+						"gapSize": 600,
+						"travel": 0,
+						"seconds": 0
+					}
+				],
+				"winds": [
+					{
+						"x": 900,
+						"width": 330,
+						"height": 1150,
+						"lift": 1.8
+					}
+				],
+				"rings": [
+					{
+						"x": 900,
+						"z": 560
+					},
+					{
+						"x": 1720,
+						"z": 700
+					}
+				],
+				"blocks": [
+					{
+						"material": "ice",
+						"x": 1930.0,
+						"z": 113.0,
+						"width": 50,
+						"height": 226
+					},
+					{
+						"material": "ice",
+						"x": 2230.0,
+						"z": 113.0,
+						"width": 50,
+						"height": 226
+					},
+					{
+						"material": "ice",
+						"x": 2080,
+						"z": 251.0,
+						"width": 374,
+						"height": 50
+					},
+					{
+						"material": "target",
+						"x": 2080,
+						"z": 73.0,
+						"width": 146,
+						"height": 146
+					},
+					{
+						"material": "ice",
+						"x": 1950.0,
+						"z": 384.0,
+						"width": 50,
+						"height": 216
+					},
+					{
+						"material": "ice",
+						"x": 2210.0,
+						"z": 384.0,
+						"width": 50,
+						"height": 216
+					},
+					{
+						"material": "ice",
+						"x": 2080,
+						"z": 517.0,
+						"width": 334,
+						"height": 50
+					},
+					{
+						"material": "target",
+						"x": 2080,
+						"z": 349.0,
+						"width": 146,
+						"height": 146
+					},
+					{
+						"material": "ice",
+						"x": 2470,
+						"z": 70,
+						"width": 140,
+						"height": 140
+					},
+					{
+						"material": "ice",
+						"x": 2612,
+						"z": 70,
+						"width": 140,
+						"height": 140
+					},
+					{
+						"material": "ice",
+						"x": 2541,
+						"z": 165,
+						"width": 300,
+						"height": 50
+					},
+					{
+						"material": "target",
+						"x": 2541,
+						"z": 263.0,
+						"width": 146,
+						"height": 146
+					},
+					{
+						"material": "target",
+						"x": 2790,
+						"z": 73.0,
+						"width": 146,
+						"height": 146
+					}
+				],
+				"decos": [
+					{
+						"sprite": "deco1_frost",
+						"x": -340,
+						"z": 0,
+						"height": 260,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_frost",
+						"x": 391,
+						"z": 0,
+						"height": 420,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_frost",
+						"x": 560,
+						"z": 0,
+						"height": 330,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_frost",
+						"x": 1130,
+						"z": 0,
+						"height": 300,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_frost",
+						"x": 1660,
+						"z": 0,
+						"height": 460,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_frost",
+						"x": 2861,
+						"z": 0,
+						"height": 320,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_frost",
+						"x": 3010,
+						"z": 0,
+						"height": 420,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_frost",
+						"x": 620,
+						"z": -30,
+						"height": 150,
+						"layer": 1,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_frost",
+						"x": -860,
+						"z": -420,
+						"height": 900,
+						"layer": 2,
+						"spin": 0
+					}
+				]
+			},
+			"eggs": [
+				{
+					"x": 3060,
+					"z": 560
+				}
+			]
+		},
+		{
+			"file": "07-balloon-hollow.json",
+			"name": "Balloon Hollow",
+			"chapter": "Frostfall",
+			"world": "frost",
+			"hint": "Pop the floating ones",
+			"rewardId": "skin-azure",
+			"seed": 107,
+			"complexity": 0.3,
+			"ideas": [
+				"balloons",
+				"wind"
+			],
+			"structures": [
+				"hut",
+				"balloons",
+				"solo"
+			],
+			"landscape": "nebula",
+			"gates": 1
+		},
+		{
+			"file": "08-snowdrift-span.json",
+			"name": "Snowdrift Span",
+			"chapter": "Frostfall",
+			"world": "frost",
+			"hint": "The wind will lift you",
+			"rewardId": "lucky-egg",
+			"seed": 108,
+			"complexity": 0.42,
+			"ideas": [
+				"wind"
+			],
+			"structures": [
+				"bridge",
+				"tower"
+			],
+			"landscape": "blizzard"
+		},
+		{
+			"file": "09-icicle-alley.json",
+			"name": "Icicle Alley",
+			"chapter": "Frostfall",
+			"world": "frost",
+			"hint": "Balloons bob so time it",
+			"rewardId": "trail-frost",
+			"seed": 109,
+			"complexity": 0.52,
+			"ideas": [
+				"balloons",
+				"pads"
+			],
+			"structures": [
+				"balloons",
+				"hut",
+				"balloons"
+			],
+			"landscape": "dusk"
+		},
+		{
+			"file": "10-the-frozen-throne.json",
+			"name": "The Frozen Throne",
+			"chapter": "Frostfall",
+			"world": "frost",
+			"hint": "He jumps when you hit him",
+			"rewardId": "hat-wizard",
+			"seed": 110,
+			"complexity": 0.48,
+			"ideas": [
+				"king",
+				"wind"
+			],
+			"structures": [],
+			"landscape": "night",
+			"gates": 2,
+			"birds": 4
+		},
+		{
+			"file": "11-ember-foundry.json",
+			"name": "Ember Foundry",
+			"chapter": "Foundry",
+			"world": "foundry",
+			"hint": "Time the pistons! Hit the barrels!",
+			"rewardId": "thunder-dive",
+			"seed": 111,
+			"ideas": [
+				"pistons",
+				"barrels"
+			],
+			"landscape": "copper",
+			"base": {
+				"name": "Ember Foundry",
+				"world": "foundry",
+				"hint": "Time the pistons! Hit the barrels!",
+				"flaps": 3,
+				"birds": 3,
+				"rewardId": "thunder-dive",
+				"slingX": 0,
+				"slingZ": 310,
+				"gates": [
+					{
+						"x": 840,
+						"gapZ": 530.0,
+						"gapSize": 400,
+						"travel": 80,
+						"seconds": 3.6
+					},
+					{
+						"x": 1420,
+						"gapZ": 925.0,
+						"gapSize": 550,
+						"travel": 80,
+						"seconds": 4.6
+					}
+				],
+				"rings": [
+					{
+						"x": 1130,
+						"z": 700
+					}
+				],
+				"blocks": [
+					{
+						"material": "metal",
+						"x": 1910.0,
+						"z": 113.0,
+						"width": 50,
+						"height": 226
+					},
+					{
+						"material": "metal",
+						"x": 2210.0,
+						"z": 113.0,
+						"width": 50,
+						"height": 226
+					},
+					{
+						"material": "metal",
+						"x": 2060,
+						"z": 251.0,
+						"width": 374,
+						"height": 50
+					},
+					{
+						"material": "target",
+						"x": 2060,
+						"z": 73.0,
+						"width": 146,
+						"height": 146
+					},
+					{
+						"material": "barrel",
+						"x": 2060,
+						"z": 342,
+						"width": 116,
+						"height": 132
+					},
+					{
+						"material": "metal",
+						"x": 2470.0,
+						"z": 113.0,
+						"width": 50,
+						"height": 226
+					},
+					{
+						"material": "metal",
+						"x": 2770.0,
+						"z": 113.0,
+						"width": 50,
+						"height": 226
+					},
+					{
+						"material": "metal",
+						"x": 2620,
+						"z": 251.0,
+						"width": 374,
+						"height": 50
+					},
+					{
+						"material": "target",
+						"x": 2620,
+						"z": 73.0,
+						"width": 146,
+						"height": 146
+					},
+					{
+						"material": "metal",
+						"x": 2490.0,
+						"z": 384.0,
+						"width": 50,
+						"height": 216
+					},
+					{
+						"material": "metal",
+						"x": 2750.0,
+						"z": 384.0,
+						"width": 50,
+						"height": 216
+					},
+					{
+						"material": "metal",
+						"x": 2620,
+						"z": 517.0,
+						"width": 334,
+						"height": 50
+					},
+					{
+						"material": "barrel",
+						"x": 2620,
+						"z": 342,
+						"width": 116,
+						"height": 132
+					},
+					{
+						"material": "target",
+						"x": 2620,
+						"z": 615.0,
+						"width": 146,
+						"height": 146
+					}
+				],
+				"decos": [
+					{
+						"sprite": "deco1_foundry",
+						"x": -360,
+						"z": -120,
+						"height": 420,
+						"layer": 0,
+						"spin": 16
+					},
+					{
+						"sprite": "deco2_foundry",
+						"x": 430,
+						"z": 0,
+						"height": 300,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_foundry",
+						"x": 1120,
+						"z": -200,
+						"height": 520,
+						"layer": 0,
+						"spin": -12
+					},
+					{
+						"sprite": "deco2_foundry",
+						"x": 1750,
+						"z": 0,
+						"height": 330,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_foundry",
+						"x": 2330,
+						"z": -60,
+						"height": 620,
+						"layer": 0,
+						"spin": 9
+					},
+					{
+						"sprite": "deco2_foundry",
+						"x": 2950,
+						"z": 0,
+						"height": 320,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_foundry",
+						"x": -900,
+						"z": -620,
+						"height": 1100,
+						"layer": 2,
+						"spin": 7
+					}
+				]
+			},
+			"eggs": [
+				{
+					"x": 3060,
+					"z": 620
+				}
+			]
+		},
+		{
+			"file": "12-gearworks-gulch.json",
+			"name": "Gearworks Gulch",
+			"chapter": "Foundry",
+			"world": "foundry",
+			"hint": "Barrels go boom!",
+			"rewardId": "big-blast",
+			"seed": 112,
+			"complexity": 0.46,
+			"ideas": [
+				"barrels",
+				"pistons"
+			],
+			"structures": [
+				"shed",
+				"shed",
+				"solo"
+			],
+			"landscape": "inferno"
+		},
+		{
+			"file": "13-iron-guard-row.json",
+			"name": "Iron Guard Row",
+			"chapter": "Foundry",
+			"world": "foundry",
+			"hint": "Grey ones need a hard hit",
+			"rewardId": "skin-jade",
+			"seed": 113,
+			"complexity": 0.56,
+			"ideas": [
+				"armored",
+				"barrels"
+			],
+			"structures": [
+				"shed",
+				"tall"
+			],
+			"landscape": "toxic"
+		},
+		{
+			"file": "14-piston-panic.json",
+			"name": "Piston Panic",
+			"chapter": "Foundry",
+			"world": "foundry",
+			"hint": "Save flaps to hit harder",
+			"rewardId": "trail-ember",
+			"seed": 114,
+			"complexity": 0.66,
+			"ideas": [
+				"pistons",
+				"armored",
+				"barrels"
+			],
+			"structures": [
+				"fort",
+				"shed",
+				"solo"
+			],
+			"landscape": "verdigris"
+		},
+		{
+			"file": "15-the-furnace-king.json",
+			"name": "The Furnace King",
+			"chapter": "Foundry",
+			"world": "foundry",
+			"hint": "Use the barrels on him!",
+			"rewardId": "hat-viking",
+			"seed": 115,
+			"complexity": 0.6,
+			"ideas": [
+				"king",
+				"barrels",
+				"pistons",
+				"armored"
+			],
+			"structures": [],
+			"landscape": "orchid",
+			"gates": 2,
+			"birds": 5
+		},
+		{
+			"file": "16-moonstep-gardens.json",
+			"name": "Moonstep Gardens",
+			"chapter": "Starfall",
+			"world": "cosmos",
+			"hint": "Low gravity so go gently",
+			"rewardId": "skin-violet",
+			"seed": 116,
+			"complexity": 0.48,
+			"ideas": [
+				"lowgravity",
+				"rings"
+			],
+			"structures": [
+				"pyramid",
+				"hut",
+				"tower"
+			],
+			"landscape": "starlit"
+		},
+		{
+			"file": "17-wormhole-way.json",
+			"name": "Wormhole Way",
+			"chapter": "Starfall",
+			"world": "cosmos",
+			"hint": "Fly into the portal",
+			"rewardId": "trail-star",
+			"seed": 117,
+			"complexity": 0.6,
+			"ideas": [
+				"portals"
+			],
+			"structures": [
+				"tall",
+				"bridge"
+			],
+			"landscape": "storm"
+		},
+		{
+			"file": "18-comet-cloisters.json",
+			"name": "Comet Cloisters",
+			"chapter": "Starfall",
+			"world": "cosmos",
+			"hint": "Portals and balloons",
+			"rewardId": "hat-tophat",
+			"seed": 118,
+			"complexity": 0.7,
+			"ideas": [
+				"portals",
+				"balloons"
+			],
+			"structures": [
+				"balloons",
+				"fort",
+				"balloons"
+			],
+			"landscape": "golden"
+		},
+		{
+			"file": "19-gravity-forge.json",
+			"name": "Gravity Forge",
+			"chapter": "Starfall",
+			"world": "cosmos",
+			"hint": "Every trick you know",
+			"rewardId": "heavy-feather",
+			"seed": 119,
+			"complexity": 0.8,
+			"ideas": [
+				"portals",
+				"armored",
+				"barrels",
+				"pistons"
+			],
+			"structures": [
+				"fort",
+				"shed",
+				"solo"
+			],
+			"landscape": "solstice",
+			"gates": 2,
+			"birds": 4
+		},
+		{
+			"file": "20-starfall-citadel.json",
+			"name": "Starfall Citadel",
+			"chapter": "Starfall",
+			"world": "cosmos",
+			"hint": "Hit the king three times",
+			"rewardId": "golden-phoenix",
+			"seed": 120,
+			"ideas": [
+				"king",
+				"lowgravity"
+			],
+			"landscape": "eclipse",
+			"base": {
+				"name": "Starfall Citadel",
+				"world": "cosmos",
+				"hint": "Hit the king three times",
+				"flaps": 3,
+				"birds": 5,
+				"rewardId": "golden-phoenix",
+				"slingX": 0,
+				"slingZ": 310,
+				"gates": [
+					{
+						"x": 880,
+						"gapZ": 580.0,
+						"gapSize": 440,
+						"travel": 0,
+						"seconds": 0
+					},
+					{
+						"x": 1480,
+						"gapZ": 1000.0,
+						"gapSize": 600,
+						"travel": 80,
+						"seconds": 6
+					}
+				],
+				"rings": [
+					{
+						"x": 1180,
+						"z": 720
+					},
+					{
+						"x": 1800,
+						"z": 760
+					}
+				],
+				"blocks": [
+					{
+						"material": "marble",
+						"x": 2115.0,
+						"z": 110.0,
+						"width": 50,
+						"height": 220
+					},
+					{
+						"material": "marble",
+						"x": 2445.0,
+						"z": 110.0,
+						"width": 50,
+						"height": 220
+					},
+					{
+						"material": "marble",
+						"x": 2280,
+						"z": 245.0,
+						"width": 404,
+						"height": 50
+					},
+					{
+						"material": "king",
+						"x": 2280,
+						"z": 395,
+						"width": 250,
+						"height": 250
+					},
+					{
+						"material": "marble",
+						"x": 2585.0,
+						"z": 110.0,
+						"width": 50,
+						"height": 220
+					},
+					{
+						"material": "marble",
+						"x": 2915.0,
+						"z": 110.0,
+						"width": 50,
+						"height": 220
+					},
+					{
+						"material": "marble",
+						"x": 2750,
+						"z": 245.0,
+						"width": 404,
+						"height": 50
+					},
+					{
+						"material": "marble",
+						"x": 2600.0,
+						"z": 370.0,
+						"width": 50,
+						"height": 200
+					},
+					{
+						"material": "marble",
+						"x": 2900.0,
+						"z": 370.0,
+						"width": 50,
+						"height": 200
+					},
+					{
+						"material": "marble",
+						"x": 2750,
+						"z": 495.0,
+						"width": 374,
+						"height": 50
+					},
+					{
+						"material": "marble",
+						"x": 2750,
+						"z": 65,
+						"width": 130,
+						"height": 130
+					}
+				],
+				"kingSpots": [
+					{
+						"x": 2750,
+						"z": 646
+					},
+					{
+						"x": 2515,
+						"z": 126
+					},
+					{
+						"x": 2280,
+						"z": 420
+					}
+				],
+				"decos": [
+					{
+						"sprite": "deco2_cosmos",
+						"x": -370,
+						"z": 0,
+						"height": 520,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_cosmos",
+						"x": 430,
+						"z": 420,
+						"height": 220,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_cosmos",
+						"x": 1181,
+						"z": 150,
+						"height": 180,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_cosmos",
+						"x": 1701,
+						"z": 0,
+						"height": 480,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco1_cosmos",
+						"x": 2380,
+						"z": 760,
+						"height": 260,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_cosmos",
+						"x": 3080,
+						"z": 0,
+						"height": 560,
+						"layer": 0,
+						"spin": 0
+					},
+					{
+						"sprite": "deco2_cosmos",
+						"x": -900,
+						"z": -560,
+						"height": 1300,
+						"layer": 2,
+						"spin": 0
+					}
+				]
+			},
+			"eggs": [
+				{
+					"x": 3240,
+					"z": 700
+				}
+			]
+		},
+		{
+			"file": "21-blackened-meadow.json",
+			"name": "Blackened Meadow",
+			"chapter": "Eclipse",
+			"world": "meadow",
+			"hint": "The sun has gone dark",
+			"rewardId": "skin-rose",
+			"seed": 121,
+			"complexity": 0.66,
+			"ideas": [
+				"pads",
+				"armored"
+			],
+			"structures": [
+				"fort",
+				"hut",
+				"tower"
+			],
+			"landscape": "midnight"
+		},
+		{
+			"file": "22-ghostlight-glacier.json",
+			"name": "Ghostlight Glacier",
+			"chapter": "Eclipse",
+			"world": "frost",
+			"hint": "Ride the cold wind up",
+			"rewardId": "trail-halo",
+			"seed": 122,
+			"complexity": 0.76,
+			"ideas": [
+				"wind",
+				"balloons",
+				"armored",
+				"pistons"
+			],
+			"structures": [
+				"balloons",
+				"fort",
+				"bridge"
+			],
+			"landscape": "bloodmoon",
+			"gates": 2,
+			"birds": 4
+		},
+		{
+			"file": "23-cinder-twilight.json",
+			"name": "Cinder Twilight",
+			"chapter": "Eclipse",
+			"world": "foundry",
+			"hint": "Portals in the furnace",
+			"rewardId": "hat-aviator",
+			"seed": 123,
+			"complexity": 0.84,
+			"ideas": [
+				"portals",
+				"barrels",
+				"armored",
+				"pistons"
+			],
+			"structures": [
+				"shed",
+				"fort",
+				"shed"
+			],
+			"landscape": "corona",
+			"gates": 2,
+			"birds": 4
+		},
+		{
+			"file": "24-the-last-lantern.json",
+			"name": "The Last Lantern",
+			"chapter": "Eclipse",
+			"world": "cosmos",
+			"hint": "One more before the crown",
+			"rewardId": "trail-feather",
+			"seed": 124,
+			"complexity": 0.92,
+			"ideas": [
+				"portals",
+				"balloons",
+				"armored",
+				"pistons"
+			],
+			"structures": [
+				"fort",
+				"balloons",
+				"bridge"
+			],
+			"landscape": "void",
+			"gates": 2,
+			"birds": 4,
+			"flaps": 4
+		},
+		{
+			"file": "25-crown-of-the-eclipse.json",
+			"name": "Crown of the Eclipse",
+			"chapter": "Eclipse",
+			"world": "meadow",
+			"hint": "End the king's long night!",
+			"rewardId": "skin-shadow",
+			"seed": 125,
+			"complexity": 0.86,
+			"ideas": [
+				"king",
+				"pads",
+				"pistons",
+				"barrels",
+				"armored",
+				"wind",
+				"portals"
+			],
+			"structures": [],
+			"landscape": "aurora",
+			"gates": 2,
+			"birds": 5,
+			"flaps": 4
+		}
+	]
+}

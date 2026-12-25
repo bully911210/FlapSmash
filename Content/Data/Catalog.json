@@ -257,7 +257,7 @@
    "color": "4AD98A",
    "icon": "skin_jade",
    "kind": "skin",
-   "hue": 110
+   "hue": 245
   },
   {
    "id": "skin-violet",
@@ -266,7 +266,7 @@
    "color": "B06BFF",
    "icon": "skin_violet",
    "kind": "skin",
-   "hue": 245
+   "hue": 115
   },
   {
    "id": "skin-rose",
@@ -275,7 +275,7 @@
    "color": "FF6BB0",
    "icon": "skin_rose",
    "kind": "skin",
-   "hue": -45
+   "hue": 60
   },
   {
    "id": "skin-shadow",
@@ -284,7 +284,7 @@
    "color": "8C8AD8",
    "icon": "skin_shadow",
    "kind": "skin",
-   "hue": 205
+   "hue": 150
   }
  ],
  "worlds": [

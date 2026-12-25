@@ -1,0 +1,276 @@
+{
+	"name": "The Last Lantern",
+	"world": "cosmos",
+	"hint": "One more before the crown",
+	"chapter": "Eclipse",
+	"look": {
+		"hue": 180,
+		"saturation": 0.75,
+		"skyTint": "9090A8",
+		"midTint": "9498B0",
+		"groundTint": "A0A0B8",
+		"air": "stars",
+		"glow": "C0A0FF",
+		"dust": "9890C0",
+		"shade": "000008",
+		"rayStrength": 0.02,
+		"bFlip": false,
+		"skyShift": -300,
+		"midShift": 450,
+		"midLift": 75,
+		"midScale": 0.86
+	},
+	"birds": 4,
+	"flaps": 4,
+	"rewardId": "trail-feather",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 790,
+			"gapZ": 520,
+			"gapSize": 319,
+			"travel": 114,
+			"seconds": 3.3
+		},
+		{
+			"x": 1430,
+			"gapZ": 930,
+			"gapSize": 469,
+			"travel": 114,
+			"seconds": 4.3
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 690
+		}
+	],
+	"portals": [
+		{
+			"x": 1120,
+			"z": 330,
+			"toX": 1680,
+			"toZ": 1000
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 1887,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2187,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2037,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2037,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 1907,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 2167,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 2037,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2037,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2037,
+			"z": 615.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2354,
+			"z": 553.0,
+			"width": 146,
+			"height": 146,
+			"float": 58
+		},
+		{
+			"material": "target",
+			"x": 2354,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2509,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2959,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2734,
+			"z": 251.0,
+			"width": 500,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2644,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2824,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2734,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_cosmos",
+			"x": -441,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 490,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 982,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1270,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1850,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2313,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 2944,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -590,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 675,
+			"z": -40,
+			"height": 135,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1626,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -940,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1130,
+			"z": 746
+		}
+	]
+}

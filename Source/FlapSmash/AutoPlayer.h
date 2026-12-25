@@ -12,6 +12,7 @@
  * -Random=N plays N full attempts with made-up shots, to measure how hard the level is. -Seed=N changes them. -MaxFlaps=0 proves flapping matters. They steer with small mistakes, like a fair player.
  * -Mouse plays with the real pointer and mouse buttons instead of calling the game directly. -KeepSave uses the save file, so give it a -userdir of its own.
  * -Snap=seconds saves a picture that often. -Tour shows the title and map before the plan.
+ * -ShowScreen=map|locker|pause opens that screen, saves one picture and quits. -Page=N picks the map page (from 0).
  */
 UCLASS()
 class AAutoPlayer : public AActor
@@ -41,6 +42,13 @@ private:
 	bool ShouldFlap(const FShot& Shot);
 	void FinishShot();
 	void Quit();
+	void TickShowScreen();
+	FString ShowScreen;
+	int32 ShowPage = 0;
+	/** Real seconds, so it runs while the game is paused. 0 means not reached yet. */
+	double ShowOpenedAt = 0.0;
+	double ShowShotAt = 0.0;
+	bool bShowTaken = false;
 	/** Acts through the real key binding, so the bot also tests the controls. */
 	float NextClickAt = 0.f;
 	void ClickButton(const FString& Label);

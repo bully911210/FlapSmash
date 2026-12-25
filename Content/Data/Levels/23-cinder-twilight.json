@@ -1,0 +1,273 @@
+{
+	"name": "Cinder Twilight",
+	"world": "foundry",
+	"hint": "Portals in the furnace",
+	"chapter": "Eclipse",
+	"look": {
+		"hue": -150,
+		"saturation": 0.95,
+		"skyTint": "B8A0D0",
+		"midTint": "A898C8",
+		"groundTint": "B8A8C0",
+		"air": "embers",
+		"glow": "FFD040",
+		"dust": "D0B0E0",
+		"shade": "080018",
+		"rayStrength": 0.24,
+		"bFlip": false,
+		"skyShift": 400,
+		"midShift": 400,
+		"midLift": 75,
+		"midScale": 1.0
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "hat-aviator",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 850,
+			"gapZ": 540,
+			"gapSize": 338,
+			"travel": 107,
+			"seconds": 3.5
+		},
+		{
+			"x": 1390,
+			"gapZ": 920,
+			"gapSize": 488,
+			"travel": 107,
+			"seconds": 4.5
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 670
+		}
+	],
+	"portals": [
+		{
+			"x": 1120,
+			"z": 330,
+			"toX": 1680,
+			"toZ": 1000
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1887,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2187,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2037,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2037,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2037,
+			"z": 342.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2291,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2591,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2441,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2441,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2311,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2571,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2441,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2441,
+			"z": 342.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2441,
+			"z": 615.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2695,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2995,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2845,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2845,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2845,
+			"z": 342.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_foundry",
+			"x": -478,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 446,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 922,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1273,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1861,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 3030,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -501,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": 9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 573,
+			"z": -40,
+			"height": 125,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -840,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1620,
+			"z": 1137
+		}
+	]
+}

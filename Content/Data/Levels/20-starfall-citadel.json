@@ -2,6 +2,24 @@
 	"name": "Starfall Citadel",
 	"world": "cosmos",
 	"hint": "Hit the king three times",
+	"chapter": "Starfall",
+	"look": {
+		"hue": 150,
+		"saturation": 0.7,
+		"skyTint": "A890A8",
+		"midTint": "9890B0",
+		"groundTint": "B0A0A8",
+		"air": "embers",
+		"glow": "FF5030",
+		"dust": "B090A0",
+		"shade": "0C0008",
+		"rayStrength": 0.2,
+		"bFlip": false,
+		"skyShift": -800,
+		"midShift": -300,
+		"midLift": 25,
+		"midScale": 1.23
+	},
 	"flaps": 3,
 	"birds": 5,
 	"rewardId": "golden-phoenix",
@@ -182,6 +200,12 @@
 			"height": 1300,
 			"layer": 2,
 			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 3240,
+			"z": 700
 		}
 	]
 }

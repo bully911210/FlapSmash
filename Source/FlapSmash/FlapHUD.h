@@ -5,6 +5,23 @@
 #include "FlapHUD.generated.h"
 
 class AFlapGameMode;
+struct FRewardDef;
+struct FLevelDef;
+
+/** Shared look of the screens. Prefixed, because unity builds merge the files. */
+inline const FLinearColor UiPlum(0.045f, 0.012f, 0.06f);
+inline const FLinearColor UiGold(1.f, 0.72f, 0.16f);
+inline const FLinearColor UiCoral(1.f, 0.22f, 0.27f);
+inline const FLinearColor UiQuiet(0.80f, 0.70f, 0.66f);
+
+inline float UiEase(float T) { T = FMath::Clamp(T, 0.f, 1.f); return 1.f - FMath::Pow(1.f - T, 3.f); }
+/** Overshoots, then settles, which makes things land with weight. */
+inline float UiBounce(float T)
+{
+	T = FMath::Clamp(T, 0.f, 1.f);
+	constexpr float Over = 2.2f;
+	return 1.f + (Over + 1.f) * FMath::Pow(T - 1.f, 3.f) + Over * FMath::Square(T - 1.f);
+}
 
 /** Draws menus, status and results. Positions are in a 1080-high space that scales to any window. */
 UCLASS()
@@ -20,9 +37,11 @@ public:
 	FVector2D ButtonSpot(const FString& Label) const;
 	/** Screen pixels for each layout unit. */
 	float PixelScale() const { return Scale; }
+	/** Shows this chapter page the next time the map is drawn. */
+	void OpenPage(int32 Page) { WantedPage = Page; }
 
 private:
-	struct FButton { FBox2D Area; TFunction<void()> Action; FString Label; };
+	struct FButton { FBox2D Area; TFunction<void()> Action; FString Label; bool bDull = false; };
 
 	void DrawTitle(AFlapGameMode& Mode);
 	void DrawMap(AFlapGameMode& Mode);
@@ -31,7 +50,29 @@ private:
 	void DrawPopups(const AFlapGameMode& Mode);
 	void DrawWon(AFlapGameMode& Mode);
 	void DrawLost(AFlapGameMode& Mode);
-	void DrawReward(const struct FRewardDef& Reward, float Clock);
+	void DrawReward(const FRewardDef& Reward, float Clock);
+
+	// Map, locker and pause live in FlapHUDMenus.cpp.
+	void DrawChapterTabs(AFlapGameMode& Mode, const TArray<FString>& Chapters);
+	void DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At, const FVector2D& Card, float Pop);
+	void DrawCardView(const FLevelDef& L, const FVector2D& At, const FVector2D& Card, int32 Index, bool bOpen);
+	void DrawTotals(AFlapGameMode& Mode);
+	void TurnPage(int32 Page);
+	void DrawLocker(AFlapGameMode& Mode);
+	void DrawLockerCell(AFlapGameMode& Mode, const FRewardDef& Reward, const FVector2D& At, float Size, FString& Hover);
+	void DrawLockerInfo(AFlapGameMode& Mode, const FString& Id, const FVector2D& Centre, float Width);
+	void DrawPreview(AFlapGameMode& Mode, const FVector2D& Centre, float Size);
+	void DrawPause(AFlapGameMode& Mode);
+	void DrawVolume(AFlapGameMode& Mode, bool bMusic, float Y);
+	void StepButton(const FString& Label, const FVector2D& Centre, bool bPlus, TFunction<void()> Action);
+
+	/** Fits the picture inside a square box without stretching it. */
+	void FitPicture(const FString& Name, const FVector2D& Centre, float Box, const FLinearColor& Color = FLinearColor::White, float Degrees = 0.f);
+	/** The height, no taller than Height, at which the words are no wider than Room. */
+	float FitHeight(const FString& Text, float Height, float Room) const;
+	/** Trails share plain particle pictures, so they take the reward's colour. */
+	static FLinearColor IconTint(const FRewardDef& Reward);
+	void Fill(const FVector2D& Centre, const FVector2D& Size, const FLinearColor& Color);
 
 	void Picture(const FString& Name, const FVector2D& Centre, const FVector2D& Size, const FLinearColor& Color = FLinearColor::White, float Degrees = 0.f);
 	/** Align 0 starts at the point, 0.5 centres on it, 1 ends at it. Wave makes the letters bob. */
@@ -51,4 +92,13 @@ private:
 	int32 StarsHeard = 0;
 	bool bRewardHeard = false;
 	bool bWasOver = false;
+	int32 MapPage = 0;
+	int32 WantedPage = -1;
+	/** Restarts the card drop when the page turns. */
+	float PageTurnedAt = 0.f;
+	bool bWasMap = false;
+	bool bWasPaused = false;
+	double PausedAt = 0.0;
+	/** The reward last clicked in the locker. */
+	FString Picked;
 };

@@ -24,6 +24,13 @@ namespace FlapRules
 
 	/** Each flap you did not use makes the hit this much harder. */
 	inline constexpr float SavedFlapDamage = 0.12f;
+	inline constexpr float PadReach = 130.f;
+	inline constexpr float PortalReach = 130.f;
+	inline constexpr float EggReach = 120.f;
+	inline constexpr int32 EggScore = 5000;
+	/** What the perks add. */
+	inline constexpr float BigBlast = 1.3f;
+	inline constexpr float HeavyFeather = 2.f;
 	/** Impulses are divided by this to give damage, so block health stays readable. */
 	inline constexpr float ImpulsePerDamage = 1000.f;
 	/** Ignores resting contact and light knocks. */
@@ -58,10 +65,13 @@ namespace FlapRules
 		return Pull.Size() < MinPull ? FVector2D::ZeroVector : -ClampPull(Pull) / MaxPull * MaxLaunchSpeed;
 	}
 
+	/** How much harder a hit lands with flaps to spare. */
+	inline float FlapBonus(int32 SavedFlaps, float Weight = 1.f) { return 1.f + SavedFlapDamage * Weight * FMath::Max(0, SavedFlaps); }
+
 	inline float Damage(float Impulse, int32 SavedFlaps)
 	{
 		const float Base = Impulse / ImpulsePerDamage;
-		return Base < MinDamage ? 0.f : Base * (1.f + SavedFlapDamage * FMath::Max(0, SavedFlaps));
+		return Base < MinDamage ? 0.f : Base * FlapBonus(SavedFlaps);
 	}
 
 	/** One star for winning, plus one for each bird not needed, up to three. */

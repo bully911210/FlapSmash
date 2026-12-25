@@ -1,0 +1,221 @@
+{
+	"name": "Gravity Forge",
+	"world": "cosmos",
+	"hint": "Every trick you know",
+	"chapter": "Starfall",
+	"look": {
+		"hue": 60,
+		"saturation": 1.15,
+		"skyTint": "FFF8C8",
+		"midTint": "F0E8B8",
+		"groundTint": "F8F0D0",
+		"air": "snow",
+		"glow": "FFF080",
+		"dust": "FFF8D0",
+		"shade": "241C00",
+		"rayStrength": 0.28,
+		"bFlip": true,
+		"skyShift": -250,
+		"midShift": -750,
+		"midLift": -125,
+		"midScale": 1.08
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "heavy-feather",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 840,
+			"gapZ": 550,
+			"gapSize": 348,
+			"travel": 104,
+			"seconds": 3.6
+		},
+		{
+			"x": 1450,
+			"gapZ": 930,
+			"gapSize": 498,
+			"travel": 104,
+			"seconds": 4.6
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 730
+		}
+	],
+	"portals": [
+		{
+			"x": 1120,
+			"z": 330,
+			"toX": 1680,
+			"toZ": 960
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 1887,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2187,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2037,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2037,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 1907,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 2167,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 2037,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2037,
+			"z": 342.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2037,
+			"z": 615.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2291,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2591,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2441,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2441,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2441,
+			"z": 342.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "armored",
+			"x": 2731,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_cosmos",
+			"x": -583,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 400,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 873,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -583,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1657,
+			"z": -40,
+			"height": 165,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -900,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 3004,
+			"z": 500
+		}
+	]
+}

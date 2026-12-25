@@ -21,6 +21,25 @@ namespace
 	const FVector2D MiddleSize(7800.f, 2600.f);
 
 	FLinearColor Hex(const FString& Color) { return FLinearColor(FColor::FromHex(Color)); }
+	/** A level's tint. Empty means leave the painting as it is. */
+	FLinearColor StageLookTint(const FString& Color) { return Color.IsEmpty() ? FLinearColor::White : Hex(Color); }
+
+	/** Turns a picture's colours for this level and lays a tint over it. */
+	void StageRecolour(USprite* Sprite, const FLookDef& Look, const FLinearColor& Tint)
+	{
+		Sprite->Set(TEXT("Hue"), Look.Hue);
+		Sprite->Set(TEXT("Sat"), Look.Saturation);
+		Sprite->Tint(Tint);
+	}
+
+	/** Slides a painting, but never so far that the camera can see past its edge. */
+	float StageSlide(float Shift, float PaintWidth, float Depth, float RightEdge)
+	{
+		constexpr float PaintX = 1000.f, LeftView = -430.f, Spread = 0.268f; // tan(15 degrees)
+		const float SlackRight = FMath::Max(0.f, (LeftView - Depth * Spread) - (PaintX - PaintWidth * 0.5f));
+		const float SlackLeft = FMath::Max(0.f, (PaintX + PaintWidth * 0.5f) - (RightEdge + Depth * Spread));
+		return FMath::Clamp(Shift, -SlackLeft, SlackRight);
+	}
 }
 
 AGate::AGate()
@@ -29,7 +48,7 @@ AGate::AGate()
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 }
 
-UBoxComponent* AGate::AddPillar(const FString& World, float FromZ, float ToZ, bool bHanging)
+UBoxComponent* AGate::AddPillar(const FString& World, const FLookDef& Look, float FromZ, float ToZ, bool bHanging)
 {
 	UBoxComponent* Box = NewObject<UBoxComponent>(this);
 	Box->SetMobility(EComponentMobility::Movable);
@@ -51,16 +70,17 @@ UBoxComponent* AGate::AddPillar(const FString& World, float FromZ, float ToZ, bo
 		USprite* Sprite = USprite::Add(this, Name, FVector2D(SpriteWidth, Tall), Layer::Gate);
 		const float Z = bHanging ? FromZ - Trim + Tall * 0.5f + Covered : ToZ + Trim - Tall * 0.5f - Covered;
 		Sprite->Pose(FVector2D(-Side, Z), 0.f, FVector2D(1.f, bHanging ? -1.f : 1.f));
+		StageRecolour(Sprite, Look, StageLookTint(Look.GroundTint));
 	}
 	return Box;
 }
 
-void AGate::Setup(const FGateDef& InDef, const FString& World)
+void AGate::Setup(const FGateDef& InDef, const FString& World, const FLookDef& Look)
 {
 	Def = InDef;
 	const float Half = Def.GapSize * 0.5f;
-	AddPillar(World, -FMath::Abs(Def.Travel) - 60.f, Def.GapZ - Half, false);
-	AddPillar(World, Def.GapZ + Half, FlapRules::PipeTop, true);
+	AddPillar(World, Look, -FMath::Abs(Def.Travel) - 60.f, Def.GapZ - Half, false);
+	AddPillar(World, Look, Def.GapZ + Half, FlapRules::PipeTop, true);
 	SetActorLocation(FVector(Def.X, 0.f, 0.f));
 	SetActorTickEnabled(Def.Travel != 0.f && Def.Seconds > 0.f);
 }
@@ -126,6 +146,12 @@ USprite* AStage::Paint(const FString& Name, const FVector2D& At, float Depth, co
 void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 {
 	World = InWorld;
+	const FLookDef& Paintwork = Level.Look;
+	World.Air = Paintwork.Air.IsEmpty() ? World.Air : Paintwork.Air;
+	World.Glow = Paintwork.Glow.IsEmpty() ? World.Glow : Paintwork.Glow;
+	World.Dust = Paintwork.Dust.IsEmpty() ? World.Dust : Paintwork.Dust;
+	World.Shade = Paintwork.Shade.IsEmpty() ? World.Shade : Paintwork.Shade;
+	World.RayStrength = Paintwork.RayStrength < 0.f ? World.RayStrength : Paintwork.RayStrength;
 	Winds = Level.Winds;
 	for (USprite* Sprite : Set)
 	{
@@ -137,8 +163,19 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 	Fx->Clear();
 	Fx->Haze = Hex(World.Dust);
 
-	Paint(TEXT("bg_") + World.Id, FVector2D(1000.f, 640.f), 6000.f, SkySize, Layer::Sky);
-	Paint(TEXT("mid_") + World.Id, FVector2D(1000.f, 860.f), 2200.f, MiddleSize, Layer::Middle);
+	float RightEdge = 1500.f;
+	for (const FBlockDef& Block : Level.Blocks)
+	{
+		RightEdge = FMath::Max(RightEdge, Block.X + Block.Width * 0.5f + 230.f);
+	}
+	const float Mirrored = Paintwork.bFlip ? -1.f : 1.f;
+	const float SkyX = 1000.f + StageSlide(Paintwork.SkyShift, float(SkySize.X), 6000.f, RightEdge);
+	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f), 6000.f, SkySize, Layer::Sky, Mirrored), Paintwork, StageLookTint(Paintwork.SkyTint));
+	// The hills grow from their bottom edge, so a small scale never leaves a gap above the ground.
+	const FVector2D Hills = MiddleSize * FMath::Max(Paintwork.MidScale, 0.5f);
+	const float HillX = 1000.f + StageSlide(Paintwork.MidShift, float(Hills.X), 2200.f, RightEdge);
+	const float HillZ = 860.f + float(Hills.Y - MiddleSize.Y) * 0.5f + Paintwork.MidLift;
+	StageRecolour(Paint(TEXT("mid_") + World.Id, FVector2D(HillX, HillZ), 2200.f, Hills, Layer::Middle, Mirrored), Paintwork, StageLookTint(Paintwork.MidTint));
 
 	const FString Ground = TEXT("ground_") + World.Id;
 	const FSpriteInfo Info = UArt::Get(this).Info(Ground);
@@ -146,7 +183,8 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 	for (int32 i = -2; i <= 3; ++i)
 	{
 		// Every second tile is mirrored, so the joins always match.
-		Paint(Ground, FVector2D(GroundTile * i, -(0.5f - Info.Core.Min.Y) * Deep), 0.f, FVector2D(GroundTile, Deep), Layer::Ground, i % 2 ? -1.f : 1.f);
+		USprite* Tile = Paint(Ground, FVector2D(GroundTile * i, -(0.5f - Info.Core.Min.Y) * Deep), 0.f, FVector2D(GroundTile, Deep), Layer::Ground, i % 2 ? -1.f : 1.f);
+		StageRecolour(Tile, Paintwork, StageLookTint(Paintwork.GroundTint));
 	}
 	for (const FDecoDef& Deco : Level.Decos)
 	{
@@ -155,15 +193,13 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 		const FVector2D At(Deco.X, Deco.Z + Deco.Height * 0.46f);
 		const float Mirror = FMath::Fmod(FMath::Abs(Deco.X), 2.f) < 1.f ? 1.f : -1.f; // Odd positions face the other way.
 		USprite* Sprite = Paint(Deco.Sprite, At, Depth, FVector2D(0.f, Deco.Height), Deco.Layer == 0 ? Layer::Behind : bNear ? Layer::Near : Layer::Front, Mirror);
-		if (Deco.Layer == 0)
-		{
-			Sprite->Tint(FLinearColor(0.72f, 0.76f, 0.84f));
-		}
+		FLinearColor Depthwise = Deco.Layer == 0 ? FLinearColor(0.72f, 0.76f, 0.84f) : FLinearColor::White;
 		if (bNear)
 		{
 			const FLinearColor Shade = Hex(World.Shade);
-			Sprite->Tint(FLinearColor(Shade.R, Shade.G, Shade.B, 0.92f)); // Close shapes are dark frames.
+			Depthwise = FLinearColor(Shade.R, Shade.G, Shade.B, 0.92f); // Close shapes are dark frames.
 		}
+		StageRecolour(Sprite, Paintwork, Depthwise * StageLookTint(Paintwork.GroundTint).CopyWithNewOpacity(1.f));
 		if (Deco.Spin != 0.f)
 		{
 			Turning.Add({ Sprite, At, Deco.Spin, Mirror });

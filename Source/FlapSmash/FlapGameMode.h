@@ -7,6 +7,8 @@
 
 class ABird;
 class ABlock;
+class APad;
+class APortal;
 class AStage;
 class UFlapSave;
 class USprite;
@@ -101,7 +103,7 @@ public:
 
 private:
 	struct FBlast { float Due; FVector2D At; float Radius; float Damage; FLinearColor Color; };
-	struct FRing { TWeakObjectPtr<USprite> Sprite; FVector2D At; bool bTaken = false; };
+	struct FRing { TWeakObjectPtr<USprite> Sprite; FVector2D At; bool bEgg = false; };
 
 	void Enter(EFlapState NewState);
 	void ClearLevel();
@@ -115,7 +117,12 @@ private:
 	void OnKnock(const FHitResult& Hit, float Knock);
 	void UpdateFlight(float DeltaSeconds);
 	void UpdatePower(float DeltaSeconds);
+	void AddRing(const FRingDef& Def, bool bEgg);
 	void UpdateRings();
+	void TakeRing(const FRing& Ring);
+	void TakeEgg(const FRing& Ring);
+	void UpdateGadgets();
+	void WearOutfit();
 	void UpdateFear();
 	void UpdateView();
 	void DrawTrail(float DeltaSeconds);
@@ -132,6 +139,9 @@ private:
 	TArray<FLevelDef> Levels;
 	TArray<FBlast> Blasts;
 	TArray<FRing> Rings;
+	UPROPERTY() TArray<TObjectPtr<APad>> Pads;
+	UPROPERTY() TArray<TObjectPtr<APortal>> Portals;
+	float GadgetRest = 0.f;
 	const FRewardDef* JustUnlocked = nullptr;
 	FString EquippedId;
 	bool bPaused = false;
