@@ -100,6 +100,9 @@ namespace FlapRules
 	/** One star for winning, plus one for each bird not needed, up to three. */
 	inline int32 Stars(int32 BirdsLeft) { return FMath::Clamp(1 + BirdsLeft, 1, 3); }
 
+	/** How much further away the camera stands on a screen of this shape (height over width) to keep the width of a 16:9 one. */
+	inline float StepBack(float Shape) { return FMath::Max(1.f, Shape * 16.f / 9.f); }
+
 	/** Blast strength from 1 at the centre to 0 at the edge. */
 	inline float Falloff(float Distance, float Radius) { return FMath::Clamp(1.2f * (1.f - Distance / Radius), 0.f, 1.f); }
 }

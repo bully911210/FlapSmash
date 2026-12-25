@@ -3,7 +3,9 @@
 #include "Components/SphereComponent.h"
 #include "FlapGameMode.h"
 #include "FlapHUD.h"
+#include "FlapPlayerController.h"
 #include "FlapRules.h"
+#include "FlapTouch.h"
 #include "GameFramework/PlayerController.h"
 #include "InputKeyEventArgs.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -55,7 +57,7 @@ void AAutoPlayer::BeginPlay()
 	FParse::Value(Command, TEXT("Page="), ShowPage);
 	FParse::Value(Command, TEXT("Snap="), SnapEvery);
 	bTour = FParse::Param(Command, TEXT("Tour"));
-	bMouse = FParse::Param(Command, TEXT("Mouse"));
+	bMouse = FParse::Param(Command, TEXT("Mouse")) || FlapTouch::IsOn();
 	FString Text;
 	if (FParse::Value(Command, TEXT("Equip="), Text, false))
 	{
@@ -215,8 +217,9 @@ void AAutoPlayer::StartShot()
 	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
 	const FShot& Shot = Shots[Current];
 	const float Radians = FMath::DegreesToRadians(Shot.Angle);
-	// In a plan, pull back like a hand would, so the stretch can be seen.
-	const float Eased = bPlan ? FMath::InterpEaseInOut(0.f, 1.f, FMath::Clamp(PullTime / AimSeconds, 0.f, 1.f), 2.f) : 1.f;
+	// In a plan or with a pointer, pull back like a hand would, so the stretch can be seen.
+	const bool bByHand = bPlan || bMouse;
+	const float Eased = bByHand ? FMath::InterpEaseInOut(0.f, 1.f, FMath::Clamp(PullTime / AimSeconds, 0.f, 1.f), 2.f) : 1.f;
 	const FVector2D Pull = -FVector2D(FMath::Cos(Radians), FMath::Sin(Radians)) * Shot.Power * Eased * FlapRules::MaxPull;
 	if (bMouse)
 	{
@@ -226,7 +229,7 @@ void AAutoPlayer::StartShot()
 	{
 		Mode->SetPull(Pull);
 	}
-	if (!bPlan || PullTime > AimSeconds + 0.25f)
+	if (!bByHand || PullTime > AimSeconds + 0.25f)
 	{
 		bCounted = false;
 		FlapsUsed = 0;
@@ -331,7 +334,11 @@ void AAutoPlayer::ClickButton(const FString& Label)
 	if (bMouse && Hud)
 	{
 		const FVector2D Pixel = Hud->ButtonSpot(Label) * Hud->PixelScale();
-		GetWorld()->GetFirstPlayerController()->SetMouseLocation(int32(Pixel.X), int32(Pixel.Y));
+		Finger = Pixel;
+		if (!FlapTouch::IsOn())
+		{
+			GetWorld()->GetFirstPlayerController()->SetMouseLocation(int32(Pixel.X), int32(Pixel.Y));
+		}
 		ClickNext = EKeys::LeftMouseButton;
 		ClickWait = 4; // Lets the menu notice the pointer first.
 		UE_LOG(LogAutoPlay, Display, TEXT("Clicking '%s' at %.0f,%.0f on screen %d"), *Label, Pixel.X, Pixel.Y, int32(Mode->State));
@@ -347,8 +354,25 @@ void AAutoPlayer::PressKey(const FKey& Key)
 	SendKey(Key, IE_Released);
 }
 
+void AAutoPlayer::SendFinger(ETouchType::Type Type)
+{
+	const FTouchId Id(IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(), ETouchIndex::Touch1);
+	GetWorld()->GetFirstPlayerController()->InputTouch(Id, Type, Finger, 1.f, FPlatformTime::Cycles64());
+}
+
 void AAutoPlayer::SendKey(const FKey& Key, EInputEvent Event)
 {
+	if (FlapTouch::IsOn() && (Key == EKeys::LeftMouseButton || Key == EKeys::SpaceBar))
+	{
+		if (Key == EKeys::SpaceBar)
+		{
+			int32 SizeX = 0, SizeY = 0;
+			GetWorld()->GetFirstPlayerController()->GetViewportSize(SizeX, SizeY);
+			Finger = FVector2D(SizeX, SizeY) * FVector2D(0.5, 0.6); // Flaps are taps on open sky.
+		}
+		SendFinger(Event == IE_Pressed ? ETouchType::Began : ETouchType::Ended);
+		return;
+	}
 	GetWorld()->GetFirstPlayerController()->InputKey(FInputKeyEventArgs(nullptr, IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(), Key, Event, 0));
 }
 
@@ -358,6 +382,11 @@ void AAutoPlayer::PointAt(const FVector2D& Spot)
 	FVector2D Pixel;
 	if (Player->ProjectWorldLocationToScreen(FVector(Spot.X, 0.f, Spot.Y), Pixel))
 	{
+		Finger = Pixel;
+		if (FlapTouch::IsOn())
+		{
+			return;
+		}
 		Player->SetMouseLocation(int32(Pixel.X), int32(Pixel.Y));
 	}
 }
@@ -365,13 +394,38 @@ void AAutoPlayer::PointAt(const FVector2D& Spot)
 void AAutoPlayer::DragShot(const FVector2D& Pull)
 {
 	const AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
-	PointAt(Mode->SlingSpot() + Pull);
+	if (FlapTouch::IsOn())
+	{
+		DragFinger(Pull);
+	}
+	else
+	{
+		PointAt(Mode->SlingSpot() + Pull);
+	}
 	if (!bHolding && PullTime > 0.15f)
 	{
 		bHolding = true;
 		PressKey(EKeys::One); // Also tries to change power by key.
 		UE_LOG(LogAutoPlay, Display, TEXT("Owned power: %s"), Mode->Equipped() ? *Mode->Equipped()->Name : TEXT("none"));
 		SendKey(EKeys::LeftMouseButton, IE_Pressed);
+	}
+}
+
+void AAutoPlayer::DragFinger(const FVector2D& Pull)
+{
+	if (!bHolding)
+	{
+		PointAt(GetWorld()->GetAuthGameMode<AFlapGameMode>()->SlingSpot());
+		FingerDownAt = Finger;
+		return;
+	}
+	// The camera can still be moving, so the start is looked up again every time, as the game does.
+	FVector Location, Direction;
+	if (GetWorld()->GetFirstPlayerController()->DeprojectScreenPositionToWorld(FingerDownAt.X, FingerDownAt.Y, Location, Direction) && !FMath::IsNearlyZero(Direction.Y))
+	{
+		const FVector Down = Location - Direction * (Location.Y / Direction.Y);
+		PointAt(FVector2D(Down.X, Down.Z) + Pull / FlapTouch::PullPerDrag);
+		SendFinger(ETouchType::Moved);
 	}
 }
 
@@ -382,12 +436,40 @@ void AAutoPlayer::UsePowerAt(const FVector2D& Aim)
 		GetWorld()->GetAuthGameMode<AFlapGameMode>()->UsePower(Aim);
 		return;
 	}
+	if (FlapTouch::IsOn())
+	{
+		TapPowerAt(Aim);
+		return;
+	}
 	PointAt(Aim);
 	if (!ClickNext.IsValid())
 	{
 		ClickNext = EKeys::RightMouseButton;
 		ClickWait = 2;
 	}
+}
+
+void AAutoPlayer::TapPowerAt(const FVector2D& Aim)
+{
+	const AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	const AFlapPlayerController* Player = Cast<AFlapPlayerController>(GetWorld()->GetFirstPlayerController());
+	const AFlapHUD* Hud = Player ? Cast<AFlapHUD>(Player->GetHUD()) : nullptr;
+	if (!Hud || ClickNext.IsValid() || Mode->RealClock < NextPowerTapAt)
+	{
+		return;
+	}
+	if (Player->IsPowerArmed())
+	{
+		PointAt(Aim);
+	}
+	else
+	{
+		const TArray<FString> InHand = Mode->PowersNow();
+		const FRewardDef* Power = Mode->Data().Rewards.FindByPredicate([&InHand](const FRewardDef& R) { return R.Kind == TEXT("power") && InHand.Contains(R.Power); });
+		Finger = Power ? Hud->ButtonSpot(Power->Id) * Hud->PixelScale() : FVector2D(-1.f, -1.f);
+	}
+	ClickNext = EKeys::LeftMouseButton;
+	ClickWait = 3;
 }
 
 void AAutoPlayer::LogMouseAccuracy() const
@@ -436,6 +518,7 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 	{
 		PressKey(ClickNext);
 		ClickNext = FKey();
+		NextPowerTapAt = Mode->RealClock + 0.25f;
 		UE_LOG(LogAutoPlay, Display, TEXT("Clicked, now on screen %d, level %d, power ready %d"), int32(Mode->State), Mode->Index(), Mode->bPowerReady);
 	}
 	if ((Mode->State == EFlapState::Flying || Mode->State == EFlapState::Settling) && ++ViewTicks % 6 == 0)
@@ -489,7 +572,8 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 			LastX = Spot.X;
 			PeakZ = FMath::Max(PeakZ, float(Spot.Y));
 			UE_LOG(LogAutoPlay, Verbose, TEXT("Path %d %.0f %.0f %d"), Attempts * 10 + Current, Spot.X, Spot.Y, FlapsUsed);
-			if (FlapsUsed < Shot.Flaps && ShouldFlap(Shot))
+			const bool bFingerBusy = FlapTouch::IsOn() && ClickNext.IsValid(); // One finger does one thing at a time.
+			if (FlapsUsed < Shot.Flaps && !bFingerBusy && ShouldFlap(Shot))
 			{
 				LastFlapAt = Mode->RealClock;
 				++FlapsUsed;

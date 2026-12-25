@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Builds the whole game: package.sh Win64 (then replaces Play/) or package.sh Android (test APK in Saved/packaged/Android).
+# Set UE_ROOT, ANDROID_HOME, NDKROOT or JAVA_HOME if they are somewhere else.
+platform="${1:?Win64 or Android}"
+here="$(cd "$(dirname "$0")/.." && pwd -W)"
+log="$here/Saved/package-$platform.log"
+out="$here/Saved/packaged"
+export ANDROID_HOME="${ANDROID_HOME:-C:/Android/Sdk}"
+export NDKROOT="${NDKROOT:-$ANDROID_HOME/ndk/27.2.12479018}"
+export NDK_ROOT="$NDKROOT"
+export JAVA_HOME="${JAVA_HOME:-C:/Program Files/Android/openjdk/jdk-21.0.13.1}"
+extra=()
+[ "$platform" = Android ] && extra=(-cookflavor=ASTC)
+mkdir -p "$here/Saved"
+# Only one packaging run fits on a computer, so wait for another one instead of failing.
+for _ in $(seq 1 40); do
+	"${UE_ROOT:-C:/Users/baden/Epic Games/UE_5.9}/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun "-project=$here/FlapSmash.uproject" \
+		-noP4 -utf8output -unattended "-platform=$platform" "${extra[@]}" -clientconfig=Development \
+		-build -cook -stage -pak -package -archive "-archivedirectory=$out" > "$log" 2>&1
+	status=$?
+	grep -qiE "already running|conflicting instance" "$log" || break
+	sleep 30
+done
+grep -E "error|ERROR|BUILD SUCCESSFUL|BUILD FAILED|AutomationTool exiting" "$log" | cut -c1-260 | sort -u | head -25
+[ $status -eq 0 ] || exit $status
+if [ "$platform" = Win64 ]; then
+	mkdir -p "$here/Play" && cp -r "$out/Windows/." "$here/Play/"
+fi
+ls "$out"
