@@ -4,7 +4,7 @@
 	"hint": "The sun has gone dark",
 	"chapter": "Eclipse",
 	"look": {
-		"hue": -20,
+		"hue": -8,
 		"saturation": 1.0,
 		"skyTint": "90A0C8",
 		"midTint": "9098C0",

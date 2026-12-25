@@ -4,8 +4,8 @@
 	"hint": "Time the pistons! Hit the barrels!",
 	"chapter": "Foundry",
 	"look": {
-		"hue": -35,
-		"saturation": 0.9,
+		"hue": -14,
+		"saturation": 0.94,
 		"skyTint": "FFD8B8",
 		"midTint": "F0C8A8",
 		"groundTint": "F0D0B8",

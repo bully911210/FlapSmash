@@ -44,10 +44,18 @@ public:
 	float PixelScale() const { return Scale; }
 	/** Width of the screen in layout units. It is always 1080 high. */
 	float ScreenWidth() const { return Wide; }
+	/** True when a part of the playing screen hides more than a sliver of this box, given from 0 to 1. Says which part. */
+	bool Covers(const FBox2D& OnScreen, FString& By) const;
+	/** Works out where everything on the playing screen goes, without drawing. Returns how many parts there are. */
+	int32 LayOut(AFlapGameMode& Mode, float Shape, bool bTouch);
 	/** Shows this chapter page the next time the map is drawn. */
 	void OpenPage(int32 Page) { WantedPage = Page; }
 
 private:
+	/** Middle of the line of score and buttons along the top. */
+	static constexpr float StatusLine = 58.f;
+	/** Short tips sit just under it, above every enemy. */
+	static constexpr float HintLine = 142.f;
 	struct FButton { FBox2D Area; TFunction<void()> Action; FString Label; bool bDull = false; };
 
 	void DrawTitle(AFlapGameMode& Mode);
@@ -65,8 +73,9 @@ private:
 	// Wild Run screens live in FlapHUDRun.cpp.
 	void DrawDraft(AFlapGameMode& Mode);
 	void DrawRunCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At, const FVector2D& Size);
-	void DrawKit(AFlapGameMode& Mode, const FVector2D& At, bool bRow);
-	void DrawRunStatus(AFlapGameMode& Mode);
+	void DrawKit(AFlapGameMode& Mode, const FVector2D& At, float Cell, int32 PerLine, bool bDown);
+	/** Returns where its words begin. */
+	float DrawRunStatus(AFlapGameMode& Mode, float Right);
 	void DrawRunOver(AFlapGameMode& Mode);
 	TArray<FString> Wrap(const FString& Text, float Height, float Room) const;
 	void DrawPowerIcon(AFlapGameMode& Mode, const FRewardDef& Reward, const FVector2D& At, float Size, bool bOn);
@@ -100,11 +109,19 @@ private:
 	void ResultButtons(AFlapGameMode& Mode, float Y, float Pop);
 	void Button(const FString& Text, const FVector2D& Centre, float Height, TFunction<void()> Action, float Pop = 1.f);
 	void Panel(const FVector2D& Centre, const FVector2D& Size, float Alpha = 1.f);
+	void Framed(const FString& Name, const FVector2D& Centre, const FVector2D& Size, const FVector2D& Cut, const FVector2D& Corner, const FLinearColor& Tint);
+	void Plate(const FVector2D& Centre, const FVector2D& Size, const FLinearColor& Tint = FLinearColor::White);
 	void Shade(float Alpha);
 	void Stars(const FVector2D& Centre, float Size, int32 Count, float Clock);
 	bool Hovered(const FBox2D& Area) const { return Area.IsInside(Mouse); }
 
 	TArray<FButton> Buttons;
+	/** Everything drawn over the level while playing, for the test that no enemy is ever covered. */
+	struct FPart { FBox2D Area; FString Name; };
+	TArray<FPart> Covering;
+	bool bNoteParts = false;
+	bool bOnlyNote = false;
+	void Note(const FString& Name, const FVector2D& Centre, const FVector2D& Size);
 	FVector2D Mouse = FVector2D(-1.f, -1.f);
 	float Scale = 1.f;
 	float Wide = 1920.f;
@@ -112,8 +129,6 @@ private:
 	float Edge = 0.f;
 	float EdgePixels = 0.f;
 	double EdgeReadAt = -10.0;
-	/** Where a phone's power icons begin, counted from the left. */
-	float PowersFrom = 1080.f;
 	float Clock = 0.f;
 	int32 StarsHeard = 0;
 	bool bRewardHeard = false;

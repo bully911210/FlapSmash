@@ -4,8 +4,8 @@
 	"hint": "Golden hoops give a flap back",
 	"chapter": "Skyreach",
 	"look": {
-		"hue": 8,
-		"saturation": 1.2,
+		"hue": 3,
+		"saturation": 1.12,
 		"skyTint": "F0FFFF",
 		"midTint": "E8FFF0",
 		"groundTint": "FAFFE8",

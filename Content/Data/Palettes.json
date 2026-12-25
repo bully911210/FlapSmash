@@ -1,38 +1,38 @@
 {
 	"meadow": {
 		"harmony": "complementary",
-		"sky": "CEF3FC",
-		"far": "A7DFEB",
-		"mid": "7DCAE5",
-		"play": "034933",
+		"sky": "B2D4E7",
+		"far": "9BC3CB",
+		"mid": "314B4E",
+		"play": "533E16",
 		"accent": "F9DF5C"
 	},
 	"frost": {
 		"harmony": "split-complementary",
-		"sky": "E5E5FE",
-		"far": "C4CEFC",
-		"mid": "A2B9F5",
-		"play": "2F3B7C",
+		"sky": "8F92D7",
+		"far": "8E99D2",
+		"mid": "495389",
+		"play": "706D7A",
 		"accent": "99F7FC"
 	},
 	"foundry": {
 		"harmony": "triadic",
-		"sky": "65396F",
-		"far": "472859",
-		"mid": "2C1D43",
-		"play": "120D24",
+		"sky": "59547F",
+		"far": "4D4A6D",
+		"mid": "2E2C3E",
+		"play": "5E3F29",
 		"accent": "44E5DD"
 	},
 	"cosmos": {
 		"harmony": "split-complementary",
-		"sky": "433889",
-		"far": "28266E",
-		"mid": "121947",
-		"play": "050B22",
+		"sky": "474C79",
+		"far": "494C81",
+		"mid": "3D3F5F",
+		"play": "58473B",
 		"accent": "6BF1BD"
 	},
 	"shared": {
-		"bird": "FE9229",
-		"target": "FE4F6D"
+		"bird": "D68B5B",
+		"target": "C75E42"
 	}
 }

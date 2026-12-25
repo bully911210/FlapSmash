@@ -4,8 +4,8 @@
 	"hint": "Thread the gate then drop",
 	"chapter": "Skyreach",
 	"look": {
-		"hue": -18,
-		"saturation": 1.05,
+		"hue": -8,
+		"saturation": 1.03,
 		"skyTint": "FFDCE4",
 		"midTint": "F6D0DC",
 		"groundTint": "F0E0D8",

@@ -8,6 +8,7 @@
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialParameterCollection.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonSerializer.h"
@@ -59,6 +60,8 @@ void UArt::Initialize(FSubsystemCollectionBase& Collection)
 	AddMaterial = LoadNamed<UMaterialInterface>(TEXT("Materials"), TEXT("M_Add"));
 	BlendMaterial = LoadNamed<UMaterialInterface>(TEXT("Materials"), TEXT("M_Blend"));
 	LensMaterial = LoadNamed<UMaterialInterface>(TEXT("Materials"), TEXT("M_Lens"));
+	BookMaterial = LoadNamed<UMaterialInterface>(TEXT("Materials"), TEXT("M_Book"));
+	Lights = LoadNamed<UMaterialParameterCollection>(TEXT("Materials"), TEXT("MPC_Lights"));
 
 	// Named, because a loop over a temporary would outlive it.
 	const TSharedPtr<FJsonObject> SpriteData = ReadJson(TEXT("Sprites.json"));

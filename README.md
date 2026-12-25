@@ -69,7 +69,7 @@ The packaged game is not stored in this repository. On the PC it was built on, o
 
 ## Building it
 
-The folders and code keep the working name, FlapSmash. The name players see is set in `Config/DefaultGame.ini`, `Art/raw/logo.png` and this file.
+The folders and code keep the working name, FlapSmash. The name players see is set in `Config/DefaultGame.ini`, `Art/masters/logo.webp` and this file.
 
 Open `FlapSmash.uproject` in Unreal Engine 5.9 with the Visual Studio C++ tools installed. Art and sound are stored with Git LFS, so run `git lfs install` before cloning.
 
@@ -104,12 +104,12 @@ python Tools/remix_levels.py build                                     # rewrite
 Distances are centimetres, the ground is Z = 0, and block positions are their centres.
 
 - **Materials, rewards and worlds:** `Content/Data/Catalog.json`.
-- **Colours:** `Content/Data/Palettes.json`.
+- **Colours:** the paintings carry them. `GRADE` in `Tools/build_art.py` moves a whole background, and the same script measures the result into `Content/Data/Palettes.json` for the contrast checks.
 - **Game feel** (launch speed, flap strength, slow motion): `Source/FlapSmash/FlapRules.h`.
 
 ## Art and sound
 
-Original paintings and recordings are in `Art/raw`. `Tools/build_art.py <folder>` prepares them, and `Tools/import_assets.py <folder>`, run in Unreal, turns them into assets.
+The storybook paintings are in `Art/masters`. Recordings and older pictures are in `Art/raw`. `Tools/build_art.py <folder>` cuts, grades and measures them, and `Tools/import_assets.py <folder>`, run in Unreal, turns them into assets.
 
 ## Checking levels
 
@@ -118,10 +118,10 @@ Three checks cover the game:
 ```
 python -m unittest discover -s Tools -p "test_*.py"
 python Tools/playtest.py all --out results.json            # win rate of every level
-python Tools/check_view.py --game Play                     # every living enemy stays on screen
+python Tools/check_view.py --game Play                     # every living enemy stays on screen and uncovered
 ```
 
-`check_view.py` plays all 25 levels with each power, plus whole Wild Runs, and fails if an enemy was ever out of view.
+`check_view.py` plays all 25 levels with each power, plus whole Wild Runs, and fails if an enemy was ever out of view, or behind a button, icon or word on a PC, phone or tablet screen.
 
 To drive the bot yourself, run the game with `-AutoPlay`. It plays, logs each result and quits. It never touches your save.
 

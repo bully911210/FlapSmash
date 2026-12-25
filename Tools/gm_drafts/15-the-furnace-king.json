@@ -4,8 +4,8 @@
 	"hint": "Use the barrels on him!",
 	"chapter": "Foundry",
 	"look": {
-		"hue": 75,
-		"saturation": 1.05,
+		"hue": 24,
+		"saturation": 1.03,
 		"skyTint": "FFD8F8",
 		"midTint": "F0C8F0",
 		"groundTint": "F8E0F0",

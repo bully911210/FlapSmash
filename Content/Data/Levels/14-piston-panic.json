@@ -4,8 +4,8 @@
 	"hint": "Save flaps to hit harder",
 	"chapter": "Foundry",
 	"look": {
-		"hue": -120,
-		"saturation": 0.85,
+		"hue": -28,
+		"saturation": 0.91,
 		"skyTint": "C8F0D8",
 		"midTint": "B8E0C8",
 		"groundTint": "C8E8D0",

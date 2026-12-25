@@ -39,14 +39,15 @@ bool AFlapHUD::Tap(const FVector2D& Pixel)
 
 void AFlapHUD::DrawTouchPowers(AFlapGameMode& Mode)
 {
-	constexpr float Large = 190.f, Small = 116.f;
 	const TArray<FString> InHand = Mode.PowersNow();
 	const AFlapPlayerController* Player = Cast<AFlapPlayerController>(PlayerOwner);
 	const bool bFlying = Mode.State == EFlapState::Flying;
 	const bool bArmed = Player && Player->IsPowerArmed();
-	const float Right = Wide - Edge - 40.f;
-	float X = Right;
-	// The powers in hand sit in the corner. The others are only offered before launch, when they can still be swapped.
+	// They cannot fire before launch, so until then they are small and stay above the slingshot.
+	const float Large = bFlying ? 190.f : 116.f, Small = 116.f, Gap = bFlying ? 18.f : 8.f;
+	const float From = Edge + 40.f;
+	float Y = bFlying ? 1040.f : 712.f;
+	// A column behind the slingshot, where no enemy ever stands: one thumb flaps, the other fires. The others are only offered before launch, when they can still be swapped.
 	for (const bool bWorn : { true, false })
 	{
 		for (const FRewardDef& Reward : Mode.Data().Rewards)
@@ -57,16 +58,15 @@ void AFlapHUD::DrawTouchPowers(AFlapGameMode& Mode)
 			}
 			const float Size = (bWorn ? Large : Small) * (bWorn && bArmed ? 1.1f + 0.05f * FMath::Sin(Clock * 12.f) : 1.f);
 			const float Slot = bWorn ? Large : Small;
-			DrawPowerIcon(Mode, Reward, FVector2D(X - Slot * 0.5f, 1040.f - Slot * 0.5f), Size, bWorn);
-			X -= Slot + 22.f;
+			DrawPowerIcon(Mode, Reward, FVector2D(From + Slot * 0.5f, Y - Slot * 0.5f), Size, bWorn);
+			Y -= Slot + Gap;
 		}
 	}
-	PowersFrom = X;
 	if (!bFlying || !Mode.bPowerReady)
 	{
 		return;
 	}
 	const int32 Left = Mode.PowerUsesLeft();
 	const FString Say = !bArmed ? FString(TEXT("TAP FOR POWER")) : Left > 1 ? FString::Printf(TEXT("TAP A TARGET! %d LEFT"), Left) : FString(TEXT("TAP A TARGET!"));
-	Words(Say, FVector2D(X - 8.f, 1040.f - Large * 0.5f), bArmed ? 46.f : 38.f, UiGold, 1.f, 4.f); // Beside the icons, over the ground.
+	Words(Say, FVector2D(Wide * 0.5f, HintLine), bArmed ? 46.f : 38.f, UiGold, 0.5f, 4.f); // Under the top line, above every enemy.
 }

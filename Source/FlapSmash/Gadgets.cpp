@@ -91,7 +91,7 @@ void APortal::PoseEnd(int32 End)
 	const FVector2D Wobble(Grow * (1.f + FMath::Sin(Phase) * 0.04f), Grow * (1.f - FMath::Sin(Phase) * 0.03f));
 	Ovals[End]->Pose(End == 0 ? FVector2D::ZeroVector : Exit, FMath::Sin(Phase * 0.6f) * 5.f, Wobble);
 	Ovals[End]->Set(TEXT("Glow"), (End == 0 ? 0.55f : 0.3f) + FMath::Sin(Phase * 1.7f) * 0.18f + Glare[End]);
-	Ovals[End]->Set(TEXT("Flash"), Glare[End] * 0.6f);
+	Ovals[End]->Set(TEXT("Flash"), Glare[End] * 0.22f);
 }
 
 void APortal::Tick(float DeltaSeconds)

@@ -11,11 +11,14 @@ namespace FlapTouch
 	/** The bird follows the thumb a little slower, which makes aiming finer and keeps the thumb off it. */
 	inline constexpr float PullPerDrag = 0.7f;
 
+	/** Set for a moment by the test that lays out the phone's screen too. */
+	inline bool bPretend = false;
+
 	/** True on phones and tablets. -Touch gives a PC the same controls and layout, for testing. */
 	inline bool IsOn()
 	{
 		static const bool bOn = PLATFORM_ANDROID || PLATFORM_IOS || FParse::Param(FCommandLine::Get(), TEXT("Touch"));
-		return bOn;
+		return bOn || bPretend;
 	}
 
 	/** The reward texts are written for a mouse. A phone has no pointer. */

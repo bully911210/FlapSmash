@@ -25,6 +25,7 @@ namespace
 	constexpr float IntroSeconds = 2.1f;
 	constexpr float LeftEdge = -430.f;
 	constexpr float EdgeRoom = 230.f; // Clear space beside the last block, so nothing touches the screen edge or the icons there.
+	constexpr float KingRoom = 900.f; // A king flung closer to the slingshot than this would sit in front of the birds and behind the power icons, so he goes back to his castle.
 	constexpr float EscapeRoom = 450.f; // The camera follows villains this far out of the level. Beyond it they have left.
 	const FLinearColor Cream(1.f, 0.93f, 0.76f);
 	const FLinearColor Gold(1.f, 0.72f, 0.16f);
@@ -55,6 +56,9 @@ void AFlapGameMode::StartPlay()
 	Super::StartPlay();
 	const bool bAutoPlay = !UE_BUILD_SHIPPING && FParse::Param(FCommandLine::Get(), TEXT("AutoPlay"));
 	bPersist = !bAutoPlay || FParse::Param(FCommandLine::Get(), TEXT("KeepSave"));
+	int32 PlaySeed = 1; // A test always gets the same luck.
+	FParse::Value(FCommandLine::Get(), TEXT("Seed="), PlaySeed);
+	PlayDice.Initialize(bAutoPlay ? PlaySeed : int32(FPlatformTime::Cycles()));
 	if (!LevelData::LoadAll(Catalog, Levels, LoadError))
 	{
 		UE_LOG(LogFlap, Error, TEXT("Could not load the game data: %s"), *LoadError);
@@ -231,7 +235,7 @@ void AFlapGameMode::StartLevel(int32 Index)
 	for (const FBlockDef& BlockDef : Def.Blocks)
 	{
 		ABlock* Block = GetWorld()->SpawnActor<ABlock>(FVector(BlockDef.X, 0.f, BlockDef.Z), FRotator::ZeroRotator);
-		Block->Setup(BlockDef, *Catalog.FindMaterial(BlockDef.Material));
+		Block->Setup(BlockDef, *Catalog.FindMaterial(BlockDef.Material), PlayDice.FRandRange(0.f, 10.f));
 		Block->OnHit.BindUObject(this, &AFlapGameMode::HandleBlockHit);
 		if (Block->Kind != EBlockKind::King)
 		{
@@ -324,19 +328,54 @@ void AFlapGameMode::RetireBird(ABird* Gone)
 	Bird = Flock.IsEmpty() ? nullptr : Flock.Pop();
 }
 
-int32 AFlapGameMode::HiddenEnemies() const
+int32 AFlapGameMode::HiddenEnemies()
 {
 	int32 Hidden = 0;
+	TArray<const ABlock*> Seen;
 	for (const ABlock* Block : Blocks())
 	{
 		const bool bFlungHigh = State != EFlapState::Aiming && Block->Spot().Y > 1500.f; // On its way back down.
-		if (Block->IsVillain() && !bFlungHigh && !Stage->Shows(Block->Spot(), Block->Size * 0.5f))
+		if (!Block->IsVillain() || bFlungHigh)
 		{
-			++Hidden;
-			UE_LOG(LogFlap, Warning, TEXT("HIDDEN ENEMY in '%s' at %.0f, %.0f (king: %d, state %d, clock %.2f, %s, level ends at %.0f)"), *Level().Name, Block->Spot().X, Block->Spot().Y, Block->Kind == EBlockKind::King, int32(State), StateClock, *Stage->ViewText(), RightEdge);
+			continue;
+		}
+		if (Stage->Shows(Block->Spot(), Block->Size * 0.5f))
+		{
+			Seen.Add(Block);
+			continue;
+		}
+		++Hidden;
+		UE_LOG(LogFlap, Warning, TEXT("HIDDEN ENEMY in '%s' at %.0f, %.0f (king: %d, state %d, clock %.2f, %s, level ends at %.0f)"), *Level().Name, Block->Spot().X, Block->Spot().Y, Block->Kind == EBlockKind::King, int32(State), StateClock, *Stage->ViewText(), RightEdge);
+	}
+	return Hidden + CoveredEnemies(Seen);
+}
+
+int32 AFlapGameMode::CoveredEnemies(const TArray<const ABlock*>& Seen)
+{
+	const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+	AFlapHUD* Hud = Player ? Cast<AFlapHUD>(Player->GetHUD()) : nullptr;
+	if (!Hud)
+	{
+		return 0;
+	}
+	struct FScreen { const TCHAR* Name; float Shape; bool bTouch; };
+	static const FScreen Screens[] = { { TEXT("PC"), 9.f / 16.f, false }, { TEXT("wide PC"), 9.f / 21.f, false }, { TEXT("phone"), 9.f / 20.f, true }, { TEXT("old phone"), 9.f / 16.f, true }, { TEXT("tablet"), 3.f / 4.f, true } };
+	int32 Covered = 0;
+	for (const FScreen& Screen : Screens)
+	{
+		Hud->LayOut(*this, Screen.Shape, Screen.bTouch);
+		for (const ABlock* Block : Seen)
+		{
+			const FVector2D Half = Block->Size * 0.5;
+			FString By;
+			if (Hud->Covers(FBox2D(Stage->OnScreen(Block->Spot() + FVector2D(-Half.X, Half.Y), Screen.Shape), Stage->OnScreen(Block->Spot() + FVector2D(Half.X, -Half.Y), Screen.Shape)), By))
+			{
+				++Covered;
+				UE_LOG(LogFlap, Warning, TEXT("COVERED ENEMY in '%s' by %s on a %s (at %.0f, %.0f, king: %d, state %d, %s)"), *Level().Name, *By, Screen.Name, Block->Spot().X, Block->Spot().Y, Block->Kind == EBlockKind::King, int32(State), *Stage->ViewText());
+			}
 		}
 	}
-	return Hidden;
+	return Covered;
 }
 
 float AFlapGameMode::KingHealth() const
@@ -702,7 +741,7 @@ void AFlapGameMode::CatchEscapes()
 		}
 		const FVector2D At = Block->Spot();
 		// Behind the slingshot no bird can reach them, so that counts as out too.
-		const bool bOut = At.X > RightEdge + EscapeRoom || At.X < SlingSpot().X;
+		const bool bOut = At.X > RightEdge + EscapeRoom || At.X < SlingSpot().X + (Block->Kind == EBlockKind::King ? KingRoom : 0.f);
 		if (!bOut)
 		{
 			continue;
@@ -762,7 +801,7 @@ void AFlapGameMode::BreakBlock(ABlock* Block)
 		Blasts.Add({ RealClock + 0.10f, At, FlapRules::BlastRadius, FlapRules::BlastDamage, Fire });
 		return;
 	}
-	if (FMath::FRand() < 0.25f * Up(TEXT("crumble")))
+	if (PlayDice.FRand() < 0.25f * Up(TEXT("crumble")))
 	{
 		Blasts.Add({ RealClock + 0.14f, At, FlapRules::BlastRadius * 0.55f, FlapRules::BlastDamage * 0.45f, Fire });
 	}
@@ -871,6 +910,23 @@ void AFlapGameMode::Popup(const FVector2D& At, const FString& Text, const FLinea
 		Free.Y = Blocking->At.Y + 130.f;
 	}
 	Popups.Add({ Free, Text.ToUpper(), Color, Size, bCheer });
+	// Three callouts at a time: the smallest of the others gives way.
+	constexpr int32 MostWords = 3;
+	constexpr float FadeStarts = 0.85f;
+	TArray<FPopup*> Fresh;
+	for (FPopup& P : Popups)
+	{
+		if (P.Age < FadeStarts)
+		{
+			Fresh.Add(&P);
+		}
+	}
+	if (Fresh.Num() > MostWords)
+	{
+		Fresh.Pop(); // The new one always stays.
+		Fresh.StableSort([](const FPopup& A, const FPopup& B) { return A.Size < B.Size; });
+		Fresh[0]->Age = FadeStarts;
+	}
 }
 
 void AFlapGameMode::SlowMo(float Scale, float RealSeconds)
@@ -997,7 +1053,21 @@ void AFlapGameMode::FrameLevel(float From, float Speed, bool bJump)
 	}
 	Top = FMath::Min(Top, Ceiling);
 	Left = FMath::Max(Left, LeftEdge);
-	const float Across = FMath::Max3(Right - Left, (Top - Bottom) / ScreenShape, Closest);
+	float Across = FMath::Max3(Right - Left, (Top - Bottom) / ScreenShape, Closest);
+	if (!PowersNow().IsEmpty())
+	{
+		// The power icons fill a row in the lower left corner, or a column there on a phone. Step back until no villain is behind them.
+		constexpr float RowShare = 0.3f, ColumnShare = 0.24f, RowHigh = 0.13f;
+		for (const ABlock* Block : Blocks())
+		{
+			if (Block->IsVillain())
+			{
+				const FVector2D Corner = Block->Spot() - Block->Size * 0.5;
+				const float Share = Corner.Y < Bottom + RowHigh * Across ? RowShare : ColumnShare;
+				Across = FMath::Max(Across, (Right - float(Corner.X)) / (1.f - Share));
+			}
+		}
+	}
 	const float HalfHigh = Across * ScreenShape * 0.5f;
 	const float High = FMath::Min(FMath::Max(640.f, Top - HalfHigh), HalfHigh + Bottom);
 	// Spare width goes to the left, where the bird comes from, until the level starts there.

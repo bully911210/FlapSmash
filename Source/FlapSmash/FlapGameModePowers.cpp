@@ -121,7 +121,7 @@ void AFlapGameMode::PowerBurst(const FVector2D& At, const FLinearColor& Color, c
 	Burst.Life = 0.35f;
 	Burst.StartSize = 620.f;
 	Burst.EndSize = 160.f;
-	Burst.Color = Brighter(Color, 2.f, 0.9f);
+	Burst.Color = Brighter(Color, 1.1f, 0.7f);
 	Stage->Fx->Emit(EFx::Star, Burst);
 	Burst.StartSize = 90.f;
 	Burst.EndSize = 640.f;
@@ -430,7 +430,7 @@ void AFlapGameMode::KnockPowers(ABird& B, const FVector2D& At)
 		Blasts.Add({ RealClock, At, FlapRules::BlastRadius * 0.8f, FlapRules::BlastDamage, PowerFire });
 		for (int32 i = 0; i < 3 * Up(TEXT("meteor")); ++i)
 		{
-			const FVector2D Spot = At + FVector2D(FMath::FRandRange(-420.f, 520.f), FMath::FRandRange(0.f, 260.f));
+			const FVector2D Spot = At + FVector2D(PlayDice.FRandRange(-420.f, 520.f), PlayDice.FRandRange(0.f, 260.f)); // Where it lands changes the level, so not the look's dice.
 			Blasts.Add({ RealClock + 0.16f * (i + 1), Spot, FlapRules::BlastRadius * 0.55f, FlapRules::BlastDamage * 0.6f, PowerFire });
 			FParticle Rock;
 			Rock.Life = 0.16f * (i + 1);

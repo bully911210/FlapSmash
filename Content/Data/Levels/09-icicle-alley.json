@@ -4,8 +4,8 @@
 	"hint": "Balloons bob so time it",
 	"chapter": "Frostfall",
 	"look": {
-		"hue": 35,
-		"saturation": 0.95,
+		"hue": 14,
+		"saturation": 0.97,
 		"skyTint": "E8C8F0",
 		"midTint": "D0B0E8",
 		"groundTint": "E0C8D8",

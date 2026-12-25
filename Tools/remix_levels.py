@@ -17,32 +17,33 @@ CONTRAST_FLOOR = 0.12
 TEXT = re.compile(r"[A-Za-z0-9 !?'+]+")
 
 # name: hue, saturation, sky, mid, ground, air, glow, dust, shade, rays
+# The paintings carry the colour. A look only leans it, so hues stay within 30 degrees and the light and shade stay true.
 _L = {
     "morning":   (0, 1.00, "FFFFFF", "FFFFFF", "FFFFFF", "petals", "FFF0A8", "FFFFFF", "04241F", .16),
-    "dawn":      (-18, 1.05, "FFDCE4", "F6D0DC", "F0E0D8", "petals", "FFC8B0", "FFE4EC", "2A1030", .18),
-    "noon":      (8, 1.20, "F0FFFF", "E8FFF0", "FAFFE8", "petals", "FFFFD0", "FFFFFF", "033028", .22),
-    "golden":    (-10, 1.10, "FFF0C0", "FFE4A8", "FFECC0", "petals", "FFD060", "FFE8B0", "301800", .26),
-    "dusk":      (35, .95, "E8C8F0", "D0B0E8", "E0C8D8", "stars", "FFA0C0", "D8C0F0", "1A0830", .12),
-    "night":     (20, .80, "98A8E0", "90A0D8", "A0B0D0", "stars", "B0C8FF", "A8B8F0", "02041A", .05),
-    "storm":     (5, .55, "B0BCC8", "A0ACBC", "B0B8C0", "snow", "D0E0FF", "C0C8D8", "0A1018", .03),
-    "aurora":    (-55, 1.20, "C8FFE8", "B0F0E8", "D0F0FF", "stars", "70FFC0", "C0FFF0", "042030", .14),
-    "blizzard":  (0, .60, "F8FBFF", "E8F0FF", "F0F8FF", "snow", "E8F8FF", "FFFFFF", "203050", .08),
-    "toxic":     (-90, 1.15, "E0FFB0", "D0F8A0", "D8F0B0", "embers", "B0FF40", "D0FF90", "102000", .10),
-    "inferno":   (15, 1.25, "FFC0A0", "F8A890", "F0B8A8", "embers", "FF6020", "FFB080", "200400", .11),
-    "nebula":    (50, 1.30, "F0C0FF", "D8B0FF", "D0C0FF", "stars", "FF80FF", "E0B0FF", "10002A", .13),
-    "eclipse":   (48, 1.25, "FFD8E0", "F0C8E0", "F0D0E0", "embers", "FF5030", "B090A0", "0C0008", .20),
-    "glacier":   (-30, 1.10, "D0F8FF", "C0ECFF", "E0FAFF", "snow", "90F0FF", "E0FFFF", "04283A", .15),
-    "orchid":    (75, 1.05, "FFD8F8", "F0C8F0", "F8E0F0", "petals", "FFB0F0", "FFE0F8", "280828", .17),
-    "lagoon":    (-70, 1.00, "C0F8F0", "A8E8E0", "C8F0E0", "petals", "80FFE0", "D0FFF0", "002828", .19),
-    "copper":    (-35, .90, "FFD8B8", "F0C8A8", "F0D0B8", "embers", "FFB060", "F0C8A0", "281004", .09),
-    "midnight":  (-20, 1.00, "90A0C8", "9098C0", "9CA8C8", "snow", "80A0FF", "98A8E0", "000210", .04),
-    "rosefire":  (-45, 1.20, "FFC0D8", "F0B0D0", "F8C8D8", "embers", "FF60A0", "FFB8D0", "240018", .12),
+    "dawn":      (-8, 1.03, "FFDCE4", "F6D0DC", "F0E0D8", "petals", "FFC8B0", "FFE4EC", "2A1030", .18),
+    "noon":      (3, 1.12, "F0FFFF", "E8FFF0", "FAFFE8", "petals", "FFFFD0", "FFFFFF", "033028", .22),
+    "golden":    (-4, 1.06, "FFF0C0", "FFE4A8", "FFECC0", "petals", "FFD060", "FFE8B0", "301800", .26),
+    "dusk":      (14, 0.97, "E8C8F0", "D0B0E8", "E0C8D8", "stars", "FFA0C0", "D8C0F0", "1A0830", .12),
+    "night":     (8, 0.88, "98A8E0", "90A0D8", "A0B0D0", "stars", "B0C8FF", "A8B8F0", "02041A", .05),
+    "storm":     (2, 0.73, "B0BCC8", "A0ACBC", "B0B8C0", "snow", "D0E0FF", "C0C8D8", "0A1018", .03),
+    "aurora":    (-20, 1.12, "C8FFE8", "B0F0E8", "D0F0FF", "stars", "70FFC0", "C0FFF0", "042030", .14),
+    "blizzard":  (0, 0.76, "F8FBFF", "E8F0FF", "F0F8FF", "snow", "E8F8FF", "FFFFFF", "203050", .08),
+    "toxic":     (-26, 1.09, "E0FFB0", "D0F8A0", "D8F0B0", "embers", "B0FF40", "D0FF90", "102000", .10),
+    "inferno":   (6, 1.15, "FFC0A0", "F8A890", "F0B8A8", "embers", "FF6020", "FFB080", "200400", .11),
+    "nebula":    (18, 1.18, "F0C0FF", "D8B0FF", "D0C0FF", "stars", "FF80FF", "E0B0FF", "10002A", .13),
+    "eclipse":   (18, 1.15, "FFD8E0", "F0C8E0", "F0D0E0", "embers", "FF5030", "B090A0", "0C0008", .20),
+    "glacier":   (-12, 1.06, "D0F8FF", "C0ECFF", "E0FAFF", "snow", "90F0FF", "E0FFFF", "04283A", .15),
+    "orchid":    (24, 1.03, "FFD8F8", "F0C8F0", "F8E0F0", "petals", "FFB0F0", "FFE0F8", "280828", .17),
+    "lagoon":    (-23, 1.00, "C0F8F0", "A8E8E0", "C8F0E0", "petals", "80FFE0", "D0FFF0", "002828", .19),
+    "copper":    (-14, 0.94, "FFD8B8", "F0C8A8", "F0D0B8", "embers", "FFB060", "F0C8A0", "281004", .09),
+    "midnight":  (-8, 1.00, "90A0C8", "9098C0", "9CA8C8", "snow", "80A0FF", "98A8E0", "000210", .04),
+    "rosefire":  (-17, 1.12, "FFC0D8", "F0B0D0", "F8C8D8", "embers", "FF60A0", "FFB8D0", "240018", .12),
     "starlit":   (0, 1.00, "FFFFFF", "FFFFFF", "FFFFFF", "stars", "8BF5D0", "8C8AD8", "04061A", .06),
-    "verdigris": (-120, .85, "C8F0D8", "B8E0C8", "C8E8D0", "embers", "60E0B0", "A0D8C0", "041C14", .07),
-    "bloodmoon": (105, .90, "D09898", "C09098", "C8A0A0", "stars", "FF3030", "C89090", "180000", .21),
-    "void":      (75, 1.25, "F0D8FF", "E8D0FF", "E0D0F0", "stars", "C0A0FF", "9890C0", "000008", .02),
-    "solstice":  (60, 1.15, "FFF8C8", "F0E8B8", "F8F0D0", "snow", "FFF080", "FFF8D0", "241C00", .28),
-    "corona":    (155, 1.20, "F0E8FF", "E8E0FF", "E8E0F0", "embers", "FFD040", "D0B0E0", "080018", .24),
+    "verdigris": (-28, 0.91, "C8F0D8", "B8E0C8", "C8E8D0", "embers", "60E0B0", "A0D8C0", "041C14", .07),
+    "bloodmoon": (27, 0.94, "D09898", "C09098", "C8A0A0", "stars", "FF3030", "C89090", "180000", .21),
+    "void":      (24, 1.15, "F0D8FF", "E8D0FF", "E0D0F0", "stars", "C0A0FF", "9890C0", "000008", .02),
+    "solstice":  (21, 1.09, "FFF8C8", "F0E8B8", "F8F0D0", "snow", "FFF080", "FFF8D0", "241C00", .28),
+    "corona":    (29, 1.12, "F0E8FF", "E8E0FF", "E8E0F0", "embers", "FFD040", "D0B0E0", "080018", .24),
 }
 _KEYS = ("hue", "saturation", "skyTint", "midTint", "groundTint", "air", "glow", "dust", "shade", "rayStrength")
 LANDSCAPES = {name: dict(zip(_KEYS, v)) for name, v in _L.items()}
@@ -61,7 +62,7 @@ def rng_for(*parts):
 
 
 def _palette_tools():
-    """Loads palette.py's colour maths without running its main(), which would rewrite Palettes.json."""
+    """Loads palette.py's colour maths without running its main()."""
     source = (ROOT / "Tools/palette.py").read_text(encoding="utf-8").rstrip()
     space = {"__file__": str(ROOT / "Tools/palette.py")}
     exec(source[: source.rindex("main()")], space)

@@ -4,8 +4,8 @@
 	"hint": "End the king's long night!",
 	"chapter": "Eclipse",
 	"look": {
-		"hue": -55,
-		"saturation": 1.2,
+		"hue": -20,
+		"saturation": 1.12,
 		"skyTint": "C8FFE8",
 		"midTint": "B0F0E8",
 		"groundTint": "D0F0FF",
