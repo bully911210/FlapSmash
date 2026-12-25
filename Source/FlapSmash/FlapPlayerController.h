@@ -16,6 +16,8 @@ public:
 	virtual void SetupInputComponent() override;
 	virtual void PlayerTick(float DeltaTime) override;
 	virtual void FlushPressedKeys() override;
+	/** No joysticks on the glass: they would sit over the game and take its taps. */
+	virtual void CreateTouchInterface() override {}
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 	/** On a phone, a tap on the lit power icon makes the next tap fire it. */
 	void ArmPower();

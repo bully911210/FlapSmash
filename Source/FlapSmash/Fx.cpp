@@ -13,7 +13,7 @@ namespace
 	constexpr int32 MaxPerKind = 700;
 	constexpr int32 GrowBy = 64;
 	constexpr int32 Floats = 4;
-	const FQuat FxFaceCamera = FRotationMatrix::MakeFromXZ(FVector::XAxisVector, FVector::YAxisVector).ToQuat();
+	const FQuat FaceCamera = FRotationMatrix::MakeFromXZ(FVector::XAxisVector, FVector::YAxisVector).ToQuat();
 
 	FVector2D Around(float Speed) { const float A = FMath::FRandRange(0.f, UE_TWO_PI); return FVector2D(FMath::Cos(A), FMath::Sin(A)) * Speed; }
 	float Vary(float Value, float By = 0.4f) { return Value * FMath::FRandRange(1.f - By, 1.f + By); }
@@ -122,7 +122,7 @@ void AFx::Render(int32 Kind)
 	TArray<FTransform> Places;
 	TArray<float> Colors;
 	// Spare instances wait, invisible, in the middle of the world.
-	Places.Init(FTransform(FxFaceCamera, FVector::ZeroVector, FVector(0.0001f)), Batch.Capacity);
+	Places.Init(FTransform(FaceCamera, FVector::ZeroVector, FVector(0.0001f)), Batch.Capacity);
 	Colors.SetNumZeroed(Batch.Capacity * Floats);
 	int32 Index = 0;
 	for (const TArray<FParticle>* List : { &Batch.Live, &Batch.Once })
@@ -135,7 +135,7 @@ void AFx::Render(int32 Kind)
 			const float Speed = float(P.Velocity.Size());
 			const float Angle = P.Streak > 0.f ? FMath::RadiansToDegrees(FMath::Atan2(P.Velocity.Y, P.Velocity.X)) : P.Angle;
 			const float Length = P.Streak > 0.f ? 1.f + Speed * P.Streak : P.Aspect;
-			Places[Index] = FTransform(FRotator(Angle, 0.f, 0.f).Quaternion() * FxFaceCamera, FVector(P.Position.X, 5.f, P.Position.Y), FVector(Size * Length, Size, 1.f));
+			Places[Index] = FTransform(FRotator(Angle, 0.f, 0.f).Quaternion() * FaceCamera, FVector(P.Position.X, 5.f, P.Position.Y), FVector(Size * Length, Size, 1.f));
 			const float Fade = (P.FadeIn > 0.f ? FMath::Min(T / P.FadeIn, 1.f) : 1.f) * FMath::Min((1.f - T) * 2.5f, 1.f);
 			const float Values[Floats] = { P.Color.R, P.Color.G, P.Color.B, P.Color.A * (P.Age > 0.f || List == &Batch.Once ? Fade : 0.f) };
 			FMemory::Memcpy(&Colors[Index * Floats], Values, sizeof(Values));
