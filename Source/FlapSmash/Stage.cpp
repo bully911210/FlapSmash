@@ -1,0 +1,352 @@
+#include "Stage.h"
+
+#include "Art.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Components/BoxComponent.h"
+#include "FlapRules.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInstanceDynamic.h"
+
+namespace
+{
+	constexpr float FieldOfView = 30.f;
+	constexpr float DistancePerWidth = 1.8660254f; // 0.5 / tan(15 degrees)
+	constexpr float ScreenShape = 9.f / 16.f;
+	constexpr float PillarWidth = 150.f;
+	constexpr float GroundTile = 2800.f;
+	constexpr float ShockSeconds = 0.55f;
+	const FVector2D SkySize(11200.f, 4800.f);
+	const FVector2D MiddleSize(7800.f, 2600.f);
+
+	FLinearColor Hex(const FString& Color) { return FLinearColor(FColor::FromHex(Color)); }
+}
+
+AGate::AGate()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+}
+
+UBoxComponent* AGate::AddPillar(const FString& World, float FromZ, float ToZ, bool bHanging)
+{
+	UBoxComponent* Box = NewObject<UBoxComponent>(this);
+	Box->SetMobility(EComponentMobility::Movable);
+	Box->SetBoxExtent(FVector(PillarWidth * 0.5f, 50.f, (ToZ - FromZ) * 0.5f));
+	Box->SetCollisionProfileName(UCollisionProfile::BlockAll_ProfileName);
+	Box->SetupAttachment(RootComponent);
+	Box->SetRelativeLocation(FVector(0.f, 0.f, (FromZ + ToZ) * 0.5f));
+	Box->RegisterComponent();
+
+	// Whole pillars are stacked from the gap outwards, so the capital always frames the gap.
+	const FString Name = TEXT("pillar_") + World;
+	const FSpriteInfo Info = UArt::Get(this).Info(Name);
+	const float SpriteWidth = PillarWidth / Info.Core.GetSize().X;
+	const float Tall = SpriteWidth / Info.Aspect;
+	const float Trim = Info.Core.Min.Y * Tall;
+	const float Side = (Info.Core.GetCenter().X - 0.5f) * SpriteWidth;
+	for (float Covered = 0.f; Covered < ToZ - FromZ; Covered += Tall * 0.97f)
+	{
+		USprite* Sprite = USprite::Add(this, Name, FVector2D(SpriteWidth, Tall), Layer::Gate);
+		const float Z = bHanging ? FromZ - Trim + Tall * 0.5f + Covered : ToZ + Trim - Tall * 0.5f - Covered;
+		Sprite->Pose(FVector2D(-Side, Z), 0.f, FVector2D(1.f, bHanging ? -1.f : 1.f));
+	}
+	return Box;
+}
+
+void AGate::Setup(const FGateDef& InDef, const FString& World)
+{
+	Def = InDef;
+	const float Half = Def.GapSize * 0.5f;
+	AddPillar(World, -FMath::Abs(Def.Travel) - 60.f, Def.GapZ - Half, false);
+	AddPillar(World, Def.GapZ + Half, FlapRules::PipeTop, true);
+	SetActorLocation(FVector(Def.X, 0.f, 0.f));
+	SetActorTickEnabled(Def.Travel != 0.f && Def.Seconds > 0.f);
+}
+
+void AGate::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	Clock += DeltaSeconds;
+	SetActorLocation(FVector(Def.X, 0.f, FMath::Sin(Clock / Def.Seconds * UE_TWO_PI) * Def.Travel));
+}
+
+AStage::AStage()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	UBoxComponent* Floor = CreateDefaultSubobject<UBoxComponent>(TEXT("Floor"));
+	Floor->SetBoxExtent(FVector(12000.f, 200.f, 500.f));
+	Floor->SetCollisionProfileName(UCollisionProfile::BlockAll_ProfileName);
+	RootComponent = Floor;
+}
+
+void AStage::BeginPlay()
+{
+	Super::BeginPlay();
+	SetActorLocation(FVector(1000.f, 0.f, -500.f));
+	Fx = GetWorld()->SpawnActor<AFx>();
+	Camera = GetWorld()->SpawnActor<ACameraActor>(FVector(1000.f, 5600.f, 700.f), FRotator(0.f, -90.f, 0.f));
+	UCameraComponent* View = Camera->GetCameraComponent();
+	View->SetFieldOfView(FieldOfView);
+	View->SetConstraintAspectRatio(false);
+
+	// The paintings already hold the final colours, so the film look is switched off and only light effects bloom.
+	FPostProcessSettings& Look = View->PostProcessSettings;
+	Look.bOverride_ToneCurveAmount = Look.bOverride_ExpandGamut = Look.bOverride_BlueCorrection = true;
+	Look.ToneCurveAmount = Look.ExpandGamut = Look.BlueCorrection = 0.f;
+	Look.bOverride_BloomIntensity = Look.bOverride_BloomThreshold = true;
+	Look.BloomIntensity = 0.85f;
+	Look.BloomThreshold = 1.05f;
+	// Fixed exposure with no gain, so a colour on the canvas is the same colour on the screen.
+	Look.bOverride_AutoExposureMethod = Look.bOverride_AutoExposureBias = Look.bOverride_AutoExposureApplyPhysicalCameraExposure = true;
+	Look.AutoExposureMethod = AEM_Manual;
+	Look.AutoExposureBias = 0.f;
+	Look.AutoExposureApplyPhysicalCameraExposure = false;
+	Look.bOverride_VignetteIntensity = true;
+	Look.VignetteIntensity = 0.f;
+	Lens = UMaterialInstanceDynamic::Create(UArt::Get(this).LensMaterial, this);
+	Look.AddBlendable(Lens, 1.f);
+	if (APlayerController* Player = GetWorld()->GetFirstPlayerController())
+	{
+		Player->SetViewTarget(Camera);
+	}
+}
+
+USprite* AStage::Paint(const FString& Name, const FVector2D& At, float Depth, const FVector2D& Size, int32 DrawOrder, float Mirror, float Turn)
+{
+	USprite* Sprite = USprite::Add(this, Name, Size, DrawOrder);
+	Sprite->SetDepth(-Depth);
+	const FVector2D Local = At - FVector2D(GetActorLocation().X, GetActorLocation().Z);
+	Sprite->Pose(Local, Turn, FVector2D(Mirror, 1.f));
+	Set.Add(Sprite);
+	return Sprite;
+}
+
+void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
+{
+	World = InWorld;
+	Winds = Level.Winds;
+	for (USprite* Sprite : Set)
+	{
+		Sprite->DestroyComponent();
+	}
+	Set.Reset();
+	Sling.Reset();
+	Turning.Reset();
+	Fx->Clear();
+	Fx->Haze = Hex(World.Dust);
+
+	Paint(TEXT("bg_") + World.Id, FVector2D(1000.f, 640.f), 6000.f, SkySize, Layer::Sky);
+	Paint(TEXT("mid_") + World.Id, FVector2D(1000.f, 860.f), 2200.f, MiddleSize, Layer::Middle);
+
+	const FString Ground = TEXT("ground_") + World.Id;
+	const FSpriteInfo Info = UArt::Get(this).Info(Ground);
+	const float Deep = GroundTile / Info.Aspect;
+	for (int32 i = -2; i <= 3; ++i)
+	{
+		// Every second tile is mirrored, so the joins always match.
+		Paint(Ground, FVector2D(GroundTile * i, -(0.5f - Info.Core.Min.Y) * Deep), 0.f, FVector2D(GroundTile, Deep), Layer::Ground, i % 2 ? -1.f : 1.f);
+	}
+	for (const FDecoDef& Deco : Level.Decos)
+	{
+		const bool bNear = Deco.Layer >= 2;
+		const float Depth = Deco.Layer == 0 ? 60.f : bNear ? -1300.f : -20.f;
+		const FVector2D At(Deco.X, Deco.Z + Deco.Height * 0.46f);
+		const float Mirror = FMath::Fmod(FMath::Abs(Deco.X), 2.f) < 1.f ? 1.f : -1.f; // Odd positions face the other way.
+		USprite* Sprite = Paint(Deco.Sprite, At, Depth, FVector2D(0.f, Deco.Height), Deco.Layer == 0 ? Layer::Behind : bNear ? Layer::Near : Layer::Front, Mirror);
+		if (Deco.Layer == 0)
+		{
+			Sprite->Tint(FLinearColor(0.72f, 0.76f, 0.84f));
+		}
+		if (bNear)
+		{
+			const FLinearColor Shade = Hex(World.Shade);
+			Sprite->Tint(FLinearColor(Shade.R, Shade.G, Shade.B, 0.92f)); // Close shapes are dark frames.
+		}
+		if (Deco.Spin != 0.f)
+		{
+			Turning.Add({ Sprite, At, Deco.Spin, Mirror });
+		}
+		else if (Deco.Sprite.Contains(TEXT("meadow")) || Deco.Sprite.Contains(TEXT("deco2_frost")))
+		{
+			Sprite->Set(TEXT("Sway"), Deco.Height * 0.035f);
+		}
+	}
+
+	const FVector2D Rest(Level.SlingX, Level.SlingZ);
+	Paint(TEXT("slingshot"), FVector2D(Rest.X, Rest.Y * 0.53f), 0.f, FVector2D(0.f, Rest.Y * 1.2f), Layer::SlingBack + 1);
+	for (const int32 Order : { int32(Layer::SlingBack), int32(Layer::SlingFront) })
+	{
+		USprite* Band = Paint(TEXT("fx_band"), Rest, 0.f, FVector2D(100.f, 100.f), Order);
+		Band->Tint(Order == Layer::SlingBack ? FLinearColor(0.10f, 0.03f, 0.05f) : FLinearColor(0.22f, 0.06f, 0.07f));
+		Sling.Add(Band);
+	}
+}
+
+void AStage::DrawSling(const FVector2D& Rest, const FVector2D& Bird, bool bLoaded)
+{
+	const FVector2D Origin(GetActorLocation().X, GetActorLocation().Z);
+	const float Arm = Rest.Y * 0.36f;
+	const FVector2D Away = (Bird - Rest).GetSafeNormal();
+	const FVector2D Pocket = bLoaded ? Bird + Away * FlapRules::BirdRadius * 0.9f : Rest + FVector2D(0.f, Rest.Y * 0.05f);
+	for (int32 i = 0; i < Sling.Num(); ++i)
+	{
+		const FVector2D Tip = Rest + FVector2D(i == 0 ? Arm : -Arm, Rest.Y * 0.06f);
+		const FVector2D Along = Pocket - Tip;
+		const float Length = float(Along.Size()) + 14.f;
+		const float Thick = FMath::Clamp(30.f - Length * 0.035f, 13.f, 24.f); // Rubber thins as it stretches.
+		Sling[i]->Pose((Tip + Pocket) * 0.5f - Origin, FMath::RadiansToDegrees(FMath::Atan2(Along.Y, Along.X)), FVector2D(Length / 100.f, Thick / 100.f));
+	}
+}
+
+void AStage::Frame(const FVector2D& InCentre, float InWidth, float Speed, bool bJump)
+{
+	const float HalfHeight = InWidth * ScreenShape * 0.5f;
+	WantedWidth = InWidth;
+	WantedCentre = FVector2D(InCentre.X, FMath::Max(InCentre.Y, HalfHeight - 250.f)); // Never look far below the ground.
+	Glide = Speed;
+	if (bJump)
+	{
+		Centre = WantedCentre;
+		Width = WantedWidth;
+	}
+}
+
+void AStage::Shock(const FVector2D& At, float Strength)
+{
+	if (ShockAge > ShockSeconds * 0.5f || Strength > ShockStrength)
+	{
+		ShockAt = At;
+		ShockStrength = Strength;
+		ShockAge = 0.f;
+	}
+}
+
+void AStage::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	// The camera and the lens keep real speed during slow motion.
+	RealDelta = DeltaSeconds / FMath::Max(UGameplayStatics::GetGlobalTimeDilation(this), 0.01f);
+	Clock += DeltaSeconds;
+	const FVector2D Origin(GetActorLocation().X, GetActorLocation().Z);
+	for (const FTurning& T : Turning)
+	{
+		if (T.Sprite.IsValid())
+		{
+			T.Sprite->Pose(T.At - Origin, Clock * T.Speed, FVector2D(T.Mirror, 1.f));
+		}
+	}
+	if (!World.Id.IsEmpty())
+	{
+		DrawAir(DeltaSeconds);
+		DrawWind(DeltaSeconds);
+	}
+	UpdateCamera(RealDelta);
+}
+
+void AStage::DrawAir(float DeltaSeconds)
+{
+	const FLinearColor Glow = Hex(World.Glow);
+	for (int32 i = 0; i < 4 && World.RayStrength > 0.f; ++i)
+	{
+		const float Pulse = 0.65f + 0.35f * FMath::Sin(Clock * 0.45f + i * 1.9f);
+		Fx->Draw(EFx::Ray, FVector2D(Centre.X * 0.35f + 100.f + i * 760.f, 1150.f), 2500.f,
+			FLinearColor(Glow.R, Glow.G, Glow.B, World.RayStrength * Pulse), -26.f + i * 2.f, 0.20f + 0.05f * (i % 3));
+	}
+
+	const bool bSnow = World.Air == TEXT("snow"), bPetals = World.Air == TEXT("petals"), bEmbers = World.Air == TEXT("embers");
+	const float Every = bSnow ? 0.022f : bPetals ? 0.11f : 0.05f;
+	for (AirDue += DeltaSeconds; AirDue > Every; AirDue -= Every)
+	{
+		const float Half = Width * 0.6f;
+		FParticle P;
+		P.Position = Centre + FVector2D(FMath::FRandRange(-Half, Half), FMath::FRandRange(-Half, Half) * 0.55f);
+		P.FadeIn = 0.25f;
+		P.Life = FMath::FRandRange(3.f, 6.f);
+		P.Color = Glow;
+		if (bSnow)
+		{
+			P.Position.Y += Half * 0.35f;
+			P.Velocity = FVector2D(FMath::FRandRange(-120.f, -30.f), FMath::FRandRange(-190.f, -80.f));
+			P.StartSize = P.EndSize = FMath::Pow(FMath::FRand(), 3.f) * 26.f + 6.f;
+			P.Color = FLinearColor(1.f, 1.f, 1.f, 0.85f);
+			Fx->Emit(EFx::Dot, P);
+		}
+		else if (bPetals)
+		{
+			P.Velocity = FVector2D(FMath::FRandRange(60.f, 170.f), FMath::FRandRange(-60.f, 10.f));
+			P.StartSize = P.EndSize = FMath::FRandRange(12.f, 26.f);
+			P.Spin = FMath::FRandRange(-160.f, 160.f);
+			P.Angle = FMath::FRandRange(0.f, 360.f);
+			P.Color.A = 0.9f;
+			Fx->Emit(EFx::Shard, P);
+			P.StartSize = P.EndSize = FMath::FRandRange(10.f, 24.f);
+			P.Color = FLinearColor(1.6f, 1.5f, 1.f, 0.55f);
+			Fx->Emit(EFx::Glow, P); // Pollen in the light.
+		}
+		else
+		{
+			P.Velocity = bEmbers ? FVector2D(FMath::FRandRange(-40.f, 90.f), FMath::FRandRange(70.f, 230.f)) : FVector2D(FMath::FRandRange(-14.f, 14.f), FMath::FRandRange(4.f, 26.f));
+			P.StartSize = FMath::FRandRange(12.f, bEmbers ? 34.f : 80.f);
+			P.EndSize = bEmbers ? 2.f : P.StartSize;
+			P.Color = FLinearColor(Glow.R * 2.f, Glow.G * 2.f, Glow.B * 2.f, 0.8f);
+			Fx->Emit(bEmbers ? EFx::Glow : EFx::Star, P);
+		}
+	}
+}
+
+void AStage::DrawWind(float DeltaSeconds)
+{
+	constexpr float Every = 0.012f;
+	for (WindDue += DeltaSeconds; WindDue > Every; WindDue -= Every)
+	{
+		for (const FWindDef& Wind : Winds)
+		{
+			FParticle P;
+			P.Position = FVector2D(Wind.X + FMath::FRandRange(-0.45f, 0.45f) * Wind.Width, FMath::FRandRange(0.f, 0.75f) * Wind.Height);
+			P.Velocity = FVector2D(0.f, FMath::FRandRange(520.f, 900.f));
+			P.Life = 0.7f;
+			P.FadeIn = 0.35f;
+			P.StartSize = FMath::FRandRange(60.f, 150.f);
+			P.EndSize = P.StartSize;
+			P.Angle = 90.f;
+			P.Aspect = 2.4f;
+			P.Color = FLinearColor(0.75f, 1.3f, 1.6f, 0.55f);
+			Fx->Emit(EFx::Wind, P);
+			// White streaks that also show against a bright sky.
+			P.Position.X = Wind.X + FMath::FRandRange(-0.48f, 0.48f) * Wind.Width;
+			P.Velocity.Y *= 1.3f;
+			P.StartSize = P.EndSize = FMath::FRandRange(7.f, 15.f);
+			P.Streak = 0.011f;
+			P.Color = FLinearColor(1.f, 1.f, 1.f, 0.75f);
+			Fx->Emit(EFx::Dot, P);
+		}
+	}
+	for (const FWindDef& Wind : Winds)
+	{
+		Fx->Draw(EFx::Ray, FVector2D(Wind.X, Wind.Height * 0.45f), Wind.Height * 1.1f, FLinearColor(0.25f, 0.65f, 0.95f, 0.30f + 0.06f * FMath::Sin(Clock * 3.f)), 180.f, Wind.Width / Wind.Height * 1.5f);
+	}
+}
+
+void AStage::UpdateCamera(float DeltaSeconds)
+{
+	const float Blend = 1.f - FMath::Exp(-Glide * DeltaSeconds);
+	Centre = FMath::Lerp(Centre, WantedCentre, Blend);
+	Width = FMath::Lerp(Width, WantedWidth, Blend);
+	Trauma = FMath::Max(0.f, Trauma - DeltaSeconds * 1.7f);
+	const float Force = Trauma * Trauma;
+	const float T = Clock * 23.f;
+	const FVector2D Jitter = FVector2D(FMath::PerlinNoise1D(T), FMath::PerlinNoise1D(T + 71.3f)) * Force * Width * 0.045f;
+	const float Roll = FMath::PerlinNoise1D(T + 139.7f) * Force * 3.2f;
+	Camera->SetActorLocationAndRotation(FVector(Centre.X + Jitter.X, Width * DistancePerWidth, Centre.Y + Jitter.Y), FRotator(0.f, -90.f, Roll));
+
+	ShockAge += DeltaSeconds;
+	const float Phase = FMath::Clamp(ShockAge / ShockSeconds, 0.f, 1.f);
+	const FVector2D Screen = (ShockAt - Centre) / FVector2D(Width, Width * ScreenShape);
+	const float Fade = FMath::Square(1.f - Phase) * ShockStrength;
+	Lens->SetVectorParameterValue(TEXT("Wave"), FLinearColor(0.5f + Screen.X, 0.5f - Screen.Y, 0.05f + Phase * 0.75f, Fade * 0.05f));
+	Lens->SetScalarParameterValue(TEXT("Split"), Fade * 0.011f);
+	const FLinearColor Shade = Hex(World.Shade);
+	Lens->SetVectorParameterValue(TEXT("Shade"), FLinearColor(Shade.R, Shade.G, Shade.B, 0.26f));
+}

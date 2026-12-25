@@ -1,0 +1,445 @@
+#include "AutoPlayer.h"
+
+#include "Components/SphereComponent.h"
+#include "FlapGameMode.h"
+#include "FlapHUD.h"
+#include "FlapRules.h"
+#include "GameFramework/PlayerController.h"
+#include "InputKeyEventArgs.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Paths.h"
+#include "Pieces.h"
+#include "Stage.h"
+#include "EngineUtils.h"
+#include "UnrealClient.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogAutoPlay, Log, All);
+
+namespace
+{
+	constexpr float TitleSeconds = 2.6f;
+	constexpr float MapSeconds = 2.2f;
+	constexpr float WonSeconds = 6.8f;
+	constexpr float LostSeconds = 2.5f;
+	constexpr float AimSeconds = 1.1f;
+}
+
+AAutoPlayer::AAutoPlayer()
+{
+	PrimaryActorTick.bCanEverTick = true;
+}
+
+void AAutoPlayer::ReadPlan(const FString& Text)
+{
+	TArray<FString> Parts;
+	Text.ParseIntoArray(Parts, TEXT(";"));
+	for (const FString& Part : Parts)
+	{
+		TArray<FString> N;
+		Part.ParseIntoArray(N, TEXT(","));
+		N.SetNum(5);
+		Shots.Add({ FCString::Atof(*N[0]), FCString::Atof(*N[1]), FCString::Atoi(*N[2]), FCString::Atof(*N[3]), FCString::Atof(*N[4]) });
+	}
+}
+
+void AAutoPlayer::BeginPlay()
+{
+	Super::BeginPlay();
+	const TCHAR* Command = FCommandLine::Get();
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	FParse::Value(Command, TEXT("Level="), LevelIndex);
+	FParse::Value(Command, TEXT("Snap="), SnapEvery);
+	bTour = FParse::Param(Command, TEXT("Tour"));
+	bMouse = FParse::Param(Command, TEXT("Mouse"));
+	FString Text;
+	if (FParse::Value(Command, TEXT("Equip="), Text))
+	{
+		Mode->Equip(Text);
+	}
+	bPlan = FParse::Value(Command, TEXT("Plan="), Text, false);
+	if (bPlan)
+	{
+		ReadPlan(Text);
+	}
+	else if (FParse::Value(Command, TEXT("Random="), RandomLeft))
+	{
+		int32 Seed = 1;
+		FParse::Value(Command, TEXT("Seed="), Seed);
+		FParse::Value(Command, TEXT("MaxFlaps="), MaxFlaps);
+		Dice.Initialize(Seed);
+		bPowers = Mode->Equipped() != nullptr;
+		MakeUpShots();
+	}
+	else
+	{
+		Mode->bSingleBird = true;
+		for (const float Power : { 1.f, 0.85f })
+		{
+			for (const float Angle : { 10.f, 16.f, 22.f, 28.f, 34.f, 40.f })
+			{
+				Shots.Add({ Angle, Power });
+				for (const float FlapBelowZ : { 420.f, 560.f, 700.f, 850.f })
+				{
+					Shots.Add({ Angle, Power, 1, FlapBelowZ });
+					Shots.Add({ Angle, Power, 2, FlapBelowZ });
+					Shots.Add({ Angle, Power, 3, FlapBelowZ });
+				}
+			}
+		}
+		int32 First = 0, Limit = Shots.Num();
+		FParse::Value(Command, TEXT("First="), First);
+		Shots.RemoveAt(0, FMath::Clamp(First, 0, Shots.Num() - 1));
+		FParse::Value(Command, TEXT("Shots="), Limit);
+		Shots.SetNum(FMath::Clamp(Limit, 1, Shots.Num()));
+	}
+	if (!bTour)
+	{
+		Mode->StartLevel(LevelIndex);
+	}
+}
+
+void AAutoPlayer::MakeUpShots()
+{
+	const AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	Shots.Reset();
+	Current = 0;
+	for (int32 i = 0; i < Mode->AllLevels()[LevelIndex].Birds; ++i)
+	{
+		Shots.Add({ float(Dice.RandRange(18, 42)), Dice.RandRange(15, 20) * 0.05f, MaxFlaps, -float(Dice.RandRange(1, 9)), bPowers ? Dice.RandRange(8, 22) * 100.f : 0.f });
+	}
+}
+
+bool AAutoPlayer::ShouldFlap(const FShot& Shot)
+{
+	const AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	const FVector2D Spot = Mode->Bird->Spot(), V = Mode->Bird->Velocity();
+	if (Shot.FlapBelowZ >= 0.f)
+	{
+		return V.Y < 0.f && Spot.Y < Shot.FlapBelowZ;
+	}
+	if (Mode->RealClock - LastFlapAt < 0.25f || V.X < 100.f)
+	{
+		return false;
+	}
+	FVector2D Goal(UE_BIG_NUMBER, 0.f);
+	const TArray<FGateDef>& Gates = Mode->Level().Gates;
+	for (TActorIterator<AGate> Gate(GetWorld()); Gate; ++Gate)
+	{
+		const float X = Gate->GetActorLocation().X;
+		const FGateDef* Def = Gates.FindByPredicate([X](const FGateDef& G) { return FMath::IsNearlyEqual(G.X, X, 1.f); });
+		if (Def && X + 90.f > Spot.X && X < Goal.X)
+		{
+			Goal = FVector2D(X, Def->GapZ + Gate->GetActorLocation().Z);
+		}
+	}
+	if (Goal.X == UE_BIG_NUMBER)
+	{
+		TArray<FVector2D> Villains;
+		for (TActorIterator<ABlock> Block(GetWorld()); Block; ++Block)
+		{
+			if (Block->IsVillain() && Block->Spot().X > Spot.X)
+			{
+				Villains.Add(Block->Spot());
+			}
+		}
+		if (Villains.IsEmpty())
+		{
+			return false;
+		}
+		Goal = Villains[int32(-Shot.FlapBelowZ) % Villains.Num()];
+	}
+	const float T = (Goal.X - Spot.X) / V.X;
+	const float Arrive = Spot.Y + V.Y * T + 0.5f * GetWorld()->GetGravityZ() * T * T;
+	if (T > 0.62f && Spot.Y > 260.f)
+	{
+		return false; // Too early: a flap peaks after about that long.
+	}
+	// The shot's own number is also how sloppy this player is.
+	return Arrive < Goal.Y - 40.f + Shot.FlapBelowZ * 8.f;
+}
+
+void AAutoPlayer::StartShot()
+{
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	const FShot& Shot = Shots[Current];
+	const float Radians = FMath::DegreesToRadians(Shot.Angle);
+	// In a plan, pull back like a hand would, so the stretch can be seen.
+	const float Eased = bPlan ? FMath::InterpEaseInOut(0.f, 1.f, FMath::Clamp(PullTime / AimSeconds, 0.f, 1.f), 2.f) : 1.f;
+	const FVector2D Pull = -FVector2D(FMath::Cos(Radians), FMath::Sin(Radians)) * Shot.Power * Eased * FlapRules::MaxPull;
+	if (bMouse)
+	{
+		DragShot(PullTime < 0.2f ? FVector2D::ZeroVector : Pull);
+	}
+	else
+	{
+		Mode->SetPull(Pull);
+	}
+	if (!bPlan || PullTime > AimSeconds + 0.25f)
+	{
+		bCounted = false;
+		FlapsUsed = 0;
+		PeakZ = 0.f;
+		PullTime = 0.f;
+		TargetsAtStart = Mode->TargetsLeft;
+		if (bMouse)
+		{
+			bHolding = false;
+			SendKey(EKeys::LeftMouseButton, IE_Released);
+		}
+		else
+		{
+			Mode->Release();
+		}
+	}
+}
+
+void AAutoPlayer::Quit()
+{
+	UE_LOG(LogAutoPlay, Display, TEXT("AUTOPLAY DONE level=%d shots=%d wins=%d winsWithoutFlaps=%d"), LevelIndex, Shots.Num(), Wins, WinsWithoutFlaps);
+	Current = Shots.Num();
+	UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
+}
+
+void AAutoPlayer::FinishShot()
+{
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	const bool bWon = Mode->State == EFlapState::Won;
+	Wins += bWon ? 1 : 0;
+	WinsWithoutFlaps += bWon && FlapsUsed == 0 ? 1 : 0;
+	const FShot& Shot = Shots[FMath::Min(Current, Shots.Num() - 1)];
+	UE_LOG(LogAutoPlay, Display, TEXT("Shot L%d %.0f,%.2f,%d,%.0f result=%s hit=%d left=%d stars=%d score=%d endX=%.0f peakZ=%.1f"),
+		LevelIndex, Shot.Angle, Shot.Power, FlapsUsed, Shot.FlapBelowZ, bWon ? TEXT("WIN") : TEXT("miss"), TargetsAtStart - Mode->TargetsLeft, Mode->TargetsLeft,
+		Mode->Stars, Mode->Score, LastX, PeakZ);
+}
+
+void AAutoPlayer::ClickButton(const FString& Label)
+{
+	const AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	if (Mode->RealClock < NextClickAt)
+	{
+		return;
+	}
+	NextClickAt = Mode->RealClock + 0.5f;
+	AFlapHUD* Hud = Cast<AFlapHUD>(GetWorld()->GetFirstPlayerController()->GetHUD());
+	if (bMouse && Hud)
+	{
+		const FVector2D Pixel = Hud->ButtonSpot(Label) * Hud->PixelScale();
+		GetWorld()->GetFirstPlayerController()->SetMouseLocation(int32(Pixel.X), int32(Pixel.Y));
+		ClickNext = EKeys::LeftMouseButton;
+		ClickWait = 4; // Lets the menu notice the pointer first.
+		UE_LOG(LogAutoPlay, Display, TEXT("Clicking '%s' at %.0f,%.0f on screen %d"), *Label, Pixel.X, Pixel.Y, int32(Mode->State));
+		return;
+	}
+	const bool bHit = Hud && Hud->ClickAt(Hud->ButtonSpot(Label));
+	UE_LOG(LogAutoPlay, Display, TEXT("Button '%s' %s, now on screen %d, level %d"), *Label, bHit ? TEXT("works") : TEXT("NOT FOUND"), int32(Mode->State), Mode->Index());
+}
+
+void AAutoPlayer::PressKey(const FKey& Key)
+{
+	SendKey(Key, IE_Pressed);
+	SendKey(Key, IE_Released);
+}
+
+void AAutoPlayer::SendKey(const FKey& Key, EInputEvent Event)
+{
+	GetWorld()->GetFirstPlayerController()->InputKey(FInputKeyEventArgs(nullptr, IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(), Key, Event, 0));
+}
+
+void AAutoPlayer::PointAt(const FVector2D& Spot)
+{
+	APlayerController* Player = GetWorld()->GetFirstPlayerController();
+	FVector2D Pixel;
+	if (Player->ProjectWorldLocationToScreen(FVector(Spot.X, 0.f, Spot.Y), Pixel))
+	{
+		Player->SetMouseLocation(int32(Pixel.X), int32(Pixel.Y));
+	}
+}
+
+void AAutoPlayer::DragShot(const FVector2D& Pull)
+{
+	const AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	PointAt(Mode->SlingSpot() + Pull);
+	if (!bHolding && PullTime > 0.15f)
+	{
+		bHolding = true;
+		PressKey(EKeys::One); // Also tries to change power by key.
+		UE_LOG(LogAutoPlay, Display, TEXT("Owned power: %s"), Mode->Equipped() ? *Mode->Equipped()->Name : TEXT("none"));
+		SendKey(EKeys::LeftMouseButton, IE_Pressed);
+	}
+}
+
+void AAutoPlayer::UsePowerAt(const FVector2D& Aim)
+{
+	if (!bMouse)
+	{
+		GetWorld()->GetAuthGameMode<AFlapGameMode>()->UsePower(Aim);
+		return;
+	}
+	PointAt(Aim);
+	if (!ClickNext.IsValid())
+	{
+		ClickNext = EKeys::RightMouseButton;
+		ClickWait = 2;
+	}
+}
+
+void AAutoPlayer::LogMouseAccuracy() const
+{
+	const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+	const AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	if (!Mode->Bird)
+	{
+		return;
+	}
+	const FVector Expected = Mode->Bird->GetActorLocation();
+	FVector2D Screen;
+	FVector World = FVector::ZeroVector, Direction = FVector::RightVector;
+	const bool bOk = Player->ProjectWorldLocationToScreen(Expected, Screen) && Player->DeprojectScreenPositionToWorld(Screen.X, Screen.Y, World, Direction);
+	const FVector OnPlane = World - Direction * (World.Y / Direction.Y);
+	UE_LOG(LogAutoPlay, Display, TEXT("Mouse mapping ok=%d errorCm=%.2f"), bOk, FVector2D(OnPlane.X - Expected.X, OnPlane.Z - Expected.Z).Size());
+}
+
+void AAutoPlayer::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	if (!Mode || !Mode->Stage || Current >= Shots.Num() + 1)
+	{
+		return;
+	}
+	if (SnapEvery > 0.f && Mode->RealClock >= SnapDue)
+	{
+		if (SnapCount == 0)
+		{
+			UE_LOG(LogAutoPlay, Display, TEXT("First picture at %.3f"), GetWorld()->GetAudioTimeSeconds());
+		}
+		SnapDue += SnapEvery;
+		FScreenshotRequest::RequestScreenshot(FPaths::ScreenShotDir() / FString::Printf(TEXT("L%d_%05d"), LevelIndex, SnapCount++), true, false);
+	}
+	if (ClickNext.IsValid() && --ClickWait <= 0)
+	{
+		PressKey(ClickNext);
+		ClickNext = FKey();
+		UE_LOG(LogAutoPlay, Display, TEXT("Clicked, now on screen %d, level %d, power ready %d"), int32(Mode->State), Mode->Index(), Mode->bPowerReady);
+	}
+	switch (Mode->State)
+	{
+	case EFlapState::Title:
+		if (Mode->StateClock > TitleSeconds)
+		{
+			ClickButton(TEXT("PLAY"));
+		}
+		break;
+	case EFlapState::Map:
+		if (Mode->StateClock > MapSeconds)
+		{
+			ClickButton(Mode->AllLevels()[LevelIndex].Name);
+		}
+		break;
+	case EFlapState::Intro:
+		if (!bPlan)
+		{
+			LogMouseAccuracy();
+			Mode->SkipIntro();
+		}
+		break;
+	case EFlapState::Aiming:
+		if (Current >= Shots.Num())
+		{
+			FinishShot();
+			Quit();
+			break;
+		}
+		PullTime += DeltaSeconds;
+		StartShot();
+		break;
+	case EFlapState::Flying:
+		if (Mode->Bird)
+		{
+			const FShot& Shot = Shots[Current];
+			const FVector2D Spot = Mode->Bird->Spot();
+			LastX = Spot.X;
+			PeakZ = FMath::Max(PeakZ, float(Spot.Y));
+			UE_LOG(LogAutoPlay, Verbose, TEXT("Path %d %.0f %.0f %d"), Attempts * 10 + Current, Spot.X, Spot.Y, FlapsUsed);
+			if (FlapsUsed < Shot.Flaps && ShouldFlap(Shot))
+			{
+				LastFlapAt = Mode->RealClock;
+				++FlapsUsed;
+				PressKey(EKeys::SpaceBar);
+			}
+			if (Shot.PowerAtX > 0.f && Spot.X > Shot.PowerAtX && Mode->bPowerReady)
+			{
+				// The bot has no mouse, so it points at the nearest villain by itself.
+				FVector2D Aim(Spot.X + 500.f, 0.f);
+				double Nearest = UE_BIG_NUMBER;
+				for (TActorIterator<ABlock> Block(GetWorld()); Block; ++Block)
+				{
+					const double Far = FVector2D::Distance(Block->Spot(), Spot);
+					if (Block->IsVillain() && Block->Spot().X > Spot.X && Far < Nearest)
+					{
+						Nearest = Far;
+						Aim = Block->Spot();
+					}
+				}
+				UsePowerAt(Aim);
+			}
+		}
+		break;
+	case EFlapState::Settling:
+		if ((bPlan || RandomLeft > 0) && !bCounted)
+		{
+			bCounted = true;
+			++Current;
+		}
+		break;
+	default:
+		if (RandomLeft > 0)
+		{
+			FString Plan;
+			for (const FShot& Shot : Shots)
+			{
+				Plan += FString::Printf(TEXT("%.0f,%.2f,%d,%.0f,%.0f;"), Shot.Angle, Shot.Power, Shot.Flaps, Shot.FlapBelowZ, Shot.PowerAtX);
+			}
+			const bool bWon = Mode->State == EFlapState::Won;
+			Wins += bWon ? 1 : 0;
+			++Attempts;
+			UE_LOG(LogAutoPlay, Display, TEXT("Attempt L%d %s left=%d stars=%d score=%d plan=%s"), LevelIndex, bWon ? TEXT("WIN") : TEXT("lost"),
+				Mode->TargetsLeft, Mode->Stars, Mode->Score, *Plan);
+			if (--RandomLeft == 0)
+			{
+				UE_LOG(LogAutoPlay, Display, TEXT("AUTOPLAY DONE level=%d attempts=%d wins=%d"), LevelIndex, Attempts, Wins);
+				Shots.Reset();
+				Current = 1;
+				UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
+				break;
+			}
+			MakeUpShots();
+			Mode->Retry();
+			break;
+		}
+		if (bPlan && Mode->StateClock > (Mode->State == EFlapState::Won ? WonSeconds : LostSeconds))
+		{
+			FinishShot();
+			ClickButton(Mode->State == EFlapState::Lost ? TEXT("TRY AGAIN") : LevelIndex + 1 < Mode->AllLevels().Num() ? TEXT("NEXT WORLD") : TEXT("WORLDS"));
+			if (!bMouse)
+			{
+				Quit();
+			}
+			else if (Mode->StateClock > WonSeconds + 0.3f)
+			{
+				Quit();
+			}
+		}
+		else if (!bPlan)
+		{
+			FinishShot();
+			if (++Current >= Shots.Num())
+			{
+				Quit();
+				break;
+			}
+			Mode->Retry();
+		}
+	}
+}

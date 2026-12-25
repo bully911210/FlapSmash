@@ -1,0 +1,187 @@
+{
+	"name": "Starfall Citadel",
+	"world": "cosmos",
+	"hint": "Hit the king three times",
+	"flaps": 3,
+	"birds": 5,
+	"rewardId": "golden-phoenix",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 880,
+			"gapZ": 580.0,
+			"gapSize": 440,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1480,
+			"gapZ": 1000.0,
+			"gapSize": 600,
+			"travel": 80,
+			"seconds": 6
+		}
+	],
+	"rings": [
+		{
+			"x": 1180,
+			"z": 720
+		},
+		{
+			"x": 1800,
+			"z": 760
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 2115.0,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2445.0,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2280,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "king",
+			"x": 2280,
+			"z": 395,
+			"width": 250,
+			"height": 250
+		},
+		{
+			"material": "marble",
+			"x": 2585.0,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2915.0,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2750,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2600.0,
+			"z": 370.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2900.0,
+			"z": 370.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2750,
+			"z": 495.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2750,
+			"z": 65,
+			"width": 130,
+			"height": 130
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2750,
+			"z": 646
+		},
+		{
+			"x": 2515,
+			"z": 126
+		},
+		{
+			"x": 2280,
+			"z": 420
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_cosmos",
+			"x": -370,
+			"z": 0,
+			"height": 520,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 430,
+			"z": 420,
+			"height": 220,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1181,
+			"z": 150,
+			"height": 180,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1701,
+			"z": 0,
+			"height": 480,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2380,
+			"z": 760,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 3080,
+			"z": 0,
+			"height": 560,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -900,
+			"z": -560,
+			"height": 1300,
+			"layer": 2,
+			"spin": 0
+		}
+	]
+}

@@ -1,0 +1,132 @@
+{
+	"materials": [
+		{
+			"id": "wood",
+			"sprite": "meadow",
+			"sound": "wood",
+			"color": "8A6238",
+			"health": 8,
+			"massPerArea": 0.001
+		},
+		{
+			"id": "ice",
+			"sprite": "frost",
+			"sound": "ice",
+			"color": "8FD8FF",
+			"health": 6,
+			"massPerArea": 0.0009
+		},
+		{
+			"id": "metal",
+			"sprite": "foundry",
+			"sound": "metal",
+			"color": "6A5A80",
+			"health": 20,
+			"massPerArea": 0.0018
+		},
+		{
+			"id": "marble",
+			"sprite": "cosmos",
+			"sound": "stone",
+			"color": "5A4FB8",
+			"health": 13,
+			"massPerArea": 0.0014
+		},
+		{
+			"id": "barrel",
+			"sprite": "barrel",
+			"sound": "wood",
+			"color": "C2401E",
+			"health": 3,
+			"massPerArea": 0.0011
+		},
+		{
+			"id": "target",
+			"sprite": "grumblin",
+			"sound": "yelp",
+			"color": "FE4F6D",
+			"health": 5,
+			"massPerArea": 0.001
+		},
+		{
+			"id": "king",
+			"sprite": "king",
+			"sound": "roar",
+			"color": "FE4F6D",
+			"health": 3,
+			"massPerArea": 0.0009
+		}
+	],
+	"rewards": [
+		{
+			"id": "ember-comet",
+			"name": "Ember Comet",
+			"description": "Blast at your pointer and explode on impact",
+			"color": "FF7A1A",
+			"icon": "feather_fire",
+			"power": "comet"
+		},
+		{
+			"id": "frost-burst",
+			"name": "Frost Burst",
+			"description": "Freeze everything near you so it shatters",
+			"color": "59D9FF",
+			"icon": "feather_ice",
+			"power": "frost"
+		},
+		{
+			"id": "thunder-dive",
+			"name": "Thunder Dive",
+			"description": "Strike straight down like lightning",
+			"color": "9E6BFF",
+			"icon": "feather_bolt",
+			"power": "thunder"
+		},
+		{
+			"id": "golden-phoenix",
+			"name": "Golden Phoenix",
+			"description": "Rise again with fresh flaps and double damage",
+			"color": "FFC24A",
+			"icon": "feather_gold",
+			"power": "phoenix"
+		}
+	],
+	"worlds": [
+		{
+			"id": "meadow",
+			"gravity": 1,
+			"air": "petals",
+			"glow": "FFF0A8",
+			"dust": "FFFFFF",
+			"shade": "04241F",
+			"rayStrength": 0.16
+		},
+		{
+			"id": "frost",
+			"gravity": 1,
+			"air": "snow",
+			"glow": "BDF3FF",
+			"dust": "F4F8FF",
+			"shade": "1B2250",
+			"rayStrength": 0.1
+		},
+		{
+			"id": "foundry",
+			"gravity": 1,
+			"air": "embers",
+			"glow": "FF9A3C",
+			"dust": "9A86B8",
+			"shade": "0A0616",
+			"rayStrength": 0.05
+		},
+		{
+			"id": "cosmos",
+			"gravity": 0.72,
+			"air": "stars",
+			"glow": "8BF5D0",
+			"dust": "8C8AD8",
+			"shade": "04061A",
+			"rayStrength": 0.06
+		}
+	]
+}

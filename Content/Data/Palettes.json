@@ -1,0 +1,38 @@
+{
+	"meadow": {
+		"harmony": "complementary",
+		"sky": "CEF3FC",
+		"far": "A7DFEB",
+		"mid": "7DCAE5",
+		"play": "034933",
+		"accent": "F9DF5C"
+	},
+	"frost": {
+		"harmony": "split-complementary",
+		"sky": "E5E5FE",
+		"far": "C4CEFC",
+		"mid": "A2B9F5",
+		"play": "2F3B7C",
+		"accent": "99F7FC"
+	},
+	"foundry": {
+		"harmony": "triadic",
+		"sky": "65396F",
+		"far": "472859",
+		"mid": "2C1D43",
+		"play": "120D24",
+		"accent": "44E5DD"
+	},
+	"cosmos": {
+		"harmony": "split-complementary",
+		"sky": "433889",
+		"far": "28266E",
+		"mid": "121947",
+		"play": "050B22",
+		"accent": "6BF1BD"
+	},
+	"shared": {
+		"bird": "FE9229",
+		"target": "FE4F6D"
+	}
+}

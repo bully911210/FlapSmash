@@ -1,0 +1,13 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.slnx
+Play/
+/Play/
+/Build/
+__pycache__/
+*.log
+.env

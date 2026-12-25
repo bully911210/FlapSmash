@@ -1,0 +1,190 @@
+{
+	"name": "Ember Foundry",
+	"world": "foundry",
+	"hint": "Time the pistons! Hit the barrels!",
+	"flaps": 3,
+	"birds": 3,
+	"rewardId": "thunder-dive",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 840,
+			"gapZ": 530.0,
+			"gapSize": 400,
+			"travel": 80,
+			"seconds": 3.6
+		},
+		{
+			"x": 1420,
+			"gapZ": 925.0,
+			"gapSize": 550,
+			"travel": 80,
+			"seconds": 4.6
+		}
+	],
+	"rings": [
+		{
+			"x": 1130,
+			"z": 700
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1910.0,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2210.0,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2060,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2060,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2060,
+			"z": 342,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2470.0,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2770.0,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2620,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2620,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2490.0,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2750.0,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2620,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2620,
+			"z": 342,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2620,
+			"z": 615.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_foundry",
+			"x": -360,
+			"z": -120,
+			"height": 420,
+			"layer": 0,
+			"spin": 16
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 430,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1120,
+			"z": -200,
+			"height": 520,
+			"layer": 0,
+			"spin": -12
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1750,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2330,
+			"z": -60,
+			"height": 620,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2950,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -900,
+			"z": -620,
+			"height": 1100,
+			"layer": 2,
+			"spin": 7
+		}
+	]
+}
