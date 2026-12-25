@@ -24,6 +24,8 @@ done
 grep -E "error|ERROR|BUILD SUCCESSFUL|BUILD FAILED|AutomationTool exiting" "$log" | cut -c1-260 | sort -u | head -25
 [ $status -eq 0 ] || exit $status
 if [ "$platform" = Win64 ]; then
-	mkdir -p "$here/Play" && cp -r "$out/Windows/." "$here/Play/"
+	title="$(sed -n 's/^ProjectName=//p' "$here/Config/DefaultGame.ini" | tr -d '\r')"
+	mv -f "$out/Windows/FlapSmash.exe" "$out/Windows/$title.exe" # The starter carries the game's real name.
+	mkdir -p "$here/Play" && rm -f "$here"/Play/*.exe && cp -r "$out/Windows/." "$here/Play/"
 fi
 ls "$out"
