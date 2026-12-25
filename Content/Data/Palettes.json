@@ -17,17 +17,17 @@
 	},
 	"foundry": {
 		"harmony": "triadic",
-		"sky": "4E4770",
-		"far": "423E5F",
+		"sky": "59547F",
+		"far": "4D4A6D",
 		"mid": "2E2C3E",
 		"play": "5E3F29",
 		"accent": "44E5DD"
 	},
 	"cosmos": {
 		"harmony": "split-complementary",
-		"sky": "40436F",
-		"far": "414276",
-		"mid": "383958",
+		"sky": "474C79",
+		"far": "494C81",
+		"mid": "3D3F5F",
 		"play": "58473B",
 		"accent": "6BF1BD"
 	},
