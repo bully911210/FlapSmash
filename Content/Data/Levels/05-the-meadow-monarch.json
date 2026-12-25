@@ -20,7 +20,7 @@
 		"midLift": 150,
 		"midScale": 1.3
 	},
-	"birds": 6,
+	"birds": 7,
 	"flaps": 3,
 	"rewardId": "hat-crown",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 800,
 			"gapZ": 570,
-			"gapSize": 550,
+			"gapSize": 600,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1430,
 			"gapZ": 870,
-			"gapSize": 700,
+			"gapSize": 750,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -194,10 +194,6 @@
 		{
 			"x": 2837,
 			"z": 126
-		},
-		{
-			"x": 2052,
-			"z": 396
 		}
 	],
 	"eggs": [

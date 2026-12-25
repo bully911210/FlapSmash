@@ -101,7 +101,7 @@ void AFlapPlayerController::Press()
 {
 	AFlapGameMode* Mode = Game();
 	AFlapHUD* Hud = Cast<AFlapHUD>(GetHUD());
-	if (!Mode || (Hud && Hud->Click()) || Mode->IsPaused())
+	if (!Mode || !Hud || Hud->Click() || Mode->IsPaused())
 	{
 		return;
 	}
@@ -111,7 +111,8 @@ void AFlapPlayerController::Press()
 	case EFlapState::Intro: Mode->SkipIntro(); break;
 	case EFlapState::Aiming: bDragging = GetMousePull(Pull) && Pull.Size() < FlapRules::GrabRadius; break;
 	case EFlapState::Flying: Mode->Flap(); break;
-	default: break; // Menus and results only react to their buttons.
+	case EFlapState::Won: Hud->SkipResult(); break;
+	default: break; // Menus only react to their buttons.
 	}
 }
 

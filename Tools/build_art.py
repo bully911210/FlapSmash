@@ -25,6 +25,27 @@ def pot(n, cap):
     return min(cap, 2 ** math.ceil(math.log2(max(n, 8))))
 
 
+def backdrop(name):
+    """The painting at twice its size (Art/raw/large), so it stays sharp at 1440p and up."""
+    base = Image.open(RAW / f"{name}.png")
+    big = Image.open(RAW / f"large/{name}.webp").convert("RGB")
+    if base.mode != "RGBA":
+        return big
+    plain = base.resize(big.size, Image.LANCZOS)
+    solid = plain.getchannel("A").point(lambda v: 255 if v > 250 else 0).filter(ImageFilter.MinFilter(5))
+    out = Image.composite(big, plain.convert("RGB"), solid)     # soft edges keep the original, already cleaned colour
+    out.putalpha(plain.getchannel("A"))
+    return out
+
+
+def deepen(img):
+    """A deeper orange, so cream words on a button have a contrast of at least 4.5 to 1. Highlights stay."""
+    a = np.asarray(img).astype(np.float32)
+    rich = np.clip((a[..., :3].max(-1) - a[..., :3].min(-1)) / 160, 0, 1)[..., None]
+    a[..., :3] *= 1 - rich * (1 - np.array([0.79, 0.45, 0.6], np.float32))
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
 def bleed(img):
     """Spread edge colour into transparent pixels so filtering never shows a pale or dark fringe."""
     a = np.asarray(img).astype(np.float32) / 255
@@ -233,12 +254,13 @@ def main():
     save("feather_void", turn_hue(gold, 85), m, 1024)             # the Black Hole feather is the gold one, recoloured
     if (RAW / "ui.png").exists():
         sheet("ui", ["star", "star_empty", "ring", "button", "panel", "feather"], m)
+        save("button", deepen(Image.open(TEX / "button.png").convert("RGBA")), m, 1024)
     if (RAW / "font.png").exists():
         font(m)
     save("logo", tight(Image.open(RAW / "logo.png").convert("RGBA")), m)
     for w in WORLDS:
-        save(f"bg_{w}", Image.open(RAW / f"bg_{w}.png").convert("RGB"), m)
-        save(f"mid_{w}", Image.open(RAW / f"mid_{w}.png").convert("RGBA"), m)
+        save(f"bg_{w}", backdrop(f"bg_{w}"), m)
+        save(f"mid_{w}", backdrop(f"mid_{w}"), m)
         g = Image.open(RAW / f"ground_{w}.png").convert("RGBA")
         cover = (np.asarray(g.getchannel("A")) > 128).mean(1)
         surface = int(np.argmax(cover > 0.9))

@@ -112,6 +112,7 @@ void AFlapPlayerController::TouchDown(ETouchIndex::Type Finger, FVector At)
 	switch (Mode->State)
 	{
 	case EFlapState::Intro: Mode->SkipIntro(); break;
+	case EFlapState::Won: Hud->SkipResult(); break;
 	case EFlapState::Aiming:
 		// Anywhere will do, so the thumb never has to cover the bird.
 		if (!FlapTouch::CanPullFrom(Pixel / Scale, Hud->ScreenWidth()))

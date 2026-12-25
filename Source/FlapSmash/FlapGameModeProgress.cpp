@@ -35,6 +35,18 @@ bool AFlapGameMode::IsOpen(int32 Index) const
 	return !bPersist || Index <= 0 || (Levels.IsValidIndex(Index) && (BestStars(Levels[Index - 1]) > 0 || BestStars(Levels[Index]) > 0));
 }
 
+int32 AFlapGameMode::NextUnbeaten() const
+{
+	for (int32 i = 0; i < Levels.Num(); ++i)
+	{
+		if (IsOpen(i) && BestStars(Levels[i]) == 0)
+		{
+			return i;
+		}
+	}
+	return INDEX_NONE;
+}
+
 bool AFlapGameMode::HasEgg(const FLevelDef& L) const { return Progress && Progress->Eggs.Contains(L.Name); }
 int32 AFlapGameMode::EggCount() const { return Progress ? Progress->Eggs.Num() : 0; }
 

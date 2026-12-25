@@ -40,6 +40,9 @@ public:
 	/** Repaints the set for a level. */
 	void Dress(const FLevelDef& Level, const FWorldDef& World);
 	/** The camera glides to frame this many cm across, centred here. */
+	/** True when a box fits inside the view the camera is moving to, on the widest usual screen (16:9). */
+	bool Shows(const FVector2D& At, const FVector2D& Half) const;
+	FString ViewText() const { return FString::Printf(TEXT("view %.0f, %.0f wide %.0f"), WantedCentre.X, WantedCentre.Y, WantedWidth); }
 	void Frame(const FVector2D& Centre, float Width, float Speed = 3.f, bool bJump = false);
 	/** Shakes the camera, from 0 to 1. */
 	void Shake(float Amount) { Trauma = FMath::Min(1.f, Trauma + Amount); }

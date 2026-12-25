@@ -36,6 +36,8 @@ public:
 	/** The same for a finger, in screen pixels. It lights up what it touches until it lifts. */
 	bool Tap(const FVector2D& Pixel);
 	void LiftFinger() { Mouse = FVector2D(-1.f, -1.f); }
+	/** Jumps to the end of the result animation, or on to the new reward. */
+	void SkipResult();
 	/** Middle of a button, by its words. Outside the screen if it is not showing. */
 	FVector2D ButtonSpot(const FString& Label) const;
 	/** Screen pixels for each layout unit. */
@@ -95,6 +97,7 @@ private:
 	/** Align 0 starts at the point, 0.5 centres on it, 1 ends at it. Wave makes the letters bob. */
 	void Words(const FString& Text, const FVector2D& At, float Height, const FLinearColor& Color = FLinearColor::White, float Align = 0.5f, float Wave = 0.f);
 	float WordsWidth(const FString& Text, float Height) const;
+	void ResultButtons(AFlapGameMode& Mode, float Y, float Pop);
 	void Button(const FString& Text, const FVector2D& Centre, float Height, TFunction<void()> Action, float Pop = 1.f);
 	void Panel(const FVector2D& Centre, const FVector2D& Size, float Alpha = 1.f);
 	void Shade(float Alpha);

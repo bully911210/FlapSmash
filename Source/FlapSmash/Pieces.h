@@ -46,6 +46,8 @@ public:
 	void Calm() { Flash = 0.f; }
 	void Freeze();
 	void Push(const FVector& From, float Strength);
+	/** Moves it upright to a new spot with a fresh physics body. A plain teleport can lose the ground contact, and it would sink. */
+	void MoveTo(const FVector2D& At);
 	/** Pops the balloon and lets the block fall. Safe to call twice. */
 	void Drop();
 	FVector2D Spot() const { return FVector2D(GetActorLocation().X, GetActorLocation().Z); }

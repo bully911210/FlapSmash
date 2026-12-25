@@ -1,0 +1,61 @@
+"""Plays every level and whole Wild Runs, and fails if an enemy was ever out of view while the bird was ready.
+
+python Tools/check_view.py --game <packaged Windows folder>
+"""
+import argparse
+import collections
+import concurrent.futures as cf
+import pathlib
+import re
+import subprocess
+import tempfile
+
+POWERS = ["", "comet", "frost", "thunder", "hole", "comet,frost,thunder,hole"]
+STRONG = "horizon:3,nova:3,keg:4,twin:3,storm:3,charge:2,birds:3"
+
+
+def jobs(attempts, runs):
+    for level in range(25):
+        for power in POWERS:
+            flags = [f"-Level={level}", f"-Random={attempts}", f"-Seed={level + 1}"]
+            yield flags + ([f"-Powers={power}", f"-Upgrades={STRONG}"] if power else [])
+    for seed in range(1, 9):
+        yield ["-WildRun", f"-Random={runs}", f"-Seed={seed}"]
+
+
+def play(exe, flags, folder, n):
+    log = pathlib.Path(folder) / f"{n}.log"
+    subprocess.run([exe, "-AutoPlay", *flags, "-nullrhi", "-nosound", "-unattended", "-benchmark", "-fps=60",
+                    f"-userdir={folder}/{n}", f"-abslog={log}"], timeout=500, check=False)
+    return flags, log.read_text(encoding="utf8", errors="ignore")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--game", required=True)
+    p.add_argument("--attempts", type=int, default=6)
+    p.add_argument("--runs", type=int, default=3)
+    p.add_argument("--jobs", type=int, default=12)
+    a = p.parse_args()
+    exe = str(next(pathlib.Path(a.game).glob("*/Binaries/Win64/FlapSmash.exe")))
+    aims, hidden, unfinished = 0, collections.Counter(), []
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder, cf.ThreadPoolExecutor(a.jobs) as pool:
+        for done in cf.as_completed([pool.submit(play, exe, f, folder, n) for n, f in enumerate(jobs(a.attempts, a.runs))]):
+            flags, text = done.result()
+            aims += text.count("AIM CHECKED")
+            found = re.findall(r"HIDDEN ENEMY in '(.+?)' (.*)", text)
+            hidden.update(name for name, _ in found)
+            for name, detail in found[:3]:
+                print(f"  {name}: {detail}")
+            if "AUTOPLAY DONE" not in text and "RUN END" not in text:
+                unfinished.append(flags)
+    print(f"{aims} aims checked, {sum(hidden.values())} hidden enemies, {len(unfinished)} games did not finish")
+    for name, count in hidden.most_common():
+        print(f"  {name}: {count}")
+    for flags in unfinished:
+        print("  did not finish:", *flags)
+    raise SystemExit(bool(hidden or unfinished or not aims))
+
+
+if __name__ == "__main__":
+    main()

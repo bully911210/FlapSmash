@@ -235,6 +235,8 @@ void AAutoPlayer::StartShot()
 		PeakZ = 0.f;
 		PullTime = 0.f;
 		TargetsAtStart = Mode->TargetsLeft;
+		Mode->HiddenEnemies(); // Logs any the player could not have seen.
+		UE_LOG(LogAutoPlay, Display, TEXT("AIM CHECKED level=%d"), Mode->Index());
 		if (bMouse)
 		{
 			bHolding = false;
@@ -518,12 +520,16 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 		NextPowerTapAt = Mode->RealClock + 0.25f;
 		UE_LOG(LogAutoPlay, Display, TEXT("Clicked, now on screen %d, level %d, power ready %d"), int32(Mode->State), Mode->Index(), Mode->bPowerReady);
 	}
+	if ((Mode->State == EFlapState::Flying || Mode->State == EFlapState::Settling) && ++ViewTicks % 6 == 0)
+	{
+		Mode->HiddenEnemies();
+	}
 	switch (Mode->State)
 	{
 	case EFlapState::Title:
 		if (Mode->StateClock > TitleSeconds)
 		{
-			ClickButton(TEXT("PLAY"));
+			ClickButton(TEXT("MAP"));
 		}
 		break;
 	case EFlapState::Map:

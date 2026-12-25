@@ -119,6 +119,16 @@ void ABlock::Push(const FVector& From, float Strength)
 	Body->AddImpulse((Away.GetSafeNormal() + FVector(0.f, 0.f, 0.35f)) * Strength, NAME_None, true);
 }
 
+void ABlock::MoveTo(const FVector2D& At)
+{
+	const FVector Spot(At.X, 0.f, FMath::Max(At.Y, Size.Y * 0.5 + 6.0));
+	Body->DestroyPhysicsState();
+	SetActorLocationAndRotation(Spot, FRotator::ZeroRotator);
+	Body->CreatePhysicsState();
+	Body->SetPhysicsLinearVelocity(FVector::ZeroVector);
+	Body->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
+}
+
 void ABlock::Drop()
 {
 	if (!bFloating)

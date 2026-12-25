@@ -20,7 +20,7 @@
 		"midLift": 225,
 		"midScale": 1.31
 	},
-	"birds": 4,
+	"birds": 5,
 	"flaps": 3,
 	"rewardId": "skin-azure",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 820,
 			"gapZ": 520,
-			"gapSize": 470,
+			"gapSize": 540,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1450,
 			"gapZ": 910,
-			"gapSize": 620,
+			"gapSize": 690,
 			"travel": 0,
 			"seconds": 0
 		}

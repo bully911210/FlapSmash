@@ -9,6 +9,7 @@ namespace FlapRules
 	inline constexpr float BirdMassKg = 20.f;
 
 	inline constexpr float MaxPull = 300.f;
+	inline constexpr float MaxVillainSpeed = 1500.f; // No blast throws a villain further than the camera can follow.
 	inline constexpr float MinPull = 40.f;
 	inline constexpr float MaxLaunchSpeed = 1500.f;
 
