@@ -1,328 +1,65 @@
 {
- "materials": [
-  {
-   "id": "wood",
-   "sprite": "meadow",
-   "sound": "wood",
-   "color": "8A6238",
-   "health": 8,
-   "massPerArea": 0.001
-  },
-  {
-   "id": "ice",
-   "sprite": "frost",
-   "sound": "ice",
-   "color": "8FD8FF",
-   "health": 6,
-   "massPerArea": 0.0009
-  },
-  {
-   "id": "metal",
-   "sprite": "foundry",
-   "sound": "metal",
-   "color": "6A5A80",
-   "health": 20,
-   "massPerArea": 0.0018
-  },
-  {
-   "id": "marble",
-   "sprite": "cosmos",
-   "sound": "stone",
-   "color": "5A4FB8",
-   "health": 9,
-   "massPerArea": 0.0014
-  },
-  {
-   "id": "barrel",
-   "sprite": "barrel",
-   "sound": "wood",
-   "color": "C2401E",
-   "health": 3,
-   "massPerArea": 0.0011
-  },
-  {
-   "id": "target",
-   "sprite": "grumblin",
-   "sound": "yelp",
-   "color": "FE4F6D",
-   "health": 5,
-   "massPerArea": 0.001
-  },
-  {
-   "id": "king",
-   "sprite": "king",
-   "sound": "roar",
-   "color": "FE4F6D",
-   "health": 3,
-   "massPerArea": 0.0009
-  },
-  {
-   "id": "armored",
-   "kind": "target",
-   "sprite": "grumblin",
-   "sound": "metal",
-   "color": "8E8AA6",
-   "health": 14,
-   "massPerArea": 0.0016
-  }
- ],
- "rewards": [
-  {
-   "id": "ember-comet",
-   "name": "Ember Comet",
-   "description": "Blast at your pointer and explode on impact",
-   "color": "FF7A1A",
-   "icon": "feather_fire",
-   "power": "comet",
-   "kind": "power"
-  },
-  {
-   "id": "frost-burst",
-   "name": "Frost Burst",
-   "description": "Freeze everything near you so it shatters",
-   "color": "59D9FF",
-   "icon": "feather_ice",
-   "power": "frost",
-   "kind": "power"
-  },
-  {
-   "id": "thunder-dive",
-   "name": "Thunder Dive",
-   "description": "Strike straight down like lightning",
-   "color": "9E6BFF",
-   "icon": "feather_bolt",
-   "power": "thunder",
-   "kind": "power"
-  },
-  {
-   "id": "golden-phoenix",
-   "name": "Golden Phoenix",
-   "description": "Rise again with fresh flaps and double damage",
-   "color": "FFC24A",
-   "icon": "feather_gold",
-   "power": "phoenix",
-   "kind": "power"
-  },
-  {
-   "id": "extra-flap",
-   "name": "Second Wind",
-   "description": "One more flap for every bird",
-   "color": "FFD36B",
-   "icon": "feather",
-   "kind": "perk",
-   "power": "flap"
-  },
-  {
-   "id": "big-blast",
-   "name": "Big Bada Boom",
-   "description": "Every explosion reaches further",
-   "color": "FF7A3A",
-   "icon": "barrel",
-   "kind": "perk",
-   "power": "blast"
-  },
-  {
-   "id": "heavy-feather",
-   "name": "Heavy Feather",
-   "description": "Saved flaps hit twice as hard",
-   "color": "C9B7FF",
-   "icon": "feather_gold",
-   "kind": "perk",
-   "power": "feather"
-  },
-  {
-   "id": "lucky-egg",
-   "name": "Lucky Egg",
-   "description": "Hoops give two flaps",
-   "color": "FFE08A",
-   "icon": "egg",
-   "kind": "perk",
-   "power": "luck"
-  },
-  {
-   "id": "hat-crown",
-   "name": "Royal Crown",
-   "description": "Look who is king now",
-   "color": "FFC24A",
-   "icon": "hat_crown",
-   "kind": "hat"
-  },
-  {
-   "id": "hat-wizard",
-   "name": "Star Wizard",
-   "description": "A hat full of bad ideas",
-   "color": "6E8BFF",
-   "icon": "hat_wizard",
-   "kind": "hat"
-  },
-  {
-   "id": "hat-pirate",
-   "name": "Sky Pirate",
-   "description": "Take what you can",
-   "color": "E0464F",
-   "icon": "hat_pirate",
-   "kind": "hat"
-  },
-  {
-   "id": "hat-viking",
-   "name": "Storm Viking",
-   "description": "Built for ramming",
-   "color": "D9C7A0",
-   "icon": "hat_viking",
-   "kind": "hat"
-  },
-  {
-   "id": "hat-tophat",
-   "name": "Fancy Flyer",
-   "description": "Smash with manners",
-   "color": "3FD0C0",
-   "icon": "hat_tophat",
-   "kind": "hat"
-  },
-  {
-   "id": "hat-aviator",
-   "name": "Speed Ace",
-   "description": "Goggles down, wings out",
-   "color": "FF5A4A",
-   "icon": "hat_aviator",
-   "kind": "hat"
-  },
-  {
-   "id": "trail-star",
-   "name": "Stardust Trail",
-   "description": "Leave a sky full of stars",
-   "color": "FFE680",
-   "icon": "fx_star",
-   "kind": "trail",
-   "particle": "star"
-  },
-  {
-   "id": "trail-ember",
-   "name": "Ember Trail",
-   "description": "Hot on your own tail",
-   "color": "FF7A2A",
-   "icon": "fx_glow",
-   "kind": "trail",
-   "particle": "glow"
-  },
-  {
-   "id": "trail-frost",
-   "name": "Snowfall Trail",
-   "description": "Cold air follows you",
-   "color": "A8E8FF",
-   "icon": "fx_dot",
-   "kind": "trail",
-   "particle": "dot"
-  },
-  {
-   "id": "trail-petal",
-   "name": "Petal Trail",
-   "description": "A garden in the wind",
-   "color": "FF9EC4",
-   "icon": "fx_shard",
-   "kind": "trail",
-   "particle": "shard"
-  },
-  {
-   "id": "trail-feather",
-   "name": "Feather Trail",
-   "description": "Shed a few, keep flying",
-   "color": "FFF1DC",
-   "icon": "feather",
-   "kind": "trail",
-   "particle": "feather"
-  },
-  {
-   "id": "trail-halo",
-   "name": "Halo Trail",
-   "description": "Ring after ring after ring",
-   "color": "8BF5D0",
-   "icon": "fx_ring",
-   "kind": "trail",
-   "particle": "ring"
-  },
-  {
-   "id": "skin-azure",
-   "name": "Azure Plumage",
-   "description": "Blue skies, bluer bird",
-   "color": "4AA8FF",
-   "icon": "skin_azure",
-   "kind": "skin",
-   "hue": 185
-  },
-  {
-   "id": "skin-jade",
-   "name": "Jade Plumage",
-   "description": "Green with envy",
-   "color": "4AD98A",
-   "icon": "skin_jade",
-   "kind": "skin",
-   "hue": 245
-  },
-  {
-   "id": "skin-violet",
-   "name": "Violet Plumage",
-   "description": "Royal feathers",
-   "color": "B06BFF",
-   "icon": "skin_violet",
-   "kind": "skin",
-   "hue": 115
-  },
-  {
-   "id": "skin-rose",
-   "name": "Rose Plumage",
-   "description": "Pretty and dangerous",
-   "color": "FF6BB0",
-   "icon": "skin_rose",
-   "kind": "skin",
-   "hue": 60
-  },
-  {
-   "id": "skin-shadow",
-   "name": "Eclipse Plumage",
-   "description": "The night flies with you",
-   "color": "8C8AD8",
-   "icon": "skin_shadow",
-   "kind": "skin",
-   "hue": 150
-  }
- ],
- "worlds": [
-  {
-   "id": "meadow",
-   "gravity": 1,
-   "air": "petals",
-   "glow": "FFF0A8",
-   "dust": "FFFFFF",
-   "shade": "04241F",
-   "rayStrength": 0.16
-  },
-  {
-   "id": "frost",
-   "gravity": 1,
-   "air": "snow",
-   "glow": "BDF3FF",
-   "dust": "F4F8FF",
-   "shade": "1B2250",
-   "rayStrength": 0.1
-  },
-  {
-   "id": "foundry",
-   "gravity": 1,
-   "air": "embers",
-   "glow": "FF9A3C",
-   "dust": "9A86B8",
-   "shade": "0A0616",
-   "rayStrength": 0.05
-  },
-  {
-   "id": "cosmos",
-   "gravity": 0.72,
-   "air": "stars",
-   "glow": "8BF5D0",
-   "dust": "8C8AD8",
-   "shade": "04061A",
-   "rayStrength": 0.06
-  }
- ]
+  "materials": [
+    {"id": "wood", "sprite": "meadow", "sound": "wood", "color": "8A6238", "health": 8, "massPerArea": 0.001},
+    {"id": "ice", "sprite": "frost", "sound": "ice", "color": "8FD8FF", "health": 6, "massPerArea": 0.0009},
+    {"id": "metal", "sprite": "foundry", "sound": "metal", "color": "6A5A80", "health": 20, "massPerArea": 0.0018},
+    {"id": "marble", "sprite": "cosmos", "sound": "stone", "color": "5A4FB8", "health": 9, "massPerArea": 0.0014},
+    {"id": "barrel", "sprite": "barrel", "sound": "wood", "color": "C2401E", "health": 3, "massPerArea": 0.0011},
+    {"id": "target", "sprite": "grumblin", "sound": "yelp", "color": "FE4F6D", "health": 5, "massPerArea": 0.001},
+    {"id": "king", "sprite": "king", "sound": "roar", "color": "FE4F6D", "health": 3, "massPerArea": 0.0009},
+    {"id": "armored", "kind": "target", "sprite": "grumblin", "sound": "metal", "color": "8E8AA6", "health": 14, "massPerArea": 0.0016}
+  ],
+  "rewards": [
+    {"id": "ember-comet", "name": "Ember Comet", "description": "Blast at your pointer and explode on impact", "color": "FF7A1A", "icon": "feather_fire", "power": "comet", "kind": "power"},
+    {"id": "frost-burst", "name": "Frost Flock", "description": "Split into five ice birds that freeze and shatter", "color": "59D9FF", "icon": "feather_ice", "power": "frost", "kind": "power"},
+    {"id": "thunder-dive", "name": "Thunder Dash", "description": "Strike at your pointer three times and chain lightning", "color": "9E6BFF", "icon": "feather_bolt", "power": "thunder", "kind": "power"},
+    {"id": "golden-phoenix", "name": "Black Hole", "description": "Drag the whole tower into the dark then blow it apart", "color": "FF4FD0", "icon": "feather_void", "power": "hole", "kind": "power"},
+    {"id": "extra-flap", "name": "Second Wind", "description": "One more flap for every bird", "color": "FFD36B", "icon": "feather", "kind": "perk", "power": "flap"},
+    {"id": "big-blast", "name": "Big Bada Boom", "description": "Every explosion reaches further", "color": "FF7A3A", "icon": "barrel", "kind": "perk", "power": "blast"},
+    {"id": "heavy-feather", "name": "Heavy Feather", "description": "Saved flaps hit twice as hard", "color": "C9B7FF", "icon": "feather_gold", "kind": "perk", "power": "feather"},
+    {"id": "lucky-egg", "name": "Lucky Egg", "description": "Hoops give two flaps", "color": "FFE08A", "icon": "egg", "kind": "perk", "power": "luck"},
+    {"id": "hat-crown", "name": "Royal Crown", "description": "Look who is king now", "color": "FFC24A", "icon": "hat_crown", "kind": "hat"},
+    {"id": "hat-wizard", "name": "Star Wizard", "description": "A hat full of bad ideas", "color": "6E8BFF", "icon": "hat_wizard", "kind": "hat"},
+    {"id": "hat-pirate", "name": "Sky Pirate", "description": "Take what you can", "color": "E0464F", "icon": "hat_pirate", "kind": "hat"},
+    {"id": "hat-viking", "name": "Storm Viking", "description": "Built for ramming", "color": "D9C7A0", "icon": "hat_viking", "kind": "hat"},
+    {"id": "hat-tophat", "name": "Fancy Flyer", "description": "Smash with manners", "color": "3FD0C0", "icon": "hat_tophat", "kind": "hat"},
+    {"id": "hat-aviator", "name": "Speed Ace", "description": "Goggles down, wings out", "color": "FF5A4A", "icon": "hat_aviator", "kind": "hat"},
+    {"id": "trail-star", "name": "Stardust Trail", "description": "Leave a sky full of stars", "color": "FFE680", "icon": "fx_star", "kind": "trail", "particle": "star"},
+    {"id": "trail-ember", "name": "Ember Trail", "description": "Hot on your own tail", "color": "FF7A2A", "icon": "fx_glow", "kind": "trail", "particle": "glow"},
+    {"id": "trail-frost", "name": "Snowfall Trail", "description": "Cold air follows you", "color": "A8E8FF", "icon": "fx_dot", "kind": "trail", "particle": "dot"},
+    {"id": "trail-petal", "name": "Petal Trail", "description": "A garden in the wind", "color": "FF9EC4", "icon": "fx_shard", "kind": "trail", "particle": "shard"},
+    {"id": "trail-feather", "name": "Feather Trail", "description": "Shed a few, keep flying", "color": "FFF1DC", "icon": "feather", "kind": "trail", "particle": "feather"},
+    {"id": "trail-halo", "name": "Halo Trail", "description": "Ring after ring after ring", "color": "8BF5D0", "icon": "fx_ring", "kind": "trail", "particle": "ring"},
+    {"id": "skin-azure", "name": "Azure Plumage", "description": "Blue skies, bluer bird", "color": "4AA8FF", "icon": "skin_azure", "kind": "skin", "hue": 185},
+    {"id": "skin-jade", "name": "Jade Plumage", "description": "Green with envy", "color": "4AD98A", "icon": "skin_jade", "kind": "skin", "hue": 245},
+    {"id": "skin-violet", "name": "Violet Plumage", "description": "Royal feathers", "color": "B06BFF", "icon": "skin_violet", "kind": "skin", "hue": 115},
+    {"id": "skin-rose", "name": "Rose Plumage", "description": "Pretty and dangerous", "color": "FF6BB0", "icon": "skin_rose", "kind": "skin", "hue": 60},
+    {"id": "skin-shadow", "name": "Eclipse Plumage", "description": "The night flies with you", "color": "8C8AD8", "icon": "skin_shadow", "kind": "skin", "hue": 150}
+  ],
+  "upgrades": [
+    {"id": "twin", "name": "Twin Launch", "description": "One more bird flies with every launch", "icon": "bird_fly", "color": "FF9A4A", "max": 3, "weight": 1.0},
+    {"id": "flaps", "name": "Big Lungs", "description": "One more flap for every bird", "icon": "feather", "color": "FFE08A", "max": 3, "weight": 1.0},
+    {"id": "birds", "name": "Full Nest", "description": "One more bird in every level", "icon": "egg", "color": "FFC24A", "max": 2, "weight": 0.8},
+    {"id": "keg", "name": "Powder Keg", "description": "Every explosion reaches 25 percent further", "icon": "barrel", "color": "FF7A3A", "max": 4, "weight": 1.0},
+    {"id": "charge", "name": "Double Charge", "description": "Use your power one more time with every bird", "icon": "fx_star", "color": "FFF08A", "max": 2, "weight": 0.7},
+    {"id": "heavy", "name": "Cannonball", "description": "Birds hit 40 percent harder", "icon": "helmet", "color": "C9B7FF", "max": 3, "weight": 1.0},
+    {"id": "static", "name": "Static Feathers", "description": "Every flap throws lightning at what is near", "icon": "feather_bolt", "color": "9E6BFF", "max": 3, "weight": 1.0},
+    {"id": "crumble", "name": "Chain Reaction", "description": "Broken blocks may explode", "icon": "fx_shard", "color": "FF5A3A", "max": 3, "weight": 1.0},
+    {"id": "hot", "name": "Hot Landing", "description": "The first hit of every bird explodes", "icon": "feather_fire", "color": "FF7A1A", "max": 2, "weight": 1.0},
+    {"id": "cold", "name": "Cold Touch", "description": "The first hit of every bird freezes and shatters", "icon": "feather_ice", "color": "59D9FF", "max": 1, "weight": 0.8},
+    {"id": "horizon", "name": "Event Horizon", "description": "The first hit of every bird opens a small black hole", "icon": "portal", "color": "FF4FD0", "max": 1, "weight": 0.45},
+    {"id": "recycle", "name": "Second Helping", "description": "Smash eight blocks with one bird to get it back", "icon": "ring", "color": "7DE08A", "max": 1, "weight": 0.8},
+    {"id": "phoenix", "name": "Phoenix", "description": "Lose your last bird and it rises once per level", "icon": "feather_gold", "color": "FFC24A", "max": 1, "weight": 0.7},
+    {"id": "life", "name": "Extra Life", "description": "One more life for this run", "icon": "bird_win", "color": "FF5A78", "max": 9, "weight": 0.45},
+    {"id": "meteor", "name": "Meteor Shower", "description": "Ember Comet calls down three more fireballs", "icon": "feather_fire", "color": "FF7A1A", "max": 2, "weight": 1.3, "needs": "comet"},
+    {"id": "blizzard", "name": "Blizzard", "description": "Frost Flock splits into two more birds", "icon": "feather_ice", "color": "59D9FF", "max": 3, "weight": 1.3, "needs": "frost"},
+    {"id": "storm", "name": "Storm Front", "description": "Thunder Dash lightning jumps three more times", "icon": "feather_bolt", "color": "9E6BFF", "max": 3, "weight": 1.3, "needs": "thunder"},
+    {"id": "nova", "name": "Supernova", "description": "Black Hole is a quarter bigger and blows harder", "icon": "feather_void", "color": "FF4FD0", "max": 3, "weight": 1.3, "needs": "hole"}
+  ],
+  "worlds": [
+    {"id": "meadow", "gravity": 1, "air": "petals", "glow": "FFF0A8", "dust": "FFFFFF", "shade": "04241F", "rayStrength": 0.16},
+    {"id": "frost", "gravity": 1, "air": "snow", "glow": "BDF3FF", "dust": "F4F8FF", "shade": "1B2250", "rayStrength": 0.1},
+    {"id": "foundry", "gravity": 1, "air": "embers", "glow": "FF9A3C", "dust": "9A86B8", "shade": "0A0616", "rayStrength": 0.05},
+    {"id": "cosmos", "gravity": 0.72, "air": "stars", "glow": "8BF5D0", "dust": "8C8AD8", "shade": "04061A", "rayStrength": 0.06}
+  ]
 }

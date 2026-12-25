@@ -1,0 +1,265 @@
+{
+	"name": "Iron Guard Row",
+	"world": "foundry",
+	"hint": "Grey ones need a hard hit",
+	"chapter": "Foundry",
+	"look": {
+		"hue": -90,
+		"saturation": 1.15,
+		"skyTint": "E0FFB0",
+		"midTint": "D0F8A0",
+		"groundTint": "D8F0B0",
+		"air": "embers",
+		"glow": "B0FF40",
+		"dust": "D0FF90",
+		"shade": "102000",
+		"rayStrength": 0.1,
+		"bFlip": true,
+		"skyShift": 600,
+		"midShift": -300,
+		"midLift": 75,
+		"midScale": 1.16
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "skin-jade",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 800,
+			"gapZ": 550,
+			"gapSize": 420,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1390,
+			"gapZ": 870,
+			"gapSize": 570,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 720
+		}
+	],
+	"winds": [
+		{
+			"x": 1100,
+			"width": 300,
+			"height": 1150,
+			"lift": 1.7
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1880,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "metal",
+			"x": 1967,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2267,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2117,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2117,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 1987,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2247,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2117,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2117,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2359,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2559,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2459,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2359,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2559,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2459,
+			"z": 475.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2359,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2559,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2459,
+			"z": 725.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2459,
+			"z": 823.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_foundry",
+			"x": -548,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 423,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 848,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1346,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1813,
+			"z": 0,
+			"height": 290,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2310,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 668,
+			"z": -40,
+			"height": 150,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -880,
+			"z": -430,
+			"height": 800,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1620,
+			"z": 1235
+		}
+	]
+}

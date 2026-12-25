@@ -27,89 +27,117 @@
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 850,
-			"gapZ": 510,
-			"gapSize": 396,
-			"travel": 88,
-			"seconds": 3.9
+			"x": 820,
+			"gapZ": 520,
+			"gapSize": 370,
+			"travel": 100,
+			"seconds": 3.5
 		},
 		{
 			"x": 1430,
-			"gapZ": 890,
-			"gapSize": 546,
-			"travel": 88,
-			"seconds": 4.9
+			"gapZ": 870,
+			"gapSize": 520,
+			"travel": 100,
+			"seconds": 4.5
 		}
 	],
 	"rings": [
 		{
 			"x": 1120,
-			"z": 700
+			"z": 730
 		}
 	],
 	"blocks": [
 		{
 			"material": "metal",
-			"x": 1895,
+			"x": 1887,
 			"z": 110.0,
 			"width": 50,
 			"height": 220
 		},
 		{
 			"material": "metal",
-			"x": 2225,
+			"x": 2217,
 			"z": 110.0,
 			"width": 50,
 			"height": 220
 		},
 		{
 			"material": "metal",
-			"x": 2060,
+			"x": 2052,
 			"z": 245.0,
 			"width": 404,
 			"height": 50
 		},
 		{
 			"material": "king",
-			"x": 2060,
+			"x": 2052,
 			"z": 395.0,
 			"width": 250,
 			"height": 250
 		},
 		{
 			"material": "armored",
-			"x": 2060,
+			"x": 2052,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "metal",
-			"x": 2350,
+			"x": 2342,
 			"z": 110.0,
 			"width": 50,
 			"height": 220
 		},
 		{
 			"material": "metal",
-			"x": 2650,
+			"x": 2642,
 			"z": 110.0,
 			"width": 50,
 			"height": 220
 		},
 		{
 			"material": "metal",
-			"x": 2500,
+			"x": 2492,
 			"z": 245.0,
 			"width": 374,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2500,
+			"x": 2492,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2352,
+			"z": 370.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2632,
+			"z": 370.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2492,
+			"z": 495.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2492,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
 		}
 	],
 	"decos": [
@@ -204,22 +232,22 @@
 	],
 	"kingSpots": [
 		{
-			"x": 2500,
-			"z": 396
+			"x": 2492,
+			"z": 646
 		},
 		{
-			"x": 2850,
+			"x": 2837,
 			"z": 126
 		},
 		{
-			"x": 2060,
+			"x": 2052,
 			"z": 396
 		}
 	],
 	"eggs": [
 		{
-			"x": 1130,
-			"z": 760
+			"x": 2879,
+			"z": 450
 		}
 	]
 }

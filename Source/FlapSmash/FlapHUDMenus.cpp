@@ -341,8 +341,15 @@ void AFlapHUD::DrawPause(AFlapGameMode& Mode)
 	// Buttons only take clicks once the panel has nearly landed.
 	const float Pop = UiBounce((In - 0.05f) / 0.3f);
 	Button(TEXT("RESUME"), FVector2D(X, 315.f + Drop), 116.f, [&Mode]() { Mode.SetPaused(false); }, Pop);
-	Button(TEXT("RETRY"), FVector2D(X - 165.f, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.Retry(); }, Pop);
-	Button(TEXT("MAP"), FVector2D(X + 165.f, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.ShowMap(); }, Pop);
+	if (Mode.Run.bOn)
+	{
+		Button(TEXT("QUIT RUN"), FVector2D(X, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.ShowTitle(); }, Pop);
+	}
+	else
+	{
+		Button(TEXT("RETRY"), FVector2D(X - 165.f, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.Retry(); }, Pop);
+		Button(TEXT("MAP"), FVector2D(X + 165.f, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.ShowMap(); }, Pop);
+	}
 	DrawVolume(Mode, true, 590.f + Drop);
 	DrawVolume(Mode, false, 700.f + Drop);
 	Button(TEXT("FULLSCREEN"), FVector2D(X, 840.f + Drop), 92.f, []()

@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "LevelData.h"
+#include "FlapRun.h"
 #include "FlapGameMode.generated.h"
 
 class ABird;
@@ -13,7 +14,7 @@ class AStage;
 class UFlapSave;
 class USprite;
 
-enum class EFlapState : uint8 { Title, Map, Locker, Intro, Aiming, Flying, Settling, Won, Lost };
+enum class EFlapState : uint8 { Title, Map, Locker, Draft, Intro, Aiming, Flying, Settling, Won, Lost };
 
 /** Words that jump out of the action. */
 struct FPopup
@@ -40,9 +41,20 @@ public:
 	void SetPull(const FVector2D& NewPull);
 	void Release();
 	void Flap();
-	/** The comet flies at this spot. The other powers ignore it. */
+	/** Every power aims at this spot. */
 	void UsePower(const FVector2D& AimAt);
-	void Retry() { StartLevel(LevelIndex); }
+	/** In a Wild Run this works only after losing a life. */
+	void Retry();
+	/** Wild Run. */
+	void StartRun();
+	void TakeCard(int32 Card);
+	/** Leaves a won level for the next pick. */
+	void RunOn();
+	void TestRun(const TArray<FString>& Powers, const TMap<FString, int32>& Stacks);
+	int32 BestRun() const;
+	/** The powers that fire together: the worn one, or all of the run's. */
+	TArray<FString> PowersNow() const;
+	int32 PowerUsesLeft() const;
 	void NextLevel();
 	void StartLevel(int32 Index);
 	void ShowTitle();
@@ -96,25 +108,52 @@ public:
 	TArray<FPopup> Popups;
 	UPROPERTY() TObjectPtr<ABird> Bird;
 	UPROPERTY() TObjectPtr<AStage> Stage;
+	FFlapRun Run;
+	/** 0 deals differently every time. */
+	int32 RunSeed = 0;
 	/** False for the test bot, so it never touches the player's save. */
 	bool bPersist = true;
 	/** The test bot judges one bird at a time. */
 	bool bSingleBird = false;
 
 private:
-	struct FBlast { float Due; FVector2D At; float Radius; float Damage; FLinearColor Color; };
+	struct FBlast { float Due; FVector2D At; float Radius; float Damage; FLinearColor Color; bool bIce = false; };
+	struct FBolt { FVector2D From; FVector2D To; float Age; float Width; };
+	struct FHole { FVector2D At; float Age; float NextBite; float Size; };
 	struct FRing { TWeakObjectPtr<USprite> Sprite; FVector2D At; bool bEgg = false; };
 
 	void Enter(EFlapState NewState);
 	void ClearLevel();
 	void SpawnBird();
-	void RetireBird();
+	void RetireBird(ABird* Gone);
+	/** Every bird in the air, the one the camera follows first. */
+	TArray<ABird*> Flyers() const;
+	ABird* AddFlyer(const FVector2D& At, const FVector2D& Velocity, float Size);
+	/** How often a Wild Run upgrade was taken. */
+	int32 Up(const TCHAR* Id) const { return Run.bOn ? Run.Has(Id) : 0; }
+	int32 PowerUses(const FString& Power) const;
+	void PowerBurst(const FVector2D& At, const FLinearColor& Color, const FString& Name);
+	void UseComet(const FVector2D& AimAt);
+	void UseFlock(const FVector2D& AimAt);
+	void UseDash(const FVector2D& AimAt);
+	void UseHole(const FVector2D& AimAt);
+	void Chain(const FVector2D& From, int32 Jumps, float Damage, TSet<ABlock*> Struck);
+	void OpenHole(const FVector2D& At, float Size);
+	void UpdateHoles(float DeltaSeconds);
+	void DrawHole(const FVector2D& At, float Size, float Age);
+	void DrawBolts(float DeltaSeconds);
+	void IceBurst(const FVector2D& At, float Radius);
+	void KnockPowers(ABird& B, const FVector2D& At);
+	void Deal(bool bPowers);
+	void LoseLevel();
+	void SetUpScreen();
+	void ScoreRun();
 	void HandleBlockHit(ABlock* Block, float Damage, bool bByBird);
 	void HitKing(ABlock* King, bool bCounts);
 	void BreakBlock(ABlock* Block);
 	void Blast(const FBlast& B);
 	void Win(const FVector2D& LastSpot);
-	void OnKnock(const FHitResult& Hit, float Knock);
+	void OnKnock(ABird& B, const FHitResult& Hit, float Knock);
 	void UpdateFlight(float DeltaSeconds);
 	void UpdatePower(float DeltaSeconds);
 	void AddRing(const FRingDef& Def, bool bEgg);
@@ -145,7 +184,13 @@ private:
 	const FRewardDef* JustUnlocked = nullptr;
 	FString EquippedId;
 	bool bPaused = false;
-	FString ActivePower;
+	UPROPERTY() TArray<TObjectPtr<ABird>> Flock;
+	TArray<FBolt> Bolts;
+	TArray<FHole> Holes;
+	FRandomStream RunDice;
+	int32 PowerUsed = 0;
+	float PowerRest = 0.f;
+	bool bReborn = false;
 	FVector2D FocusSpot = FVector2D::ZeroVector;
 	FVector2D TrailSpot = FVector2D::ZeroVector;
 	int32 LevelIndex = 0;
@@ -153,10 +198,8 @@ private:
 	int32 KingSpot = 0;
 	float RightEdge = 2500.f;
 	float FlightTime = 0.f;
-	float RestTime = 0.f;
 	float SettleTime = 0.f;
 	float SlowLeft = 0.f;
-	float PowerTime = 0.f;
 	float LastHitAt = -10.f;
 	float StretchTick = 0.f;
 };

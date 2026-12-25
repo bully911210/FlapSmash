@@ -22,7 +22,14 @@ class RemixLevelsTest(unittest.TestCase):
     def test_deterministic_and_shipped_files_match_plan(self):
         for file, level in built():
             self.assertEqual(json.dumps(level), json.dumps(dict(built())[file]))
-            self.assertEqual(level, rl.read_json(rl.DATA / "Levels" / file))
+            if file not in rl.kept_levels():
+                self.assertEqual(level, rl.read_json(rl.DATA / "Levels" / file))
+
+    def test_the_game_masters_levels_are_in_the_game(self):
+        drafts = pathlib.Path(rl.__file__).parent / "gm_drafts"
+        self.assertEqual(20, len(rl.kept_levels()))
+        for file in rl.kept_levels():
+            self.assertEqual(rl.read_json(drafts / file), rl.read_json(rl.DATA / "Levels" / file), file)
 
     def test_originals_keep_their_gameplay(self):
         for recipe in PLAN["levels"]:

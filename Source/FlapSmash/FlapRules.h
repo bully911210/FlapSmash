@@ -54,8 +54,30 @@ namespace FlapRules
 	inline constexpr float KingMinDamage = 6.f;
 
 	inline constexpr float CometSpeed = 2300.f;
-	inline constexpr float ThunderSpeed = 2700.f;
-	inline constexpr float FrostRadius = 620.f;
+	/** Thunder Dash. */
+	inline constexpr int32 Dashes = 3;
+	inline constexpr float DashShortest = 260.f;
+	inline constexpr float DashLongest = 680.f;
+	inline constexpr float DashExitSpeed = 760.f;
+	inline constexpr float DashDamage = 16.f;
+	inline constexpr float DashPush = 620.f;
+	inline constexpr int32 ChainJumps = 3;
+	inline constexpr float ChainReach = 460.f;
+	inline constexpr float ChainDamage = 9.f;
+	/** Frost Flock: birds added to the one in the air, the degrees between them, and the ice each leaves. */
+	inline constexpr int32 FlockExtra = 4;
+	inline constexpr float FlockSpread = 9.f;
+	inline constexpr float FlockSpeed = 1350.f;
+	inline constexpr float IceRadius = 210.f;
+	inline constexpr float IceDamage = 9.f;
+	inline constexpr float IceWait = 0.3f;
+	/** Black Hole. */
+	inline constexpr float HoleReach = 640.f;
+	inline constexpr float HolePull = 4200.f;
+	inline constexpr float HoleSeconds = 1.25f;
+	inline constexpr float HoleBite = 4.f;
+	/** Broken blocks with one bird that give a bird back, for the upgrade that does so. */
+	inline constexpr int32 RecycleBlocks = 8;
 
 	/** Pull is the bird's offset from the sling, so the launch goes the opposite way. */
 	inline FVector2D ClampPull(const FVector2D& Pull) { return Pull.GetClampedToMaxSize(MaxPull); }

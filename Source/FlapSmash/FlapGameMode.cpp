@@ -9,6 +9,7 @@
 #include "FlapPlayerController.h"
 #include "FlapRules.h"
 #include "FlapSave.h"
+#include "GameFramework/GameUserSettings.h"
 #include "Gadgets.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/FileHelper.h"
@@ -35,10 +36,6 @@ namespace
 	{
 		return Name == TEXT("star") ? EFx::Star : Name == TEXT("glow") ? EFx::Glow : Name == TEXT("shard") ? EFx::Shard
 			: Name == TEXT("feather") ? EFx::Feather : Name == TEXT("ring") ? EFx::Ring : EFx::Dot;
-	}
-	FLinearColor PowerColor(const FString& Power)
-	{
-		return Power == TEXT("comet") ? Fire : Power == TEXT("frost") ? Ice : Power == TEXT("thunder") ? Volt : Gold;
 	}
 }
 
@@ -91,12 +88,29 @@ void AFlapGameMode::StartPlay()
 	}
 	EquippedId = Progress->Equipped;
 	UArt::Get(this).SetVolumes(Progress->MusicVolume, Progress->SoundVolume);
+	SetUpScreen();
 	Stage = GetWorld()->SpawnActor<AStage>();
 	ShowTitle();
 	if (bAutoPlay)
 	{
 		GetWorld()->SpawnActor<AAutoPlayer>();
 	}
+}
+
+/** The first start fills the screen at its own resolution, whatever an older version had saved. */
+void AFlapGameMode::SetUpScreen()
+{
+	UGameUserSettings* Settings = GEngine ? GEngine->GetGameUserSettings() : nullptr;
+	if (!Settings || !bPersist || Progress->bScreenSet || !FApp::IsGame() || GetWorld()->WorldType != EWorldType::Game)
+	{
+		return;
+	}
+	Settings->SetFullscreenMode(EWindowMode::WindowedFullscreen);
+	Settings->SetScreenResolution(Settings->GetDesktopResolution());
+	Settings->SetVSyncEnabled(true); // No torn frames.
+	Settings->ApplySettings(false);
+	Progress->bScreenSet = true;
+	Save();
 }
 
 void AFlapGameMode::Enter(EFlapState NewState)
@@ -135,12 +149,16 @@ void AFlapGameMode::ClearLevel()
 	Pads.Reset();
 	Portals.Reset();
 	Blasts.Reset();
+	Flock.Reset();
+	Bolts.Reset();
+	Holes.Reset();
 	Popups.Reset();
 	Bird = nullptr;
 }
 
 void AFlapGameMode::ShowTitle()
 {
+	Run = FFlapRun();
 	StartLevel(0);
 	Enter(EFlapState::Title);
 	Stage->Frame(SlingSpot() + FVector2D(520.f, 70.f), 1850.f, 2.f, true);
@@ -148,6 +166,7 @@ void AFlapGameMode::ShowTitle()
 
 void AFlapGameMode::ShowMap()
 {
+	Run = FFlapRun();
 	if (State != EFlapState::Title && State != EFlapState::Locker)
 	{
 		StartLevel(LevelIndex); // Stays in the world the player was in.
@@ -171,6 +190,15 @@ void AFlapGameMode::SetPaused(bool bPause)
 	}
 }
 
+void AFlapGameMode::Retry()
+{
+	if (Run.bOn && !Run.bTest && (State != EFlapState::Lost || Run.Lives <= 0))
+	{
+		return;
+	}
+	StartLevel(LevelIndex);
+}
+
 void AFlapGameMode::StartLevel(int32 Index)
 {
 	ClearLevel();
@@ -184,7 +212,8 @@ void AFlapGameMode::StartLevel(int32 Index)
 
 	JustUnlocked = nullptr;
 	Stars = Score = TargetsLeft = Combo = KingSpot = 0;
-	BirdsLeft = bSingleBird ? 1 : Def.Birds;
+	BirdsLeft = bSingleBird ? 1 : Def.Birds + Up(TEXT("birds"));
+	bReborn = false;
 	WhiteFlash = 0.f;
 	RightEdge = 1500.f;
 	for (const FGateDef& GateDef : Def.Gates)
@@ -198,6 +227,10 @@ void AFlapGameMode::StartLevel(int32 Index)
 		ABlock* Block = GetWorld()->SpawnActor<ABlock>(FVector(BlockDef.X, 0.f, BlockDef.Z), FRotator::ZeroRotator);
 		Block->Setup(BlockDef, *Catalog.FindMaterial(BlockDef.Material));
 		Block->OnHit.BindUObject(this, &AFlapGameMode::HandleBlockHit);
+		if (Block->Kind != EBlockKind::King)
+		{
+			Block->FullHealth = Block->Health *= 1.f + 0.6f * Run.Loop; // Each lap of a Wild Run is tougher.
+		}
 		LevelActors.Add(Block);
 		TargetsLeft += Block->IsVillain() ? 1 : 0;
 		RightEdge = FMath::Max(RightEdge, BlockDef.X + BlockDef.Width * 0.5f + 230.f);
@@ -251,25 +284,31 @@ void AFlapGameMode::NextLevel()
 void AFlapGameMode::SpawnBird()
 {
 	Bird = GetWorld()->SpawnActor<ABird>(ToWorld(SlingSpot()), FRotator::ZeroRotator);
-	Bird->FlapsLeft = Level().Flaps + (HasPerk(TEXT("flap")) ? 1 : 0);
+	Bird->FlapsLeft = Level().Flaps + (HasPerk(TEXT("flap")) ? 1 : 0) + Up(TEXT("flaps"));
 	WearOutfit();
 	LevelActors.Add(Bird);
 	Pull = FVector2D::ZeroVector;
-	bPowerReady = Equipped() != nullptr;
-	ActivePower.Reset();
-	FlightTime = RestTime = PowerTime = GadgetRest = 0.f;
+	PowerUsed = 0;
+	bPowerReady = PowerUsesLeft() > 0;
+	FlightTime = PowerRest = GadgetRest = 0.f;
 	Combo = 0;
 	TrailSpot = SlingSpot();
-	Bird->OnKnock = [this](const FHitResult& Hit, float Knock) { OnKnock(Hit, Knock); };
+	Bird->OnKnock = [this](const FHitResult& Hit, float Knock) { OnKnock(*Bird, Hit, Knock); };
 }
 
-void AFlapGameMode::RetireBird()
+void AFlapGameMode::RetireBird(ABird* Gone)
 {
-	Stage->Fx->Puff(Bird->Spot(), FLinearColor(1.f, 1.f, 1.f, 0.6f), 9, 260.f, 130.f);
-	Stage->Fx->Feathers(Bird->Spot(), 9, 420.f);
-	LevelActors.Remove(Bird);
-	Bird->Destroy();
-	Bird = nullptr;
+	Stage->Fx->Puff(Gone->Spot(), FLinearColor(1.f, 1.f, 1.f, 0.6f), 9, 260.f, 130.f);
+	Stage->Fx->Feathers(Gone->Spot(), 9, 420.f);
+	LevelActors.Remove(Gone);
+	Gone->Destroy();
+	if (Gone != Bird)
+	{
+		Flock.Remove(Gone);
+		return;
+	}
+	// The camera moves on to the next bird of a flock.
+	Bird = Flock.IsEmpty() ? nullptr : Flock.Pop();
 }
 
 float AFlapGameMode::KingHealth() const
@@ -321,6 +360,10 @@ void AFlapGameMode::Release()
 	--BirdsLeft;
 	Enter(EFlapState::Flying);
 	Bird->Launch(Velocity);
+	for (int32 i = 0; i < Up(TEXT("twin")); ++i)
+	{
+		AddFlyer(Bird->Spot(), Velocity.GetRotated((i % 2 ? -1.f : 1.f) * (i / 2 + 1) * 5.f), 0.85f);
+	}
 	StretchTick = 0.f;
 	UArt& Art = UArt::Get(this);
 	Art.Play(TEXT("launch"), 0.9f);
@@ -374,6 +417,19 @@ void AFlapGameMode::Flap()
 	}
 	Art.Play(TEXT("flap"), 0.9f);
 	const FVector2D At = Bird->Spot();
+	for (ABird* Extra : Flock)
+	{
+		Extra->Flap();
+	}
+	if (const int32 Static = Up(TEXT("static")))
+	{
+		const int32 Before = Bolts.Num();
+		Chain(At, Static + 1, FlapRules::ChainDamage, {});
+		if (Bolts.Num() > Before)
+		{
+			Art.Play(TEXT("zap"), 0.5f, 1.3f);
+		}
+	}
 	Stage->Fx->Feathers(At, 4, 260.f);
 	FParticle Ring;
 	Ring.Position = At + FVector2D(-10.f, -55.f);
@@ -385,92 +441,6 @@ void AFlapGameMode::Flap()
 	Ring.Color = FLinearColor(1.f, 1.f, 1.f, 0.6f);
 	Stage->Fx->Emit(EFx::Ring, Ring);
 	Stage->Fx->Puff(At + FVector2D(0.f, -50.f), FLinearColor(1.f, 1.f, 1.f, 0.4f), 5, 190.f, 80.f);
-}
-
-void AFlapGameMode::UsePower(const FVector2D& AimAt)
-{
-	const FRewardDef* Reward = Equipped();
-	if (State != EFlapState::Flying || !Bird || !bPowerReady || !Reward)
-	{
-		return;
-	}
-	bPowerReady = false;
-	ActivePower = Reward->Power;
-	PowerTime = 0.f;
-	const FVector2D At = Bird->Spot();
-	const FLinearColor Color = PowerColor(ActivePower);
-	UArt::Get(this).Play(TEXT("power"));
-	Stage->Shake(0.4f);
-	Stage->Shock(At, 1.1f);
-	Stage->Fx->Sparkle(At, Color, 16, 700.f);
-	Stage->Fx->Impact(At, FVector2D::ZeroVector, Color, 1.2f);
-	SlowMo(0.3f, 0.22f);
-	Bird->Aura = Color;
-	if (ActivePower == TEXT("comet"))
-	{
-		const FVector2D Way = (AimAt - At).GetSafeNormal();
-		Bird->SetVelocity(FVector2D(FMath::Max(Way.X, 0.15), Way.Y).GetSafeNormal() * FlapRules::CometSpeed); // Never backwards.
-		Bird->Body->SetEnableGravity(false);
-	}
-	else if (ActivePower == TEXT("thunder"))
-	{
-		Bird->SetVelocity(FVector2D(0.28f, -0.96f) * FlapRules::ThunderSpeed);
-	}
-	else if (ActivePower == TEXT("frost"))
-	{
-		UArt::Get(this).Play(TEXT("ice"));
-		Stage->Fx->Explosion(At, FlapRules::FrostRadius * 0.6f, Ice);
-		for (ABlock* Block : Blocks())
-		{
-			if (Block->Kind != EBlockKind::King && FVector2D::Distance(Block->Spot(), At) < FlapRules::FrostRadius)
-			{
-				Block->Freeze();
-				Stage->Fx->Sparkle(Block->Spot(), Ice, 4, 200.f);
-			}
-		}
-	}
-	else
-	{
-		Bird->FlapsLeft = Level().Flaps + 1 + (HasPerk(TEXT("flap")) ? 1 : 0);
-		Bird->SetVelocity(FVector2D(FMath::Max(Bird->Velocity().X, 900.0), 520.f));
-		Stage->Fx->Feathers(At, 18, 700.f);
-	}
-	Popup(At + FVector2D(0.f, 130.f), Reward->Name, Color, 74.f);
-}
-
-void AFlapGameMode::UpdatePower(float DeltaSeconds)
-{
-	if (ActivePower.IsEmpty())
-	{
-		return;
-	}
-	PowerTime += DeltaSeconds;
-	const FLinearColor Color = PowerColor(ActivePower);
-	const float Fade = ActivePower == TEXT("phoenix") ? 1.f : FMath::Clamp(1.8f - PowerTime, 0.f, 1.f);
-	Bird->Aura.A = Fade;
-	if (ActivePower == TEXT("comet") && PowerTime > 0.9f)
-	{
-		Bird->Body->SetEnableGravity(true);
-	}
-	if (Fade <= 0.f)
-	{
-		return;
-	}
-	const FVector2D At = Bird->Spot();
-	Stage->Fx->Draw(EFx::Glow, At, 330.f, FLinearColor(Color.R * 1.6f, Color.G * 1.6f, Color.B * 1.6f, 0.4f * Fade));
-	for (int32 i = 0; i < 2; ++i)
-	{
-		FParticle Flame;
-		Flame.Position = At + FVector2D(FMath::FRandRange(-34.f, 34.f), FMath::FRandRange(-34.f, 34.f));
-		Flame.Velocity = Bird->Velocity() * 0.12f + FVector2D(FMath::FRandRange(-90.f, 90.f), FMath::FRandRange(-60.f, 130.f));
-		Flame.Life = FMath::FRandRange(0.25f, 0.6f);
-		Flame.StartSize = FMath::FRandRange(80.f, 190.f);
-		Flame.EndSize = 8.f;
-		Flame.Color = FLinearColor(Color.R * 1.7f, Color.G * 1.7f, Color.B * 1.7f, 0.45f * Fade);
-		Stage->Fx->Emit(EFx::Glow, Flame);
-		Flame.StartSize *= 0.5f;
-		Stage->Fx->Emit(EFx::Star, Flame);
-	}
 }
 
 void AFlapGameMode::DrawTrail(float DeltaSeconds)
@@ -515,24 +485,17 @@ void AFlapGameMode::DrawTrail(float DeltaSeconds)
 	}
 }
 
-void AFlapGameMode::OnKnock(const FHitResult& Hit, float Knock)
+void AFlapGameMode::OnKnock(ABird& B, const FHitResult& Hit, float Knock)
 {
 	const FVector2D At(Hit.ImpactPoint.X, Hit.ImpactPoint.Z);
 	const float Power = FMath::Clamp(Knock / 1300.f, 0.25f, 1.25f);
 	UArt& Art = UArt::Get(this);
-	if (ActivePower == TEXT("comet") || ActivePower == TEXT("thunder"))
-	{
-		const bool bComet = ActivePower == TEXT("comet");
-		Blasts.Add({ RealClock, At, FlapRules::BlastRadius * (bComet ? 0.8f : 1.05f), FlapRules::BlastDamage, PowerColor(ActivePower) });
-		ActivePower.Reset();
-		Bird->Aura.A = 0.f;
-		Bird->Body->SetEnableGravity(true);
-	}
+	KnockPowers(B, At);
 	Stage->Fx->Impact(At, FVector2D(Hit.ImpactNormal.X, Hit.ImpactNormal.Z), Cream, Power);
 	Stage->Shake(0.35f * Power);
 	if (Knock > 420.f)
 	{
-		Stage->Fx->Feathers(Bird->Spot(), int32(6 * Power) + 2, 480.f);
+		Stage->Fx->Feathers(B.Spot(), int32(6 * Power) + 2, 480.f);
 		Art.Play(TEXT("cry"), 0.5f, 1.25f);
 	}
 	const AActor* Other = Hit.GetActor();
@@ -562,20 +525,26 @@ void AFlapGameMode::UpdateFear()
 
 void AFlapGameMode::UpdateFlight(float DeltaSeconds)
 {
-	const FVector2D Spot = Bird->Spot();
 	FlightTime += DeltaSeconds;
-	for (const FWindDef& Wind : Level().Winds)
+	for (ABird* B : Flyers())
 	{
-		if (FMath::Abs(Spot.X - Wind.X) < Wind.Width * 0.5f && Spot.Y < Wind.Height)
+		const FVector2D Spot = B->Spot();
+		for (const FWindDef& Wind : Level().Winds)
 		{
-			Bird->Body->AddForce(FVector(0.f, 0.f, 980.f * Wind.Lift), NAME_None, true);
+			if (FMath::Abs(Spot.X - Wind.X) < Wind.Width * 0.5f && Spot.Y < Wind.Height)
+			{
+				B->Body->AddForce(FVector(0.f, 0.f, 980.f * Wind.Lift), NAME_None, true);
+			}
+		}
+		B->Rest = B->Velocity().Size() < FlapRules::RestSpeed ? B->Rest + DeltaSeconds : 0.f;
+		const bool bGone = Spot.X < LeftEdge - 300.f || Spot.X > RightEdge + 900.f;
+		if (bGone || B->Rest > FlapRules::RestSeconds || FlightTime > FlapRules::MaxFlightSeconds)
+		{
+			RetireBird(B);
 		}
 	}
-	RestTime = Bird->Velocity().Size() < FlapRules::RestSpeed ? RestTime + DeltaSeconds : 0.f;
-	const bool bGone = Spot.X < LeftEdge - 300.f || Spot.X > RightEdge + 900.f;
-	if (bGone || RestTime > FlapRules::RestSeconds || FlightTime > FlapRules::MaxFlightSeconds)
+	if (!Bird)
 	{
-		RetireBird();
 		SettleTime = 0.f;
 		Enter(EFlapState::Settling);
 	}
@@ -590,9 +559,9 @@ void AFlapGameMode::HandleBlockHit(ABlock* Block, float Damage, bool bByBird)
 	{
 		return;
 	}
-	if (ActivePower == TEXT("phoenix") && bByBird)
+	if (bByBird)
 	{
-		Damage *= 2.f;
+		Damage *= 1.f + 0.4f * Up(TEXT("heavy"));
 	}
 	if (bByBird && Bird && HasPerk(TEXT("feather")))
 	{
@@ -707,7 +676,17 @@ void AFlapGameMode::BreakBlock(ABlock* Block)
 		Blasts.Add({ RealClock + 0.10f, At, FlapRules::BlastRadius, FlapRules::BlastDamage, Fire });
 		return;
 	}
+	if (FMath::FRand() < 0.25f * Up(TEXT("crumble")))
+	{
+		Blasts.Add({ RealClock + 0.14f, At, FlapRules::BlastRadius * 0.55f, FlapRules::BlastDamage * 0.45f, Fire });
+	}
 	++Combo;
+	if (Combo == FlapRules::RecycleBlocks && Up(TEXT("recycle")))
+	{
+		++BirdsLeft;
+		UArt::Get(this).Play(TEXT("ring"), 1.f, 1.3f);
+		Popup(At + FVector2D(0.f, 200.f), TEXT("BIRD BACK!"), Gold, 90.f);
+	}
 	Score += 100 * Combo;
 	Stage->Shake(0.16f);
 	if (Combo >= 1 && (Combo - 1) % 2 == 0)
@@ -720,13 +699,13 @@ void AFlapGameMode::BreakBlock(ABlock* Block)
 void AFlapGameMode::Blast(const FBlast& Planned)
 {
 	FBlast B = Planned;
-	B.Radius *= HasPerk(TEXT("blast")) ? FlapRules::BigBlast : 1.f;
-	UArt::Get(this).Play(TEXT("boom"));
+	B.Radius *= (HasPerk(TEXT("blast")) ? FlapRules::BigBlast : 1.f) * (1.f + 0.25f * Up(TEXT("keg")));
+	UArt::Get(this).Play(B.bIce ? TEXT("ice") : TEXT("boom"), 1.f, B.bIce ? 0.8f : 1.f);
 	Stage->Fx->Explosion(B.At, B.Radius, B.Color);
-	Stage->Shake(0.75f);
-	Stage->Shock(B.At, 1.5f);
+	Stage->Shake(B.bIce ? 0.3f : 0.75f);
+	Stage->Shock(B.At, B.bIce ? 0.8f : 1.5f);
 	SlowMo(0.35f, 0.12f);
-	WhiteFlash = FMath::Max(WhiteFlash, 0.12f);
+	WhiteFlash = FMath::Max(WhiteFlash, B.bIce ? 0.f : 0.12f);
 	LastHitAt = RealClock;
 	for (ABlock* Block : Blocks())
 	{
@@ -752,6 +731,15 @@ void AFlapGameMode::Win(const FVector2D& LastSpot)
 	UArt& Art = UArt::Get(this);
 	Art.Music(Level().World, 0.18f);
 	Art.Play(TEXT("win"), 0.95f);
+	if (Run.bOn)
+	{
+		if (!Run.bTest)
+		{
+			ScoreRun(); // Upgrades make levels easier, so a run leaves the map's stars and prizes alone.
+			Save();
+		}
+		return;
+	}
 	int32& Best = Progress->BestStars.FindOrAdd(Level().Name);
 	Best = FMath::Max(Best, Stars);
 	const FRewardDef* Reward = Catalog.FindReward(Level().RewardId);
@@ -835,6 +823,11 @@ void AFlapGameMode::Tick(float DeltaSeconds)
 			Blast(Now);
 		}
 	}
+	if (State != EFlapState::Aiming && State != EFlapState::Intro)
+	{
+		UpdateHoles(DeltaSeconds);
+	}
+	DrawBolts(Real);
 	UpdateRings();
 	UpdateGadgets();
 	UpdateFear();
@@ -854,7 +847,10 @@ void AFlapGameMode::Tick(float DeltaSeconds)
 	case EFlapState::Won:
 		if (Bird && StateClock > 1.1f)
 		{
-			Bird->Celebrate();
+			for (ABird* B : Flyers())
+			{
+				B->Celebrate();
+			}
 		}
 		break;
 	case EFlapState::Flying:
@@ -864,8 +860,16 @@ void AFlapGameMode::Tick(float DeltaSeconds)
 		break;
 	case EFlapState::Settling:
 		SettleTime += DeltaSeconds;
-		if (SettleTime > FlapRules::SettleSeconds && Blasts.IsEmpty())
+		if (SettleTime > FlapRules::SettleSeconds && Blasts.IsEmpty() && Holes.IsEmpty())
 		{
+			if (BirdsLeft == 0 && Up(TEXT("phoenix")) && !bReborn)
+			{
+				bReborn = true;
+				++BirdsLeft;
+				UArt::Get(this).Play(TEXT("power"));
+				Stage->Fx->Explosion(SlingSpot(), 200.f, Gold);
+				Popup(SlingSpot() + FVector2D(0.f, 200.f), TEXT("REBORN!"), Gold, 96.f);
+			}
 			if (BirdsLeft > 0)
 			{
 				SpawnBird();
@@ -875,9 +879,7 @@ void AFlapGameMode::Tick(float DeltaSeconds)
 			}
 			else
 			{
-				Enter(EFlapState::Lost);
-				UArt::Get(this).Music(Level().World, 0.2f);
-				UArt::Get(this).Play(TEXT("lose"), 0.9f);
+				LoseLevel();
 			}
 		}
 		break;

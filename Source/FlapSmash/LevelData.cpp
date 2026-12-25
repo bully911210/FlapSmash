@@ -74,6 +74,14 @@ bool LevelData::ParseCatalog(const FString& Json, FCatalog& Out, FString& OutErr
 			return false;
 		}
 	}
+	for (const FUpgradeDef& U : Out.Upgrades)
+	{
+		if (U.Id.IsEmpty() || U.Name.IsEmpty() || U.Max < 1 || U.Weight <= 0.f)
+		{
+			OutError = FString::Printf(TEXT("upgrade '%s' needs an id, a name, and max and weight above 0"), *U.Id);
+			return false;
+		}
+	}
 	if (!Out.FindMaterial(TargetMaterial))
 	{
 		OutError = TEXT("the catalog has no 'target' material");

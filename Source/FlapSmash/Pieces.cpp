@@ -227,12 +227,7 @@ void ABird::BeginPlay()
 
 void ABird::Dress(const FRewardDef* Hat, const FRewardDef* Skin)
 {
-	const float Hue = Skin ? Skin->Hue : 0.f;
-	if (Picture && Wing)
-	{
-		Picture->Set(TEXT("Hue"), Hue);
-		Wing->Set(TEXT("Hue"), Hue);
-	}
+	SkinHue = Skin ? Skin->Hue : 0.f;
 	if (HatPicture)
 	{
 		HatPicture->DestroyComponent();
@@ -263,6 +258,9 @@ void ABird::Launch(const FVector2D& Velocity)
 	Mood = EBirdMood::Flying;
 	Pull = FVector2D::ZeroVector;
 	MakePhysical(Body, FlapRules::BirdMassKg);
+	// Birds pass through each other, so a flock never trips itself up.
+	Body->SetCollisionObjectType(ECC_Vehicle);
+	Body->SetCollisionResponseToChannel(ECC_Vehicle, ECR_Ignore);
 	Body->SetAngularDamping(3.f); // Stops it rolling for ages.
 	SetVelocity(Velocity);
 	Squash.Value = 0.45f;
@@ -382,6 +380,10 @@ void ABird::Tick(float DeltaSeconds)
 	WingAngle.Step(DeltaSeconds, WingRest, 210.f, 15.f);
 	const float Local = Facing - RootAngle; // The sprite rides a rolling ball, so cancel its spin.
 	Picture->Pose(Offset.GetRotated(-RootAngle), Local, Scale);
+	// Under a power the whole bird takes its colour. The painted bird is orange, 20 degrees around the wheel, and the material turns it backwards.
+	const float Hue = Aura.A > 0.05f ? 20.f - float(Aura.LinearRGBToHSV().R) : SkinHue;
+	Picture->Set(TEXT("Hue"), Hue);
+	Wing->Set(TEXT("Hue"), Hue);
 	Picture->Set(TEXT("Glow"), Aura.A * 1.4f);
 	Picture->Tint(FMath::Lerp(FLinearColor::White, FLinearColor(Aura.R, Aura.G, Aura.B) * 1.25f, Aura.A * 0.35f).CopyWithNewOpacity(1.f));
 

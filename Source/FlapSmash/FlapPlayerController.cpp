@@ -138,6 +138,11 @@ void AFlapPlayerController::EquipSlot(FKey Key)
 	}
 	// Keys 1 to 4 pick among the powers only.
 	int32 Slot = Key == EKeys::One ? 0 : Key == EKeys::Two ? 1 : Key == EKeys::Three ? 2 : 3;
+	if (Mode->State == EFlapState::Draft)
+	{
+		Mode->TakeCard(Slot);
+		return;
+	}
 	for (const FRewardDef& Reward : Mode->Data().Rewards)
 	{
 		if (Reward.Kind == TEXT("power") && Slot-- == 0)
@@ -167,6 +172,10 @@ void AFlapPlayerController::Back()
 		Mode->SetPull(FVector2D::ZeroVector); // Pausing drops the pull.
 	}
 	bDragging = false;
+	if (Mode && Mode->Run.bOn && (Mode->State == EFlapState::Won || Mode->State == EFlapState::Draft))
+	{
+		return; // One key must not throw a whole run away.
+	}
 	if (Mode && Mode->IsPlaying() && Mode->State != EFlapState::Won)
 	{
 		Mode->SetPaused(!Mode->IsPaused());

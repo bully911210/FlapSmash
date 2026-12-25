@@ -27,24 +27,24 @@
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 820,
-			"gapZ": 520,
-			"gapSize": 396,
-			"travel": 88,
-			"seconds": 3.9
+			"x": 810,
+			"gapZ": 550,
+			"gapSize": 420,
+			"travel": 80,
+			"seconds": 4.0
 		},
 		{
-			"x": 1450,
-			"gapZ": 920,
-			"gapSize": 546,
-			"travel": 88,
-			"seconds": 4.9
+			"x": 1410,
+			"gapZ": 890,
+			"gapSize": 570,
+			"travel": 80,
+			"seconds": 5.0
 		}
 	],
 	"rings": [
 		{
 			"x": 1120,
-			"z": 690
+			"z": 670
 		}
 	],
 	"blocks": [
@@ -57,85 +57,120 @@
 		},
 		{
 			"material": "metal",
-			"x": 2187,
+			"x": 2227,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "metal",
-			"x": 2037,
+			"x": 2057,
 			"z": 251.0,
-			"width": 374,
+			"width": 414,
 			"height": 50
 		},
 		{
-			"material": "target",
-			"x": 2037,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
 			"material": "barrel",
-			"x": 2037,
-			"z": 342.0,
+			"x": 1972,
+			"z": 66.0,
 			"width": 116,
 			"height": 132
 		},
 		{
-			"material": "metal",
-			"x": 2327,
-			"z": 65.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "metal",
-			"x": 2327,
-			"z": 195.0,
-			"width": 130,
-			"height": 130
-		},
-		{
 			"material": "target",
-			"x": 2327,
-			"z": 333.0,
+			"x": 2117,
+			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "metal",
-			"x": 2467,
-			"z": 113.0,
+			"x": 1917,
+			"z": 384.0,
 			"width": 50,
-			"height": 226
+			"height": 216
 		},
 		{
 			"material": "metal",
-			"x": 2767,
-			"z": 113.0,
+			"x": 2197,
+			"z": 384.0,
 			"width": 50,
-			"height": 226
+			"height": 216
 		},
 		{
 			"material": "metal",
-			"x": 2617,
-			"z": 251.0,
-			"width": 374,
+			"x": 2057,
+			"z": 517.0,
+			"width": 334,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2617,
+			"x": 2057,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2319,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2529,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2739,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2949,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2424,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2634,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2844,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2424,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "target",
-			"x": 2617,
-			"z": 349.0,
+			"x": 2634,
+			"z": 323.0,
 			"width": 146,
 			"height": 146
 		}
@@ -232,8 +267,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1130,
-			"z": 790
+			"x": 3174,
+			"z": 550
 		}
 	]
 }

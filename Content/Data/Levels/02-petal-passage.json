@@ -20,16 +20,16 @@
 		"midLift": 50,
 		"midScale": 1.07
 	},
-	"birds": 3,
-	"flaps": 3,
+	"birds": 4,
+	"flaps": 4,
 	"rewardId": "hat-pirate",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 1260,
-			"gapZ": 860,
-			"gapSize": 636,
+			"x": 1250,
+			"gapZ": 830,
+			"gapSize": 520,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -37,42 +37,70 @@
 	"rings": [
 		{
 			"x": 850,
-			"z": 670
+			"z": 650
 		}
 	],
 	"blocks": [
 		{
 			"material": "wood",
-			"x": 1887,
-			"z": 113.0,
+			"x": 1875,
+			"z": 110.0,
 			"width": 50,
-			"height": 226
+			"height": 220
 		},
 		{
 			"material": "wood",
-			"x": 2187,
-			"z": 113.0,
+			"x": 2075,
+			"z": 110.0,
 			"width": 50,
-			"height": 226
+			"height": 220
 		},
 		{
 			"material": "wood",
-			"x": 2037,
-			"z": 251.0,
-			"width": 374,
+			"x": 2275,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2075,
+			"z": 245.0,
+			"width": 450,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2037,
+			"x": 1975,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
+			"material": "wood",
+			"x": 1985,
+			"z": 335.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2165,
+			"z": 335.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2075,
+			"z": 425.0,
+			"width": 330,
+			"height": 50
+		},
+		{
 			"material": "target",
-			"x": 2037,
-			"z": 349.0,
+			"x": 2075,
+			"z": 523.0,
 			"width": 146,
 			"height": 146
 		}
@@ -153,8 +181,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1490,
-			"z": 1258
+			"x": 2500,
+			"z": 450
 		}
 	]
 }

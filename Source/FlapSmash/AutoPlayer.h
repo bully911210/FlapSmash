@@ -38,6 +38,9 @@ private:
 	void ReadPlan(const FString& Text);
 	void StartShot();
 	void MakeUpShots();
+	void AddRandomShot();
+	void TickWild();
+	bool bWild = false;
 	/** True when a flap now helps to reach the next gap or villain. */
 	bool ShouldFlap(const FShot& Shot);
 	void FinishShot();

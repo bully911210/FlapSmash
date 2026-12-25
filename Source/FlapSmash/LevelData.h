@@ -31,12 +31,30 @@ struct FRewardDef
 	UPROPERTY() FString Icon;
 	/** power, hat, trail, skin or perk. One of each kind is worn at a time; perks always work once won. */
 	UPROPERTY() FString Kind = TEXT("power");
-	/** For a power: comet, frost, thunder or phoenix. For a perk: flap, blast, feather or luck. */
+	/** For a power: comet, frost, thunder or hole. For a perk: flap, blast, feather or luck. */
 	UPROPERTY() FString Power;
 	/** For a skin: how far the bird's colours turn, in degrees. */
 	UPROPERTY() float Hue = 0.f;
 	/** For a trail: the particle it is made of: dot, star, glow, shard, feather or ring. */
 	UPROPERTY() FString Particle;
+};
+
+/** A Wild Run upgrade. What it does is in the game mode, by id. */
+USTRUCT()
+struct FUpgradeDef
+{
+	GENERATED_BODY()
+	UPROPERTY() FString Id;
+	UPROPERTY() FString Name;
+	UPROPERTY() FString Description;
+	UPROPERTY() FString Icon;
+	UPROPERTY() FString Color;
+	/** How many times it can be taken. */
+	UPROPERTY() int32 Max = 1;
+	/** Only offered with this power in hand. */
+	UPROPERTY() FString Needs;
+	/** Higher turns up more often. */
+	UPROPERTY() float Weight = 1.f;
 };
 
 /** Repaints a world for one level. Empty or 0 keeps the world's own look. */
@@ -87,6 +105,7 @@ struct FCatalog
 	GENERATED_BODY()
 	UPROPERTY() TArray<FMaterialDef> Materials;
 	UPROPERTY() TArray<FRewardDef> Rewards;
+	UPROPERTY() TArray<FUpgradeDef> Upgrades;
 	UPROPERTY() TArray<FWorldDef> Worlds;
 
 	const FMaterialDef* FindMaterial(const FString& Id) const;

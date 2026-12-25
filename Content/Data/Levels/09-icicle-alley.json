@@ -28,15 +28,15 @@
 	"gates": [
 		{
 			"x": 800,
-			"gapZ": 510,
-			"gapSize": 415,
+			"gapZ": 520,
+			"gapSize": 420,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1410,
-			"gapZ": 890,
-			"gapSize": 565,
+			"x": 1430,
+			"gapZ": 900,
+			"gapSize": 570,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -44,24 +44,24 @@
 	"rings": [
 		{
 			"x": 1120,
-			"z": 690
+			"z": 680
 		}
 	],
 	"pads": [
 		{
-			"x": 630,
+			"x": 600,
 			"z": 0,
-			"speed": 1150
+			"speed": 1200
 		}
 	],
 	"blocks": [
 		{
 			"material": "target",
 			"x": 1950,
-			"z": 433.0,
+			"z": 393.0,
 			"width": 146,
 			"height": 146,
-			"float": 46
+			"float": 44
 		},
 		{
 			"material": "target",
@@ -71,39 +71,109 @@
 			"height": 146
 		},
 		{
-			"material": "ice",
-			"x": 2117,
-			"z": 113.0,
+			"material": "marble",
+			"x": 2105,
+			"z": 100.0,
 			"width": 50,
-			"height": 226
+			"height": 200
 		},
 		{
-			"material": "ice",
-			"x": 2417,
-			"z": 113.0,
+			"material": "marble",
+			"x": 2305,
+			"z": 100.0,
 			"width": 50,
-			"height": 226
+			"height": 200
 		},
 		{
-			"material": "ice",
-			"x": 2267,
-			"z": 251.0,
-			"width": 374,
+			"material": "marble",
+			"x": 2205,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2105,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2305,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2205,
+			"z": 475.0,
+			"width": 250,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2267,
-			"z": 73.0,
+			"x": 2205,
+			"z": 573.0,
 			"width": 146,
 			"height": 146
 		},
 		{
+			"material": "marble",
+			"x": 2515,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2715,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2615,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2515,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2715,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2615,
+			"z": 475.0,
+			"width": 250,
+			"height": 50
+		},
+		{
 			"material": "target",
-			"x": 2267,
-			"z": 349.0,
+			"x": 2615,
+			"z": 573.0,
 			"width": 146,
 			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2410,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
 		}
 	],
 	"decos": [
@@ -190,8 +260,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1640,
-			"z": 1302
+			"x": 2940,
+			"z": 600
 		}
 	]
 }

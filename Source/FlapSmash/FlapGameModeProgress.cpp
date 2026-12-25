@@ -59,7 +59,7 @@ void AFlapGameMode::WearOutfit()
 void AFlapGameMode::Equip(const FString& RewardId)
 {
 	const FRewardDef* Reward = Catalog.FindReward(RewardId);
-	if (!Reward || Reward->Kind == TEXT("perk"))
+	if (!Reward || Reward->Kind == TEXT("perk") || Run.bOn)
 	{
 		return; // Perks always work, so there is nothing to put on.
 	}
@@ -73,7 +73,7 @@ void AFlapGameMode::Equip(const FString& RewardId)
 	else if (Owns(RewardId) || !bPersist)
 	{
 		EquippedId = Progress->Equipped = RewardId;
-		bPowerReady = Bird && ActivePower.IsEmpty() && State <= EFlapState::Aiming;
+		bPowerReady = Bird && PowerUsed == 0 && State <= EFlapState::Aiming;
 		Save();
 	}
 }

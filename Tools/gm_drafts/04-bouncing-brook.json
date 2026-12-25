@@ -1,0 +1,207 @@
+{
+	"name": "Bouncing Brook",
+	"world": "meadow",
+	"hint": "Fall on the pad to bounce!",
+	"chapter": "Skyreach",
+	"look": {
+		"hue": -70,
+		"saturation": 1.0,
+		"skyTint": "C0F8F0",
+		"midTint": "A8E8E0",
+		"groundTint": "C8F0E0",
+		"air": "petals",
+		"glow": "80FFE0",
+		"dust": "D0FFF0",
+		"shade": "002828",
+		"rayStrength": 0.19,
+		"bFlip": false,
+		"skyShift": -450,
+		"midShift": -450,
+		"midLift": 25,
+		"midScale": 1.3
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "extra-flap",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 800,
+			"gapZ": 570,
+			"gapSize": 470,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1420,
+			"gapZ": 920,
+			"gapSize": 620,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 730
+		}
+	],
+	"pads": [
+		{
+			"x": 620,
+			"z": 0,
+			"speed": 1150
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1915,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 1915,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2195,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2195,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2055,
+			"z": 285.0,
+			"width": 410,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2055,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2055,
+			"z": 383.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2320,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "marble",
+			"x": 2407,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2707,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2557,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2557,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": 428,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 919,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1818,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2488,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 3005,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -563,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -900,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 1320
+		}
+	]
+}

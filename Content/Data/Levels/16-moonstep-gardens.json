@@ -20,23 +20,23 @@
 		"midLift": 125,
 		"midScale": 0.89
 	},
-	"birds": 4,
+	"birds": 3,
 	"flaps": 3,
 	"rewardId": "skin-violet",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 820,
-			"gapZ": 530,
-			"gapSize": 444,
+			"x": 800,
+			"gapZ": 570,
+			"gapSize": 470,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1390,
-			"gapZ": 880,
-			"gapSize": 594,
+			"x": 1410,
+			"gapZ": 920,
+			"gapSize": 620,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -44,84 +44,77 @@
 	"rings": [
 		{
 			"x": 1120,
-			"z": 730
+			"z": 690
 		}
 	],
 	"blocks": [
 		{
 			"material": "marble",
-			"x": 2279,
-			"z": 70.0,
-			"width": 140,
-			"height": 140
+			"x": 2230,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
 		},
 		{
 			"material": "marble",
-			"x": 2421,
-			"z": 70.0,
-			"width": 140,
-			"height": 140
+			"x": 2315,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
 		},
 		{
 			"material": "marble",
-			"x": 2350,
-			"z": 165.0,
-			"width": 300,
+			"x": 2525,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2735,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2945,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2420,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2630,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2840,
+			"z": 225.0,
+			"width": 210,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2350,
-			"z": 263.0,
+			"x": 2630,
+			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
-			"material": "marble",
-			"x": 2603,
-			"z": 65.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "marble",
-			"x": 2603,
-			"z": 195.0,
-			"width": 130,
-			"height": 130
-		},
-		{
 			"material": "target",
-			"x": 2603,
-			"z": 333.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "marble",
-			"x": 2785,
-			"z": 70.0,
-			"width": 140,
-			"height": 140
-		},
-		{
-			"material": "marble",
-			"x": 2927,
-			"z": 70.0,
-			"width": 140,
-			"height": 140
-		},
-		{
-			"material": "marble",
-			"x": 2856,
-			"z": 165.0,
-			"width": 300,
-			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2856,
-			"z": 263.0,
+			"x": 2630,
+			"z": 323.0,
 			"width": 146,
 			"height": 146
 		}
@@ -186,8 +179,8 @@
 	],
 	"eggs": [
 		{
-			"x": 3206,
-			"z": 500
+			"x": 1130,
+			"z": 945
 		}
 	]
 }

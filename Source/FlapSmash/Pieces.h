@@ -42,6 +42,8 @@ public:
 
 	/** Shows the hit: a white flash and a jolt. */
 	void Jolt(float Strength, bool bFlash = true);
+	/** Drops the white flash of a hit. */
+	void Calm() { Flash = 0.f; }
 	void Freeze();
 	void Push(const FVector& From, float Strength);
 	/** Pops the balloon and lets the block fall. Safe to call twice. */
@@ -105,9 +107,18 @@ public:
 	EBirdMood Mood = EBirdMood::Ready;
 	/** Tinted while a power is burning. */
 	FLinearColor Aura = FLinearColor::Transparent;
+	float PowerTime = 0.f;
+	bool bComet = false;
+	bool bIce = false;
+	/** The worn skin's colour, in degrees around the wheel. A power paints over it. */
+	float SkinHue = 0.f;
+	/** True after its first knock. */
+	bool bKnocked = false;
 	/** Called with the contact point, its normal and the speed of the knock. */
 	TFunction<void(const FHitResult&, float)> OnKnock;
 	UPROPERTY() TObjectPtr<USphereComponent> Body;
+	/** Real seconds it has lain still. */
+	float Rest = 0.f;
 
 private:
 	UFUNCTION() void HandleHit(UPrimitiveComponent* HitComponent, AActor* Other, UPrimitiveComponent* OtherComp,

@@ -8,7 +8,7 @@
 namespace
 {
 	const TCHAR* const Pictures[] = { TEXT("fx_glow"), TEXT("fx_spark"), TEXT("fx_ring"), TEXT("fx_star"), TEXT("fx_ray"), TEXT("fx_wind"),
-		TEXT("fx_smoke"), TEXT("fx_shard"), TEXT("fx_dot"), TEXT("feather") };
+		TEXT("fx_smoke"), TEXT("fx_shard"), TEXT("fx_dot"), TEXT("fx_dot"), TEXT("feather") };
 	constexpr int32 FirstPainted = int32(EFx::Smoke);
 	constexpr int32 MaxPerKind = 700;
 	constexpr int32 GrowBy = 64;
@@ -39,7 +39,7 @@ void AFx::BeginPlay()
 		Mesh->SetCastShadow(false);
 		Mesh->SetStaticMesh(Art.Plane);
 		Mesh->SetNumCustomDataFloats(Floats);
-		Mesh->SetTranslucentSortPriority(Kind < FirstPainted ? Layer::Glow : Kind == int32(EFx::Dot) ? Layer::Bird - 1 : Layer::Smoke + (Kind == int32(EFx::Smoke) ? 0 : 1)); // Trails stay behind the bird.
+		Mesh->SetTranslucentSortPriority(Kind == int32(EFx::Core) ? Layer::Glow + 1 : Kind == int32(EFx::Ring) ? Layer::Glow + 2 : Kind < FirstPainted ? Layer::Glow : Kind == int32(EFx::Dot) ? Layer::Bird - 1 : Layer::Smoke + (Kind == int32(EFx::Smoke) ? 0 : 1)); // Trails stay behind the bird.
 		if (UMaterialInstanceDynamic* Paint = Mesh->CreateDynamicMaterialInstance(0, Kind < FirstPainted ? Art.AddMaterial : Art.BlendMaterial))
 		{
 			Paint->SetTextureParameterValue(TEXT("Tex"), Art.Texture(Pictures[Kind]));
@@ -219,7 +219,7 @@ void AFx::Explosion(const FVector2D& At, float Radius, const FLinearColor& Color
 	Core.Life = 0.3f;
 	Core.StartSize = Radius * 1.2f;
 	Core.EndSize = Radius * 2.4f;
-	Core.Color = FLinearColor(0.8f, 0.62f, 0.4f, 0.55f * Dim);
+	Core.Color = FMath::Lerp(FLinearColor(0.8f, 0.62f, 0.4f), Color, 0.45f).CopyWithNewOpacity(0.55f * Dim);
 	Emit(EFx::Glow, Core);
 	Core.Life = 0.55f;
 	Core.Color = Light(Color, 0.45f * Dim);

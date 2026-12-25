@@ -52,6 +52,15 @@ private:
 	void DrawLost(AFlapGameMode& Mode);
 	void DrawReward(const FRewardDef& Reward, float Clock);
 
+	// Wild Run screens live in FlapHUDRun.cpp.
+	void DrawDraft(AFlapGameMode& Mode);
+	void DrawRunCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At, const FVector2D& Size);
+	void DrawKit(AFlapGameMode& Mode, const FVector2D& At, bool bRow);
+	void DrawRunStatus(AFlapGameMode& Mode);
+	void DrawRunOver(AFlapGameMode& Mode);
+	TArray<FString> Wrap(const FString& Text, float Height, float Room) const;
+	void DrawPowerIcon(AFlapGameMode& Mode, const FRewardDef& Reward, const FVector2D& At, float Size, bool bOn);
+
 	// Map, locker and pause live in FlapHUDMenus.cpp.
 	void DrawChapterTabs(AFlapGameMode& Mode, const TArray<FString>& Chapters);
 	void DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At, const FVector2D& Card, float Pop);

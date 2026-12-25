@@ -66,6 +66,25 @@ void AAutoPlayer::BeginPlay()
 			Mode->Equip(Id);
 		}
 	}
+	TArray<FString> RunPowers, Picks;
+	TMap<FString, int32> Stacks;
+	if (FParse::Value(Command, TEXT("Powers="), Text, false))
+	{
+		Text.ParseIntoArray(RunPowers, TEXT(","));
+	}
+	if (FParse::Value(Command, TEXT("Upgrades="), Text, false))
+	{
+		Text.ParseIntoArray(Picks, TEXT(","));
+		for (const FString& Pick : Picks)
+		{
+			FString Id, Count;
+			Stacks.Add(Pick.Split(TEXT(":"), &Id, &Count) ? Id : Pick, FMath::Max(1, FCString::Atoi(*Count)));
+		}
+	}
+	if (!RunPowers.IsEmpty() || !Stacks.IsEmpty())
+	{
+		Mode->TestRun(RunPowers, Stacks);
+	}
 	bPlan = FParse::Value(Command, TEXT("Plan="), Text, false);
 	if (bPlan)
 	{
@@ -77,7 +96,16 @@ void AAutoPlayer::BeginPlay()
 		FParse::Value(Command, TEXT("Seed="), Seed);
 		FParse::Value(Command, TEXT("MaxFlaps="), MaxFlaps);
 		Dice.Initialize(Seed);
-		bPowers = Mode->Equipped() != nullptr;
+		bPowers = !Mode->PowersNow().IsEmpty();
+		bWild = FParse::Param(Command, TEXT("WildRun"));
+		if (bWild)
+		{
+			Mode->RunSeed = Seed;
+			bPowers = true;
+			MakeUpShots();
+			Mode->StartRun();
+			return;
+		}
 		MakeUpShots();
 	}
 	else
@@ -115,8 +143,13 @@ void AAutoPlayer::MakeUpShots()
 	Current = 0;
 	for (int32 i = 0; i < Mode->AllLevels()[LevelIndex].Birds; ++i)
 	{
-		Shots.Add({ float(Dice.RandRange(18, 42)), Dice.RandRange(15, 20) * 0.05f, MaxFlaps, -float(Dice.RandRange(1, 9)), bPowers ? Dice.RandRange(8, 22) * 100.f : 0.f });
+		AddRandomShot();
 	}
+}
+
+void AAutoPlayer::AddRandomShot()
+{
+	Shots.Add({ float(Dice.RandRange(18, 42)), Dice.RandRange(15, 20) * 0.05f, MaxFlaps, -float(Dice.RandRange(1, 9)), bPowers ? Dice.RandRange(8, 22) * 100.f : 0.f });
 }
 
 bool AAutoPlayer::ShouldFlap(const FShot& Shot)
@@ -428,6 +461,10 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 		}
 		break;
 	case EFlapState::Aiming:
+		if (Current >= Shots.Num() && RandomLeft > 0)
+		{
+			AddRandomShot(); // An upgrade gave another bird.
+		}
 		if (Current >= Shots.Num())
 		{
 			FinishShot();
@@ -471,6 +508,14 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 		break;
 	case EFlapState::Locker:
 		break;
+	case EFlapState::Draft:
+		if (Mode->StateClock > (SnapEvery > 0.f ? 1.6f : 0.4f))
+		{
+			Mode->TakeCard(Dice.RandRange(0, Mode->Run.Offer.Num() - 1));
+			LevelIndex = Mode->Index();
+			MakeUpShots();
+		}
+		break;
 	case EFlapState::Settling:
 		if ((bPlan || RandomLeft > 0) && !bCounted)
 		{
@@ -479,6 +524,11 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 		}
 		break;
 	default:
+		if (bWild)
+		{
+			TickWild();
+			break;
+		}
 		if (RandomLeft > 0)
 		{
 			FString Plan;
@@ -527,4 +577,41 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 			Mode->Retry();
 		}
 	}
+}
+
+/** After a level of a Wild Run: on to the next pick, another try, or a new run. */
+void AAutoPlayer::TickWild()
+{
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	if (Mode->State == EFlapState::Won)
+	{
+		UE_LOG(LogAutoPlay, Display, TEXT("Run level %d won, cleared %d"), Mode->Index(), Mode->Run.Cleared + 1);
+		if (Mode->Run.Cleared + 1 < 20)
+		{
+			Mode->RunOn();
+			return;
+		}
+	}
+	else if (Mode->Run.Lives > 0)
+	{
+		MakeUpShots();
+		Mode->Retry();
+		return;
+	}
+	FString Kit = FString::Join(Mode->Run.Powers, TEXT("+"));
+	for (const TPair<FString, int32>& Stack : Mode->Run.Stacks)
+	{
+		Kit += FString::Printf(TEXT(" %s:%d"), *Stack.Key, Stack.Value);
+	}
+	UE_LOG(LogAutoPlay, Display, TEXT("RUN END cleared=%d lap=%d kit=%s"), Mode->Run.Cleared, Mode->Run.Loop, *Kit);
+	if (--RandomLeft == 0)
+	{
+		UE_LOG(LogAutoPlay, Display, TEXT("AUTOPLAY DONE wild run"));
+		Shots.Reset();
+		Current = 1;
+		UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
+		return;
+	}
+	++Mode->RunSeed;
+	Mode->StartRun();
 }

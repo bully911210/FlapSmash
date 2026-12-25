@@ -20,23 +20,23 @@
 		"midLift": 75,
 		"midScale": 1.16
 	},
-	"birds": 4,
+	"birds": 3,
 	"flaps": 3,
 	"rewardId": "skin-jade",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 840,
-			"gapZ": 520,
-			"gapSize": 406,
+			"x": 800,
+			"gapZ": 550,
+			"gapSize": 420,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1410,
-			"gapZ": 930,
-			"gapSize": 556,
+			"x": 1390,
+			"gapZ": 870,
+			"gapSize": 570,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -44,98 +44,148 @@
 	"rings": [
 		{
 			"x": 1120,
-			"z": 700
+			"z": 720
+		}
+	],
+	"winds": [
+		{
+			"x": 1100,
+			"width": 300,
+			"height": 1150,
+			"lift": 1.7
 		}
 	],
 	"blocks": [
 		{
 			"material": "metal",
-			"x": 1887,
+			"x": 1880,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "metal",
+			"x": 1967,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "metal",
-			"x": 2187,
+			"x": 2267,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "metal",
-			"x": 2037,
+			"x": 2117,
 			"z": 251.0,
 			"width": 374,
 			"height": 50
 		},
 		{
 			"material": "armored",
-			"x": 2037,
+			"x": 2117,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "metal",
-			"x": 1907,
+			"x": 1987,
 			"z": 384.0,
 			"width": 50,
 			"height": 216
 		},
 		{
 			"material": "metal",
-			"x": 2167,
+			"x": 2247,
 			"z": 384.0,
 			"width": 50,
 			"height": 216
 		},
 		{
 			"material": "metal",
-			"x": 2037,
+			"x": 2117,
 			"z": 517.0,
 			"width": 334,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2037,
+			"x": 2117,
 			"z": 349.0,
 			"width": 146,
 			"height": 146
 		},
 		{
-			"material": "target",
-			"x": 2037,
-			"z": 615.0,
-			"width": 146,
-			"height": 146
+			"material": "metal",
+			"x": 2359,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
 		},
 		{
 			"material": "metal",
-			"x": 2327,
-			"z": 65.0,
-			"width": 130,
-			"height": 130
+			"x": 2559,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
 		},
 		{
 			"material": "metal",
-			"x": 2327,
-			"z": 195.0,
-			"width": 130,
-			"height": 130
+			"x": 2459,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2359,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2559,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2459,
+			"z": 475.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2359,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2559,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2459,
+			"z": 725.0,
+			"width": 250,
+			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2327,
-			"z": 333.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "armored",
-			"x": 2503,
-			"z": 73.0,
+			"x": 2459,
+			"z": 823.0,
 			"width": 146,
 			"height": 146
 		}
@@ -208,8 +258,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1640,
-			"z": 1328
+			"x": 1620,
+			"z": 1235
 		}
 	]
 }

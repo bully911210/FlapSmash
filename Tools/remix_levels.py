@@ -426,12 +426,20 @@ def with_recipe(plan, index, recipe):
     return {**plan, "levels": plan["levels"][:index] + [recipe] + plan["levels"][index + 1:]}
 
 
+def kept_levels():
+    """Levels the Game Master designed. Building the plan must not write over them."""
+    path = pathlib.Path(__file__).parent / "gm_drafts/recipes.json"
+    return {r["file"] for r in read_json(path)["recipes"].values()} if path.exists() else set()
+
+
 def build(plan, out_dir):
     out_dir = pathlib.Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     levels = [(r["file"], make_level(r)) for r in plan["levels"]]
+    kept = kept_levels() if out_dir.resolve() == (DATA / "Levels").resolve() else set()
     for file, level in levels:
-        write_json(out_dir / file, level)
+        if file not in kept:
+            write_json(out_dir / file, level)
     wanted = {file for file, _ in levels}
     for old in out_dir.glob("[0-9][0-9]-*.json"):
         if old.name not in wanted:

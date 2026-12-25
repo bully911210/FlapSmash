@@ -1,0 +1,253 @@
+{
+	"name": "The Furnace King",
+	"world": "foundry",
+	"hint": "Use the barrels on him!",
+	"chapter": "Foundry",
+	"look": {
+		"hue": 75,
+		"saturation": 1.05,
+		"skyTint": "FFD8F8",
+		"midTint": "F0C8F0",
+		"groundTint": "F8E0F0",
+		"air": "petals",
+		"glow": "FFB0F0",
+		"dust": "FFE0F8",
+		"shade": "280828",
+		"rayStrength": 0.17,
+		"bFlip": false,
+		"skyShift": 600,
+		"midShift": -800,
+		"midLift": -100,
+		"midScale": 1.25
+	},
+	"birds": 5,
+	"flaps": 3,
+	"rewardId": "hat-viking",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 820,
+			"gapZ": 520,
+			"gapSize": 370,
+			"travel": 100,
+			"seconds": 3.5
+		},
+		{
+			"x": 1430,
+			"gapZ": 870,
+			"gapSize": 520,
+			"travel": 100,
+			"seconds": 4.5
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 730
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1887,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2217,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2052,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "king",
+			"x": 2052,
+			"z": 395.0,
+			"width": 250,
+			"height": 250
+		},
+		{
+			"material": "armored",
+			"x": 2052,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2342,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2642,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2492,
+			"z": 245.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2492,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2352,
+			"z": 370.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2632,
+			"z": 370.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2492,
+			"z": 495.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2492,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_foundry",
+			"x": -558,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 388,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 990,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1298,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1858,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2438,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 3002,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -517,
+			"z": -40,
+			"height": 145,
+			"layer": 1,
+			"spin": 9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 637,
+			"z": -40,
+			"height": 145,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1678,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -820,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2492,
+			"z": 646
+		},
+		{
+			"x": 2837,
+			"z": 126
+		},
+		{
+			"x": 2052,
+			"z": 396
+		}
+	],
+	"eggs": [
+		{
+			"x": 2879,
+			"z": 450
+		}
+	]
+}
