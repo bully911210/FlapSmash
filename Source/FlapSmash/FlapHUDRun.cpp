@@ -4,6 +4,7 @@
 #include "Art.h"
 #include "Engine/Canvas.h"
 #include "FlapGameMode.h"
+#include "FlapTouch.h"
 
 namespace
 {
@@ -37,14 +38,14 @@ void AFlapHUD::DrawDraft(AFlapGameMode& Mode)
 	const FString Head = !bPower ? TEXT("PICK AN UPGRADE") : Run.Powers.IsEmpty() ? TEXT("PICK YOUR POWER") : TEXT("FUSE A POWER");
 	Words(Head, FVector2D(Wide * 0.5f, 105.f), 92.f * UiBounce(In / 0.4f), UiGold, 0.5f, 6.f);
 	Words(FString::Printf(TEXT("LEVEL %d   LIVES %d"), Run.Cleared + 1, Run.Lives), FVector2D(Wide * 0.5f, 190.f), 38.f, RunQuiet);
-	const float Step = FMath::Min(540.f, Wide / 3.2f);
+	const float Step = FMath::Min(FlapTouch::IsOn() ? 640.f : 540.f, Wide / 3.2f);
 	for (int32 i = 0; i < Run.Offer.Num(); ++i)
 	{
 		const float Pop = UiBounce((In - 0.08f - i * 0.09f) / 0.4f);
 		DrawRunCard(Mode, i, FVector2D(Wide * 0.5f + (i - (Run.Offer.Num() - 1) * 0.5f) * Step, 545.f + (1.f - Pop) * 700.f), FVector2D(Step * 0.88f, 620.f));
 	}
 	DrawKit(Mode, FVector2D(Wide * 0.5f, 945.f), true);
-	Button(TEXT("QUIT RUN"), FVector2D(Wide - 170.f, 1010.f), 62.f, [&Mode]() { Mode.ShowTitle(); });
+	Button(TEXT("QUIT RUN"), FVector2D(Wide - Edge - 170.f, 1010.f), 62.f, [&Mode]() { Mode.ShowTitle(); });
 }
 
 void AFlapHUD::DrawRunCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At, const FVector2D& Size)
@@ -67,13 +68,21 @@ void AFlapHUD::DrawRunCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At
 	FitPicture(Card.Icon, IconAt + FVector2D(0.f, FMath::Sin(Clock * 2.6f + Index) * 8.f), 200.f * Grow, bPlain ? FLinearColor(C.R, C.G, C.B, 1.f) : FLinearColor::White, FMath::Sin(Clock * 1.9f + Index) * (bOver ? 9.f : 4.f));
 	const float Room = Big.X * 0.8f;
 	Words(Card.Name, At + FVector2D(0.f, Big.Y * 0.03f), FitHeight(Card.Name, 58.f * Grow, Room), UiGold);
-	float Y = Big.Y * 0.125f;
-	for (const FString& Line : Wrap(Card.Description, 31.f * Grow, Room))
-	{
-		Words(Line, At + FVector2D(0.f, Y), 31.f * Grow, RunQuiet);
-		Y += 42.f * Grow;
-	}
 	const int32 Have = Mode.Run.Has(Card.Id);
+	// A long text on a narrow card gets smaller letters, so it never runs into the line at the bottom.
+	const FString Text = FlapTouch::Wording(Card.Description);
+	const float TextRoom = Size.Y * (Card.bPower ? 0.33f : 0.25f);
+	float Letters = FlapTouch::IsOn() ? 36.f : 31.f;
+	while (Letters > 22.f && Wrap(Text, Letters, Size.X * 0.8f).Num() * Letters * 1.35f > TextRoom)
+	{
+		Letters -= 1.f;
+	}
+	float Y = Big.Y * 0.125f;
+	for (const FString& Line : Wrap(Text, Letters * Grow, Room))
+	{
+		Words(Line, At + FVector2D(0.f, Y), Letters * Grow, RunQuiet);
+		Y += Letters * 1.35f * Grow;
+	}
 	const FString Foot = Card.bPower ? TEXT("") : Have > 0 ? FString::Printf(TEXT("STACK %d"), Have + 1) : TEXT("NEW");
 	Words(Foot, At + FVector2D(0.f, Big.Y * 0.405f), 34.f * Grow, FLinearColor(C.R * 0.6f + 0.4f, C.G * 0.6f + 0.4f, C.B * 0.6f + 0.4f));
 	Buttons.Add({ Area, [&Mode, Index]() { Mode.TakeCard(Index); }, FString::Printf(TEXT("CARD %d"), Index + 1) });
@@ -107,9 +116,10 @@ void AFlapHUD::DrawKit(AFlapGameMode& Mode, const FVector2D& At, bool bRow)
 void AFlapHUD::DrawRunStatus(AFlapGameMode& Mode)
 {
 	const FFlapRun& Run = Mode.Run;
-	Words(FString::Printf(TEXT("WILD RUN %d OF %d"), Run.Step + 1, FMath::Max(1, Run.Route.Num())), FVector2D(Wide - 48.f, 222.f), 32.f, UiGold, 1.f);
-	Words(FString::Printf(TEXT("LIVES %d"), Run.Lives), FVector2D(Wide - 48.f, 266.f), 32.f, UiCoral, 1.f);
-	DrawKit(Mode, FVector2D(Wide - 86.f, 345.f), false);
+	const float Right = Wide - Edge, Down = FlapTouch::IsOn() ? 30.f : 0.f; // The phone's pause button is taller.
+	Words(FString::Printf(TEXT("WILD RUN %d OF %d"), Run.Step + 1, FMath::Max(1, Run.Route.Num())), FVector2D(Right - 48.f, 222.f + Down), 32.f, UiGold, 1.f);
+	Words(FString::Printf(TEXT("LIVES %d"), Run.Lives), FVector2D(Right - 48.f, 266.f + Down), 32.f, UiCoral, 1.f);
+	DrawKit(Mode, FVector2D(Right - 86.f, 345.f + Down), false);
 }
 
 void AFlapHUD::DrawRunOver(AFlapGameMode& Mode)

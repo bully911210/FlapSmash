@@ -1,4 +1,5 @@
 #include "FlapRules.h"
+#include "FlapTouch.h"
 #include "FlapRun.h"
 #include "LevelData.h"
 #include "Misc/AutomationTest.h"
@@ -32,6 +33,45 @@ bool FFlapRulesTest::RunTest(const FString&)
 	TestTrue(TEXT("A heavier feather hits harder"), FlapRules::FlapBonus(2, FlapRules::HeavyFeather) > FlapRules::FlapBonus(2));
 	TestEqual(TEXT("Winning with the last bird is one star"), FlapRules::Stars(0), 1);
 	TestEqual(TEXT("Stars stop at three"), FlapRules::Stars(9), 3);
+	TestEqual(TEXT("A 16:9 screen keeps its picture"), FlapRules::StepBack(9.f / 16.f), 1.f);
+	TestEqual(TEXT("A long phone needs no step back"), FlapRules::StepBack(1080.f / 2400.f), 1.f);
+	TestEqual(TEXT("A 4:3 tablet still sees the full width"), FlapRules::StepBack(0.75f), 4.f / 3.f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFlapTouchTest, "FlapSmash.Touch", Flags)
+bool FFlapTouchTest::RunTest(const FString&)
+{
+	const auto Box = [](float X, float Y, float Half) { return FBox2D(FVector2D(X - Half, Y - Half), FVector2D(X + Half, Y + Half)); };
+	TestTrue(TEXT("The pull depends on how far the thumb moved, not where it went down"),
+		FlapTouch::PullFor(FVector2D(900.f, 50.f), FVector2D(800.f, 50.f)).Equals(FlapTouch::PullFor(FVector2D(100.f, 0.f), FVector2D(0.f, 0.f))));
+	TestEqual(TEXT("A long drag is capped"), float(FlapTouch::PullFor(FVector2D::ZeroVector, FVector2D(-5000.f, 0.f)).Size()), FlapRules::MaxPull, 0.1f);
+	TestTrue(TEXT("A tap does not launch"), FlapRules::LaunchVelocity(FlapTouch::PullFor(FVector2D::ZeroVector, FVector2D(12.f, 9.f))).IsZero());
+
+	TestTrue(TEXT("A small button gets a thumb-sized area"), FlapTouch::Reach(Box(0.f, 0.f, 20.f)).IsInside(FVector2D(55.f, 55.f)));
+	TestTrue(TEXT("A big button keeps its size"), FlapTouch::Reach(Box(0.f, 0.f, 200.f)).GetExtent().Equals(FVector2D(200.f, 200.f)));
+	const TArray<FBox2D> Row = { Box(0.f, 0.f, 30.f), Box(80.f, 0.f, 30.f), Box(80.f, 0.f, 10.f) };
+	TestEqual(TEXT("A near miss picks the nearest button"), FlapTouch::Pick(Row, FVector2D(36.f, 0.f)), 0);
+	TestEqual(TEXT("An exact hit beats a neighbour's reach"), FlapTouch::Pick(Row, FVector2D(52.f, 0.f)), 1);
+	TestEqual(TEXT("The button on top wins"), FlapTouch::Pick(Row, FVector2D(80.f, 0.f)), 2);
+	TestEqual(TEXT("Open sky is no button"), FlapTouch::Pick(Row, FVector2D(400.f, 400.f)), int32(INDEX_NONE));
+
+	TestTrue(TEXT("A pull can start in open sky"), FlapTouch::CanPullFrom(FVector2D(900.f, 500.f), 2400.f));
+	TestFalse(TEXT("The phone's back swipe is no pull"), FlapTouch::CanPullFrom(FVector2D(12.f, 500.f), 2400.f));
+	TestFalse(TEXT("The phone's home swipe is no pull"), FlapTouch::CanPullFrom(FVector2D(900.f, 1070.f), 2400.f));
+	TestTrue(TEXT("A resting thumb gives way"), FlapTouch::IsResting(FVector2D(50.f, 50.f), FVector2D(60.f, 50.f)));
+	TestFalse(TEXT("An aiming thumb does not"), FlapTouch::IsResting(FVector2D(50.f, 50.f), FVector2D(200.f, 50.f)));
+
+	FlapTouch::FPowerAim Aim;
+	TestFalse(TEXT("A tap flaps until the power is armed"), Aim.TapFires(true));
+	Aim.Toggle(true);
+	TestTrue(TEXT("Then it fires"), Aim.TapFires(true));
+	Aim.Toggle(true);
+	TestFalse(TEXT("A second tap on the icon puts it away"), Aim.TapFires(true));
+	Aim.Toggle(false);
+	TestFalse(TEXT("A spent power cannot be armed"), Aim.bArmed);
+	Aim.Toggle(true);
+	TestFalse(TEXT("A power that ran out does not fire"), Aim.TapFires(false));
 	return true;
 }
 

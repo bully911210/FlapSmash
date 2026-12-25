@@ -7,6 +7,7 @@
 #include "Engine/Engine.h"
 #include "Engine/Texture2D.h"
 #include "FlapGameMode.h"
+#include "FlapTouch.h"
 #include "GameFramework/GameUserSettings.h"
 
 namespace
@@ -105,7 +106,8 @@ void AFlapHUD::DrawMap(AFlapGameMode& Mode)
 			Shown.Add(i);
 		}
 	}
-	const float Gap = FMath::Min(360.f, (Wide - 50.f) / FMath::Max(1, Shown.Num()));
+	// A long phone screen has room for wider cards, which makes their words bigger.
+	const float Gap = FMath::Min(FlapTouch::IsOn() ? 430.f : 360.f, (Wide - 2.f * Edge - 50.f) / FMath::Max(1, Shown.Num()));
 	const FVector2D Card(Gap - 20.f, 610.f);
 	for (int32 n = 0; n < Shown.Num(); ++n)
 	{
@@ -130,13 +132,14 @@ void AFlapHUD::DrawMap(AFlapGameMode& Mode)
 
 void AFlapHUD::DrawChapterTabs(AFlapGameMode& Mode, const TArray<FString>& Chapters)
 {
-	const float Width = FMath::Min(350.f, (Wide - 40.f) / Chapters.Num());
+	const bool bTouch = FlapTouch::IsOn();
+	const float Width = FMath::Min(bTouch ? 420.f : 350.f, (Wide - 2.f * Edge - 40.f) / Chapters.Num());
 	for (int32 i = 0; i < Chapters.Num(); ++i)
 	{
 		const bool bOn = i == MapPage;
 		const float Pop = UiBounce((Mode.StateClock - 0.05f * i) / 0.4f);
 		const FVector2D At(Wide * 0.5f + (i - (Chapters.Num() - 1) * 0.5f) * Width, 185.f);
-		const FVector2D Size(Width - 10.f, 68.f);
+		const FVector2D Size(Width - 10.f, bTouch ? 84.f : 68.f);
 		const FBox2D Area(At - Size * 0.5f, At + Size * 0.5f);
 		const float Grow = Pop * (bOn ? 1.06f : Hovered(Area) ? 1.04f : 0.96f);
 		if (bOn)
@@ -144,7 +147,7 @@ void AFlapHUD::DrawChapterTabs(AFlapGameMode& Mode, const TArray<FString>& Chapt
 			Picture(TEXT("fx_glow"), At, FVector2D(Width * 1.5f, 170.f), FLinearColor(UiGold.R, UiGold.G, UiGold.B, 0.7f));
 		}
 		Picture(TEXT("button"), At, Size * Grow, bOn ? FLinearColor(1.2f, 1.1f, 0.9f) : FLinearColor(0.45f, 0.4f, 0.55f));
-		Words(Chapters[i], At, FitHeight(Chapters[i], 30.f, Size.X - 36.f) * Grow, bOn ? FLinearColor::White : UiQuiet);
+		Words(Chapters[i], At, FitHeight(Chapters[i], bTouch ? 38.f : 30.f, Size.X - 36.f) * Grow, bOn ? FLinearColor::White : UiQuiet);
 		Buttons.Add({ Area, [this, i]() { TurnPage(i); }, Chapters[i] });
 	}
 }
@@ -153,11 +156,11 @@ void AFlapHUD::DrawTotals(AFlapGameMode& Mode)
 {
 	const int32 Count = Mode.AllLevels().Num();
 	const float In = UiBounce(Mode.StateClock / 0.5f);
-	Picture(TEXT("star"), FVector2D(62.f, 72.f), FVector2D(70.f, 68.f) * In, FLinearColor::White, FMath::Sin(Clock * 2.f) * 8.f);
-	Words(FString::Printf(TEXT("%d OF %d"), Mode.TotalStars(), Count * 3), FVector2D(108.f, 74.f), 36.f * In, UiGold, 0.f);
+	Picture(TEXT("star"), FVector2D(Edge + 62.f, 72.f), FVector2D(70.f, 68.f) * In, FLinearColor::White, FMath::Sin(Clock * 2.f) * 8.f);
+	Words(FString::Printf(TEXT("%d OF %d"), Mode.TotalStars(), Count * 3), FVector2D(Edge + 108.f, 74.f), 36.f * In, UiGold, 0.f);
 	const FString Eggs = FString::Printf(TEXT("%d OF %d"), Mode.EggCount(), Count);
-	Words(Eggs, FVector2D(Wide - 36.f, 74.f), 36.f * In, UiGold, 1.f);
-	FitPicture(TEXT("egg"), FVector2D(Wide - 70.f - WordsWidth(Eggs, 36.f), 72.f), 68.f * In);
+	Words(Eggs, FVector2D(Wide - Edge - 36.f, 74.f), 36.f * In, UiGold, 1.f);
+	FitPicture(TEXT("egg"), FVector2D(Wide - Edge - 70.f - WordsWidth(Eggs, 36.f), 72.f), 68.f * In);
 }
 
 void AFlapHUD::DrawCardView(const FLevelDef& L, const FVector2D& At, const FVector2D& Card, int32 Index, bool bOpen)
@@ -301,7 +304,7 @@ void AFlapHUD::DrawLockerInfo(AFlapGameMode& Mode, const FString& Id, const FVec
 		Words(TEXT("PICK SOMETHING TO WEAR"), Centre, FitHeight(TEXT("PICK SOMETHING TO WEAR"), 38.f, Width - 80.f), UiQuiet);
 		return;
 	}
-	FString Line = Reward->Description;
+	FString Line = FlapTouch::Wording(Reward->Description);
 	if (!Mode.Owns(Reward->Id))
 	{
 		const int32 Found = Mode.AllLevels().IndexOfByPredicate([Reward](const FLevelDef& L) { return L.RewardId == Reward->Id; });
@@ -335,8 +338,9 @@ void AFlapHUD::DrawPause(AFlapGameMode& Mode)
 	Buttons.Reset(); // Only the menu reacts.
 	Shade(0.62f * UiEase(In * 4.f));
 	const float X = Wide * 0.5f;
-	const float Drop = (1.f - UiBounce(In / 0.4f)) * -900.f;
-	Panel(FVector2D(X, 540.f + Drop), FVector2D(860.f, 900.f));
+	const float Tall = FlapTouch::IsOn() ? 720.f : 900.f; // Without the FULLSCREEN button.
+	const float Drop = (1.f - UiBounce(In / 0.4f)) * -900.f + (900.f - Tall) * 0.5f;
+	Panel(FVector2D(X, 90.f + Tall * 0.5f + Drop), FVector2D(860.f, Tall));
 	Words(TEXT("PAUSED"), FVector2D(X, 185.f + Drop), 96.f, UiGold, 0.5f, 6.f);
 	// Buttons only take clicks once the panel has nearly landed.
 	const float Pop = UiBounce((In - 0.05f) / 0.3f);
@@ -352,6 +356,10 @@ void AFlapHUD::DrawPause(AFlapGameMode& Mode)
 	}
 	DrawVolume(Mode, true, 590.f + Drop);
 	DrawVolume(Mode, false, 700.f + Drop);
+	if (FlapTouch::IsOn())
+	{
+		return; // A phone game always fills the screen.
+	}
 	Button(TEXT("FULLSCREEN"), FVector2D(X, 840.f + Drop), 92.f, []()
 		{
 			UGameUserSettings* Settings = GEngine->GetGameUserSettings();

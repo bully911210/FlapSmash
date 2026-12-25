@@ -8,7 +8,7 @@
 
 AFlapPlayerController::AFlapPlayerController()
 {
-	bShowMouseCursor = true;
+	bShowMouseCursor = !(PLATFORM_ANDROID || PLATFORM_IOS);
 	bAutoManageActiveCameraTarget = false;
 }
 
@@ -37,6 +37,10 @@ void AFlapPlayerController::SetupInputComponent()
 	{
 		InputComponent->BindKey(Key, IE_Pressed, this, &AFlapPlayerController::EquipSlot);
 	}
+	if (FlapTouch::IsOn())
+	{
+		SetupTouch();
+	}
 }
 
 AFlapGameMode* AFlapPlayerController::Game() const
@@ -49,6 +53,7 @@ void AFlapPlayerController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
 	AFlapGameMode* Mode = Game();
+	PowerAim.bArmed &= Mode && Mode->State == EFlapState::Flying;
 	FVector2D Pull;
 	if (bDragging && Mode && !Mode->IsPaused() && GetMousePull(Pull))
 	{
@@ -58,6 +63,17 @@ void AFlapPlayerController::PlayerTick(float DeltaTime)
 
 bool AFlapPlayerController::GetMousePull(FVector2D& Out) const
 {
+	if (FlapTouch::IsOn())
+	{
+		// Measured on the plane at both ends, so the camera may drift during the pull.
+		FVector2D Down, Now;
+		if (!PixelToPlane(PullFrom, Down) || !PixelToPlane(PullTo, Now))
+		{
+			return false;
+		}
+		Out = FlapTouch::PullFor(Down, Now);
+		return true;
+	}
 	FVector Location, Direction;
 	const AFlapGameMode* Mode = Game();
 	if (!Mode || !DeprojectMousePositionToWorld(Location, Direction) || FMath::IsNearlyZero(Direction.Y))

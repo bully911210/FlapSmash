@@ -33,12 +33,17 @@ public:
 	/** True when the click landed on a button. */
 	bool Click() { return ClickAt(Mouse); }
 	bool ClickAt(const FVector2D& Spot);
+	/** The same for a finger, in screen pixels. It lights up what it touches until it lifts. */
+	bool Tap(const FVector2D& Pixel);
+	void LiftFinger() { Mouse = FVector2D(-1.f, -1.f); }
 	/** Jumps to the end of the result animation, or on to the new reward. */
 	void SkipResult();
 	/** Middle of a button, by its words. Outside the screen if it is not showing. */
 	FVector2D ButtonSpot(const FString& Label) const;
 	/** Screen pixels for each layout unit. */
 	float PixelScale() const { return Scale; }
+	/** Width of the screen in layout units. It is always 1080 high. */
+	float ScreenWidth() const { return Wide; }
 	/** Shows this chapter page the next time the map is drawn. */
 	void OpenPage(int32 Page) { WantedPage = Page; }
 
@@ -49,6 +54,9 @@ private:
 	void DrawMap(AFlapGameMode& Mode);
 	void DrawStatus(AFlapGameMode& Mode);
 	void DrawPowers(AFlapGameMode& Mode);
+	// Phone screens live in FlapHUDTouch.cpp.
+	void ReadSafeArea();
+	void DrawTouchPowers(AFlapGameMode& Mode);
 	void DrawPopups(const AFlapGameMode& Mode);
 	void DrawWon(AFlapGameMode& Mode);
 	void DrawLost(AFlapGameMode& Mode);
@@ -100,6 +108,12 @@ private:
 	FVector2D Mouse = FVector2D(-1.f, -1.f);
 	float Scale = 1.f;
 	float Wide = 1920.f;
+	/** Room to leave at both sides for a notch or a rounded corner. */
+	float Edge = 0.f;
+	float EdgePixels = 0.f;
+	double EdgeReadAt = -10.0;
+	/** Where a phone's power icons begin, counted from the left. */
+	float PowersFrom = 1080.f;
 	float Clock = 0.f;
 	int32 StarsHeard = 0;
 	bool bRewardHeard = false;

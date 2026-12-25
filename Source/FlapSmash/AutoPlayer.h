@@ -11,6 +11,7 @@
  * -Plan=angle,power,flaps,flapBelowZ,powerAtX;... plays those shots as one full attempt.
  * -Random=N plays N full attempts with made-up shots, to measure how hard the level is. -Seed=N changes them. -MaxFlaps=0 proves flapping matters. They steer with small mistakes, like a fair player.
  * -Mouse plays with the real pointer and mouse buttons instead of calling the game directly. -KeepSave uses the save file, so give it a -userdir of its own.
+ * -Touch does the same with made-up fingers and leaves the real pointer alone. It also gives a PC the phone layout.
  * -Snap=seconds saves a picture that often. -Tour shows the title and map before the plan.
  * -ShowScreen=map|locker|pause opens that screen, saves one picture and quits. -Page=N picks the map page (from 0).
  */
@@ -57,6 +58,15 @@ private:
 	void ClickButton(const FString& Label);
 	void PressKey(const FKey& Key);
 	void SendKey(const FKey& Key, EInputEvent Event);
+	void SendFinger(ETouchType::Type Type);
+	/** Taps the power icon first, then the target. */
+	void TapPowerAt(const FVector2D& Aim);
+	/** A tap takes a frame to arrive. A second one on the icon before that would switch the power off again. */
+	float NextPowerTapAt = 0.f;
+	/** Pulls with a made-up finger: down at the sling, then along the pull as seen from that spot. */
+	void DragFinger(const FVector2D& Pull);
+	FVector2D FingerDownAt = FVector2D::ZeroVector;
+	FVector2D Finger = FVector2D::ZeroVector;
 	/** Puts the real mouse pointer on a point of the play plane. */
 	void PointAt(const FVector2D& Spot);
 	/** With -Mouse, shoots by dragging with the real pointer. */
