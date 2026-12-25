@@ -184,7 +184,7 @@ def book(node, link, out, custom, m):
 float3 t = (TA * wa + TB * wb) / max(wa + wb, .001), c = float3(R, G, B);
 float heat = max(t.r, max(t.g, t.b)), glow = saturate((t.r - t.b) * 1.6);
 float3 own = t * (1 + 2.2 * glow * heat);
-float3 dyed = lerp(t, c * heat * 2.2 + pow(heat, 5) * .9, glow);
+float3 dyed = lerp(t, c * heat * 1.5 + pow(heat, 7) * .4, glow);
 float other = saturate((.94 - dot(normalize(c + .001), normalize(float3(1, .42, .1)))) * 9);
 return lerp(t * c, lerp(own, dyed, other), Fire);""",
                {"TA": (a, "RGB"), "TB": (b, "RGB"), "Fire": (node("ScalarParameter", -700, 600, parameter_name="Fire", default_value=0), ""), **alpha, **{c: data[c] for c in "RGB"}}, F3), "", EMISSIVE)

@@ -423,6 +423,7 @@ void AFlapHUD::DrawPowerIcon(AFlapGameMode& Mode, const FRewardDef& Reward, cons
 
 void AFlapHUD::DrawPopups(const AFlapGameMode& Mode)
 {
+	TArray<FBox2D> Taken; // Words that the edge of the screen pushes together move apart again.
 	for (const FPopup& P : Mode.Popups)
 	{
 		const FVector Screen = Project(FVector(P.At.X, 0.f, P.At.Y + UiEase(P.Age) * 90.f));
@@ -433,7 +434,20 @@ void AFlapHUD::DrawPopups(const AFlapGameMode& Mode)
 		const float X = FMath::Clamp(float(Screen.X) / Scale, Half, FMath::Max(Half, Wide - Half));
 		FLinearColor Color = P.Color;
 		Color.A = Fade;
-		Words(P.Text, FVector2D(X, FMath::Clamp(Screen.Y / Scale, 120.0, 960.0)), Height, Color);
+		FVector2D At(X, FMath::Clamp(Screen.Y / Scale, 120.0, 960.0));
+		const FVector2D Reach(Half, P.Size * 0.5f);
+		for (int32 Try = 0; Try < Mode.Popups.Num(); ++Try)
+		{
+			const FBox2D Here(At - Reach, At + Reach);
+			const FBox2D* Hit = Taken.FindByPredicate([&Here](const FBox2D& Box) { return Box.Intersect(Here); });
+			if (!Hit)
+			{
+				break;
+			}
+			At.Y = Hit->Max.Y + Reach.Y + 4.f;
+		}
+		Taken.Emplace(At - Reach, At + Reach);
+		Words(P.Text, At, Height, Color);
 	}
 }
 

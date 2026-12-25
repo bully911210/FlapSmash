@@ -4,8 +4,8 @@
 	"hint": "Pop the floating ones",
 	"chapter": "Frostfall",
 	"look": {
-		"hue": 50,
-		"saturation": 1.3,
+		"hue": 18,
+		"saturation": 1.18,
 		"skyTint": "F0C0FF",
 		"midTint": "D8B0FF",
 		"groundTint": "D0C0FF",

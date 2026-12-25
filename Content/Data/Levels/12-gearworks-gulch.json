@@ -4,8 +4,8 @@
 	"hint": "Barrels go boom!",
 	"chapter": "Foundry",
 	"look": {
-		"hue": 15,
-		"saturation": 1.25,
+		"hue": 6,
+		"saturation": 1.15,
 		"skyTint": "FFC0A0",
 		"midTint": "F8A890",
 		"groundTint": "F0B8A8",

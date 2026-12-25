@@ -4,8 +4,8 @@
 	"hint": "He jumps when you hit him",
 	"chapter": "Frostfall",
 	"look": {
-		"hue": 20,
-		"saturation": 0.8,
+		"hue": 8,
+		"saturation": 0.88,
 		"skyTint": "98A8E0",
 		"midTint": "90A0D8",
 		"groundTint": "A0B0D0",

@@ -211,9 +211,9 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 		Far->Set(TEXT("Lit"), FarLit);
 	}
 	// Mist lies between the layers and pushes each one back.
-	const FLinearColor Dust = Hex(World.Dust);
+	const FLinearColor Dust = Hex(World.Dust) * StageLookTint(Paintwork.SkyTint);
 	struct FBand { float Depth, Z, Alpha, Drift; FVector2D Size; int32 Order; };
-	for (const FBand& Band : { FBand{ 3000.f, 330.f, 0.55f, 420.f, FVector2D(11000.f, 1500.f), Layer::Rays + 2 }, FBand{ 1100.f, 170.f, 0.30f, -300.f, FVector2D(8200.f, 760.f), Layer::Middle + 2 } })
+	for (const FBand& Band : { FBand{ 3000.f, 330.f, 0.42f, 420.f, FVector2D(11000.f, 1500.f), Layer::Rays + 2 }, FBand{ 1100.f, 170.f, 0.20f, -300.f, FVector2D(8200.f, 760.f), Layer::Middle + 2 } })
 	{
 		const FVector2D At(1000.f, Band.Z);
 		USprite* Sheet = Paint(TEXT("fx_mist"), At, Band.Depth, Band.Size, Band.Order);

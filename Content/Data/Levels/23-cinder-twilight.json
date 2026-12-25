@@ -4,8 +4,8 @@
 	"hint": "Portals in the furnace",
 	"chapter": "Eclipse",
 	"look": {
-		"hue": 155,
-		"saturation": 1.2,
+		"hue": 29,
+		"saturation": 1.12,
 		"skyTint": "F0E8FF",
 		"midTint": "E8E0FF",
 		"groundTint": "E8E0F0",

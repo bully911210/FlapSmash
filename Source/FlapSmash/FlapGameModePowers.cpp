@@ -121,7 +121,7 @@ void AFlapGameMode::PowerBurst(const FVector2D& At, const FLinearColor& Color, c
 	Burst.Life = 0.35f;
 	Burst.StartSize = 620.f;
 	Burst.EndSize = 160.f;
-	Burst.Color = Brighter(Color, 2.f, 0.9f);
+	Burst.Color = Brighter(Color, 1.1f, 0.7f);
 	Stage->Fx->Emit(EFx::Star, Burst);
 	Burst.StartSize = 90.f;
 	Burst.EndSize = 640.f;

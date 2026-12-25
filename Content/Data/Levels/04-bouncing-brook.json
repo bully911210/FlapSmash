@@ -4,7 +4,7 @@
 	"hint": "Fall on the pad to bounce!",
 	"chapter": "Skyreach",
 	"look": {
-		"hue": -70,
+		"hue": -23,
 		"saturation": 1.0,
 		"skyTint": "C0F8F0",
 		"midTint": "A8E8E0",

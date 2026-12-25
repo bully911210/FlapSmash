@@ -871,6 +871,23 @@ void AFlapGameMode::Popup(const FVector2D& At, const FString& Text, const FLinea
 		Free.Y = Blocking->At.Y + 130.f;
 	}
 	Popups.Add({ Free, Text.ToUpper(), Color, Size, bCheer });
+	// Three callouts at a time: the smallest of the others gives way.
+	constexpr int32 MostWords = 3;
+	constexpr float FadeStarts = 0.85f;
+	TArray<FPopup*> Fresh;
+	for (FPopup& P : Popups)
+	{
+		if (P.Age < FadeStarts)
+		{
+			Fresh.Add(&P);
+		}
+	}
+	if (Fresh.Num() > MostWords)
+	{
+		Fresh.Pop(); // The new one always stays.
+		Fresh.StableSort([](const FPopup& A, const FPopup& B) { return A.Size < B.Size; });
+		Fresh[0]->Age = FadeStarts;
+	}
 }
 
 void AFlapGameMode::SlowMo(float Scale, float RealSeconds)
