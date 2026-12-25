@@ -30,7 +30,7 @@ _L = {
     "toxic":     (-90, 1.15, "E0FFB0", "D0F8A0", "D8F0B0", "embers", "B0FF40", "D0FF90", "102000", .10),
     "inferno":   (15, 1.25, "FFC0A0", "F8A890", "F0B8A8", "embers", "FF6020", "FFB080", "200400", .11),
     "nebula":    (50, 1.30, "F0C0FF", "D8B0FF", "D0C0FF", "stars", "FF80FF", "E0B0FF", "10002A", .13),
-    "eclipse":   (150, .70, "A890A8", "9890B0", "B0A0A8", "embers", "FF5030", "B090A0", "0C0008", .20),
+    "eclipse":   (48, 1.25, "FFD8E0", "F0C8E0", "F0D0E0", "embers", "FF5030", "B090A0", "0C0008", .20),
     "glacier":   (-30, 1.10, "D0F8FF", "C0ECFF", "E0FAFF", "snow", "90F0FF", "E0FFFF", "04283A", .15),
     "orchid":    (75, 1.05, "FFD8F8", "F0C8F0", "F8E0F0", "petals", "FFB0F0", "FFE0F8", "280828", .17),
     "lagoon":    (-70, 1.00, "C0F8F0", "A8E8E0", "C8F0E0", "petals", "80FFE0", "D0FFF0", "002828", .19),

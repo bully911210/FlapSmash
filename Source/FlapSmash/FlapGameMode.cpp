@@ -11,6 +11,7 @@
 #include "FlapSave.h"
 #include "Gadgets.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/FileHelper.h"
 #include "Misc/CommandLine.h"
 #include "Pieces.h"
 #include "Stage.h"
@@ -62,6 +63,21 @@ void AFlapGameMode::StartPlay()
 			FPlatformMisc::RequestExit(false);
 		}
 		return;
+	}
+	FString Draft, Json, Problem;
+	if (bAutoPlay && FParse::Value(FCommandLine::Get(), TEXT("Try="), Draft))
+	{
+		// The test player can try a level file that is not part of the game yet, in place of the one -Level picks.
+		int32 Slot = 0;
+		FParse::Value(FCommandLine::Get(), TEXT("Level="), Slot);
+		FLevelDef Trial;
+		if (!Levels.IsValidIndex(Slot) || !FFileHelper::LoadFileToString(Json, *Draft) || !LevelData::ParseLevel(Json, Catalog, Trial, Problem))
+		{
+			UE_LOG(LogFlap, Error, TEXT("Could not try %s: %s"), *Draft, *Problem);
+			FPlatformMisc::RequestExit(false);
+			return;
+		}
+		Levels[Slot] = MoveTemp(Trial);
 	}
 	Progress = bPersist ? Cast<UFlapSave>(UGameplayStatics::LoadGameFromSlot(UFlapSave::Slot, 0)) : nullptr;
 	if (!Progress)
