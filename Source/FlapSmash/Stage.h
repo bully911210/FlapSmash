@@ -56,6 +56,9 @@ public:
 private:
 	USprite* Paint(const FString& Name, const FVector2D& At, float Depth, const FVector2D& Size, int32 DrawOrder, float Mirror = 1.f, float Turn = 0.f);
 	void DrawAir(float DeltaSeconds);
+	/** Soft shadow behind and under everything that moves, so it stands on the ground and apart from the painting. */
+	void DrawShade();
+	void DrawMist();
 	void DrawWind(float DeltaSeconds);
 	void UpdateCamera(float DeltaSeconds);
 
@@ -64,6 +67,8 @@ private:
 	UPROPERTY() TArray<TObjectPtr<USprite>> Sling;
 	UPROPERTY() TObjectPtr<ACameraActor> Camera;
 	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Lens;
+	struct FMist { TWeakObjectPtr<USprite> Sprite; FVector2D At; float Drift; };
+	TArray<FMist> Mist;
 	TArray<FTurning> Turning;
 	TArray<FWindDef> Winds;
 	FWorldDef World;

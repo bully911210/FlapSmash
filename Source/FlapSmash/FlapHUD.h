@@ -100,6 +100,8 @@ private:
 	void ResultButtons(AFlapGameMode& Mode, float Y, float Pop);
 	void Button(const FString& Text, const FVector2D& Centre, float Height, TFunction<void()> Action, float Pop = 1.f);
 	void Panel(const FVector2D& Centre, const FVector2D& Size, float Alpha = 1.f);
+	void Framed(const FString& Name, const FVector2D& Centre, const FVector2D& Size, const FVector2D& Cut, const FVector2D& Corner, const FLinearColor& Tint);
+	void Plate(const FVector2D& Centre, const FVector2D& Size, const FLinearColor& Tint = FLinearColor::White);
 	void Shade(float Alpha);
 	void Stars(const FVector2D& Centre, float Size, int32 Count, float Clock);
 	bool Hovered(const FBox2D& Area) const { return Area.IsInside(Mouse); }

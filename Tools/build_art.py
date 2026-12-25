@@ -7,6 +7,7 @@ Run: python Tools/build_art.py [output folder]   then import with Tools/import_a
 """
 import json, math, subprocess, sys, wave
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
@@ -17,8 +18,25 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Saved/GameArt"
 TEX, SFX = OUT / "tex", OUT / "sfx"
 WORLDS = ("meadow", "frost", "foundry", "cosmos")
 GLYPHS = ["ABCDEFGH", "IJKLMNOP", "QRSTUVWX", "YZ012345", "6789!?+'"]
-ROW_EDGES = (10, 108, 205, 302, 398, 502)    # where the gaps between glyph rows fall, out of 512
 RATE = 48000
+PLANTS = 150                                 # rows kept above the ground's edge, for its flowers
+
+# Pose sheets, 3 across and 2 down. The first pose sets the scale: it stands this tall in the frame.
+# "feet" stands every pose on one line; "middle" is for poses in the air.
+BIRD = dict(names=("bird_body", "bird_blink", "bird_pulled", "bird_fly", "bird_hurt", "bird_win"),
+            middle=("bird_pulled", "bird_fly", "bird_hurt", "bird_win"), frame=(1024, 1024), tall=876, feet=955, size=512)
+GREMLIN = dict(names=("grumblin", "grumblin_blink", "grumblin_laugh", "grumblin_scared", "grumblin_hurt", "grumblin_fall"),
+               middle=("grumblin_fall",), frame=(1280, 1024), tall=905, feet=975, size=512)
+KING = dict(names=("king", "king_laugh", "king_roar", "king_hurt", "king_scared", "king_leap"),
+            middle=("king_leap",), frame=(1360, 1024), tall=900, feet=985, size=1024)
+WINGS = ("wing_up", "wing_out", "wing_down", "wing_fold")
+WING_FRAME, WING_SHOULDER = (900, 900), (770, 450)   # the shoulder sits on this spot in every wing picture
+
+
+def raw(name):
+    """The storybook master when there is one, else the older picture."""
+    master = ROOT / f"Art/masters/{name}.webp"
+    return Image.open(master if master.exists() else RAW / f"{name}.png")
 
 
 def pot(n, cap):
@@ -27,6 +45,8 @@ def pot(n, cap):
 
 def backdrop(name):
     """The painting at twice its size (Art/raw/large), so it stays sharp at 1440p and up."""
+    if (ROOT / f"Art/masters/{name}.webp").exists():
+        return raw(name)
     base = Image.open(RAW / f"{name}.png")
     big = Image.open(RAW / f"large/{name}.webp").convert("RGB")
     if base.mode != "RGBA":
@@ -113,9 +133,76 @@ def pieces(img, count=5, step=8, grow=1):
     return big
 
 
+def parts(img, step=8):
+    """Every separate object as (box, picture of only that object), biggest first."""
+    alpha = np.asarray(img.getchannel("A"))
+    small = np.asarray(img.getchannel("A").resize((img.width // step, img.height // step), Image.BOX)) > 24
+    label, n = np.zeros(small.shape, np.int32), 0
+    for y, x in zip(*np.where(small)):
+        if label[y, x]:
+            continue
+        n += 1
+        stack = [(y, x)]
+        label[y, x] = n
+        while stack:
+            cy, cx = stack.pop()
+            for ny in range(max(cy - 1, 0), min(cy + 2, small.shape[0])):
+                for nx in range(max(cx - 1, 0), min(cx + 2, small.shape[1])):
+                    if small[ny, nx] and not label[ny, nx]:
+                        label[ny, nx] = n
+                        stack.append((ny, nx))
+    out = []
+    for i in np.argsort(-np.bincount(label.ravel())[1:]) + 1:
+        mask = Image.fromarray(((label == i) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).resize(img.size, Image.NEAREST)
+        only = img.copy()
+        only.putalpha(Image.fromarray(np.where(np.asarray(mask) > 0, alpha, 0).astype(np.uint8)))
+        out.append((only.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox(), only))
+        if len(out) >= 6:
+            break
+    return [p for p in out if p[0]]
+
+
+def poses(file, spec):
+    """Cuts a pose sheet. Every pose gets the same frame and scale, so the game can swap them freely.
+    Only the biggest object per pose is kept, which drops painted stars and sweat; the game draws its own."""
+    img = raw(file).convert("RGBA")
+    cell, out = (img.width // 3, img.height // 2), {}
+    found = sorted(parts(img)[:6], key=lambda p: ((p[0][1] + p[0][3]) // 2 // cell[1], p[0][0]))
+    if len(found) != 6:
+        raise SystemExit(f"{file}: expected 6 poses, found {len(found)}")
+    k = spec["tall"] / (found[0][0][3] - found[0][0][1])
+    for name, (box, only) in zip(spec["names"], found):
+        cut = only.crop(box)
+        cut = cut.resize((round(cut.width * k), round(cut.height * k)), Image.LANCZOS)
+        weight = np.asarray(cut.getchannel("A")).sum(0).astype(np.float64)
+        mass = (weight * np.arange(cut.width)).sum() / weight.sum()          # the body, not a cape or an ear, sits in the middle
+        x = round(spec["frame"][0] / 2 - (mass + cut.width / 2) / 2)
+        y = round(spec["feet"] - (spec["tall"] + cut.height) / 2) if name in spec["middle"] else spec["feet"] - cut.height
+        x, y = (min(max(v, 0), max(room, 0)) for v, room in ((x, spec["frame"][0] - cut.width), (y, spec["frame"][1] - cut.height)))
+        over = max(-x, x + cut.width - spec["frame"][0], -y, y + cut.height - spec["frame"][1], 0)
+        if over:
+            print(f"  {name} sticks {over} px out of its frame")
+        out[name] = Image.new("RGBA", spec["frame"])
+        out[name].paste(cut, (x, y))
+    return out
+
+
+def wings():
+    """Four wing pictures with the shoulder on one spot."""
+    found = sorted(parts(raw("wing_poses").convert("RGBA"))[:4], key=lambda p: p[0][0])
+    out = {}
+    for name, (box, only) in zip(WINGS, found, strict=True):
+        cut = only.crop(box)
+        tuft = np.asarray(cut.getchannel("A"))[:, -110:] > 128               # the round shoulder is the right end
+        rows = np.where(tuft.any(1))[0]
+        out[name] = Image.new("RGBA", WING_FRAME)
+        out[name].paste(cut, (WING_SHOULDER[0] - (cut.width - 75), WING_SHOULDER[1] - int(rows.mean())))
+    return out
+
+
 def kits(manifest):
     for w in WORLDS:
-        img = Image.open(RAW / f"kit_{w}.png").convert("RGBA")
+        img = raw(f"kit_{w}").convert("RGBA")
         boxes = pieces(img)
         if len(boxes) != 5:
             raise SystemExit(f"kit_{w}: expected 5 objects, found {len(boxes)}")
@@ -123,11 +210,15 @@ def kits(manifest):
         beam = max(boxes, key=lambda b: (b[2] - b[0]) / (b[3] - b[1]))
         rest = sorted((b for b in boxes if b not in (pillar, beam)), key=lambda b: b[0])
         for part, b in zip(("pillar", "beam", "block", "deco1", "deco2"), (pillar, beam, *rest)):
-            save(f"{part}_{w}", tight(img.crop(b)), manifest, solid=part in ("pillar", "beam", "block"))
+            cut = tight(img.crop(b))
+            if part == "beam":                                                # caps that stick out past the straight part are cut off
+                x0, _, x1, _ = core(cut)
+                cut = cut.crop((round(x0 * cut.width) - 3, 0, round(x1 * cut.width) + 3, cut.height))
+            save(f"{part}_{w}", cut, manifest, solid=part in ("pillar", "beam", "block"))
 
 
 def sheet(file, names, manifest):
-    img = Image.open(RAW / f"{file}.png").convert("RGBA")
+    img = raw(file).convert("RGBA")
     boxes = pieces(img, len(names))
     boxes.sort(key=lambda b: (b[1] + b[3] > img.height, b[0]))     # top row first, then left to right
     for n, b in zip(names, boxes, strict=True):
@@ -146,21 +237,27 @@ def turn_hue(img, degrees):
 
 def skins(manifest):
     """One icon per bird colour, listed in the catalog."""
-    bird = Image.open(RAW / "bird_body.png").convert("RGBA")
+    bird = poses("bird_poses", BIRD)["bird_body"]
     for reward in json.loads((ROOT / "Content/Data/Catalog.json").read_text(encoding="utf8"))["rewards"]:
         if reward["kind"] == "skin":
             save(reward["icon"], turn_hue(bird, reward["hue"]), manifest, 512)
 
 
+def runs(line):
+    """Where a row of yes and no is yes, as (start, end)."""
+    edge = np.flatnonzero(np.diff(np.concatenate([[0], line.astype(np.int8), [0]])))
+    return [(a, b) for a, b in zip(edge[::2], edge[1::2]) if b - a > 6]
+
+
 def font(manifest):
-    img = Image.open(RAW / "font.png").convert("RGBA")
+    img = raw("font").convert("RGBA")
     cells = {}
     size, atlas = 224, Image.new("RGBA", (2048, 1280))
-    for r, row in enumerate(GLYPHS):
-        for c, ch in enumerate(row):
-            top, bottom = (int(v / 512 * img.height) for v in ROW_EDGES[r:r + 2])
-            cell = img.crop((c * img.width // 8, top, (c + 1) * img.width // 8, bottom))
-            cells[ch] = tight(cell, 2)
+    ink = np.asarray(img.getchannel("A")) > 40
+    for row, (top, bottom) in zip(GLYPHS, runs(ink.any(1)), strict=True):
+        for ch, (left, right) in zip(row, runs(ink[top:bottom].any(0))):           # a sign after the last one we know is left out
+            cells[ch] = tight(img.crop((left - 4, top - 4, right + 4, bottom + 4)), 2)
+    assert len(cells) == 40, "the letters could not be told apart"
     cap = np.median([g.height for ch, g in cells.items() if ch.isalnum()])
     out = {}
     for i, (ch, g) in enumerate(cells.items()):
@@ -204,6 +301,50 @@ def effects(manifest):
         manifest[f"fx_{name}"] = {"w": n, "h": n, "core": [0, 0, 1, 1]}
 
 
+def mist(manifest):
+    """A long bank of mist: soft lumps that thin out upwards and to both ends."""
+    w, h = 2048, 512
+    rng = np.random.default_rng(11)
+    lumps = sum(np.asarray(Image.fromarray(rng.random((b, a)).astype(np.float32)).resize((w, h), Image.BICUBIC)) * k
+                for a, b, k in ((9, 3, 1), (20, 6, .6), (44, 12, .32), (96, 26, .15)))
+    lumps = (lumps - lumps.min()) / np.ptp(lumps)
+    y, x = np.mgrid[0:h, 0:w] / np.array([h - 1, w - 1])[:, None, None]
+    body = np.sin(np.clip(y * 1.05, 0, 1) * np.pi) ** 1.3 * np.clip(np.minimum(x, 1 - x) * 5, 0, 1)
+    img = np.full((h, w, 4), 255, np.uint8)
+    img[..., 3] = (np.clip(body * (lumps * 1.7 - .35), 0, 1) * 255).astype(np.uint8)
+    Image.fromarray(img, "RGBA").save(TEX / "fx_mist.png")
+    manifest["fx_mist"] = {"w": w, "h": h, "core": [0, 0, 1, 1]}
+
+
+def painted_effects(manifest):
+    """The painted blast and smoke animations, and the painted light shapes that replace the computed ones."""
+    def put(name, img):
+        bleed(img).save(TEX / f"{name}.png")
+        manifest[name] = {"w": img.width, "h": img.height, "core": [0, 0, 1, 1]}
+
+    def cells(file, size):
+        img = raw(file).convert("RGBA")
+        side = img.width // 4
+        for i in range(8):
+            cell = img.crop((i % 4 * side, i // 4 * side, (i % 4 + 1) * side, (i // 4 + 1) * side)).resize((size, size), Image.LANCZOS)
+            rim = np.minimum.outer(*[np.minimum(np.arange(size), np.arange(size)[::-1])] * 2)
+            a = np.asarray(cell.getchannel("A")) * np.clip(rim / (size * .03), 0, 1)     # nothing leaks into the next frame
+            cell.putalpha(Image.fromarray(a.astype(np.uint8)))
+            yield cell
+
+    book = Image.new("RGBA", (2048, 1024))
+    for i, cell in enumerate(cells("fx_boom", 512)):
+        book.paste(cell, (i % 4 * 512, i // 4 * 512))
+    put("fx_boom", book)
+    light = list(cells("fx_light", 512))
+    smoke = Image.new("RGBA", (1024, 1024))
+    for i in range(4):
+        smoke.paste(light[i], (i % 2 * 512, i // 2 * 512))
+    put("fx_smoke", smoke)
+    for name, i in (("burst", 4), ("ring", 5), ("flame", 7)):
+        put(f"fx_{name}", light[i])
+
+
 def decode(path):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "2", "-ar", str(RATE), "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, 2)
@@ -239,34 +380,63 @@ def sound(path):
     return f"{path.stem} {len(x) / RATE:.2f}s rms {np.sqrt((x ** 2).mean()):.2f}"
 
 
+SHEETS = {
+    "props": ["slingshot", "barrel", "feather_fire", "feather_ice", "feather_bolt", "feather_gold"],
+    "gadgets": ["pad", "portal", "egg", "balloon", "helmet", "chest"],
+    "hats": ["hat_crown", "hat_wizard", "hat_pirate", "hat_viking", "hat_tophat", "hat_aviator"],
+    "ui": ["star", "star_empty", "ring", "button", "panel", "feather"],
+}
+
+
+def cast(m, file, spec):
+    for n, img in poses(file, spec).items():
+        save(n, img, m, spec["size"])
+
+
+def flap(m):
+    for n, img in wings().items():
+        save(n, img, m, 512)
+
+
+def title(m):
+    save("logo", tight(raw("logo").convert("RGBA")), m)
+
+
+def void_feather(m):
+    """The Black Hole feather is the gold one, recoloured. The button gets its deeper orange."""
+    save("feather_void", turn_hue(Image.open(TEX / "feather_gold.png").convert("RGBA"), 85), m, 1024)
+    save("button", deepen(Image.open(TEX / "button.png").convert("RGBA")), m, 1024)
+
+
+def scenery(m, kind, w):
+    name = f"{kind}_{w}"
+    if kind == "far":
+        if (ROOT / f"Art/masters/{name}.webp").exists():
+            save(name, raw(name), m, 2048)
+        return
+    if kind != "ground":
+        return save(name, backdrop(name), m)
+    g = raw(name).convert("RGBA")
+    surface = int(np.argmax((np.asarray(g.getchannel("A")) > 128).mean(1) > 0.9))
+    g = g.crop((0, max(surface - PLANTS, 0), g.width, g.height))
+    save(name, g, m)
+    m[name]["core"] = [0, round(min(surface, PLANTS) / g.height, 4), 1, 1]
+
+
 def main():
     TEX.mkdir(parents=True, exist_ok=True); SFX.mkdir(parents=True, exist_ok=True)
     m = {}
-    effects(m)
-    for n in ("bird_body", "bird_fly", "bird_hurt", "bird_win", "bird_wing", "grumblin", "grumblin_hurt", "king"):
-        save(n, Image.open(RAW / f"{n}.png").convert("RGBA"), m)     # poses keep their shared framing
-    kits(m)
-    sheet("props", ["slingshot", "barrel", "feather_fire", "feather_ice", "feather_bolt", "feather_gold"], m)
-    sheet("gadgets", ["pad", "portal", "egg", "balloon", "helmet", "chest"], m)
-    sheet("hats", ["hat_crown", "hat_wizard", "hat_pirate", "hat_viking", "hat_tophat", "hat_aviator"], m)
-    skins(m)
-    gold = Image.open(TEX / "feather_gold.png").convert("RGBA")
-    save("feather_void", turn_hue(gold, 85), m, 1024)             # the Black Hole feather is the gold one, recoloured
-    if (RAW / "ui.png").exists():
-        sheet("ui", ["star", "star_empty", "ring", "button", "panel", "feather"], m)
-        save("button", deepen(Image.open(TEX / "button.png").convert("RGBA")), m, 1024)
-    if (RAW / "font.png").exists():
-        font(m)
-    save("logo", tight(Image.open(RAW / "logo.png").convert("RGBA")), m)
-    for w in WORLDS:
-        save(f"bg_{w}", backdrop(f"bg_{w}"), m)
-        save(f"mid_{w}", backdrop(f"mid_{w}"), m)
-        g = Image.open(RAW / f"ground_{w}.png").convert("RGBA")
-        cover = (np.asarray(g.getchannel("A")) > 128).mean(1)
-        surface = int(np.argmax(cover > 0.9))
-        g = g.crop((0, max(surface - 90, 0), g.width, g.height))
-        save(f"ground_{w}", g, m)
-        m[f"ground_{w}"]["core"] = [0, round(min(surface, 90) / g.height, 4), 1, 1]
+    # Every job reads its own sheet, so they run side by side.
+    jobs = [partial(f, m) for f in (effects, mist, painted_effects, kits, skins, font)]
+    jobs += [partial(cast, m, file, spec) for file, spec in (("bird_poses", BIRD), ("grumblin_poses", GREMLIN), ("king_poses", KING))]
+    jobs += [partial(sheet, file, names, m) for file, names in SHEETS.items()]
+    jobs += [partial(scenery, m, kind, w) for w in WORLDS for kind in ("bg", "mid", "far", "ground")]
+    jobs += [partial(flap, m), partial(title, m)]
+    with ThreadPoolExecutor(12) as pool:
+        for job in [pool.submit(j) for j in jobs]:
+            job.result()
+    void_feather(m)
+    m = dict(sorted(m.items()))
     (ROOT / "Content/Data/Sprites.json").write_text(json.dumps(m, indent=1))
     with ThreadPoolExecutor(8) as pool:
         lines = list(pool.map(sound, sorted(p for p in (RAW / "audio").iterdir() if p.suffix in (".mp3", ".wav"))))

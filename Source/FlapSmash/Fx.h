@@ -6,8 +6,8 @@
 
 class UInstancedStaticMeshComponent;
 
-/** The pictures particles are made of. Glowing ones add light; the rest paint over. Core is a dot in front of the glow, for the dark inside of a black hole. */
-enum class EFx : uint8 { Glow, Spark, Ring, Star, Ray, Wind, Smoke, Shard, Dot, Core, Feather, Count };
+/** The pictures particles are made of. Glowing ones add light; the rest paint over. Core is a dot in front of the glow, for the dark inside of a black hole. Shade is soft shadow behind things, Contact is shadow on the ground. Boom is painted fire, frame by frame. */
+enum class EFx : uint8 { Glow, Spark, Ring, Star, Ray, Wind, Smoke, Shard, Dot, Core, Feather, Shade, Contact, Boom, Burst, Flame, Count };
 
 struct FParticle
 {
@@ -44,6 +44,8 @@ public:
 	/** Drawn for this frame only. */
 	void Draw(EFx Kind, const FVector2D& Position, float Size, const FLinearColor& Color, float Angle = 0.f, float Aspect = 1.f);
 	void Clear();
+	/** Throws light on every painting near a spot. With no life it lasts one frame, for things that burn. */
+	void Shine(const FVector2D& At, float Radius, const FLinearColor& Color, float Life = 0.f);
 	/** When the last explosion went off. A second one right after it is dimmer, so stacked light never burns out to white. */
 	float LastBoom = -1.f;
 	/** Colour of the air, so smoke belongs to its world. */
@@ -65,7 +67,20 @@ private:
 		TArray<FParticle> Once;
 		int32 Capacity = 0;
 	};
+	struct FShine
+	{
+		FVector2D At = FVector2D::ZeroVector;
+		float Radius = 1.f;
+		FLinearColor Color = FLinearColor::Black;
+		float Life = 0.f;
+		float Age = 0.f;
+		float Power() const { return Life > 0.f ? FMath::Square(1.f - FMath::Min(Age / Life, 1.f)) : 1.f; }
+		float Weight() const { return Power() * Radius * Color.GetMax(); }
+	};
 	void Render(int32 Kind);
+	void RenderShine(float DeltaSeconds);
+
+	TArray<FShine> Shines;
 
 	FBatch Batches[int32(EFx::Count)];
 	UPROPERTY() TArray<TObjectPtr<UInstancedStaticMeshComponent>> Meshes;

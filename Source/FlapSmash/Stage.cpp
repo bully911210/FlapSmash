@@ -6,10 +6,12 @@
 #include "Components/BoxComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
+#include "EngineUtils.h"
 #include "FlapRules.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Pieces.h"
 
 namespace
 {
@@ -23,6 +25,10 @@ namespace
 	constexpr float SquareScreenExtra = 1500.f;
 	const FVector2D SkySize(11200.f, 4800.f);
 	const FVector2D MiddleSize(7800.f, 2600.f);
+	const FVector2D FarSize(9900.f, 3300.f);
+	constexpr float SkyDepth = 6000.f, FarDepth = 4000.f, MiddleDepth = 2200.f;
+	/** How much of a blast's light reaches each layer. */
+	constexpr float SkyLit = 0.1f, FarLit = 0.3f, MiddleLit = 0.7f;
 
 	FLinearColor Hex(const FString& Color) { return FLinearColor(FColor::FromHex(Color)); }
 	/** A level's tint. Empty means leave the painting as it is. */
@@ -179,6 +185,7 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 	Set.Reset();
 	Sling.Reset();
 	Turning.Reset();
+	Mist.Reset();
 	Fx->Clear();
 	Fx->Haze = Hex(World.Dust);
 
@@ -188,17 +195,40 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 		RightEdge = FMath::Max(RightEdge, Block.X + Block.Width * 0.5f + 230.f);
 	}
 	const float Mirrored = Paintwork.bFlip ? -1.f : 1.f;
-	const float SkyX = 1000.f + StageSlide(Paintwork.SkyShift, float(SkySize.X), 6000.f, RightEdge);
-	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f), 6000.f, SkySize, Layer::Sky, Mirrored), Paintwork, StageLookTint(Paintwork.SkyTint));
+	const float SkyX = 1000.f + StageSlide(Paintwork.SkyShift, float(SkySize.X), SkyDepth, RightEdge);
+	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f), SkyDepth, SkySize, Layer::Sky, Mirrored), Paintwork, StageLookTint(Paintwork.SkyTint));
 	// The same sky upside down above it, for nearly square screens. It overlaps a little, so no line of nothing shows between them.
-	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f + SkySize.Y - 8.f), 6000.f, SkySize, Layer::Sky - 1, -Mirrored, 180.f), Paintwork, StageLookTint(Paintwork.SkyTint));
+	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f + SkySize.Y - 8.f), SkyDepth, SkySize, Layer::Sky - 1, -Mirrored, 180.f), Paintwork, StageLookTint(Paintwork.SkyTint));
+	for (USprite* Sky : Set)
+	{
+		Sky->Set(TEXT("Lit"), SkyLit);
+	}
+	if (UArt::Get(this).Has(TEXT("far_") + World.Id))
+	{
+		const float FarX = 1000.f + StageSlide(Paintwork.SkyShift * 0.8f, float(FarSize.X), FarDepth, RightEdge);
+		USprite* Far = Paint(TEXT("far_") + World.Id, FVector2D(FarX, 760.f), FarDepth, FarSize, Layer::Far, Mirrored);
+		StageRecolour(Far, Paintwork, StageLookTint(Paintwork.SkyTint));
+		Far->Set(TEXT("Lit"), FarLit);
+	}
+	// Mist lies between the layers and pushes each one back.
+	const FLinearColor Dust = Hex(World.Dust);
+	struct FBand { float Depth, Z, Alpha, Drift; FVector2D Size; int32 Order; };
+	for (const FBand& Band : { FBand{ 3000.f, 330.f, 0.55f, 420.f, FVector2D(11000.f, 1500.f), Layer::Rays + 2 }, FBand{ 1100.f, 170.f, 0.30f, -300.f, FVector2D(8200.f, 760.f), Layer::Middle + 2 } })
+	{
+		const FVector2D At(1000.f, Band.Z);
+		USprite* Sheet = Paint(TEXT("fx_mist"), At, Band.Depth, Band.Size, Band.Order);
+		Sheet->Tint(FLinearColor(Dust.R, Dust.G, Dust.B, Band.Alpha));
+		Mist.Add({ Sheet, At, Band.Drift });
+	}
 	// The hills grow from their bottom edge, so a small scale never leaves a gap above the ground.
 	// Lifting them would leave one too, so a lift makes them taller instead.
 	const float Taller = 1.f + FMath::Max(Paintwork.MidLift, 0.f) / float(MiddleSize.Y);
 	const FVector2D Hills = MiddleSize * FMath::Max(Paintwork.MidScale, 0.5f) * Taller;
-	const float HillX = 1000.f + StageSlide(Paintwork.MidShift, float(Hills.X), 2200.f, RightEdge);
+	const float HillX = 1000.f + StageSlide(Paintwork.MidShift, float(Hills.X), MiddleDepth, RightEdge);
 	const float HillZ = 860.f + float(Hills.Y - MiddleSize.Y) * 0.5f + FMath::Min(Paintwork.MidLift, 0.f);
-	StageRecolour(Paint(TEXT("mid_") + World.Id, FVector2D(HillX, HillZ), 2200.f, Hills, Layer::Middle, Mirrored), Paintwork, StageLookTint(Paintwork.MidTint));
+	USprite* Middle = Paint(TEXT("mid_") + World.Id, FVector2D(HillX, HillZ), MiddleDepth, Hills, Layer::Middle, Mirrored);
+	StageRecolour(Middle, Paintwork, StageLookTint(Paintwork.MidTint));
+	Middle->Set(TEXT("Lit"), MiddleLit);
 
 	const FString Ground = TEXT("ground_") + World.Id;
 	const FSpriteInfo Info = UArt::Get(this).Info(Ground);
@@ -307,10 +337,60 @@ void AStage::Tick(float DeltaSeconds)
 	}
 	if (!World.Id.IsEmpty())
 	{
+		DrawMist();
+		DrawShade();
 		DrawAir(DeltaSeconds);
 		DrawWind(DeltaSeconds);
 	}
 	UpdateCamera(RealDelta);
+}
+
+void AStage::DrawMist()
+{
+	const FVector2D Origin(GetActorLocation().X, GetActorLocation().Z);
+	for (const FMist& Sheet : Mist)
+	{
+		if (Sheet.Sprite.IsValid())
+		{
+			Sheet.Sprite->Pose(Sheet.At - Origin + FVector2D(FMath::Sin(Clock * 0.05f) * Sheet.Drift, FMath::Sin(Clock * 0.13f) * 30.f));
+		}
+	}
+}
+
+void AStage::DrawShade()
+{
+	constexpr float Reach = 2.3f, Behind = 0.42f, Under = 0.75f, Fades = 280.f, Thick = 30.f;
+	const FLinearColor Dark = Hex(World.Shade);
+	const auto Ground = [&](const FVector2D& At, float Wide, float Low)
+	{
+		const float Near = 1.f - FMath::Clamp(Low / Fades, 0.f, 1.f);
+		if (Near > 0.f)
+		{
+			const float Across = Wide * (1.9f - 0.5f * Near);
+			Fx->Draw(EFx::Contact, FVector2D(At.X, -5.f), Thick, FLinearColor(Dark.R * 0.4f, Dark.G * 0.4f, Dark.B * 0.4f, Under * Near), 0.f, Across / Thick);
+		}
+	};
+	for (TActorIterator<ABlock> It(GetWorld()); It; ++It)
+	{
+		if (It->IsHidden())
+		{
+			continue;
+		}
+		const float Turn = It->GetActorRotation().Pitch;
+		const FVector2D At = It->Spot(), Size = It->Size;
+		const float C = FMath::Abs(FMath::Cos(FMath::DegreesToRadians(Turn))), S = FMath::Abs(FMath::Sin(FMath::DegreesToRadians(Turn)));
+		const FVector2D Box(Size.X * C + Size.Y * S, Size.X * S + Size.Y * C);
+		const float Halo = float(Size.Y) + 90.f, Long = float(Size.X) + 90.f;
+		Fx->Draw(EFx::Shade, At + FVector2D(-14.f, -12.f), Halo * Reach * 0.72f, FLinearColor(Dark.R, Dark.G, Dark.B, Behind), Turn, Long / Halo);
+		Ground(At, float(Box.X), float(At.Y - Box.Y * 0.5f));
+	}
+	for (TActorIterator<ABird> It(GetWorld()); It; ++It)
+	{
+		if (!It->IsHidden())
+		{
+			Ground(It->Spot(), FlapRules::BirdRadius * 2.f, float(It->Spot().Y) - FlapRules::BirdRadius);
+		}
+	}
 }
 
 void AStage::DrawAir(float DeltaSeconds)

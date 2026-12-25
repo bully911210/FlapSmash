@@ -201,29 +201,44 @@ void AFlapHUD::Shade(float Alpha)
 	DrawRect(FLinearColor(UiPlum.R, UiPlum.G, UiPlum.B, Alpha), 0.f, 0.f, Canvas->SizeX, Canvas->SizeY);
 }
 
-void AFlapHUD::Panel(const FVector2D& Centre, const FVector2D& Size, float Alpha)
+void AFlapHUD::Framed(const FString& Name, const FVector2D& Centre, const FVector2D& Size, const FVector2D& Cut, const FVector2D& Corner, const FLinearColor& Tint)
 {
 	// Nine slices keep the gold corners crisp at any size.
-	const UTexture2D* Texture = UArt::Get(this).Texture(TEXT("panel"));
+	const UTexture2D* Texture = UArt::Get(this).Texture(Name);
 	if (!Texture || !Texture->GetResource())
 	{
 		return;
 	}
-	constexpr float Cut = 0.22f;
-	const float Corner = FMath::Min(76.f, float(Size.GetMin()) * 0.4f);
-	const double Xs[] = { 0.f, Corner, Size.X - Corner, Size.X }, Ys[] = { 0.f, Corner, Size.Y - Corner, Size.Y };
-	const double Us[] = { 0.f, Cut, 1.f - Cut, 1.f };
+	const double Xs[] = { 0.f, Corner.X, Size.X - Corner.X, Size.X }, Ys[] = { 0.f, Corner.Y, Size.Y - Corner.Y, Size.Y };
+	const double Us[] = { 0.f, Cut.X, 1.f - Cut.X, 1.f }, Vs[] = { 0.f, Cut.Y, 1.f - Cut.Y, 1.f };
 	const FVector2D Origin = Centre - Size * 0.5f;
 	for (int32 Y = 0; Y < 3; ++Y)
 	{
 		for (int32 X = 0; X < 3; ++X)
 		{
-			FCanvasTileItem Tile((Origin + FVector2D(Xs[X], Ys[Y])) * Scale, Texture->GetResource(), FVector2D(Xs[X + 1] - Xs[X], Ys[Y + 1] - Ys[Y]) * Scale,
-				FVector2D(Us[X], Us[Y]), FVector2D(Us[X + 1], Us[Y + 1]), FLinearColor(1.f, 1.f, 1.f, Alpha));
+			const FVector2D Part(Xs[X + 1] - Xs[X], Ys[Y + 1] - Ys[Y]);
+			if (Part.GetMin() <= 0.f)
+			{
+				continue;
+			}
+			FCanvasTileItem Tile((Origin + FVector2D(Xs[X], Ys[Y])) * Scale, Texture->GetResource(), Part * Scale, FVector2D(Us[X], Vs[Y]), FVector2D(Us[X + 1], Vs[Y + 1]), Tint);
 			Tile.BlendMode = SE_BLEND_Translucent;
 			Canvas->DrawItem(Tile);
 		}
 	}
+}
+
+void AFlapHUD::Panel(const FVector2D& Centre, const FVector2D& Size, float Alpha)
+{
+	const float Corner = FMath::Min(76.f, float(Size.GetMin()) * 0.4f);
+	Framed(TEXT("panel"), Centre, Size, FVector2D(0.22f, 0.22f), FVector2D(Corner, Corner), FLinearColor(1.f, 1.f, 1.f, Alpha));
+}
+
+void AFlapHUD::Plate(const FVector2D& Centre, const FVector2D& Size, const FLinearColor& Tint)
+{
+	constexpr float Cut = 0.22f, Middle = 0.3f; // The round gold ends keep their shape, only the enamel between them stretches.
+	const float End = FMath::Min(float(Size.Y) * Cut * UArt::Get(this).Info(TEXT("button")).Aspect, float(Size.X) * 0.5f);
+	Framed(TEXT("button"), Centre, Size, FVector2D(Cut, Middle), FVector2D(End, Size.Y * Middle), Tint);
 }
 
 void AFlapHUD::Button(const FString& Text, const FVector2D& Centre, float Height, TFunction<void()> Action, float Pop)
@@ -232,8 +247,8 @@ void AFlapHUD::Button(const FString& Text, const FVector2D& Centre, float Height
 	const FVector2D Half = FVector2D(Width, Height) * 0.5f;
 	const FBox2D Area(Centre - Half, Centre + Half);
 	const float Grow = Pop * (Hovered(Area) ? 1.07f : 1.f);
-	Picture(TEXT("button"), Centre + FVector2D(0.f, 7.f), Half * 2.f * Grow, FLinearColor(0.f, 0.f, 0.f, 0.35f * FMath::Clamp(Pop, 0.f, 1.f)));
-	Picture(TEXT("button"), Centre, Half * 2.f * Grow, Hovered(Area) ? FLinearColor(1.15f, 1.12f, 1.05f) : FLinearColor::White);
+	Plate(Centre + FVector2D(0.f, 7.f), Half * 2.f * Grow, FLinearColor(0.f, 0.f, 0.f, 0.35f * FMath::Clamp(Pop, 0.f, 1.f)));
+	Plate(Centre, Half * 2.f * Grow, Hovered(Area) ? FLinearColor(1.15f, 1.12f, 1.05f) : FLinearColor::White);
 	Words(Text, Centre - FVector2D(0.f, Height * 0.02f), Height * 0.42f * Grow);
 	if (Pop > 0.8f)
 	{
@@ -528,8 +543,8 @@ void AFlapHUD::DrawLost(AFlapGameMode& Mode)
 	const FVector2D At(Wide * 0.5f, 520.f + (1.f - UiBounce(Time / 0.5f)) * -800.f);
 	Panel(At, FVector2D(860.f, 540.f));
 	Picture(TEXT("bird_hurt"), At + FVector2D(-240.f, 20.f), FVector2D(270.f, 270.f), FLinearColor::White, FMath::Sin(Clock * 2.f) * 7.f);
-	const FString Villain = Mode.Level().KingSpots.IsEmpty() ? TEXT("grumblin") : TEXT("king");
-	Picture(Villain, At + FVector2D(230.f, 20.f - FMath::Abs(FMath::Sin(Clock * 5.f)) * 26.f), FVector2D(290.f, 290.f));
+	const FString Villain = Mode.Level().KingSpots.IsEmpty() ? TEXT("grumblin_laugh") : TEXT("king_laugh");
+	FitPicture(Villain, At + FVector2D(230.f, 20.f - FMath::Abs(FMath::Sin(Clock * 5.f)) * 26.f), 360.f, FLinearColor::White);
 	Words(TEXT("SO CLOSE!"), At - FVector2D(0.f, 190.f), 96.f, UiCoral);
 	const float Pop = UiBounce((Time - 0.1f) / 0.3f);
 	const bool bRun = Mode.Run.bOn;
