@@ -11,7 +11,7 @@ class AStage;
 class UFlapSave;
 class USprite;
 
-enum class EFlapState : uint8 { Title, Map, Intro, Aiming, Flying, Settling, Won, Lost };
+enum class EFlapState : uint8 { Title, Map, Locker, Intro, Aiming, Flying, Settling, Won, Lost };
 
 /** Words that jump out of the action. */
 struct FPopup
@@ -45,7 +45,15 @@ public:
 	void StartLevel(int32 Index);
 	void ShowTitle();
 	void ShowMap();
+	void ShowLocker();
+	/** Wears a reward of any kind. Wearing the same hat, trail or skin again takes it off. */
 	void Equip(const FString& RewardId);
+	void SetPaused(bool bPause);
+	bool IsPaused() const { return bPaused; }
+	/** From 0 to 1. Saved. */
+	void SetVolumes(float Music, float Sound);
+	float MusicVolume() const;
+	float SoundVolume() const;
 	/** Skips the opening camera move. */
 	void SkipIntro();
 
@@ -57,6 +65,14 @@ public:
 	int32 BestStars(const FLevelDef& L) const;
 	bool Owns(const FString& RewardId) const;
 	const FRewardDef* Equipped() const { return Catalog.FindReward(EquippedId); }
+	/** The hat, trail or skin being worn, or null. */
+	const FRewardDef* Worn(const FString& Kind) const;
+	bool HasPerk(const FString& Perk) const;
+	/** The first level is open, and each win opens the next. The test bot can play them all. */
+	bool IsOpen(int32 Index) const;
+	bool HasEgg(const FLevelDef& L) const;
+	int32 EggCount() const;
+	int32 TotalStars() const;
 	const FRewardDef* NewReward() const { return JustUnlocked; }
 	FVector2D SlingSpot() const { return FVector2D(Level().SlingX, Level().SlingZ); }
 	/** 0 to 1, or below 0 when there is no king. */
@@ -118,6 +134,7 @@ private:
 	TArray<FRing> Rings;
 	const FRewardDef* JustUnlocked = nullptr;
 	FString EquippedId;
+	bool bPaused = false;
 	FString ActivePower;
 	FVector2D FocusSpot = FVector2D::ZeroVector;
 	FVector2D TrailSpot = FVector2D::ZeroVector;
