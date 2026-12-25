@@ -190,6 +190,8 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 	const float Mirrored = Paintwork.bFlip ? -1.f : 1.f;
 	const float SkyX = 1000.f + StageSlide(Paintwork.SkyShift, float(SkySize.X), 6000.f, RightEdge);
 	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f), 6000.f, SkySize, Layer::Sky, Mirrored), Paintwork, StageLookTint(Paintwork.SkyTint));
+	// The same sky upside down above it, for nearly square screens. It overlaps a little, so no line of nothing shows between them.
+	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f + SkySize.Y - 8.f), 6000.f, SkySize, Layer::Sky - 1, -Mirrored, 180.f), Paintwork, StageLookTint(Paintwork.SkyTint));
 	// The hills grow from their bottom edge, so a small scale never leaves a gap above the ground.
 	// Lifting them would leave one too, so a lift makes them taller instead.
 	const float Taller = 1.f + FMath::Max(Paintwork.MidLift, 0.f) / float(MiddleSize.Y);

@@ -5,5 +5,8 @@
 	"Description": "Slingshot, flap and smash prototype",
 	"Modules": [
 		{ "Name": "FlapSmash", "Type": "Runtime", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "AndroidFileServer", "Enabled": false }
 	]
 }

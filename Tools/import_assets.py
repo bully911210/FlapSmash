@@ -2,11 +2,14 @@
 
 Run inside the editor, headless:
 UnrealEditor-Cmd <project> -EnablePlugins=PythonScriptPlugin -run=pythonscript -script="Tools/import_assets.py <art folder>"
+
+With M_Lens (or another material) instead of a folder, it only builds that material again.
 """
 import os, sys
 import unreal
 
 ART = sys.argv[1]
+ONLY = ART if ART.startswith("M_") else None
 TOOLS = unreal.AssetToolsHelpers.get_asset_tools()
 LIB = unreal.EditorAssetLibrary
 MAT = unreal.MaterialEditingLibrary
@@ -41,6 +44,8 @@ def sounds():
 
 
 def material(name, blend, build, domain=None):
+    if ONLY not in (None, name):
+        return
     path = f"/Game/Materials/{name}"
     if LIB.does_asset_exist(path):
         LIB.delete_asset(path)
@@ -140,20 +145,28 @@ float2 o = -d / r * band * float2(.5625, 1);
 float2 c = (U - .5) * (Sp + band * .25);
 float2 p = saturate(U + o);
 float3 col;
-col.r = SceneTextureLookup(ViewportUVToSceneTextureUV(saturate(p + c), 14), 14, true).r;
-col.g = SceneTextureLookup(ViewportUVToSceneTextureUV(p, 14), 14, true).g;
-col.b = SceneTextureLookup(ViewportUVToSceneTextureUV(saturate(p - c), 14), 14, true).b;
+#if SHADING_PATH_MOBILE // Phones read the picture through a function of their own.
+#define SEEN(At) MobileSceneTextureLookup(Parameters, 14, ViewportUVToSceneTextureUV(At, 14))
+#else
+#define SEEN(At) SceneTextureLookup(ViewportUVToSceneTextureUV(At, 14), 14, true)
+#endif
+col.r = SEEN(saturate(p + c)).r;
+col.g = SEEN(p).g;
+col.b = SEEN(saturate(p - c)).b;
+#undef SEEN
 float v = smoothstep(.35, 1.0, length((U - .5) * float2(1.25, 1.1)) * 1.25);
 return lerp(col, V, v * VA) + 0 * S.rgb;"""
     out(custom(code, {"S": (scene, "Color"), "U": (uv, "ViewportUV"), "W": (wave, ""), "WS": (wave, "A"), "Sp": (split, ""), "V": (shade, ""), "VA": (shade, "A")}, F3), "", EMISSIVE)
 
 
-textures()
-sounds()
+if not ONLY:
+    textures()
+    sounds()
 material("M_Sprite", unreal.BlendMode.BLEND_TRANSLUCENT, sprite)
 material("M_Add", unreal.BlendMode.BLEND_ADDITIVE, particle(True))
 material("M_Blend", unreal.BlendMode.BLEND_TRANSLUCENT, particle(False))
 material("M_Lens", None, lens, unreal.MaterialDomain.MD_POST_PROCESS)
-LIB.save_directory("/Game/Art", False, True)
-LIB.save_directory("/Game/Sound", False, True)
+if not ONLY:
+    LIB.save_directory("/Game/Art", False, True)
+    LIB.save_directory("/Game/Sound", False, True)
 unreal.log("IMPORT DONE")
