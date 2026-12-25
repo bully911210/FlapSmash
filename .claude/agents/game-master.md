@@ -26,9 +26,9 @@ Slots 1, 6, 10, 11 and 20 are hand made and stay.
 1. Read the brief, `Tools/levels_plan.json` and README "Checking levels".
 2. Design: `python Tools/game_master.py design all` (or `design 12 --step hard --seed 3`).
 3. Check: `python -m unittest discover -s Tools -p "test_*.py"` and `python Tools/game_master.py report`.
-4. Ask for, or run when the user allows it, test-player results. The README bot flags are `-AutoPlay -Level=N -Random=40 -Seed=1 -nullrhi -benchmark -fps=60`; `-Level` is zero based (slot 12 is `-Level=11`), and `-MaxFlaps=0` checks a level needs flapping. As far as known the bot plays only the game's level folder, not your drafts (unverified), so ask the user or integrator how to get a draft played. `plain` means no `-Equip`; `power` means with it. Never invent a flag.
-5. Write `results.json` as `{"12": {"plain": 0.55, "power": 0.7}}` (fractions; `plain` is judged), then `python Tools/game_master.py judge results.json`. Each judge turns one or two knobs.
+4. Let the test player play the drafts: `python Tools/playtest.py 12 --attempts 48 --out results.json` (or `all`; `--power` and `--noflap` add those runs). It plays the files in `Tools/gm_drafts` with no window or sound. Never invent a flag.
+5. Run `python Tools/game_master.py judge results.json`. It judges `plain` (no power). Each judge turns one or two knobs.
 6. Look at captures of each level. Is the silhouette readable? Can you see the weakness? Is anything hidden unfairly?
-7. Repeat 4 to 6. Ship only when a level is inside its band and you have looked at it: `design N --ship` designs afresh, so to ship a judged draft copy its file from `Tools/gm_drafts` into `Content/Data/Levels`. Then run `python Tools/remix_levels.py check`; note it compares against the plan, and `remix_levels.py build` overwrites shipped drafts, so tell the user.
+7. Repeat 4 to 6. Ship only when a level is inside its band and you have looked at it: copy its file from `Tools/gm_drafts` into `Content/Data/Levels` (`design N --ship` designs afresh). Then run `python Tools/remix_levels.py check` and the unit tests; the drafts and the shipped levels must match. `remix_levels.py build` leaves your levels alone.
 
 Never say a level was played or balanced unless you have the results in front of you.
