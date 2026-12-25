@@ -398,12 +398,11 @@ void AFlapHUD::DrawStatus(AFlapGameMode& Mode)
 		const double Height = Head.Y - 20.0 >= Highest ? Head.Y - 20.0 : FMath::Max(Highest, Place(Boss->Size.Y * -0.5).Y + 40.0);
 		const FVector2D At(FMath::Clamp(Head.X, 170.0 + Edge, Wide - Edge - 170.0), FMath::Min(Height, 1000.0));
 		Panel(At, Bar + FVector2D(44.f, 40.f));
-		if (bOnlyNote)
+		if (!bOnlyNote)
 		{
-			return;
+			DrawRect(FLinearColor(0.02f, 0.005f, 0.03f), (At.X - Bar.X * 0.5f) * Scale, (At.Y - Bar.Y * 0.5f) * Scale, Bar.X * Scale, Bar.Y * Scale);
+			DrawRect(FLinearColor(0.80f, 0.045f, 0.08f), (At.X - Bar.X * 0.5f) * Scale, (At.Y - Bar.Y * 0.5f) * Scale, Bar.X * King * Scale, Bar.Y * Scale);
 		}
-		DrawRect(FLinearColor(0.02f, 0.005f, 0.03f), (At.X - Bar.X * 0.5f) * Scale, (At.Y - Bar.Y * 0.5f) * Scale, Bar.X * Scale, Bar.Y * Scale);
-		DrawRect(FLinearColor(0.80f, 0.045f, 0.08f), (At.X - Bar.X * 0.5f) * Scale, (At.Y - Bar.Y * 0.5f) * Scale, Bar.X * King * Scale, Bar.Y * Scale);
 	}
 	if (Mode.State == EFlapState::Aiming && Mode.Pull.IsNearlyZero())
 	{

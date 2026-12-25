@@ -25,6 +25,7 @@ namespace
 	constexpr float IntroSeconds = 2.1f;
 	constexpr float LeftEdge = -430.f;
 	constexpr float EdgeRoom = 230.f; // Clear space beside the last block, so nothing touches the screen edge or the icons there.
+	constexpr float KingRoom = 900.f; // A king flung closer to the slingshot than this would sit in front of the birds and behind the power icons, so he goes back to his castle.
 	constexpr float EscapeRoom = 450.f; // The camera follows villains this far out of the level. Beyond it they have left.
 	const FLinearColor Cream(1.f, 0.93f, 0.76f);
 	const FLinearColor Gold(1.f, 0.72f, 0.16f);
@@ -740,7 +741,7 @@ void AFlapGameMode::CatchEscapes()
 		}
 		const FVector2D At = Block->Spot();
 		// Behind the slingshot no bird can reach them, so that counts as out too.
-		const bool bOut = At.X > RightEdge + EscapeRoom || At.X < SlingSpot().X;
+		const bool bOut = At.X > RightEdge + EscapeRoom || At.X < SlingSpot().X + (Block->Kind == EBlockKind::King ? KingRoom : 0.f);
 		if (!bOut)
 		{
 			continue;
@@ -1052,7 +1053,21 @@ void AFlapGameMode::FrameLevel(float From, float Speed, bool bJump)
 	}
 	Top = FMath::Min(Top, Ceiling);
 	Left = FMath::Max(Left, LeftEdge);
-	const float Across = FMath::Max3(Right - Left, (Top - Bottom) / ScreenShape, Closest);
+	float Across = FMath::Max3(Right - Left, (Top - Bottom) / ScreenShape, Closest);
+	if (!PowersNow().IsEmpty())
+	{
+		// The power icons fill a row in the lower left corner, or a column there on a phone. Step back until no villain is behind them.
+		constexpr float RowShare = 0.3f, ColumnShare = 0.24f, RowHigh = 0.13f;
+		for (const ABlock* Block : Blocks())
+		{
+			if (Block->IsVillain())
+			{
+				const FVector2D Corner = Block->Spot() - Block->Size * 0.5;
+				const float Share = Corner.Y < Bottom + RowHigh * Across ? RowShare : ColumnShare;
+				Across = FMath::Max(Across, (Right - float(Corner.X)) / (1.f - Share));
+			}
+		}
+	}
 	const float HalfHigh = Across * ScreenShape * 0.5f;
 	const float High = FMath::Min(FMath::Max(640.f, Top - HalfHigh), HalfHigh + Bottom);
 	// Spare width goes to the left, where the bird comes from, until the level starts there.
