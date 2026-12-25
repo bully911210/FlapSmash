@@ -14,7 +14,7 @@ class UTexture2D;
 /** Draw order on the play plane. Higher is in front. */
 namespace Layer
 {
-	enum : int32 { Sky = 0, Rays = 5, Middle = 10, Behind = 20, Gate = 30, Block = 40, Target = 44, SlingBack = 47, Bird = 50, SlingFront = 54, Ground = 60, Front = 70, Smoke = 80, Glow = 90, Near = 100 };
+	enum : int32 { Sky = 0, Rays = 5, Middle = 10, Behind = 20, Gate = 30, Block = 40, Target = 44, SlingBack = 47, SlingFront = 49, Bird = 50, Ground = 60, Front = 70, Smoke = 80, Glow = 90, Near = 100 };
 }
 
 struct FSpriteInfo

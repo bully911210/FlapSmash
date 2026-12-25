@@ -1,10 +1,12 @@
-# Slappy Bird
+# Beakwreck
 
 Pull the slingshot, flap through the gates, then blow the whole tower apart.
 
 A 2D PC game made in Unreal Engine 5.9: 25 levels, five kings, four bird powers, and a Wild Run mode where the powers stack.
 
 ![A bird uses all four powers at once in a Wild Run](docs/fusion.gif)
+
+![The title screen](docs/title.jpg)
 
 ## Four powers
 
@@ -54,7 +56,7 @@ Every level gives a reward: powers, hats, trails, bird colours and perks. Each o
 
 You need Windows and a graphics card that runs DirectX 12. The game fills your screen at its real resolution, including 1440p.
 
-The packaged game is not stored in this repository. On the PC it was built on, open `Play/FlapSmash.exe`.
+The packaged game is not stored in this repository. On the PC it was built on, open `Play/Beakwreck.exe`.
 
 | Action | Control |
 |---|---|
@@ -66,6 +68,8 @@ The packaged game is not stored in this repository. On the PC it was built on, o
 | Pause, music, sound, full screen | Esc |
 
 ## Building it
+
+The folders and code keep the working name, FlapSmash. The name players see is set in `Config/DefaultGame.ini`, `Art/raw/logo.png` and this file.
 
 Open `FlapSmash.uproject` in Unreal Engine 5.9 with the Visual Studio C++ tools installed. Art and sound are stored with Git LFS, so run `git lfs install` before cloning.
 
