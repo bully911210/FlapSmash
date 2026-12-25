@@ -53,14 +53,14 @@ ABlock::ABlock()
 	RootComponent = Body;
 }
 
-void ABlock::Setup(const FBlockDef& Def, const FMaterialDef& InMaterial)
+void ABlock::Setup(const FBlockDef& Def, const FMaterialDef& InMaterial, float Rhythm)
 {
 	Material = InMaterial;
 	Kind = Def.Material == LevelData::KingMaterial ? EBlockKind::King
 		: Def.Material == LevelData::BarrelMaterial ? EBlockKind::Barrel : LevelData::IsVillain(Material) ? EBlockKind::Target : EBlockKind::Block;
 	Health = FullHealth = Material.Health;
 	Size = FVector2D(Def.Width, Def.Height);
-	Clock = FMath::FRandRange(0.f, 10.f);
+	Clock = Rhythm;
 	Body->SetBoxExtent(FVector(Size.X * 0.5f, HalfDepth, Size.Y * 0.5f));
 	if (IsVillain())
 	{

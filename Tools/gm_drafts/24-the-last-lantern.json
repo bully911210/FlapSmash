@@ -4,8 +4,8 @@
 	"hint": "One more before the crown",
 	"chapter": "Eclipse",
 	"look": {
-		"hue": 75,
-		"saturation": 1.25,
+		"hue": 24,
+		"saturation": 1.15,
 		"skyTint": "F0D8FF",
 		"midTint": "E8D0FF",
 		"groundTint": "E0D0F0",

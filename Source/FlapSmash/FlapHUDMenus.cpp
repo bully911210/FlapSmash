@@ -202,7 +202,7 @@ void AFlapHUD::DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& Home,
 	const FString Villain = L.KingSpots.IsEmpty() ? TEXT("grumblin") : TEXT("king");
 	const float Bob = bOpen ? FMath::Abs(FMath::Sin(Clock * 2.4f + Index)) * 10.f : 0.f;
 	const float Face = FMath::Min(180.f, Card.X - 70.f);
-	FitPicture(Villain, At + FVector2D(0.f, -62.f - Bob), Face * 1.25f, bOpen ? FLinearColor::White : FLinearColor(0.03f, 0.02f, 0.05f, 0.9f));
+	FitPicture(Villain, At + FVector2D(0.f, -62.f - Bob), Face * 1.25f, bOpen ? FLinearColor::White : FLinearColor(0.32f, 0.27f, 0.38f, 0.85f));
 	const float Top = -Card.Y * 0.5f;
 	Words(FString::FromInt(Index + 1), At + FVector2D(-Card.X * 0.5f + 62.f, Top + 108.f), 58.f, bOpen ? UiGold : UiQuiet);
 	FitPicture(TEXT("egg"), At + FVector2D(Card.X * 0.5f - 58.f, Top + 108.f), 50.f, Mode.HasEgg(L) ? FLinearColor::White : FLinearColor(0.06f, 0.04f, 0.08f, 0.85f));
@@ -281,7 +281,7 @@ void AFlapHUD::DrawLockerCell(AFlapGameMode& Mode, const FRewardDef& Reward, con
 		Picture(TEXT("fx_glow"), At, FVector2D(Size, Size) * 1.9f * Beat, UiGold);
 	}
 	Panel(At, FVector2D(Size, Size) * Grow, bOwned ? 1.f : 0.7f);
-	FitPicture(Reward.Icon, At, Size * 0.72f * Grow, bOwned ? IconTint(Reward) : FLinearColor(0.03f, 0.02f, 0.05f, 0.9f));
+	FitPicture(Reward.Icon, At, Size * 0.72f * Grow, bOwned ? IconTint(Reward) : FLinearColor(0.32f, 0.27f, 0.38f, 0.85f));
 
 	const FString Id = Reward.Id;
 	const bool bWearable = bOwned && Reward.Kind != TEXT("perk");

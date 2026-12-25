@@ -4,8 +4,8 @@
 	"hint": "Portals and balloons",
 	"chapter": "Starfall",
 	"look": {
-		"hue": -10,
-		"saturation": 1.1,
+		"hue": -4,
+		"saturation": 1.06,
 		"skyTint": "FFF0C0",
 		"midTint": "FFE4A8",
 		"groundTint": "FFECC0",

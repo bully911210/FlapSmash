@@ -4,8 +4,8 @@
 	"hint": "Hit the king three times",
 	"chapter": "Skyreach",
 	"look": {
-		"hue": -45,
-		"saturation": 1.2,
+		"hue": -17,
+		"saturation": 1.12,
 		"skyTint": "FFC0D8",
 		"midTint": "F0B0D0",
 		"groundTint": "F8C8D8",

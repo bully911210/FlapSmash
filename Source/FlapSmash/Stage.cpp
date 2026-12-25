@@ -311,6 +311,12 @@ bool AStage::Shows(const FVector2D& At, const FVector2D& Half) const
 	return Reach.X <= WantedWidth * 0.5f && Reach.Y <= WantedWidth * ScreenShape * 0.5f;
 }
 
+FVector2D AStage::OnScreen(const FVector2D& At, float Shape) const
+{
+	const float Tall = WantedWidth * FlapRules::StepBack(Shape) * ScreenShape;
+	return FVector2D(0.5 + (At.X - WantedCentre.X) * Shape / Tall, 0.5 - (At.Y - WantedCentre.Y) / Tall);
+}
+
 void AStage::Shock(const FVector2D& At, float Strength)
 {
 	if (ShockAge > ShockSeconds * 0.5f || Strength > ShockStrength)

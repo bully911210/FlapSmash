@@ -38,7 +38,8 @@ class ABlock : public AActor
 public:
 	ABlock();
 	virtual void Tick(float DeltaSeconds) override;
-	void Setup(const FBlockDef& Def, const FMaterialDef& Material);
+	/** Rhythm is where its swaying starts. A balloon rider bobs with it, so it comes from the game's own dice. */
+	void Setup(const FBlockDef& Def, const FMaterialDef& Material, float Rhythm);
 
 	/** Shows the hit: a white flash and a jolt. */
 	void Jolt(float Strength, bool bFlash = true);

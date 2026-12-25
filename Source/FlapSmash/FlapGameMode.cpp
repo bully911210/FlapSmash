@@ -55,6 +55,9 @@ void AFlapGameMode::StartPlay()
 	Super::StartPlay();
 	const bool bAutoPlay = !UE_BUILD_SHIPPING && FParse::Param(FCommandLine::Get(), TEXT("AutoPlay"));
 	bPersist = !bAutoPlay || FParse::Param(FCommandLine::Get(), TEXT("KeepSave"));
+	int32 PlaySeed = 1; // A test always gets the same luck.
+	FParse::Value(FCommandLine::Get(), TEXT("Seed="), PlaySeed);
+	PlayDice.Initialize(bAutoPlay ? PlaySeed : int32(FPlatformTime::Cycles()));
 	if (!LevelData::LoadAll(Catalog, Levels, LoadError))
 	{
 		UE_LOG(LogFlap, Error, TEXT("Could not load the game data: %s"), *LoadError);
@@ -231,7 +234,7 @@ void AFlapGameMode::StartLevel(int32 Index)
 	for (const FBlockDef& BlockDef : Def.Blocks)
 	{
 		ABlock* Block = GetWorld()->SpawnActor<ABlock>(FVector(BlockDef.X, 0.f, BlockDef.Z), FRotator::ZeroRotator);
-		Block->Setup(BlockDef, *Catalog.FindMaterial(BlockDef.Material));
+		Block->Setup(BlockDef, *Catalog.FindMaterial(BlockDef.Material), PlayDice.FRandRange(0.f, 10.f));
 		Block->OnHit.BindUObject(this, &AFlapGameMode::HandleBlockHit);
 		if (Block->Kind != EBlockKind::King)
 		{
@@ -324,19 +327,54 @@ void AFlapGameMode::RetireBird(ABird* Gone)
 	Bird = Flock.IsEmpty() ? nullptr : Flock.Pop();
 }
 
-int32 AFlapGameMode::HiddenEnemies() const
+int32 AFlapGameMode::HiddenEnemies()
 {
 	int32 Hidden = 0;
+	TArray<const ABlock*> Seen;
 	for (const ABlock* Block : Blocks())
 	{
 		const bool bFlungHigh = State != EFlapState::Aiming && Block->Spot().Y > 1500.f; // On its way back down.
-		if (Block->IsVillain() && !bFlungHigh && !Stage->Shows(Block->Spot(), Block->Size * 0.5f))
+		if (!Block->IsVillain() || bFlungHigh)
 		{
-			++Hidden;
-			UE_LOG(LogFlap, Warning, TEXT("HIDDEN ENEMY in '%s' at %.0f, %.0f (king: %d, state %d, clock %.2f, %s, level ends at %.0f)"), *Level().Name, Block->Spot().X, Block->Spot().Y, Block->Kind == EBlockKind::King, int32(State), StateClock, *Stage->ViewText(), RightEdge);
+			continue;
+		}
+		if (Stage->Shows(Block->Spot(), Block->Size * 0.5f))
+		{
+			Seen.Add(Block);
+			continue;
+		}
+		++Hidden;
+		UE_LOG(LogFlap, Warning, TEXT("HIDDEN ENEMY in '%s' at %.0f, %.0f (king: %d, state %d, clock %.2f, %s, level ends at %.0f)"), *Level().Name, Block->Spot().X, Block->Spot().Y, Block->Kind == EBlockKind::King, int32(State), StateClock, *Stage->ViewText(), RightEdge);
+	}
+	return Hidden + CoveredEnemies(Seen);
+}
+
+int32 AFlapGameMode::CoveredEnemies(const TArray<const ABlock*>& Seen)
+{
+	const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+	AFlapHUD* Hud = Player ? Cast<AFlapHUD>(Player->GetHUD()) : nullptr;
+	if (!Hud)
+	{
+		return 0;
+	}
+	struct FScreen { const TCHAR* Name; float Shape; bool bTouch; };
+	static const FScreen Screens[] = { { TEXT("PC"), 9.f / 16.f, false }, { TEXT("wide PC"), 9.f / 21.f, false }, { TEXT("phone"), 9.f / 20.f, true }, { TEXT("old phone"), 9.f / 16.f, true }, { TEXT("tablet"), 3.f / 4.f, true } };
+	int32 Covered = 0;
+	for (const FScreen& Screen : Screens)
+	{
+		Hud->LayOut(*this, Screen.Shape, Screen.bTouch);
+		for (const ABlock* Block : Seen)
+		{
+			const FVector2D Half = Block->Size * 0.5;
+			FString By;
+			if (Hud->Covers(FBox2D(Stage->OnScreen(Block->Spot() + FVector2D(-Half.X, Half.Y), Screen.Shape), Stage->OnScreen(Block->Spot() + FVector2D(Half.X, -Half.Y), Screen.Shape)), By))
+			{
+				++Covered;
+				UE_LOG(LogFlap, Warning, TEXT("COVERED ENEMY in '%s' by %s on a %s (at %.0f, %.0f, king: %d, state %d, %s)"), *Level().Name, *By, Screen.Name, Block->Spot().X, Block->Spot().Y, Block->Kind == EBlockKind::King, int32(State), *Stage->ViewText());
+			}
 		}
 	}
-	return Hidden;
+	return Covered;
 }
 
 float AFlapGameMode::KingHealth() const
@@ -762,7 +800,7 @@ void AFlapGameMode::BreakBlock(ABlock* Block)
 		Blasts.Add({ RealClock + 0.10f, At, FlapRules::BlastRadius, FlapRules::BlastDamage, Fire });
 		return;
 	}
-	if (FMath::FRand() < 0.25f * Up(TEXT("crumble")))
+	if (PlayDice.FRand() < 0.25f * Up(TEXT("crumble")))
 	{
 		Blasts.Add({ RealClock + 0.14f, At, FlapRules::BlastRadius * 0.55f, FlapRules::BlastDamage * 0.45f, Fire });
 	}

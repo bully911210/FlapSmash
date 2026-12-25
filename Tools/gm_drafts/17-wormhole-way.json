@@ -4,8 +4,8 @@
 	"hint": "Fly into the portal",
 	"chapter": "Starfall",
 	"look": {
-		"hue": 5,
-		"saturation": 0.55,
+		"hue": 2,
+		"saturation": 0.73,
 		"skyTint": "B0BCC8",
 		"midTint": "A0ACBC",
 		"groundTint": "B0B8C0",

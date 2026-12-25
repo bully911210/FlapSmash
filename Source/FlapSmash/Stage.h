@@ -42,6 +42,8 @@ public:
 	/** The camera glides to frame this many cm across, centred here. */
 	/** True when a box fits inside the view the camera is moving to, on the widest usual screen (16:9). */
 	bool Shows(const FVector2D& At, const FVector2D& Half) const;
+	/** Where a place in the level will be on a screen of this shape (height over width), from 0 to 1, once the camera has arrived. */
+	FVector2D OnScreen(const FVector2D& At, float Shape) const;
 	FString ViewText() const { return FString::Printf(TEXT("view %.0f, %.0f wide %.0f"), WantedCentre.X, WantedCentre.Y, WantedWidth); }
 	void Frame(const FVector2D& Centre, float Width, float Speed = 3.f, bool bJump = false);
 	/** Shakes the camera, from 0 to 1. */

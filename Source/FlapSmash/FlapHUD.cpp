@@ -43,6 +43,7 @@ void AFlapHUD::DrawHUD()
 	Wide = Canvas->SizeX / Scale;
 	Clock = Mode->RealClock;
 	Buttons.Reset();
+	Covering.Reset();
 	float MouseX = -1.f, MouseY = -1.f;
 	if (FlapTouch::IsOn())
 	{
@@ -143,8 +144,40 @@ bool AFlapHUD::ClickAt(const FVector2D& Spot)
 
 // ---------------------------------------------------------------- building blocks
 
+void AFlapHUD::Note(const FString& Name, const FVector2D& Centre, const FVector2D& Size)
+{
+	if (bNoteParts && !Name.StartsWith(TEXT("fx_"))) // Glows are see-through.
+	{
+		Covering.Add({ FBox2D(Centre - Size * 0.5, Centre + Size * 0.5), Name });
+	}
+}
+
+int32 AFlapHUD::LayOut(AFlapGameMode& Mode, float Shape, bool bTouch)
+{
+	constexpr float NotchRoom = 90.f;
+	const TGuardValue<bool> Only(bOnlyNote, true), Pretend(FlapTouch::bPretend, bTouch);
+	const TGuardValue<float> KeepScale(Scale, 1.f), KeepWide(Wide, 1080.f / Shape), KeepEdge(Edge, bTouch ? NotchRoom : 0.f);
+	Covering.Reset();
+	DrawStatus(Mode);
+	return Covering.Num();
+}
+
+bool AFlapHUD::Covers(const FBox2D& OnScreen, FString& By) const
+{
+	constexpr double Sliver = 0.1;
+	const FBox2D Box(OnScreen.Min * FVector2D(Wide, 1080.0), OnScreen.Max * FVector2D(Wide, 1080.0));
+	const FPart* Found = Covering.FindByPredicate([&Box](const FPart& P) { return P.Area.Intersect(Box) && P.Area.Overlap(Box).GetArea() > Box.GetArea() * Sliver; });
+	By = Found ? Found->Name : FString();
+	return Found != nullptr;
+}
+
 void AFlapHUD::Picture(const FString& Name, const FVector2D& Centre, const FVector2D& Size, const FLinearColor& Color, float Degrees)
 {
+	Note(Name, Centre, Size);
+	if (bOnlyNote)
+	{
+		return;
+	}
 	const UTexture2D* Texture = UArt::Get(this).Texture(Name);
 	if (!Texture || !Texture->GetResource())
 	{
@@ -171,12 +204,18 @@ float AFlapHUD::WordsWidth(const FString& Text, float Height) const
 void AFlapHUD::Words(const FString& Text, const FVector2D& At, float Height, const FLinearColor& Color, float Align, float Wave)
 {
 	const FString Upper = Text.ToUpper();
+	const float Long = WordsWidth(Upper, Height);
+	Note(Upper, At + FVector2D(Long * (0.5f - Align), 0.f), FVector2D(Long, Height));
+	if (bOnlyNote)
+	{
+		return;
+	}
 	const UTexture2D* Font = UArt::Get(this).Texture(TEXT("font"));
 	if (!Font || !Font->GetResource() || Height < 1.f)
 	{
 		return;
 	}
-	float X = At.X - WordsWidth(Upper, Height) * Align;
+	float X = At.X - Long * Align;
 	int32 Index = 0;
 	for (const TCHAR Letter : Upper)
 	{
@@ -203,6 +242,11 @@ void AFlapHUD::Shade(float Alpha)
 
 void AFlapHUD::Framed(const FString& Name, const FVector2D& Centre, const FVector2D& Size, const FVector2D& Cut, const FVector2D& Corner, const FLinearColor& Tint)
 {
+	Note(Name, Centre, Size);
+	if (bOnlyNote)
+	{
+		return;
+	}
 	// Nine slices keep the gold corners crisp at any size.
 	const UTexture2D* Texture = UArt::Get(this).Texture(Name);
 	if (!Texture || !Texture->GetResource())
@@ -250,7 +294,7 @@ void AFlapHUD::Button(const FString& Text, const FVector2D& Centre, float Height
 	Plate(Centre + FVector2D(0.f, 7.f), Half * 2.f * Grow, FLinearColor(0.f, 0.f, 0.f, 0.35f * FMath::Clamp(Pop, 0.f, 1.f)));
 	Plate(Centre, Half * 2.f * Grow, Hovered(Area) ? FLinearColor(1.15f, 1.12f, 1.05f) : FLinearColor::White);
 	Words(Text, Centre - FVector2D(0.f, Height * 0.02f), Height * 0.42f * Grow);
-	if (Pop > 0.8f)
+	if (Pop > 0.8f && !bOnlyNote)
 	{
 		Buttons.Add({ Area, MoveTemp(Action), Text });
 	}
@@ -315,6 +359,7 @@ void AFlapHUD::DrawStatus(AFlapGameMode& Mode)
 		Words(L.Hint, FVector2D(Wide * 0.5f, 340.f), FitHeight(L.Hint, 44.f, Wide - 120.f) * Pop, UiGold);
 		return;
 	}
+	const TGuardValue<bool> Noting(bNoteParts, true);
 	for (int32 i = 0; i < Mode.BirdsLeft; ++i)
 	{
 		Picture(TEXT("bird_body"), FVector2D(Edge + 78.f + i * 74.f, 72.f), FVector2D(94.f, 94.f));
@@ -326,47 +371,47 @@ void AFlapHUD::DrawStatus(AFlapGameMode& Mode)
 			Picture(TEXT("feather"), FVector2D(Edge + 66.f + i * 48.f, 158.f + FMath::Sin(Clock * 3.f + i) * 3.f), FVector2D(52.f, 62.f));
 		}
 	}
-	Words(FString::FromInt(Mode.Score), FVector2D(Wide - Edge - 48.f, 66.f), 60.f, FLinearColor::White, 1.f);
-	const bool bRun = Mode.Run.bOn;
+	// Everything on the right shares one line at the very top. The camera always leaves that much room above the enemies.
+	const FString Points = FString::FromInt(Mode.Score);
+	Words(Points, FVector2D(Wide - Edge - 48.f, StatusLine), 60.f, FLinearColor::White, 1.f);
+	const bool bRun = Mode.Run.bOn, bTouch = FlapTouch::IsOn();
+	const float Key = bTouch ? 92.f : 62.f, Step = Key * 2.9f;
+	float X = Wide - Edge - 48.f - FMath::Max(200.f, WordsWidth(Points, 60.f)) - Step * 0.5f;
+	if (!bRun && !bTouch) // A phone keeps it in the pause menu, away from quick thumbs.
+	{
+		Button(TEXT("RETRY"), FVector2D(X, StatusLine), Key, [&Mode]() { Mode.Retry(); });
+		X -= Step;
+	}
+	Button(TEXT("PAUSE"), FVector2D(X, StatusLine), Key, [&Mode]() { Mode.SetPaused(true); });
 	if (bRun)
 	{
-		DrawRunStatus(Mode);
-	}
-	else if (!FlapTouch::IsOn()) // A phone keeps it in the pause menu, away from quick thumbs.
-	{
-		Button(TEXT("RETRY"), FVector2D(Wide - 118.f, 152.f), 62.f, [&Mode]() { Mode.Retry(); });
-	}
-	if (FlapTouch::IsOn())
-	{
-		Button(TEXT("PAUSE"), FVector2D(Wide - Edge - 150.f, 160.f), 96.f, [&Mode]() { Mode.SetPaused(true); });
-	}
-	else
-	{
-		Button(TEXT("PAUSE"), FVector2D(Wide - (bRun ? 118.f : 300.f), 152.f), 62.f, [&Mode]() { Mode.SetPaused(true); });
+		DrawRunStatus(Mode, X - Step * 0.5f);
 	}
 
 	const float King = Mode.KingHealth();
 	if (const ABlock* Boss = Mode.King())
 	{
 		// Rides above his head, so it never covers the level and always shows where he is.
-		const FVector Head = Project(FVector(Boss->Spot().X, 0.f, Boss->Spot().Y + Boss->Size.Y * 0.5f + 60.f));
+		const FVector2D Top = Boss->Spot() + FVector2D(0.0, Boss->Size.Y * 0.5 + 60.0);
+		const FVector2D Head = bOnlyNote ? Mode.Stage->OnScreen(Top, 1080.f / Wide) * FVector2D(Wide, 1080.0) : FVector2D(Project(FVector(Top.X, 0.0, Top.Y)));
 		const FVector2D Bar(200.f, 18.f);
-		const FVector2D At(FMath::Clamp(Head.X / Scale, 170.0 + Edge, Wide - Edge - 170.0), FMath::Clamp(Head.Y / Scale - 20.0, 50.0, 1000.0));
+		const FVector2D At(FMath::Clamp(Head.X / Scale, 170.0 + Edge, Wide - Edge - 170.0), FMath::Clamp(Head.Y / Scale - 20.0, 122.0, 1000.0));
 		Panel(At, Bar + FVector2D(44.f, 40.f));
+		if (bOnlyNote)
+		{
+			return;
+		}
 		DrawRect(FLinearColor(0.02f, 0.005f, 0.03f), (At.X - Bar.X * 0.5f) * Scale, (At.Y - Bar.Y * 0.5f) * Scale, Bar.X * Scale, Bar.Y * Scale);
 		DrawRect(FLinearColor(0.80f, 0.045f, 0.08f), (At.X - Bar.X * 0.5f) * Scale, (At.Y - Bar.Y * 0.5f) * Scale, Bar.X * King * Scale, Bar.Y * Scale);
 	}
 	if (Mode.State == EFlapState::Aiming && Mode.Pull.IsNearlyZero())
 	{
 		const FString Say = TEXT("PULL THE BIRD BACK AND LET GO");
-		// On a phone the power icons take the right corner, so the hint moves left when they come near.
-		const float Room = FlapTouch::IsOn() ? PowersFrom - Edge - 60.f : Wide;
-		const float Tall = FitHeight(Say, 38.f, Room);
-		Words(Say, FVector2D(FMath::Min(Wide * 0.5f, Edge + 30.f + Room - WordsWidth(Say, Tall) * 0.5f), 1015.f), Tall, FLinearColor(1.f, 1.f, 1.f, 0.75f + 0.25f * FMath::Sin(Clock * 4.f)));
+		Words(Say, FVector2D(Wide * 0.5f, HintLine), 38.f, FLinearColor(1.f, 1.f, 1.f, 0.75f + 0.25f * FMath::Sin(Clock * 4.f)));
 	}
 	else if (Mode.State == EFlapState::Flying && Mode.Index() == 0 && Mode.Bird && Mode.Bird->FlapsLeft > 0)
 	{
-		Words(FlapTouch::IsOn() ? TEXT("TAP TO FLAP!") : TEXT("CLICK TO FLAP!"), FVector2D(Wide * 0.5f, 1015.f), 46.f, UiGold, 0.5f, 5.f);
+		Words(FlapTouch::IsOn() ? TEXT("TAP TO FLAP!") : TEXT("CLICK TO FLAP!"), FVector2D(Wide * 0.5f, HintLine), 46.f, UiGold, 0.5f, 5.f);
 	}
 	DrawPowers(Mode);
 }

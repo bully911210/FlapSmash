@@ -44,7 +44,7 @@ void AFlapHUD::DrawDraft(AFlapGameMode& Mode)
 		const float Pop = UiBounce((In - 0.08f - i * 0.09f) / 0.4f);
 		DrawRunCard(Mode, i, FVector2D(Wide * 0.5f + (i - (Run.Offer.Num() - 1) * 0.5f) * Step, 545.f + (1.f - Pop) * 700.f), FVector2D(Step * 0.88f, 620.f));
 	}
-	DrawKit(Mode, FVector2D(Wide * 0.5f, 945.f), true);
+	DrawKit(Mode, FVector2D(Wide * 0.5f, 945.f), 78.f, 20, false);
 	Button(TEXT("QUIT RUN"), FVector2D(Wide - Edge - 170.f, 1010.f), 62.f, [&Mode]() { Mode.ShowTitle(); });
 }
 
@@ -88,8 +88,8 @@ void AFlapHUD::DrawRunCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At
 	Buttons.Add({ Area, [&Mode, Index]() { Mode.TakeCard(Index); }, FString::Printf(TEXT("CARD %d"), Index + 1) });
 }
 
-/** Everything picked so far, in a row or up the right side. */
-void AFlapHUD::DrawKit(AFlapGameMode& Mode, const FVector2D& At, bool bRow)
+/** Everything picked so far. It fills lines of PerLine icons, downwards from the corner or centred across. */
+void AFlapHUD::DrawKit(AFlapGameMode& Mode, const FVector2D& At, float Cell, int32 PerLine, bool bDown)
 {
 	TArray<TPair<const FUpgradeDef*, int32>> Kit;
 	for (const FUpgradeDef& U : Mode.Data().Upgrades)
@@ -99,27 +99,28 @@ void AFlapHUD::DrawKit(AFlapGameMode& Mode, const FVector2D& At, bool bRow)
 			Kit.Add({ &U, Have });
 		}
 	}
-	constexpr float Cell = 78.f;
 	for (int32 i = 0; i < Kit.Num(); ++i)
 	{
-		const FVector2D Spot = bRow ? At + FVector2D((i - (Kit.Num() - 1) * 0.5f) * Cell, 0.f) : At + FVector2D(-(i / 6) * Cell, (i % 6) * Cell);
+		const int32 Line = i / PerLine, Place = i % PerLine, InLine = FMath::Min(PerLine, Kit.Num() - Line * PerLine);
+		const FVector2D Spot = At + (bDown ? FVector2D(Line, Place) : FVector2D(Place - (InLine - 1) * 0.5, Line)) * Cell;
 		const FLinearColor C(FColor::FromHex(Kit[i].Key->Color));
-		Panel(Spot, FVector2D(70.f, 70.f), 0.85f);
-		FitPicture(Kit[i].Key->Icon, Spot, 46.f, Kit[i].Key->Icon.StartsWith(TEXT("fx_")) ? C : FLinearColor::White);
+		Panel(Spot, FVector2D(Cell, Cell) * 0.9f, 0.85f);
+		FitPicture(Kit[i].Key->Icon, Spot, Cell * 0.59f, Kit[i].Key->Icon.StartsWith(TEXT("fx_")) ? C : FLinearColor::White);
 		if (Kit[i].Value > 1)
 		{
-			Words(FString::FromInt(Kit[i].Value), Spot + FVector2D(24.f, 22.f), 32.f, UiGold);
+			Words(FString::FromInt(Kit[i].Value), Spot + FVector2D(0.31f, 0.28f) * Cell, Cell * 0.41f, UiGold);
 		}
 	}
 }
 
-void AFlapHUD::DrawRunStatus(AFlapGameMode& Mode)
+/** The run's progress on the top line, ending at Right. The upgrades wait above the slingshot, where no enemy ever stands. */
+void AFlapHUD::DrawRunStatus(AFlapGameMode& Mode, float Right)
 {
 	const FFlapRun& Run = Mode.Run;
-	const float Right = Wide - Edge, Down = FlapTouch::IsOn() ? 30.f : 0.f; // The phone's pause button is taller.
-	Words(FString::Printf(TEXT("WILD RUN %d OF %d"), Run.Step + 1, FMath::Max(1, Run.Route.Num())), FVector2D(Right - 48.f, 222.f + Down), 32.f, UiGold, 1.f);
-	Words(FString::Printf(TEXT("LIVES %d"), Run.Lives), FVector2D(Right - 48.f, 266.f + Down), 32.f, UiCoral, 1.f);
-	DrawKit(Mode, FVector2D(Right - 86.f, 345.f + Down), false);
+	const FString Lives = FString::Printf(TEXT("LIVES %d"), Run.Lives);
+	Words(Lives, FVector2D(Right, StatusLine), 32.f, UiCoral, 1.f);
+	Words(FString::Printf(TEXT("WILD RUN %d OF %d"), Run.Step + 1, FMath::Max(1, Run.Route.Num())), FVector2D(Right - WordsWidth(Lives, 32.f) - 34.f, StatusLine), 32.f, UiGold, 1.f);
+	DrawKit(Mode, FVector2D(Edge + (FlapTouch::IsOn() ? 290.f : 62.f), 236.f), 60.f, 9, true);
 }
 
 void AFlapHUD::DrawRunOver(AFlapGameMode& Mode)
@@ -133,7 +134,7 @@ void AFlapHUD::DrawRunOver(AFlapGameMode& Mode)
 	Words(FString::FromInt(Mode.Run.Cleared), At + FVector2D(80.f, -50.f), 190.f * UiBounce((Time - 0.3f) / 0.5f), UiGold);
 	Words(Mode.Run.Cleared == 1 ? TEXT("LEVEL CLEARED") : TEXT("LEVELS CLEARED"), At + FVector2D(80.f, 75.f), 44.f);
 	Words(FString::Printf(TEXT("BEST %d"), Mode.BestRun()), At + FVector2D(80.f, 140.f), 40.f, RunQuiet);
-	DrawKit(Mode, At + FVector2D(0.f, 230.f), true);
+	DrawKit(Mode, At + FVector2D(0.f, 215.f), 78.f, 12, false);
 	const float Pop = UiBounce((Time - 0.5f) / 0.4f);
 	Button(TEXT("NEW RUN"), At + FVector2D(170.f, 400.f), 118.f, [&Mode]() { Mode.StartRun(); }, Pop);
 	Button(TEXT("MENU"), At + FVector2D(-240.f, 400.f), 92.f, [&Mode]() { Mode.ShowTitle(); }, Pop);

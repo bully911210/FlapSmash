@@ -43,19 +43,47 @@ def pot(n, cap):
     return min(cap, 2 ** math.ceil(math.log2(max(n, 8))))
 
 
-def backdrop(name):
-    """The painting at twice its size (Art/raw/large), so it stays sharp at 1440p and up."""
-    if (ROOT / f"Art/masters/{name}.webp").exists():
-        return raw(name)
-    base = Image.open(RAW / f"{name}.png")
-    big = Image.open(RAW / f"large/{name}.webp").convert("RGB")
-    if base.mode != "RGBA":
-        return big
-    plain = base.resize(big.size, Image.LANCZOS)
-    solid = plain.getchannel("A").point(lambda v: 255 if v > 250 else 0).filter(ImageFilter.MinFilter(5))
-    out = Image.composite(big, plain.convert("RGB"), solid)     # soft edges keep the original, already cleaned colour
-    out.putalpha(plain.getchannel("A"))
-    return out
+# Each layer is moved in OKLab: lightness, green to red, blue to yellow. It keeps every background lighter or darker than
+# the bird and the gremlins, and cooler, for every kind of vision. The master paintings stay as they were painted.
+GRADE = {
+    "bg_meadow": (.05, -.005, -.02), "far_meadow": (.13, -.005, -.025), "mid_meadow": (-.02, -.01, -.02),
+    "bg_frost": (.02, 0, -.01), "far_frost": (.04, 0, -.015), "mid_frost": (-.05, 0, -.02),
+    "bg_foundry": (-.10, -.015, -.03), "far_foundry": (-.13, -.015, -.035), "mid_foundry": (-.03, -.01, -.025),
+    "bg_cosmos": (-.02, 0, -.02), "far_cosmos": (-.12, -.005, -.03), "mid_cosmos": (-.05, 0, -.02),
+}
+TO_LMS = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]], np.float32)
+TO_LAB = np.array([[.2104542553, .7936177850, -.0040720468], [1.9779984951, -2.4285922050, .4505937099], [.0259040371, .7827717662, -.8086757660]], np.float32)
+
+
+def grade(img, shift):
+    """Moves a painting in OKLab. Highlights and deep shadows move less, so nothing clips."""
+    a = np.asarray(img).astype(np.float32) / 255
+    lin = np.where(a[..., :3] <= .04045, a[..., :3] / 12.92, ((a[..., :3] + .055) / 1.055) ** 2.4)
+    lab = np.cbrt(lin @ TO_LMS.T) @ TO_LAB.T
+    room = (4 * lab[..., :1] * (1 - lab[..., :1])).clip(.15, 1)
+    lab = lab + np.array(shift, np.float32) * room
+    lin = ((lab @ np.linalg.inv(TO_LAB).T) ** 3 @ np.linalg.inv(TO_LMS).T).clip(0, 1)
+    rgb = np.where(lin <= .0031308, 12.92 * lin, 1.055 * lin ** (1 / 2.4) - .055)
+    return Image.fromarray((np.concatenate([rgb, a[..., 3:]], -1) * 255 + .5).clip(0, 255).astype(np.uint8), img.mode)
+
+
+def average(name, top, bottom):
+    """The mean colour of a band of a finished picture, mixed as light."""
+    img = Image.open(TEX / f"{name}.png").convert("RGBA")
+    a = np.asarray(img.crop((0, int(top * img.height), img.width, int(bottom * img.height))).resize((512, 256))).astype(np.float64) / 255
+    seen = a[a[..., 3] > .6][:, :3]
+    lin = np.where(seen <= .04045, seen / 12.92, ((seen + .055) / 1.055) ** 2.4).mean(0)
+    return "".join("%02X" % round(255 * c) for c in np.where(lin <= .0031308, 12.92 * lin, 1.055 * lin ** (1 / 2.4) - .055))
+
+
+def palettes():
+    """Palettes.json holds what the paintings really look like, so the level checks judge the real thing."""
+    path = ROOT / "Content/Data/Palettes.json"
+    old = json.loads(path.read_text(encoding="utf8"))
+    bands = {"sky": ("bg", 0, .75), "far": ("far", .2, .8), "mid": ("mid", .3, .9), "play": ("ground", .1, .6)}
+    out = {w: {**old[w], **{k: average(f"{f}_{w}", *band) for k, (f, *band) in bands.items()}} for w in WORLDS}
+    out["shared"] = {"bird": average("bird_body", 0, 1), "target": average("grumblin", 0, 1)}
+    path.write_text(json.dumps(out, indent="\t") + "\n", encoding="utf8", newline="\n")
 
 
 def deepen(img):
@@ -410,12 +438,8 @@ def void_feather(m):
 
 def scenery(m, kind, w):
     name = f"{kind}_{w}"
-    if kind == "far":
-        if (ROOT / f"Art/masters/{name}.webp").exists():
-            save(name, raw(name), m, 2048)
-        return
     if kind != "ground":
-        return save(name, backdrop(name), m)
+        return save(name, grade(raw(name), GRADE[name]), m, *((2048,) if kind == "far" else ()))
     g = raw(name).convert("RGBA")
     surface = int(np.argmax((np.asarray(g.getchannel("A")) > 128).mean(1) > 0.9))
     g = g.crop((0, max(surface - PLANTS, 0), g.width, g.height))
@@ -436,6 +460,7 @@ def main():
         for job in [pool.submit(j) for j in jobs]:
             job.result()
     void_feather(m)
+    palettes()
     m = dict(sorted(m.items()))
     (ROOT / "Content/Data/Sprites.json").write_text(json.dumps(m, indent=1))
     with ThreadPoolExecutor(8) as pool:
