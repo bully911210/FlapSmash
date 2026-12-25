@@ -39,13 +39,14 @@ bool AFlapHUD::Tap(const FVector2D& Pixel)
 
 void AFlapHUD::DrawTouchPowers(AFlapGameMode& Mode)
 {
-	constexpr float Large = 190.f, Small = 116.f;
 	const TArray<FString> InHand = Mode.PowersNow();
 	const AFlapPlayerController* Player = Cast<AFlapPlayerController>(PlayerOwner);
 	const bool bFlying = Mode.State == EFlapState::Flying;
 	const bool bArmed = Player && Player->IsPowerArmed();
+	// They cannot fire before launch, so until then they are small and stay above the slingshot.
+	const float Large = bFlying ? 190.f : 116.f, Small = 116.f, Gap = bFlying ? 18.f : 8.f;
 	const float From = Edge + 40.f;
-	float Y = 1040.f;
+	float Y = bFlying ? 1040.f : 712.f;
 	// A column behind the slingshot, where no enemy ever stands: one thumb flaps, the other fires. The others are only offered before launch, when they can still be swapped.
 	for (const bool bWorn : { true, false })
 	{
@@ -58,7 +59,7 @@ void AFlapHUD::DrawTouchPowers(AFlapGameMode& Mode)
 			const float Size = (bWorn ? Large : Small) * (bWorn && bArmed ? 1.1f + 0.05f * FMath::Sin(Clock * 12.f) : 1.f);
 			const float Slot = bWorn ? Large : Small;
 			DrawPowerIcon(Mode, Reward, FVector2D(From + Slot * 0.5f, Y - Slot * 0.5f), Size, bWorn);
-			Y -= Slot + 18.f;
+			Y -= Slot + Gap;
 		}
 	}
 	if (!bFlying || !Mode.bPowerReady)

@@ -74,7 +74,8 @@ private:
 	void DrawDraft(AFlapGameMode& Mode);
 	void DrawRunCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At, const FVector2D& Size);
 	void DrawKit(AFlapGameMode& Mode, const FVector2D& At, float Cell, int32 PerLine, bool bDown);
-	void DrawRunStatus(AFlapGameMode& Mode, float Right);
+	/** Returns where its words begin. */
+	float DrawRunStatus(AFlapGameMode& Mode, float Right);
 	void DrawRunOver(AFlapGameMode& Mode);
 	TArray<FString> Wrap(const FString& Text, float Height, float Room) const;
 	void DrawPowerIcon(AFlapGameMode& Mode, const FRewardDef& Reward, const FVector2D& At, float Size, bool bOn);

@@ -360,10 +360,6 @@ void AFlapHUD::DrawStatus(AFlapGameMode& Mode)
 		return;
 	}
 	const TGuardValue<bool> Noting(bNoteParts, true);
-	for (int32 i = 0; i < Mode.BirdsLeft; ++i)
-	{
-		Picture(TEXT("bird_body"), FVector2D(Edge + 78.f + i * 74.f, 72.f), FVector2D(94.f, 94.f));
-	}
 	if (Mode.Bird)
 	{
 		for (int32 i = 0; i < Mode.Bird->FlapsLeft; ++i)
@@ -383,9 +379,11 @@ void AFlapHUD::DrawStatus(AFlapGameMode& Mode)
 		X -= Step;
 	}
 	Button(TEXT("PAUSE"), FVector2D(X, StatusLine), Key, [&Mode]() { Mode.SetPaused(true); });
-	if (bRun)
+	const float Free = bRun ? DrawRunStatus(Mode, X - Step * 0.5f) : X - Step * 0.5f;
+	const float Apart = FMath::Min(74.f, (Free - Edge - 140.f) / FMath::Max(1, Mode.BirdsLeft - 1)); // A big flock huddles on a narrow screen.
+	for (int32 i = 0; i < Mode.BirdsLeft; ++i)
 	{
-		DrawRunStatus(Mode, X - Step * 0.5f);
+		Picture(TEXT("bird_body"), FVector2D(Edge + 78.f + i * Apart, 72.f), FVector2D(94.f, 94.f));
 	}
 
 	const float King = Mode.KingHealth();

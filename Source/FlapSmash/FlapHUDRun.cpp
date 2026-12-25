@@ -114,17 +114,20 @@ void AFlapHUD::DrawKit(AFlapGameMode& Mode, const FVector2D& At, float Cell, int
 }
 
 /** The run's progress on the top line, ending at Right. The upgrades wait above the slingshot, where no enemy ever stands. */
-void AFlapHUD::DrawRunStatus(AFlapGameMode& Mode, float Right)
+float AFlapHUD::DrawRunStatus(AFlapGameMode& Mode, float Right)
 {
 	const FFlapRun& Run = Mode.Run;
 	const FString Lives = FString::Printf(TEXT("LIVES %d"), Run.Lives);
 	Words(Lives, FVector2D(Right, StatusLine), 32.f, UiCoral, 1.f);
-	Words(FString::Printf(TEXT("WILD RUN %d OF %d"), Run.Step + 1, FMath::Max(1, Run.Route.Num())), FVector2D(Right - WordsWidth(Lives, 32.f) - 34.f, StatusLine), 32.f, UiGold, 1.f);
+	const FString Progress = FString::Printf(TEXT("WILD RUN %d OF %d"), Run.Step + 1, FMath::Max(1, Run.Route.Num()));
+	const float End = Right - WordsWidth(Lives, 32.f) - 34.f;
+	Words(Progress, FVector2D(End, StatusLine), 32.f, UiGold, 1.f);
 	const bool bTouch = FlapTouch::IsOn();
 	if (!bTouch || Mode.State == EFlapState::Aiming) // On a phone they stand further in, so they step aside once things fly.
 	{
 		DrawKit(Mode, FVector2D(Edge + (bTouch ? 290.f : 62.f), 236.f), 60.f, 9, true);
 	}
+	return End - WordsWidth(Progress, 32.f);
 }
 
 void AFlapHUD::DrawRunOver(AFlapGameMode& Mode)
