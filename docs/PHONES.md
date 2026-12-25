@@ -14,7 +14,9 @@ The phone version is the same game with touch controls, bigger buttons and its o
 
 ## The app
 
-`Tools/package.sh Android Shipping` makes the version players get, 179 MB on 25 December 2026. Without `Shipping` it keeps the test tools and is bigger.
+`Tools/package.sh Android Shipping` makes the version players get, 172 MB on 25 December 2026 with the storybook art. Without `Shipping` it keeps the test tools and is bigger.
+
+The phone app leaves out the Unreal plugins the game never uses, which saves about 39 MB. `FlapSmash.uproject` lists them as not for Android, so the editor and the PC game keep them. `python Tools/phone_plugins.py` writes that list. If the game starts to use a plugin, add its name to `USED` in that file and run it. After an Unreal update, package for Android, run it, then package again.
 
 Google's emulator installs and starts the app on Android 16, but Unreal's graphics do not run there: with the real graphics card the emulator freezes, and with software graphics Unreal finds no usable Vulkan. Test on a real phone.
 
