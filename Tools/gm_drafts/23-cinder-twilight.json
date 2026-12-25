@@ -20,7 +20,7 @@
 		"midLift": 75,
 		"midScale": 1.0
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 3,
 	"rewardId": "hat-aviator",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 840,
 			"gapZ": 520,
-			"gapSize": 330,
+			"gapSize": 310,
 			"travel": 120,
 			"seconds": 3.0
 		},
 		{
 			"x": 1400,
 			"gapZ": 920,
-			"gapSize": 480,
+			"gapSize": 460,
 			"travel": 120,
 			"seconds": 4.0
 		}

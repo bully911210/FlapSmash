@@ -20,7 +20,7 @@
 		"midLift": 75,
 		"midScale": 1.16
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 3,
 	"rewardId": "skin-jade",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 800,
 			"gapZ": 550,
-			"gapSize": 420,
+			"gapSize": 500,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1390,
 			"gapZ": 870,
-			"gapSize": 570,
+			"gapSize": 650,
 			"travel": 0,
 			"seconds": 0
 		}

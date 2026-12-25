@@ -91,4 +91,5 @@ private:
 	float LastX = 0.f;
 	float PullTime = 0.f;
 	int32 SnapCount = 0;
+	int32 ViewTicks = 0;
 };

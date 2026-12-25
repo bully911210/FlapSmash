@@ -20,7 +20,7 @@
 		"midLift": 50,
 		"midScale": 0.99
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 3,
 	"rewardId": "big-blast",
 	"slingX": 0,

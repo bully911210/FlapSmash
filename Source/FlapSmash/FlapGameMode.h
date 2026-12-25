@@ -84,6 +84,12 @@ public:
 	bool HasPerk(const FString& Perk) const;
 	/** The first level is open, and each win opens the next. The test bot can play them all. */
 	bool IsOpen(int32 Index) const;
+	/** Living enemies the player cannot see whole. Must always be 0 while aiming; the test bot checks it. */
+	int32 HiddenEnemies() const;
+	/** The living king, or null. */
+	const ABlock* King() const;
+	/** The first open level without a star, or -1 when every level is won. */
+	int32 NextUnbeaten() const;
 	bool HasEgg(const FLevelDef& L) const;
 	int32 EggCount() const;
 	int32 TotalStars() const;
@@ -164,6 +170,11 @@ private:
 	void WearOutfit();
 	void UpdateFear();
 	void UpdateView();
+	/** Nobody may hide: villains thrown out of the level are beaten, and a king climbs back in. */
+	void CatchEscapes();
+	void MoveKing(ABlock* King);
+	/** Shows every living villain, and the level from this X on. */
+	void FrameLevel(float From, float Speed, bool bJump = false);
 	void DrawTrail(float DeltaSeconds);
 	void DrawAim();
 	void Popup(const FVector2D& At, const FString& Text, const FLinearColor& Color, float Size, bool bCheer = false);

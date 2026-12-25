@@ -13,7 +13,7 @@
 
 namespace
 {
-	constexpr float ResultDelay = 1.7f;
+	constexpr float ResultDelay = 1.2f;
 	constexpr float StarEvery = 0.38f;
 	constexpr float RewardDelay = ResultDelay + 1.9f;
 	constexpr float SpaceWidth = 0.34f;
@@ -270,12 +270,15 @@ void AFlapHUD::DrawTitle(AFlapGameMode& Mode)
 	const float Logo = 1010.f * Pop * Breath;
 	Picture(TEXT("fx_glow"), Middle, FVector2D(1900.f, 1200.f), FLinearColor(1.f, 0.95f, 0.75f, 0.55f * UiEase(In)));
 	Picture(TEXT("logo"), Middle, FVector2D(Logo, Logo / UArt::Get(this).Info(TEXT("logo")).Aspect), FLinearColor::White, FMath::Sin(Clock * 1.3f) * 1.2f);
-	Button(TEXT("PLAY"), FVector2D(Wide * 0.5f - 235.f, 850.f), 150.f, [&Mode]() { Mode.ShowMap(); }, UiBounce((In - 0.45f) / 0.5f) * (1.f + 0.02f * FMath::Sin(Clock * 4.f)));
-	const float RunPop = UiBounce((In - 0.6f) / 0.5f);
-	Button(TEXT("WILD RUN"), FVector2D(Wide * 0.5f + 210.f, 850.f), 132.f, [&Mode]() { Mode.StartRun(); }, RunPop * (1.f + 0.02f * FMath::Sin(Clock * 4.f + 1.5f)));
+	// One click goes straight to the next level to beat.
+	const int32 Next = Mode.NextUnbeaten();
+	Button(Mode.TotalStars() > 0 ? TEXT("CONTINUE") : TEXT("PLAY"), FVector2D(Wide * 0.5f - 340.f, 850.f), 138.f, [&Mode, Next]() { if (Next < 0) { Mode.ShowMap(); } else { Mode.StartLevel(Next); } }, UiBounce((In - 0.3f) / 0.5f) * (1.f + 0.02f * FMath::Sin(Clock * 4.f)));
+	Button(TEXT("MAP"), FVector2D(Wide * 0.5f + 480.f, 850.f), 100.f, [&Mode]() { Mode.ShowMap(); }, UiBounce((In - 0.5f) / 0.5f));
+	const float RunPop = UiBounce((In - 0.4f) / 0.5f);
+	Button(TEXT("WILD RUN"), FVector2D(Wide * 0.5f + 130.f, 850.f), 118.f, [&Mode]() { Mode.StartRun(); }, RunPop * (1.f + 0.02f * FMath::Sin(Clock * 4.f + 1.5f)));
 	if (Mode.BestRun() > 0)
 	{
-		Words(FString::Printf(TEXT("BEST RUN %d"), Mode.BestRun()), FVector2D(Wide * 0.5f + 210.f, 948.f), 32.f, FLinearColor(1.f, 0.72f, 0.16f, UiEase(In - 0.8f)));
+		Words(FString::Printf(TEXT("BEST RUN %d"), Mode.BestRun()), FVector2D(Wide * 0.5f + 130.f, 940.f), 32.f, FLinearColor(1.f, 0.72f, 0.16f, UiEase(In - 0.8f)));
 	}
 	Words(TEXT("PULL   LAUNCH   FLAP   SMASH"), FVector2D(Wide * 0.5f, 1015.f), 38.f, FLinearColor(1.f, 1.f, 1.f, UiEase(In - 0.8f)));
 }
@@ -315,13 +318,15 @@ void AFlapHUD::DrawStatus(AFlapGameMode& Mode)
 	Button(TEXT("PAUSE"), FVector2D(Wide - (bRun ? 118.f : 300.f), 152.f), 62.f, [&Mode]() { Mode.SetPaused(true); });
 
 	const float King = Mode.KingHealth();
-	if (King >= 0.f)
+	if (const ABlock* Boss = Mode.King())
 	{
-		const FVector2D Bar(560.f, 34.f), At(Wide * 0.5f, 84.f);
-		Panel(At, Bar + FVector2D(76.f, 62.f));
+		// Rides above his head, so it never covers the level and always shows where he is.
+		const FVector Head = Project(FVector(Boss->Spot().X, 0.f, Boss->Spot().Y + Boss->Size.Y * 0.5f + 60.f));
+		const FVector2D Bar(200.f, 18.f);
+		const FVector2D At(FMath::Clamp(Head.X / Scale, 170.0, Wide - 170.0), FMath::Clamp(Head.Y / Scale - 20.0, 50.0, 1000.0));
+		Panel(At, Bar + FVector2D(44.f, 40.f));
 		DrawRect(FLinearColor(0.02f, 0.005f, 0.03f), (At.X - Bar.X * 0.5f) * Scale, (At.Y - Bar.Y * 0.5f) * Scale, Bar.X * Scale, Bar.Y * Scale);
 		DrawRect(FLinearColor(0.80f, 0.045f, 0.08f), (At.X - Bar.X * 0.5f) * Scale, (At.Y - Bar.Y * 0.5f) * Scale, Bar.X * King * Scale, Bar.Y * Scale);
-		Picture(TEXT("king"), At - FVector2D(Bar.X * 0.5f + 34.f, 0.f), FVector2D(118.f, 118.f));
 	}
 	if (Mode.State == EFlapState::Aiming && Mode.Pull.IsNearlyZero())
 	{
@@ -418,14 +423,11 @@ void AFlapHUD::DrawWon(AFlapGameMode& Mode)
 	}
 	const FRewardDef* Reward = Mode.NewReward();
 	const float RewardTime = Mode.StateClock - RewardDelay;
-	const bool bLast = Mode.Index() + 1 >= Mode.AllLevels().Num();
 	const bool bRun = Mode.Run.bOn;
-	const FString Next = bRun ? (Mode.Run.IsLastStep() ? TEXT("KEEP GOING") : TEXT("PICK UPGRADE")) : bLast ? TEXT("MAP") : TEXT("NEXT LEVEL");
-	const auto GoOn = [&Mode, bLast, bRun]() { if (bRun) { Mode.RunOn(); } else if (bLast) { Mode.ShowMap(); } else { Mode.NextLevel(); } };
 	if (Reward && RewardTime > 0.f)
 	{
 		DrawReward(*Reward, RewardTime);
-		Button(Next, FVector2D(Wide * 0.5f, 965.f), 118.f, GoOn, UiBounce((RewardTime - 0.8f) / 0.4f));
+		ResultButtons(Mode, 965.f, 1.f);
 		return;
 	}
 	Shade(0.42f * UiEase(Time * 2.f));
@@ -445,14 +447,41 @@ void AFlapHUD::DrawWon(AFlapGameMode& Mode)
 	}
 	const int32 Counted = FMath::RoundToInt(Mode.Score * UiEase((Time - 0.4f) / 1.2f));
 	Words(FString::FromInt(Counted), At + FVector2D(0.f, 158.f), 86.f, UiGold);
-	if (!Reward)
+	ResultButtons(Mode, 850.f, UiBounce((Time - 0.1f) / 0.3f));
+}
+
+void AFlapHUD::ResultButtons(AFlapGameMode& Mode, float Y, float Pop)
+{
+	const float X = Wide * 0.5f;
+	// A reward nobody has seen yet comes before anything else.
+	if (Mode.NewReward() && Mode.StateClock < RewardDelay)
 	{
-		Button(Next, At + FVector2D(bRun ? 0.f : 150.f, 330.f), 112.f, GoOn, UiBounce((Time - 1.f) / 0.4f));
-		if (!bRun)
-		{
-			Button(TEXT("AGAIN"), At + FVector2D(-240.f, 330.f), 90.f, [&Mode]() { Mode.Retry(); }, UiBounce((Time - 1.f) / 0.4f));
-		}
+		Button(TEXT("SEE REWARD"), FVector2D(X, Y), 112.f, [this]() { SkipResult(); }, Pop);
+		return;
 	}
+	if (Mode.Run.bOn)
+	{
+		Button(Mode.Run.IsLastStep() ? TEXT("KEEP GOING") : TEXT("PICK UPGRADE"), FVector2D(X, Y), 112.f, [&Mode]() { Mode.RunOn(); }, Pop);
+		return;
+	}
+	const bool bLast = Mode.Index() + 1 >= Mode.AllLevels().Num();
+	if (!bLast)
+	{
+		Button(TEXT("NEXT LEVEL"), FVector2D(X, Y), 112.f, [&Mode]() { Mode.NextLevel(); }, Pop);
+	}
+	Button(TEXT("AGAIN"), FVector2D(X - (bLast ? 150.f : 400.f), Y), 90.f, [&Mode]() { Mode.Retry(); }, Pop);
+	Button(TEXT("MAP"), FVector2D(X + (bLast ? 150.f : 380.f), Y), 90.f, [&Mode]() { Mode.ShowMap(); }, Pop);
+}
+
+void AFlapHUD::SkipResult()
+{
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	if (!Mode || Mode->State != EFlapState::Won || Mode->StateClock < 0.5f) // A last frantic flap must not skip the win.
+	{
+		return;
+	}
+	const float End = ResultDelay + 1.8f; // All stars landed and the score counted.
+	Mode->StateClock = FMath::Max(Mode->StateClock, !Mode->NewReward() ? End : Mode->StateClock < RewardDelay ? RewardDelay + 0.01f : RewardDelay + 1.f);
 }
 
 void AFlapHUD::DrawLost(AFlapGameMode& Mode)
@@ -470,5 +499,11 @@ void AFlapHUD::DrawLost(AFlapGameMode& Mode)
 	const FString Villain = Mode.Level().KingSpots.IsEmpty() ? TEXT("grumblin") : TEXT("king");
 	Picture(Villain, At + FVector2D(230.f, 20.f - FMath::Abs(FMath::Sin(Clock * 5.f)) * 26.f), FVector2D(290.f, 290.f));
 	Words(TEXT("SO CLOSE!"), At - FVector2D(0.f, 190.f), 96.f, UiCoral);
-	Button(TEXT("TRY AGAIN"), At + FVector2D(0.f, 265.f), 118.f, [&Mode]() { Mode.Retry(); }, UiBounce((Time - 0.4f) / 0.4f));
+	const float Pop = UiBounce((Time - 0.1f) / 0.3f);
+	const bool bRun = Mode.Run.bOn;
+	Button(TEXT("TRY AGAIN"), FVector2D(At.X - (bRun ? 0.f : 110.f), 785.f), 118.f, [&Mode]() { Mode.Retry(); }, Pop);
+	if (!bRun)
+	{
+		Button(TEXT("MAP"), FVector2D(At.X + 270.f, 785.f), 92.f, [&Mode]() { Mode.ShowMap(); }, Pop);
+	}
 }

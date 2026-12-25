@@ -227,7 +227,7 @@ void AStage::DrawSling(const FVector2D& Rest, const FVector2D& Bird, bool bLoade
 	const FVector2D Origin(GetActorLocation().X, GetActorLocation().Z);
 	const float Arm = Rest.Y * 0.36f;
 	const FVector2D Away = (Bird - Rest).GetSafeNormal();
-	const FVector2D Pocket = bLoaded ? Bird + Away * FlapRules::BirdRadius * 0.9f : Rest + FVector2D(0.f, Rest.Y * 0.05f);
+	const FVector2D Pocket = bLoaded ? Bird + Away * FlapRules::BirdRadius * 0.9f : Rest - FVector2D(0.f, FlapRules::BirdRadius * 1.25f); // At rest the rubber hangs under the bird like a cradle.
 	for (int32 i = 0; i < Sling.Num(); ++i)
 	{
 		const FVector2D Tip = Rest + FVector2D(i == 0 ? Arm : -Arm, Rest.Y * 0.06f);
@@ -249,6 +249,12 @@ void AStage::Frame(const FVector2D& InCentre, float InWidth, float Speed, bool b
 		Centre = WantedCentre;
 		Width = WantedWidth;
 	}
+}
+
+bool AStage::Shows(const FVector2D& At, const FVector2D& Half) const
+{
+	const FVector2D Reach = (At - WantedCentre).GetAbs() + Half;
+	return Reach.X <= WantedWidth * 0.5f && Reach.Y <= WantedWidth * ScreenShape * 0.5f;
 }
 
 void AStage::Shock(const FVector2D& At, float Strength)
