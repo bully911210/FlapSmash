@@ -12,7 +12,7 @@ namespace
 
 	// Hat, as shares of BirdSize; the bounce is how far it lags on a hard squash, in cm.
 	constexpr float HatWidth = 0.62f;
-	constexpr float HatUp = 0.36f;
+	constexpr float HatUp = 0.43f;
 	constexpr float HatRight = 0.02f;
 	constexpr float HatBounce = 70.f;
 

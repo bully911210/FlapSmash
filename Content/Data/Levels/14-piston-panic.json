@@ -147,8 +147,29 @@
 			"height": 132
 		},
 		{
-			"material": "armored",
+			"material": "metal",
 			"x": 2731,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "metal",
+			"x": 2731,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "target",
+			"x": 2731,
+			"z": 333.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2907,
 			"z": 73.0,
 			"width": 146,
 			"height": 146

@@ -50,77 +50,63 @@
 	"blocks": [
 		{
 			"material": "wood",
-			"x": 1923,
-			"z": 65.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "target",
-			"x": 1923,
-			"z": 203.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "wood",
-			"x": 2105,
+			"x": 1929,
 			"z": 70.0,
 			"width": 140,
 			"height": 140
 		},
 		{
 			"material": "wood",
-			"x": 2247,
+			"x": 2071,
 			"z": 70.0,
 			"width": 140,
 			"height": 140
 		},
 		{
 			"material": "wood",
-			"x": 2176,
+			"x": 2000,
 			"z": 165.0,
 			"width": 300,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2176,
+			"x": 2000,
 			"z": 263.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "wood",
-			"x": 2393,
+			"x": 2217,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "wood",
-			"x": 2693,
+			"x": 2517,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "wood",
-			"x": 2543,
+			"x": 2367,
 			"z": 251.0,
 			"width": 374,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2543,
+			"x": 2367,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "target",
-			"x": 2543,
+			"x": 2367,
 			"z": 349.0,
 			"width": 146,
 			"height": 146
@@ -202,7 +188,7 @@
 	],
 	"eggs": [
 		{
-			"x": 2930,
+			"x": 2754,
 			"z": 350
 		}
 	]

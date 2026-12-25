@@ -59,7 +59,7 @@
 		{
 			"material": "target",
 			"x": 1950,
-			"z": 553.0,
+			"z": 453.0,
 			"width": 146,
 			"height": 146,
 			"float": 53
@@ -73,105 +73,42 @@
 		},
 		{
 			"material": "ice",
-			"x": 2117,
+			"x": 2105,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "ice",
-			"x": 2417,
+			"x": 2555,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "ice",
-			"x": 2267,
-			"z": 251.0,
-			"width": 374,
-			"height": 50
-		},
-		{
-			"material": "armored",
-			"x": 2267,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "ice",
-			"x": 2137,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "ice",
-			"x": 2397,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "ice",
-			"x": 2267,
-			"z": 517.0,
-			"width": 334,
-			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2267,
-			"z": 349.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2267,
-			"z": 615.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "ice",
-			"x": 2509,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
-		},
-		{
-			"material": "ice",
-			"x": 2959,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
-		},
-		{
-			"material": "ice",
-			"x": 2734,
+			"x": 2330,
 			"z": 251.0,
 			"width": 500,
 			"height": 50
 		},
 		{
 			"material": "armored",
-			"x": 2644,
+			"x": 2240,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "target",
-			"x": 2824,
+			"x": 2420,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "target",
-			"x": 2734,
+			"x": 2330,
 			"z": 349.0,
 			"width": 146,
 			"height": 146
@@ -261,7 +198,7 @@
 	],
 	"eggs": [
 		{
-			"x": 3184,
+			"x": 2780,
 			"z": 550
 		}
 	]

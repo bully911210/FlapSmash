@@ -20,23 +20,23 @@
 		"midLift": 200,
 		"midScale": 1.16
 	},
-	"birds": 3,
+	"birds": 5,
 	"flaps": 3,
 	"rewardId": "hat-tophat",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 800,
-			"gapZ": 570,
-			"gapSize": 372,
+			"x": 820,
+			"gapZ": 520,
+			"gapSize": 420,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1450,
 			"gapZ": 930,
-			"gapSize": 522,
+			"gapSize": 570,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -44,7 +44,7 @@
 	"rings": [
 		{
 			"x": 1120,
-			"z": 700
+			"z": 730
 		}
 	],
 	"portals": [
@@ -57,94 +57,51 @@
 	],
 	"blocks": [
 		{
-			"material": "target",
-			"x": 1950,
-			"z": 593.0,
-			"width": 146,
-			"height": 146,
-			"float": 51
-		},
-		{
-			"material": "target",
-			"x": 1950,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
 			"material": "marble",
-			"x": 2117,
+			"x": 2237,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "marble",
-			"x": 2417,
+			"x": 2537,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "marble",
-			"x": 2267,
+			"x": 2387,
 			"z": 251.0,
 			"width": 374,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2267,
+			"x": 2387,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
-			"material": "marble",
-			"x": 2137,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "marble",
-			"x": 2397,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "marble",
-			"x": 2267,
-			"z": 517.0,
-			"width": 334,
-			"height": 50
-		},
-		{
 			"material": "target",
-			"x": 2267,
+			"x": 2387,
 			"z": 349.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "target",
-			"x": 2267,
-			"z": 615.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2584,
-			"z": 553.0,
+			"x": 2704,
+			"z": 493.0,
 			"width": 146,
 			"height": 146,
-			"float": 51
+			"float": 45
 		},
 		{
 			"material": "target",
-			"x": 2584,
+			"x": 2704,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
@@ -234,8 +191,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1130,
-			"z": 896
+			"x": 1680,
+			"z": 1315
 		}
 	]
 }

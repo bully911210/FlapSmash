@@ -192,7 +192,7 @@ void AFlapHUD::DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& Home,
 	const FBox2D Area(Home - Card * 0.5f, Home + Card * 0.5f);
 	const bool bHover = bOpen && Hovered(Area);
 	const FVector2D At = Home - FVector2D(0.f, bHover ? 14.f : 0.f);
-	const float Room = Card.X - 40.f;
+	const float Room = Card.X - 72.f; // Inside the gold frame.
 	Panel(At, Card * (bHover ? 1.03f : 1.f), bOpen ? 1.f : 0.75f);
 	DrawCardView(L, At, Card, Index, bOpen);
 
@@ -215,8 +215,8 @@ void AFlapHUD::DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& Home,
 	if (const FRewardDef* Reward = Mode.Data().FindReward(L.RewardId))
 	{
 		const bool bOwned = Mode.Owns(Reward->Id);
-		FitPicture(Reward->Icon, At + FVector2D(-Card.X * 0.5f + 52.f, 222.f), 56.f, IconTint(*Reward));
-		Words(Reward->Name, At + FVector2D(-Card.X * 0.5f + 86.f, 224.f), FitHeight(Reward->Name, 28.f, Card.X - 112.f), bOwned ? FLinearColor::White : UiQuiet, 0.f);
+		FitPicture(Reward->Icon, At + FVector2D(-Card.X * 0.5f + 66.f, 222.f), 52.f, IconTint(*Reward));
+		Words(Reward->Name, At + FVector2D(-Card.X * 0.5f + 100.f, 224.f), FitHeight(Reward->Name, 28.f, Card.X - 140.f), bOwned ? FLinearColor::White : UiQuiet, 0.f);
 	}
 	if (Pop > 0.5f)
 	{
@@ -322,7 +322,7 @@ void AFlapHUD::DrawPreview(AFlapGameMode& Mode, const FVector2D& Centre, float S
 	FitPicture(Skin ? Skin->Icon : FString(TEXT("bird_body")), At, Body);
 	if (const FRewardDef* Hat = Mode.Worn(TEXT("hat")))
 	{
-		FitPicture(Hat->Icon, At + FVector2D(0.02f, -0.36f) * Body, Body * 0.62f);
+		FitPicture(Hat->Icon, At + FVector2D(0.02f, -0.43f) * Body, Body * 0.62f);
 	}
 }
 
@@ -364,7 +364,7 @@ void AFlapHUD::DrawVolume(AFlapGameMode& Mode, bool bMusic, float Y)
 	const float X = Wide * 0.5f;
 	const FString Name = bMusic ? TEXT("MUSIC") : TEXT("SOUND");
 	const int32 Level = FMath::RoundToInt((bMusic ? Mode.MusicVolume() : Mode.SoundVolume()) * VolumeSteps);
-	Words(Name, FVector2D(X - 355.f, Y), 48.f, FLinearColor::White, 0.f);
+	Words(Name, FVector2D(X - 362.f, Y), 40.f, FLinearColor::White, 0.f);
 	for (int32 i = 0; i < VolumeSteps; ++i)
 	{
 		const FVector2D At(X - 20.f + i * 60.f, Y);
@@ -375,7 +375,7 @@ void AFlapHUD::DrawVolume(AFlapGameMode& Mode, bool bMusic, float Y)
 	for (const int32 Way : { -1, 1 })
 	{
 		const float Next = float(FMath::Clamp(Level + Way, 0, VolumeSteps)) / VolumeSteps;
-		StepButton(Name + (Way > 0 ? TEXT(" UP") : TEXT(" DOWN")), FVector2D(Way > 0 ? X + 320.f : X - 105.f, Y), Way > 0, [&Mode, bMusic, Next]()
+		StepButton(Name + (Way > 0 ? TEXT(" UP") : TEXT(" DOWN")), FVector2D(Way > 0 ? X + 320.f : X - 100.f, Y), Way > 0, [&Mode, bMusic, Next]()
 			{
 				Mode.SetVolumes(bMusic ? Next : Mode.MusicVolume(), bMusic ? Mode.SoundVolume() : Next);
 			});

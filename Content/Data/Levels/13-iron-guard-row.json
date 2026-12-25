@@ -20,7 +20,7 @@
 		"midLift": 75,
 		"midScale": 1.16
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 3,
 	"rewardId": "skin-jade",
 	"slingX": 0,
@@ -77,72 +77,65 @@
 			"height": 146
 		},
 		{
-			"material": "barrel",
+			"material": "metal",
+			"x": 1907,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2167,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
 			"x": 2037,
-			"z": 342.0,
-			"width": 116,
-			"height": 132
-		},
-		{
-			"material": "metal",
-			"x": 2291,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
-		},
-		{
-			"material": "metal",
-			"x": 2591,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
-		},
-		{
-			"material": "metal",
-			"x": 2441,
-			"z": 251.0,
-			"width": 374,
-			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2441,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "metal",
-			"x": 2311,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "metal",
-			"x": 2571,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "metal",
-			"x": 2441,
 			"z": 517.0,
 			"width": 334,
 			"height": 50
 		},
 		{
-			"material": "barrel",
-			"x": 2441,
-			"z": 342.0,
-			"width": 116,
-			"height": 132
+			"material": "target",
+			"x": 2037,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
 		},
 		{
 			"material": "target",
-			"x": 2441,
+			"x": 2037,
 			"z": 615.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2327,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "metal",
+			"x": 2327,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "target",
+			"x": 2327,
+			"z": 333.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2503,
+			"z": 73.0,
 			"width": 146,
 			"height": 146
 		}

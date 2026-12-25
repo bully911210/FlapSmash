@@ -4,11 +4,11 @@
 	"hint": "One more before the crown",
 	"chapter": "Eclipse",
 	"look": {
-		"hue": 180,
-		"saturation": 0.75,
-		"skyTint": "9090A8",
-		"midTint": "9498B0",
-		"groundTint": "A0A0B8",
+		"hue": 75,
+		"saturation": 1.25,
+		"skyTint": "F0D8FF",
+		"midTint": "E8D0FF",
+		"groundTint": "E0D0F0",
 		"air": "stars",
 		"glow": "C0A0FF",
 		"dust": "9890C0",
@@ -20,7 +20,7 @@
 		"midLift": 75,
 		"midScale": 0.86
 	},
-	"birds": 4,
+	"birds": 5,
 	"flaps": 4,
 	"rewardId": "trail-feather",
 	"slingX": 0,
@@ -29,16 +29,16 @@
 		{
 			"x": 790,
 			"gapZ": 520,
-			"gapSize": 319,
-			"travel": 114,
-			"seconds": 3.3
+			"gapSize": 396,
+			"travel": 88,
+			"seconds": 3.9
 		},
 		{
 			"x": 1430,
 			"gapZ": 930,
-			"gapSize": 469,
-			"travel": 114,
-			"seconds": 4.3
+			"gapSize": 546,
+			"travel": 88,
+			"seconds": 4.9
 		}
 	],
 	"rings": [
@@ -57,122 +57,80 @@
 	],
 	"blocks": [
 		{
+			"material": "target",
+			"x": 2300,
+			"z": 453.0,
+			"width": 146,
+			"height": 146,
+			"float": 48
+		},
+		{
+			"material": "target",
+			"x": 2300,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
 			"material": "marble",
-			"x": 1887,
+			"x": 2467,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "marble",
-			"x": 2187,
+			"x": 2767,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "marble",
-			"x": 2037,
+			"x": 2617,
 			"z": 251.0,
 			"width": 374,
 			"height": 50
 		},
 		{
-			"material": "armored",
-			"x": 2037,
+			"material": "target",
+			"x": 2617,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
-			"material": "marble",
-			"x": 1907,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "marble",
-			"x": 2167,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "marble",
-			"x": 2037,
-			"z": 517.0,
-			"width": 334,
-			"height": 50
-		},
-		{
 			"material": "target",
-			"x": 2037,
+			"x": 2617,
 			"z": 349.0,
 			"width": 146,
 			"height": 146
 		},
 		{
-			"material": "target",
-			"x": 2037,
-			"z": 615.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2354,
-			"z": 553.0,
-			"width": 146,
-			"height": 146,
-			"float": 58
-		},
-		{
-			"material": "target",
-			"x": 2354,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
+			"material": "marble",
+			"x": 2913,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
 		},
 		{
 			"material": "marble",
-			"x": 2509,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
+			"x": 3055,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
 		},
 		{
 			"material": "marble",
-			"x": 2959,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
-		},
-		{
-			"material": "marble",
-			"x": 2734,
-			"z": 251.0,
-			"width": 500,
+			"x": 2984,
+			"z": 165.0,
+			"width": 300,
 			"height": 50
 		},
 		{
-			"material": "armored",
-			"x": 2644,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
 			"material": "target",
-			"x": 2824,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2734,
-			"z": 349.0,
+			"x": 2984,
+			"z": 263.0,
 			"width": 146,
 			"height": 146
 		}
@@ -270,7 +228,7 @@
 	"eggs": [
 		{
 			"x": 1130,
-			"z": 746
+			"z": 810
 		}
 	]
 }

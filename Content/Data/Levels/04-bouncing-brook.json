@@ -91,37 +91,9 @@
 			"height": 146
 		},
 		{
-			"material": "wood",
-			"x": 2291,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
-		},
-		{
-			"material": "wood",
-			"x": 2591,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
-		},
-		{
-			"material": "wood",
-			"x": 2441,
-			"z": 251.0,
-			"width": 374,
-			"height": 50
-		},
-		{
 			"material": "target",
-			"x": 2441,
+			"x": 2327,
 			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2441,
-			"z": 349.0,
 			"width": 146,
 			"height": 146
 		}

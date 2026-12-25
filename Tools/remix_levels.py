@@ -40,9 +40,9 @@ _L = {
     "starlit":   (0, 1.00, "FFFFFF", "FFFFFF", "FFFFFF", "stars", "8BF5D0", "8C8AD8", "04061A", .06),
     "verdigris": (-120, .85, "C8F0D8", "B8E0C8", "C8E8D0", "embers", "60E0B0", "A0D8C0", "041C14", .07),
     "bloodmoon": (105, .90, "D09898", "C09098", "C8A0A0", "stars", "FF3030", "C89090", "180000", .21),
-    "void":      (180, .75, "9090A8", "9498B0", "A0A0B8", "stars", "C0A0FF", "9890C0", "000008", .02),
+    "void":      (75, 1.25, "F0D8FF", "E8D0FF", "E0D0F0", "stars", "C0A0FF", "9890C0", "000008", .02),
     "solstice":  (60, 1.15, "FFF8C8", "F0E8B8", "F8F0D0", "snow", "FFF080", "FFF8D0", "241C00", .28),
-    "corona":    (-150, .95, "B8A0D0", "A898C8", "B8A8C0", "embers", "FFD040", "D0B0E0", "080018", .24),
+    "corona":    (155, 1.20, "F0E8FF", "E8E0FF", "E8E0F0", "embers", "FFD040", "D0B0E0", "080018", .24),
 }
 _KEYS = ("hue", "saturation", "skyTint", "midTint", "groundTint", "air", "glow", "dust", "shade", "rayStrength")
 LANDSCAPES = {name: dict(zip(_KEYS, v)) for name, v in _L.items()}
@@ -191,7 +191,7 @@ def solo(x, mat, o):
 
 
 def balloons(x, mat, o):
-    low = 420 + o["rng"].randrange(0, 121, 20)
+    low = 320 + o["rng"].randrange(0, 101, 20)
     float_ = 30 + round(o["c"] * 30)
     return [block("target", x + 100, low, 146, 146, float_), villain(x + 100, 0)], 200
 
@@ -204,7 +204,7 @@ STRUCTURES = {
 
 def build_structures(names, world, c, ideas, rng):
     o = {"c": c, "rng": rng, "barrels": "barrels" in ideas, "tough": "armored" if "armored" in ideas else "target"}
-    x, blocks = 1850, []
+    x, blocks = (2200 if world == "cosmos" else 1850), []  # birds carry further in low gravity
     for name in names:
         added, width = STRUCTURES[name](x, MATERIAL[world], o)
         blocks += added
@@ -212,11 +212,13 @@ def build_structures(names, world, c, ideas, rng):
     return blocks, []
 
 
-def king_arena(world, c, ideas):
+def king_arena(world, c, ideas, guards=2):
     mat = MATERIAL[world]
     guard = "armored" if "armored" in ideas or c > .7 else "target"
     left = frame(mat, 2060, 0, 165, 220, 404) + [block("king", 2060, 270, 250, 250), villain(2060, 0, guard)]
-    right = frame(mat, 2500, 0, 150, 220, 374) + [villain(2500, 0)]
+    if not guards:
+        left = left[:-1]  # nobody hides under the king
+    right = frame(mat, 2500, 0, 150, 220, 374) + ([villain(2500, 0)] if guards > 1 else [])
     if c < .7:  # the smaller arena: one storey on the right, and the king can jump onto it
         top = 396
     else:
@@ -334,7 +336,7 @@ def make_level(recipe):
         return {**level, "eggs": recipe["eggs"]}
     ideas = recipe["ideas"]
     king = "king" in ideas
-    blocks, spots = king_arena(world, c, ideas) if king else build_structures(recipe["structures"], world, c, ideas, rng)
+    blocks, spots = king_arena(world, c, ideas, recipe.get("guards", 2)) if king else build_structures(recipe["structures"], world, c, ideas, rng)
     level = {**head, "birds": recipe.get("birds", 3), "flaps": recipe.get("flaps", 3), "rewardId": recipe["rewardId"],
              "slingX": 0, "slingZ": 310, **course(recipe, c, rng), "blocks": blocks, "decos": make_decos(world, seed)}
     if king:

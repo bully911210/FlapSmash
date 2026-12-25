@@ -57,9 +57,14 @@ void AAutoPlayer::BeginPlay()
 	bTour = FParse::Param(Command, TEXT("Tour"));
 	bMouse = FParse::Param(Command, TEXT("Mouse"));
 	FString Text;
-	if (FParse::Value(Command, TEXT("Equip="), Text))
+	if (FParse::Value(Command, TEXT("Equip="), Text, false))
 	{
-		Mode->Equip(Text);
+		TArray<FString> Outfit; // One reward or several, split by commas.
+		Text.ParseIntoArray(Outfit, TEXT(","));
+		for (const FString& Id : Outfit)
+		{
+			Mode->Equip(Id);
+		}
 	}
 	bPlan = FParse::Value(Command, TEXT("Plan="), Text, false);
 	if (bPlan)

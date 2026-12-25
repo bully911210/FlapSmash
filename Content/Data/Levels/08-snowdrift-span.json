@@ -20,36 +20,29 @@
 		"midLift": 25,
 		"midScale": 1.2
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 3,
 	"rewardId": "lucky-egg",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 850,
-			"gapZ": 510,
-			"gapSize": 439,
-			"travel": 0,
-			"seconds": 0
-		},
-		{
-			"x": 1400,
-			"gapZ": 890,
-			"gapSize": 589,
+			"x": 1310,
+			"gapZ": 810,
+			"gapSize": 559,
 			"travel": 0,
 			"seconds": 0
 		}
 	],
 	"rings": [
 		{
-			"x": 1120,
-			"z": 680
+			"x": 850,
+			"z": 620
 		}
 	],
 	"winds": [
 		{
-			"x": 1100,
+			"x": 900,
 			"width": 300,
 			"height": 1150,
 			"lift": 1.73
@@ -197,8 +190,8 @@
 	],
 	"eggs": [
 		{
-			"x": 2726,
-			"z": 500
+			"x": 1540,
+			"z": 1200
 		}
 	]
 }

@@ -172,9 +172,11 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 	const float SkyX = 1000.f + StageSlide(Paintwork.SkyShift, float(SkySize.X), 6000.f, RightEdge);
 	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f), 6000.f, SkySize, Layer::Sky, Mirrored), Paintwork, StageLookTint(Paintwork.SkyTint));
 	// The hills grow from their bottom edge, so a small scale never leaves a gap above the ground.
-	const FVector2D Hills = MiddleSize * FMath::Max(Paintwork.MidScale, 0.5f);
+	// Lifting them would leave one too, so a lift makes them taller instead.
+	const float Taller = 1.f + FMath::Max(Paintwork.MidLift, 0.f) / float(MiddleSize.Y);
+	const FVector2D Hills = MiddleSize * FMath::Max(Paintwork.MidScale, 0.5f) * Taller;
 	const float HillX = 1000.f + StageSlide(Paintwork.MidShift, float(Hills.X), 2200.f, RightEdge);
-	const float HillZ = 860.f + float(Hills.Y - MiddleSize.Y) * 0.5f + Paintwork.MidLift;
+	const float HillZ = 860.f + float(Hills.Y - MiddleSize.Y) * 0.5f + FMath::Min(Paintwork.MidLift, 0.f);
 	StageRecolour(Paint(TEXT("mid_") + World.Id, FVector2D(HillX, HillZ), 2200.f, Hills, Layer::Middle, Mirrored), Paintwork, StageLookTint(Paintwork.MidTint));
 
 	const FString Ground = TEXT("ground_") + World.Id;

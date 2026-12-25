@@ -29,16 +29,16 @@
 		{
 			"x": 820,
 			"gapZ": 520,
-			"gapSize": 430,
-			"travel": 77,
-			"seconds": 4.2
+			"gapSize": 396,
+			"travel": 88,
+			"seconds": 3.9
 		},
 		{
 			"x": 1450,
 			"gapZ": 920,
-			"gapSize": 580,
-			"travel": 77,
-			"seconds": 5.2
+			"gapSize": 546,
+			"travel": 88,
+			"seconds": 4.9
 		}
 	],
 	"rings": [
@@ -85,43 +85,57 @@
 		},
 		{
 			"material": "metal",
-			"x": 2291,
+			"x": 2327,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "metal",
+			"x": 2327,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "target",
+			"x": 2327,
+			"z": 333.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2467,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "metal",
-			"x": 2591,
+			"x": 2767,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "metal",
-			"x": 2441,
+			"x": 2617,
 			"z": 251.0,
 			"width": 374,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2441,
+			"x": 2617,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
-			"material": "barrel",
-			"x": 2441,
-			"z": 342.0,
-			"width": 116,
-			"height": 132
-		},
-		{
 			"material": "target",
-			"x": 2731,
-			"z": 73.0,
+			"x": 2617,
+			"z": 349.0,
 			"width": 146,
 			"height": 146
 		}
@@ -219,7 +233,7 @@
 	"eggs": [
 		{
 			"x": 1130,
-			"z": 818
+			"z": 790
 		}
 	]
 }

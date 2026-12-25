@@ -20,7 +20,7 @@
 		"midLift": -125,
 		"midScale": 1.08
 	},
-	"birds": 4,
+	"birds": 3,
 	"flaps": 3,
 	"rewardId": "heavy-feather",
 	"slingX": 0,
@@ -29,16 +29,16 @@
 		{
 			"x": 840,
 			"gapZ": 550,
-			"gapSize": 348,
-			"travel": 104,
-			"seconds": 3.6
+			"gapSize": 324,
+			"travel": 112,
+			"seconds": 3.4
 		},
 		{
 			"x": 1450,
 			"gapZ": 930,
-			"gapSize": 498,
-			"travel": 104,
-			"seconds": 4.6
+			"gapSize": 474,
+			"travel": 112,
+			"seconds": 4.4
 		}
 	],
 	"rings": [
@@ -58,105 +58,105 @@
 	"blocks": [
 		{
 			"material": "marble",
-			"x": 1887,
+			"x": 2237,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "marble",
-			"x": 2187,
+			"x": 2537,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "marble",
-			"x": 2037,
+			"x": 2387,
 			"z": 251.0,
 			"width": 374,
 			"height": 50
 		},
 		{
 			"material": "armored",
-			"x": 2037,
+			"x": 2387,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "marble",
-			"x": 1907,
+			"x": 2257,
 			"z": 384.0,
 			"width": 50,
 			"height": 216
 		},
 		{
 			"material": "marble",
-			"x": 2167,
+			"x": 2517,
 			"z": 384.0,
 			"width": 50,
 			"height": 216
 		},
 		{
 			"material": "marble",
-			"x": 2037,
+			"x": 2387,
 			"z": 517.0,
 			"width": 334,
 			"height": 50
 		},
 		{
 			"material": "barrel",
-			"x": 2037,
+			"x": 2387,
 			"z": 342.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "target",
-			"x": 2037,
+			"x": 2387,
 			"z": 615.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "marble",
-			"x": 2291,
+			"x": 2641,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "marble",
-			"x": 2591,
+			"x": 2941,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "marble",
-			"x": 2441,
+			"x": 2791,
 			"z": 251.0,
 			"width": 374,
 			"height": 50
 		},
 		{
 			"material": "armored",
-			"x": 2441,
+			"x": 2791,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "barrel",
-			"x": 2441,
+			"x": 2791,
 			"z": 342.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "armored",
-			"x": 2731,
+			"x": 3081,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
@@ -214,7 +214,7 @@
 	],
 	"eggs": [
 		{
-			"x": 3004,
+			"x": 3354,
 			"z": 500
 		}
 	]

@@ -4,11 +4,11 @@
 	"hint": "Portals in the furnace",
 	"chapter": "Eclipse",
 	"look": {
-		"hue": -150,
-		"saturation": 0.95,
-		"skyTint": "B8A0D0",
-		"midTint": "A898C8",
-		"groundTint": "B8A8C0",
+		"hue": 155,
+		"saturation": 1.2,
+		"skyTint": "F0E8FF",
+		"midTint": "E8E0FF",
+		"groundTint": "E8E0F0",
 		"air": "embers",
 		"glow": "FFD040",
 		"dust": "D0B0E0",
@@ -20,7 +20,7 @@
 		"midLift": 75,
 		"midScale": 1.0
 	},
-	"birds": 4,
+	"birds": 3,
 	"flaps": 3,
 	"rewardId": "hat-aviator",
 	"slingX": 0,
@@ -29,16 +29,16 @@
 		{
 			"x": 850,
 			"gapZ": 540,
-			"gapSize": 338,
-			"travel": 107,
-			"seconds": 3.5
+			"gapSize": 312,
+			"travel": 116,
+			"seconds": 3.3
 		},
 		{
 			"x": 1390,
 			"gapZ": 920,
-			"gapSize": 488,
-			"travel": 107,
-			"seconds": 4.5
+			"gapSize": 462,
+			"travel": 116,
+			"seconds": 4.3
 		}
 	],
 	"rings": [
@@ -176,18 +176,18 @@
 			"height": 50
 		},
 		{
-			"material": "armored",
+			"material": "target",
 			"x": 2845,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
-			"material": "barrel",
+			"material": "target",
 			"x": 2845,
-			"z": 342.0,
-			"width": 116,
-			"height": 132
+			"z": 349.0,
+			"width": 146,
+			"height": 146
 		}
 	],
 	"decos": [
@@ -267,7 +267,7 @@
 	"eggs": [
 		{
 			"x": 1620,
-			"z": 1137
+			"z": 1115
 		}
 	]
 }

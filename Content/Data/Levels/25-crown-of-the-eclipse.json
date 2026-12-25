@@ -29,16 +29,16 @@
 		{
 			"x": 790,
 			"gapZ": 550,
-			"gapSize": 334,
-			"travel": 109,
-			"seconds": 3.5
+			"gapSize": 367,
+			"travel": 98,
+			"seconds": 3.7
 		},
 		{
 			"x": 1440,
 			"gapZ": 920,
-			"gapSize": 484,
-			"travel": 109,
-			"seconds": 4.5
+			"gapSize": 517,
+			"travel": 98,
+			"seconds": 4.7
 		}
 	],
 	"rings": [
@@ -52,7 +52,7 @@
 			"x": 1100,
 			"width": 300,
 			"height": 1150,
-			"lift": 1.56
+			"lift": 1.61
 		}
 	],
 	"pads": [
@@ -126,13 +126,6 @@
 			"z": 245.0,
 			"width": 374,
 			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2500,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
 		},
 		{
 			"material": "wood",
@@ -254,7 +247,7 @@
 	"eggs": [
 		{
 			"x": 1670,
-			"z": 1173
+			"z": 1200
 		}
 	]
 }

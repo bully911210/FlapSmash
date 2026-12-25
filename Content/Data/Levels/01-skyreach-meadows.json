@@ -21,7 +21,7 @@
 		"midScale": 1.09
 	},
 	"flaps": 3,
-	"birds": 3,
+	"birds": 4,
 	"rewardId": "ember-comet",
 	"slingX": 0,
 	"slingZ": 310,

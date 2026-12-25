@@ -20,39 +20,32 @@
 		"midLift": 0,
 		"midScale": 1.02
 	},
-	"birds": 4,
+	"birds": 5,
 	"flaps": 3,
 	"rewardId": "hat-wizard",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 790,
-			"gapZ": 510,
-			"gapSize": 425,
-			"travel": 0,
-			"seconds": 0
-		},
-		{
-			"x": 1430,
-			"gapZ": 900,
-			"gapSize": 575,
+			"x": 1250,
+			"gapZ": 810,
+			"gapSize": 564,
 			"travel": 0,
 			"seconds": 0
 		}
 	],
 	"rings": [
 		{
-			"x": 1120,
-			"z": 680
+			"x": 850,
+			"z": 650
 		}
 	],
 	"winds": [
 		{
-			"x": 1100,
+			"x": 900,
 			"width": 300,
 			"height": 1150,
-			"lift": 1.71
+			"lift": 1.74
 		}
 	],
 	"blocks": [
@@ -85,13 +78,6 @@
 			"height": 250
 		},
 		{
-			"material": "target",
-			"x": 2060,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
 			"material": "ice",
 			"x": 2350,
 			"z": 110.0,
@@ -111,13 +97,6 @@
 			"z": 245.0,
 			"width": 374,
 			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2500,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
 		}
 	],
 	"decos": [
@@ -202,8 +181,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1660,
-			"z": 1288
+			"x": 2887,
+			"z": 500
 		}
 	]
 }

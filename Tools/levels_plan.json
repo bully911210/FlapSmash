@@ -17,7 +17,7 @@
 				"world": "meadow",
 				"hint": "Flap to thread the ruins",
 				"flaps": 3,
-				"birds": 3,
+				"birds": 4,
 				"rewardId": "ember-comet",
 				"slingX": 0,
 				"slingZ": 310,
@@ -202,8 +202,7 @@
 				"rings"
 			],
 			"structures": [
-				"hut",
-				"solo"
+				"hut"
 			],
 			"landscape": "dawn",
 			"gates": 1
@@ -221,7 +220,6 @@
 				"rings"
 			],
 			"structures": [
-				"tower",
 				"pyramid",
 				"hut"
 			],
@@ -241,7 +239,7 @@
 			],
 			"structures": [
 				"hut",
-				"hut"
+				"solo"
 			],
 			"landscape": "lagoon"
 		},
@@ -253,15 +251,16 @@
 			"hint": "Hit the king three times",
 			"rewardId": "hat-crown",
 			"seed": 105,
-			"complexity": 0.3,
+			"complexity": 0.15,
 			"ideas": [
 				"king",
 				"pads"
 			],
 			"structures": [],
 			"landscape": "rosefire",
-			"gates": 2,
-			"birds": 4
+			"gates": 1,
+			"birds": 5,
+			"guards": 0
 		},
 		{
 			"file": "06-frostfall-caverns.json",
@@ -494,18 +493,17 @@
 			"hint": "Pop the floating ones",
 			"rewardId": "skin-azure",
 			"seed": 107,
-			"complexity": 0.3,
+			"complexity": 0.2,
 			"ideas": [
-				"balloons",
-				"wind"
+				"balloons"
 			],
 			"structures": [
-				"hut",
 				"balloons",
-				"solo"
+				"hut"
 			],
 			"landscape": "nebula",
-			"gates": 1
+			"gates": 2,
+			"birds": 4
 		},
 		{
 			"file": "08-snowdrift-span.json",
@@ -523,7 +521,9 @@
 				"bridge",
 				"tower"
 			],
-			"landscape": "blizzard"
+			"landscape": "blizzard",
+			"birds": 4,
+			"gates": 1
 		},
 		{
 			"file": "09-icicle-alley.json",
@@ -540,10 +540,10 @@
 			],
 			"structures": [
 				"balloons",
-				"hut",
-				"balloons"
+				"hut"
 			],
-			"landscape": "dusk"
+			"landscape": "dusk",
+			"birds": 3
 		},
 		{
 			"file": "10-the-frozen-throne.json",
@@ -553,15 +553,16 @@
 			"hint": "He jumps when you hit him",
 			"rewardId": "hat-wizard",
 			"seed": 110,
-			"complexity": 0.48,
+			"complexity": 0.4,
 			"ideas": [
 				"king",
 				"wind"
 			],
 			"structures": [],
 			"landscape": "night",
-			"gates": 2,
-			"birds": 4
+			"gates": 1,
+			"birds": 5,
+			"guards": 0
 		},
 		{
 			"file": "11-ember-foundry.json",
@@ -781,15 +782,15 @@
 			"hint": "Barrels go boom!",
 			"rewardId": "big-blast",
 			"seed": 112,
-			"complexity": 0.46,
+			"complexity": 0.6,
 			"ideas": [
 				"barrels",
 				"pistons"
 			],
 			"structures": [
 				"shed",
-				"shed",
-				"solo"
+				"tower",
+				"hut"
 			],
 			"landscape": "inferno"
 		},
@@ -803,14 +804,15 @@
 			"seed": 113,
 			"complexity": 0.56,
 			"ideas": [
-				"armored",
-				"barrels"
+				"armored"
 			],
 			"structures": [
-				"shed",
-				"tall"
+				"fort",
+				"tower",
+				"solo"
 			],
-			"landscape": "toxic"
+			"landscape": "toxic",
+			"birds": 4
 		},
 		{
 			"file": "14-piston-panic.json",
@@ -829,6 +831,7 @@
 			"structures": [
 				"fort",
 				"shed",
+				"tower",
 				"solo"
 			],
 			"landscape": "verdigris"
@@ -861,17 +864,18 @@
 			"hint": "Low gravity so go gently",
 			"rewardId": "skin-violet",
 			"seed": 116,
-			"complexity": 0.48,
+			"complexity": 0.4,
 			"ideas": [
 				"lowgravity",
 				"rings"
 			],
 			"structures": [
 				"pyramid",
-				"hut",
-				"tower"
+				"tower",
+				"pyramid"
 			],
-			"landscape": "starlit"
+			"landscape": "starlit",
+			"birds": 4
 		},
 		{
 			"file": "17-wormhole-way.json",
@@ -881,15 +885,16 @@
 			"hint": "Fly into the portal",
 			"rewardId": "trail-star",
 			"seed": 117,
-			"complexity": 0.6,
+			"complexity": 0.5,
 			"ideas": [
 				"portals"
 			],
 			"structures": [
-				"tall",
-				"bridge"
+				"hut",
+				"tower"
 			],
-			"landscape": "storm"
+			"landscape": "storm",
+			"birds": 4
 		},
 		{
 			"file": "18-comet-cloisters.json",
@@ -899,17 +904,17 @@
 			"hint": "Portals and balloons",
 			"rewardId": "hat-tophat",
 			"seed": 118,
-			"complexity": 0.7,
+			"complexity": 0.5,
 			"ideas": [
 				"portals",
 				"balloons"
 			],
 			"structures": [
-				"balloons",
-				"fort",
+				"hut",
 				"balloons"
 			],
-			"landscape": "golden"
+			"landscape": "golden",
+			"birds": 5
 		},
 		{
 			"file": "19-gravity-forge.json",
@@ -919,7 +924,7 @@
 			"hint": "Every trick you know",
 			"rewardId": "heavy-feather",
 			"seed": 119,
-			"complexity": 0.8,
+			"complexity": 0.9,
 			"ideas": [
 				"portals",
 				"armored",
@@ -933,7 +938,7 @@
 			],
 			"landscape": "solstice",
 			"gates": 2,
-			"birds": 4
+			"birds": 3
 		},
 		{
 			"file": "20-starfall-citadel.json",
@@ -1156,11 +1161,12 @@
 				"armored"
 			],
 			"structures": [
-				"fort",
 				"hut",
+				"solo",
 				"tower"
 			],
-			"landscape": "midnight"
+			"landscape": "midnight",
+			"birds": 3
 		},
 		{
 			"file": "22-ghostlight-glacier.json",
@@ -1179,7 +1185,6 @@
 			],
 			"structures": [
 				"balloons",
-				"fort",
 				"bridge"
 			],
 			"landscape": "bloodmoon",
@@ -1194,7 +1199,7 @@
 			"hint": "Portals in the furnace",
 			"rewardId": "hat-aviator",
 			"seed": 123,
-			"complexity": 0.84,
+			"complexity": 0.95,
 			"ideas": [
 				"portals",
 				"barrels",
@@ -1204,11 +1209,11 @@
 			"structures": [
 				"shed",
 				"fort",
-				"shed"
+				"hut"
 			],
 			"landscape": "corona",
 			"gates": 2,
-			"birds": 4
+			"birds": 3
 		},
 		{
 			"file": "24-the-last-lantern.json",
@@ -1218,7 +1223,7 @@
 			"hint": "One more before the crown",
 			"rewardId": "trail-feather",
 			"seed": 124,
-			"complexity": 0.92,
+			"complexity": 0.6,
 			"ideas": [
 				"portals",
 				"balloons",
@@ -1226,13 +1231,13 @@
 				"pistons"
 			],
 			"structures": [
-				"fort",
 				"balloons",
-				"bridge"
+				"hut",
+				"pyramid"
 			],
 			"landscape": "void",
 			"gates": 2,
-			"birds": 4,
+			"birds": 5,
 			"flaps": 4
 		},
 		{
@@ -1243,7 +1248,7 @@
 			"hint": "End the king's long night!",
 			"rewardId": "skin-shadow",
 			"seed": 125,
-			"complexity": 0.86,
+			"complexity": 0.72,
 			"ideas": [
 				"king",
 				"pads",
@@ -1257,7 +1262,8 @@
 			"landscape": "aurora",
 			"gates": 2,
 			"birds": 5,
-			"flaps": 4
+			"flaps": 4,
+			"guards": 1
 		}
 	]
 }

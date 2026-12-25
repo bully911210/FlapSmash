@@ -27,8 +27,8 @@
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 790,
-			"gapZ": 530,
+			"x": 800,
+			"gapZ": 510,
 			"gapSize": 415,
 			"travel": 0,
 			"seconds": 0
@@ -44,12 +44,12 @@
 	"rings": [
 		{
 			"x": 1120,
-			"z": 730
+			"z": 690
 		}
 	],
 	"pads": [
 		{
-			"x": 620,
+			"x": 630,
 			"z": 0,
 			"speed": 1150
 		}
@@ -58,7 +58,7 @@
 		{
 			"material": "target",
 			"x": 1950,
-			"z": 533.0,
+			"z": 433.0,
 			"width": 146,
 			"height": 146,
 			"float": 46
@@ -102,21 +102,6 @@
 			"material": "target",
 			"x": 2267,
 			"z": 349.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2584,
-			"z": 513.0,
-			"width": 146,
-			"height": 146,
-			"float": 46
-		},
-		{
-			"material": "target",
-			"x": 2584,
-			"z": 73.0,
 			"width": 146,
 			"height": 146
 		}

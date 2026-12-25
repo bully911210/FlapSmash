@@ -77,99 +77,43 @@
 			"height": 50
 		},
 		{
+			"material": "target",
+			"x": 2037,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2037,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
 			"material": "armored",
-			"x": 2037,
+			"x": 2327,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "wood",
-			"x": 1907,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "wood",
-			"x": 2167,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "wood",
-			"x": 2037,
-			"z": 517.0,
-			"width": 334,
-			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2037,
-			"z": 349.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2037,
-			"z": 615.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "wood",
-			"x": 2291,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
-		},
-		{
-			"material": "wood",
-			"x": 2591,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
-		},
-		{
-			"material": "wood",
-			"x": 2441,
-			"z": 251.0,
-			"width": 374,
-			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2441,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2441,
-			"z": 349.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "wood",
-			"x": 2731,
+			"x": 2503,
 			"z": 65.0,
 			"width": 130,
 			"height": 130
 		},
 		{
 			"material": "wood",
-			"x": 2731,
+			"x": 2503,
 			"z": 195.0,
 			"width": 130,
 			"height": 130
 		},
 		{
 			"material": "target",
-			"x": 2731,
+			"x": 2503,
 			"z": 333.0,
 			"width": 146,
 			"height": 146
