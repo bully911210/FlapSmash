@@ -427,7 +427,7 @@ def flap(m):
 
 
 def title(m):
-    save("logo", tight(raw("logo").convert("RGBA")), m)
+    save("logo", tight(raw("logo").convert("RGBA")), m, 2048)
 
 
 def void_feather(m):

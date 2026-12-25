@@ -2,9 +2,10 @@
 
 Rules: background layers step evenly in lightness and stay low in chroma. The bird and the target keep
 one colour in every world, and must stand out from every background layer under normal vision and three
-kinds of colour blindness. Writes Content/Data/Palettes.json. Run: python Tools/palette.py
+kinds of colour blindness. This is the plan the paintings aim for. build_art.py measures the finished
+paintings and writes Content/Data/Palettes.json. Run: python Tools/palette.py
 """
-import json, math, pathlib, sys
+import math, sys
 
 HERO = (0.76, 0.175, 58)      # warm orange, lightness, chroma, hue
 TARGET = (0.68, 0.21, 15)       # coral red-pink
@@ -49,7 +50,7 @@ def to_hex(lch):
     return "".join("%02X" % round(255 * enc(min(max(c, 0), 1))) for c in to_linear(lch))
 
 def main():
-    out, ok = {}, True
+    ok = True
     for name, world in WORLDS.items():
         layers = {k: in_gamut(world[k]) for k in ("sky", "far", "mid", "play", "accent")}
         steps = [layers[a][0] - layers[b][0] for a, b in (("sky", "far"), ("far", "mid"), ("mid", "play"))]
@@ -63,10 +64,6 @@ def main():
                     if d < worst.get(role, (9,))[0]: worst[role] = (d, layer, vision)
         ok &= all(w[0] >= MIN_DISTANCE for w in worst.values())
         print(f"{name:8} steps {['%.2f' % s for s in steps]} worst", {r: ("%.2f" % w[0],) + w[1:] for r, w in worst.items()})
-        out[name] = dict(harmony=world["harmony"], **{k: to_hex(v) for k, v in layers.items()})
-    out["shared"] = dict(bird=to_hex(in_gamut(HERO)), target=to_hex(in_gamut(TARGET)))
-    path = pathlib.Path(__file__).parent.parent / "Content/Data/Palettes.json"
-    path.write_text(json.dumps(out, indent="\t") + "\n")
     print("PASS" if ok else "FAIL"); sys.exit(not ok)
 
 main()

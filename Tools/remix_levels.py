@@ -62,7 +62,7 @@ def rng_for(*parts):
 
 
 def _palette_tools():
-    """Loads palette.py's colour maths without running its main(), which would rewrite Palettes.json."""
+    """Loads palette.py's colour maths without running its main()."""
     source = (ROOT / "Tools/palette.py").read_text(encoding="utf-8").rstrip()
     space = {"__file__": str(ROOT / "Tools/palette.py")}
     exec(source[: source.rindex("main()")], space)

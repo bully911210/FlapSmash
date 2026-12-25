@@ -392,10 +392,13 @@ void AFlapHUD::DrawStatus(AFlapGameMode& Mode)
 	if (const ABlock* Boss = Mode.King())
 	{
 		// Rides above his head, so it never covers the level and always shows where he is.
-		const FVector2D Top = Boss->Spot() + FVector2D(0.0, Boss->Size.Y * 0.5 + 60.0);
-		const FVector2D Head = bOnlyNote ? Mode.Stage->OnScreen(Top, 1080.f / Wide) * FVector2D(Wide, 1080.0) : FVector2D(Project(FVector(Top.X, 0.0, Top.Y)));
+		const auto Place = [&](double Up) { const FVector2D P = Boss->Spot() + FVector2D(0.0, Up);
+			return bOnlyNote ? Mode.Stage->OnScreen(P, 1080.f / Wide) * FVector2D(Wide, 1080.0) : FVector2D(Project(FVector(P.X, 0.0, P.Y))) / Scale; };
 		const FVector2D Bar(200.f, 18.f);
-		const FVector2D At(FMath::Clamp(Head.X / Scale, 170.0 + Edge, Wide - Edge - 170.0), FMath::Clamp(Head.Y / Scale - 20.0, 122.0, 1000.0));
+		constexpr double Highest = 122.0; // Clear of the line of buttons. When he flies up there, the bar hangs under his feet.
+		const FVector2D Head = Place(Boss->Size.Y * 0.5 + 60.0);
+		const double Height = Head.Y - 20.0 >= Highest ? Head.Y - 20.0 : FMath::Max(Highest, Place(Boss->Size.Y * -0.5).Y + 40.0);
+		const FVector2D At(FMath::Clamp(Head.X, 170.0 + Edge, Wide - Edge - 170.0), FMath::Min(Height, 1000.0));
 		Panel(At, Bar + FVector2D(44.f, 40.f));
 		if (bOnlyNote)
 		{
