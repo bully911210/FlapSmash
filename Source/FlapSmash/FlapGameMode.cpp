@@ -8,6 +8,7 @@
 #include "FlapHUD.h"
 #include "FlapPlayerController.h"
 #include "FlapRules.h"
+#include "FlapTouch.h"
 #include "FlapSave.h"
 #include "GameFramework/GameUserSettings.h"
 #include "Gadgets.h"
@@ -101,7 +102,7 @@ void AFlapGameMode::StartPlay()
 void AFlapGameMode::SetUpScreen()
 {
 	UGameUserSettings* Settings = GEngine ? GEngine->GetGameUserSettings() : nullptr;
-	if (!Settings || !bPersist || Progress->bScreenSet || !FApp::IsGame() || GetWorld()->WorldType != EWorldType::Game)
+	if (!Settings || FlapTouch::IsOn() || !bPersist || Progress->bScreenSet || !FApp::IsGame() || GetWorld()->WorldType != EWorldType::Game)
 	{
 		return;
 	}

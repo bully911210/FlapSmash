@@ -6,6 +6,6 @@ public class FlapSmash : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "ApplicationCore", "Json", "JsonUtilities" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "ApplicationCore", "Json", "JsonUtilities", "Slate", "SlateCore" });
 	}
 }

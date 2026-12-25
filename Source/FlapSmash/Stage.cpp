@@ -4,6 +4,8 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
 #include "FlapRules.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
@@ -17,6 +19,8 @@ namespace
 	constexpr float PillarWidth = 150.f;
 	constexpr float GroundTile = 2800.f;
 	constexpr float ShockSeconds = 0.55f;
+	/** Hanging pillars are painted this much higher than they can be hit, because a nearly square screen sees above them. */
+	constexpr float SquareScreenExtra = 1500.f;
 	const FVector2D SkySize(11200.f, 4800.f);
 	const FVector2D MiddleSize(7800.f, 2600.f);
 
@@ -39,6 +43,20 @@ namespace
 		const float SlackRight = FMath::Max(0.f, (LeftView - Depth * Spread) - (PaintX - PaintWidth * 0.5f));
 		const float SlackLeft = FMath::Max(0.f, (PaintX + PaintWidth * 0.5f) - (RightEdge + Depth * Spread));
 		return FMath::Clamp(Shift, -SlackLeft, SlackRight);
+	}
+}
+
+namespace
+{
+	/** Height over width of the real screen, or 16:9 when there is none. */
+	float StageRealShape()
+	{
+		FVector2D Pixels = FVector2D::ZeroVector;
+		if (GEngine && GEngine->GameViewport)
+		{
+			GEngine->GameViewport->GetViewportSize(Pixels);
+		}
+		return Pixels.X > 1.0 && Pixels.Y > 1.0 ? float(Pixels.Y / Pixels.X) : ScreenShape;
 	}
 }
 
@@ -65,7 +83,8 @@ UBoxComponent* AGate::AddPillar(const FString& World, const FLookDef& Look, floa
 	const float Tall = SpriteWidth / Info.Aspect;
 	const float Trim = Info.Core.Min.Y * Tall;
 	const float Side = (Info.Core.GetCenter().X - 0.5f) * SpriteWidth;
-	for (float Covered = 0.f; Covered < ToZ - FromZ; Covered += Tall * 0.97f)
+	const float Painted = ToZ - FromZ + (bHanging ? SquareScreenExtra : 0.f);
+	for (float Covered = 0.f; Covered < Painted; Covered += Tall * 0.97f)
 	{
 		USprite* Sprite = USprite::Add(this, Name, FVector2D(SpriteWidth, Tall), Layer::Gate);
 		const float Z = bHanging ? FromZ - Trim + Tall * 0.5f + Covered : ToZ + Trim - Tall * 0.5f - Covered;
@@ -187,6 +206,9 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 		// Every second tile is mirrored, so the joins always match.
 		USprite* Tile = Paint(Ground, FVector2D(GroundTile * i, -(0.5f - Info.Core.Min.Y) * Deep), 0.f, FVector2D(GroundTile, Deep), Layer::Ground, i % 2 ? -1.f : 1.f);
 		StageRecolour(Tile, Paintwork, StageLookTint(Paintwork.GroundTint));
+		// The same earth upside down below it, for nearly square screens. Half a turn plus a mirror only swaps top and bottom.
+		USprite* Below = Paint(Ground, FVector2D(GroundTile * i, -(1.5f - Info.Core.Min.Y) * Deep + 4.f), 0.f, FVector2D(GroundTile, Deep), Layer::Ground - 1, i % 2 ? 1.f : -1.f, 180.f);
+		StageRecolour(Below, Paintwork, StageLookTint(Paintwork.GroundTint));
 	}
 	for (const FDecoDef& Deco : Level.Decos)
 	{
@@ -375,13 +397,18 @@ void AStage::UpdateCamera(float DeltaSeconds)
 	Trauma = FMath::Max(0.f, Trauma - DeltaSeconds * 1.7f);
 	const float Force = Trauma * Trauma;
 	const float T = Clock * 23.f;
+	// The engine keeps the height of the view. A long phone screen then shows more at the sides by itself, but a squarer
+	// one would lose its sides and the slingshot with them, so the camera steps back until the full width fits.
+	const float Shape = StageRealShape();
+	const float StepBack = FlapRules::StepBack(Shape);
+	const float Seen = Width * StepBack * ScreenShape / Shape;
 	const FVector2D Jitter = FVector2D(FMath::PerlinNoise1D(T), FMath::PerlinNoise1D(T + 71.3f)) * Force * Width * 0.045f;
 	const float Roll = FMath::PerlinNoise1D(T + 139.7f) * Force * 3.2f;
-	Camera->SetActorLocationAndRotation(FVector(Centre.X + Jitter.X, Width * DistancePerWidth, Centre.Y + Jitter.Y), FRotator(0.f, -90.f, Roll));
+	Camera->SetActorLocationAndRotation(FVector(Centre.X + Jitter.X, Width * StepBack * DistancePerWidth, Centre.Y + Jitter.Y), FRotator(0.f, -90.f, Roll));
 
 	ShockAge += DeltaSeconds;
 	const float Phase = FMath::Clamp(ShockAge / ShockSeconds, 0.f, 1.f);
-	const FVector2D Screen = (ShockAt - Centre) / FVector2D(Width, Width * ScreenShape);
+	const FVector2D Screen = (ShockAt - Centre) / FVector2D(Seen, Seen * Shape);
 	const float Fade = FMath::Square(1.f - Phase) * ShockStrength;
 	Lens->SetVectorParameterValue(TEXT("Wave"), FLinearColor(0.5f + Screen.X, 0.5f - Screen.Y, 0.05f + Phase * 0.75f, Fade * 0.05f));
 	Lens->SetScalarParameterValue(TEXT("Split"), Fade * 0.011f);
