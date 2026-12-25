@@ -22,7 +22,28 @@ RATE = 48000
 
 
 def pot(n, cap):
-    return min(cap, 2 ** math.ceil(math.log2(max(n, 8)) - 0.25))
+    return min(cap, 2 ** math.ceil(math.log2(max(n, 8))))
+
+
+def backdrop(name):
+    """The painting at twice its size (Art/raw/large), so it stays sharp at 1440p and up."""
+    base = Image.open(RAW / f"{name}.png")
+    big = Image.open(RAW / f"large/{name}.webp").convert("RGB")
+    if base.mode != "RGBA":
+        return big
+    plain = base.resize(big.size, Image.LANCZOS)
+    solid = plain.getchannel("A").point(lambda v: 255 if v > 250 else 0).filter(ImageFilter.MinFilter(5))
+    out = Image.composite(big, plain.convert("RGB"), solid)     # soft edges keep the original, already cleaned colour
+    out.putalpha(plain.getchannel("A"))
+    return out
+
+
+def deepen(img):
+    """A deeper orange, so cream words on a button have a contrast of at least 4.5 to 1. Highlights stay."""
+    a = np.asarray(img).astype(np.float32)
+    rich = np.clip((a[..., :3].max(-1) - a[..., :3].min(-1)) / 160, 0, 1)[..., None]
+    a[..., :3] *= 1 - rich * (1 - np.array([0.79, 0.45, 0.6], np.float32))
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
 def bleed(img):
@@ -55,7 +76,7 @@ def core(img, cover=0.6):
     return [round(float(v), 4) for v in (c[0] / img.width, r[0] / img.height, (c[-1] + 1) / img.width, (r[-1] + 1) / img.height)]
 
 
-def save(name, img, manifest, cap=1024, solid=False):
+def save(name, img, manifest, cap=4096, solid=False):
     if img.mode == "RGBA":
         img = bleed(img)
     manifest[name] = {"w": img.width, "h": img.height, "core": core(img) if solid else [0, 0, 1, 1]}
@@ -110,7 +131,25 @@ def sheet(file, names, manifest):
     boxes = pieces(img, len(names))
     boxes.sort(key=lambda b: (b[1] + b[3] > img.height, b[0]))     # top row first, then left to right
     for n, b in zip(names, boxes, strict=True):
-        save(n, tight(img.crop(b)), manifest, 512)
+        save(n, tight(img.crop(b)), manifest, 1024)
+
+
+def turn_hue(img, degrees):
+    """Same turn as the game's sprite material (YIQ), so an icon shows the exact colours the bird will wear."""
+    a = np.asarray(img).astype(np.float32) / 255
+    to = np.array([[.299, .587, .114], [.596, -.274, -.322], [.211, -.523, .312]], np.float32)
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    spin = np.array([[1, 0, 0], [0, c, -s], [0, s, c]], np.float32)
+    rgb = a[..., :3] @ (np.linalg.inv(to) @ spin @ to).T
+    return Image.fromarray((np.concatenate([rgb.clip(0, 1), a[..., 3:]], -1) * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def skins(manifest):
+    """One icon per bird colour, listed in the catalog."""
+    bird = Image.open(RAW / "bird_body.png").convert("RGBA")
+    for reward in json.loads((ROOT / "Content/Data/Catalog.json").read_text(encoding="utf8"))["rewards"]:
+        if reward["kind"] == "skin":
+            save(reward["icon"], turn_hue(bird, reward["hue"]), manifest, 512)
 
 
 def font(manifest):
@@ -138,7 +177,7 @@ def font(manifest):
 
 
 def effects(manifest):
-    n = 256
+    n = 512
     y, x = np.mgrid[0:n, 0:n] / (n - 1) * 2 - 1
     d = np.hypot(x, y)
     edge = np.clip(1 - np.maximum(abs(x), abs(y)), 0, 1).clip(0, 0.08) / 0.08
@@ -208,23 +247,29 @@ def main():
         save(n, Image.open(RAW / f"{n}.png").convert("RGBA"), m)     # poses keep their shared framing
     kits(m)
     sheet("props", ["slingshot", "barrel", "feather_fire", "feather_ice", "feather_bolt", "feather_gold"], m)
+    sheet("gadgets", ["pad", "portal", "egg", "balloon", "helmet", "chest"], m)
+    sheet("hats", ["hat_crown", "hat_wizard", "hat_pirate", "hat_viking", "hat_tophat", "hat_aviator"], m)
+    skins(m)
+    gold = Image.open(TEX / "feather_gold.png").convert("RGBA")
+    save("feather_void", turn_hue(gold, 85), m, 1024)             # the Black Hole feather is the gold one, recoloured
     if (RAW / "ui.png").exists():
         sheet("ui", ["star", "star_empty", "ring", "button", "panel", "feather"], m)
+        save("button", deepen(Image.open(TEX / "button.png").convert("RGBA")), m, 1024)
     if (RAW / "font.png").exists():
         font(m)
-    save("logo", tight(Image.open(RAW / "logo.png").convert("RGBA")), m, 2048)
+    save("logo", tight(Image.open(RAW / "logo.png").convert("RGBA")), m)
     for w in WORLDS:
-        save(f"bg_{w}", Image.open(RAW / f"bg_{w}.png").convert("RGB"), m, 2048)
-        save(f"mid_{w}", Image.open(RAW / f"mid_{w}.png").convert("RGBA"), m, 2048)
+        save(f"bg_{w}", backdrop(f"bg_{w}"), m)
+        save(f"mid_{w}", backdrop(f"mid_{w}"), m)
         g = Image.open(RAW / f"ground_{w}.png").convert("RGBA")
         cover = (np.asarray(g.getchannel("A")) > 128).mean(1)
         surface = int(np.argmax(cover > 0.9))
         g = g.crop((0, max(surface - 90, 0), g.width, g.height))
-        save(f"ground_{w}", g, m, 2048)
+        save(f"ground_{w}", g, m)
         m[f"ground_{w}"]["core"] = [0, round(min(surface, 90) / g.height, 4), 1, 1]
     (ROOT / "Content/Data/Sprites.json").write_text(json.dumps(m, indent=1))
     with ThreadPoolExecutor(8) as pool:
-        lines = list(pool.map(sound, sorted((RAW / "audio").glob("*.mp3"))))
+        lines = list(pool.map(sound, sorted(p for p in (RAW / "audio").iterdir() if p.suffix in (".mp3", ".wav"))))
     print(len(m), "sprites,", len(lines), "sounds")
     for k, v in m.items():
         if v["core"] != [0, 0, 1, 1]: print(k, v)

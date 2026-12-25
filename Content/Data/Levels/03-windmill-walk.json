@@ -1,0 +1,188 @@
+{
+	"name": "Windmill Walk",
+	"world": "meadow",
+	"hint": "Golden hoops give a flap back",
+	"chapter": "Skyreach",
+	"look": {
+		"hue": 8,
+		"saturation": 1.2,
+		"skyTint": "F0FFFF",
+		"midTint": "E8FFF0",
+		"groundTint": "FAFFE8",
+		"air": "petals",
+		"glow": "FFFFD0",
+		"dust": "FFFFFF",
+		"shade": "033028",
+		"rayStrength": 0.22,
+		"bFlip": false,
+		"skyShift": -450,
+		"midShift": -250,
+		"midLift": 75,
+		"midScale": 1.11
+	},
+	"birds": 4,
+	"flaps": 4,
+	"rewardId": "trail-petal",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 1280,
+			"gapZ": 830,
+			"gapSize": 520,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 850,
+			"z": 650
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1875,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2085,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2295,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2505,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 1980,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2190,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2400,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2190,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2190,
+			"z": 323.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -538,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 833,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1264,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1773,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2360,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2869,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -539,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1617,
+			"z": -40,
+			"height": 145,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -900,
+			"z": -430,
+			"height": 800,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1510,
+			"z": 1220
+		}
+	]
+}

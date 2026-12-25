@@ -21,6 +21,7 @@ namespace
 	/** Turns the engine's flat plane to face the camera, with the picture the right way up. */
 	const FQuat FaceCamera = FRotationMatrix::MakeFromXZ(FVector::XAxisVector, FVector::YAxisVector).ToQuat();
 	constexpr float MusicFade = 0.8f;
+	constexpr float SilentVolume = 0.001f; // A track at exactly 0 may be stopped and would not come back.
 	constexpr int32 MaxTakes = 4;
 
 	TSharedPtr<FJsonObject> ReadJson(const TCHAR* File)
@@ -115,14 +116,26 @@ void UArt::Play(const FString& Name, float Volume, float Pitch)
 	USoundBase* Pick = Takes[FMath::RandHelper(Takes.Num())];
 	const float Detuned = Pitch * FMath::FRandRange(0.94f, 1.06f);
 	UE_LOG(LogFlapSound, Verbose, TEXT("SFX %.3f %s %.2f %.3f"), GetWorld()->GetAudioTimeSeconds(), *Pick->GetName(), Volume, Detuned);
-	UGameplayStatics::PlaySound2D(GetWorld(), Pick, Volume, Detuned);
+	UGameplayStatics::PlaySound2D(GetWorld(), Pick, Volume * SoundLevel, Detuned);
+}
+
+void UArt::SetVolumes(float InMusic, float InSound)
+{
+	MusicLevel = FMath::Clamp(InMusic, 0.f, 1.f);
+	SoundLevel = FMath::Clamp(InSound, 0.f, 1.f);
+	if (IsValid(Track))
+	{
+		Track->AdjustVolume(0.1f, FMath::Max(TrackVolume * MusicLevel, SilentVolume));
+	}
 }
 
 void UArt::Music(const FString& World, float Volume)
 {
+	TrackVolume = Volume;
+	const float Level = FMath::Max(Volume * MusicLevel, SilentVolume);
 	if (TrackName == World && IsValid(Track))
 	{
-		Track->AdjustVolume(MusicFade, Volume);
+		Track->AdjustVolume(MusicFade, Level);
 		UE_LOG(LogFlapSound, Verbose, TEXT("MUSIC %.3f %s %.2f"), GetWorld()->GetAudioTimeSeconds(), *World, Volume);
 		return;
 	}
@@ -136,7 +149,7 @@ void UArt::Music(const FString& World, float Volume)
 	Track = Sound ? UGameplayStatics::CreateSound2D(GetWorld(), Sound, 1.f, 1.f, 0.f, nullptr, true) : nullptr;
 	if (Track)
 	{
-		Track->FadeIn(MusicFade, Volume);
+		Track->FadeIn(MusicFade, Level);
 	}
 }
 

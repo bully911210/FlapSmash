@@ -2,6 +2,24 @@
 	"name": "Frostfall Caverns",
 	"world": "frost",
 	"hint": "Ride the rising wind",
+	"chapter": "Frostfall",
+	"look": {
+		"hue": -30,
+		"saturation": 1.1,
+		"skyTint": "D0F8FF",
+		"midTint": "C0ECFF",
+		"groundTint": "E0FAFF",
+		"air": "snow",
+		"glow": "90F0FF",
+		"dust": "E0FFFF",
+		"shade": "04283A",
+		"rayStrength": 0.15,
+		"bFlip": false,
+		"skyShift": -750,
+		"midShift": 150,
+		"midLift": 125,
+		"midScale": 1.24
+	},
 	"flaps": 3,
 	"birds": 3,
 	"rewardId": "frost-burst",
@@ -199,6 +217,12 @@
 			"height": 900,
 			"layer": 2,
 			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 3060,
+			"z": 560
 		}
 	]
 }

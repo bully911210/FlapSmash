@@ -1,0 +1,281 @@
+{
+	"name": "Crown of the Eclipse",
+	"world": "meadow",
+	"hint": "End the king's long night!",
+	"chapter": "Eclipse",
+	"look": {
+		"hue": -55,
+		"saturation": 1.2,
+		"skyTint": "C8FFE8",
+		"midTint": "B0F0E8",
+		"groundTint": "D0F0FF",
+		"air": "stars",
+		"glow": "70FFC0",
+		"dust": "C0FFF0",
+		"shade": "042030",
+		"rayStrength": 0.14,
+		"bFlip": true,
+		"skyShift": 0,
+		"midShift": 200,
+		"midLift": 75,
+		"midScale": 1.08
+	},
+	"birds": 6,
+	"flaps": 3,
+	"rewardId": "skin-shadow",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 850,
+			"gapZ": 540,
+			"gapSize": 370,
+			"travel": 120,
+			"seconds": 3.0
+		},
+		{
+			"x": 1400,
+			"gapZ": 910,
+			"gapSize": 520,
+			"travel": 120,
+			"seconds": 4.0
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 690
+		}
+	],
+	"winds": [
+		{
+			"x": 1100,
+			"width": 300,
+			"height": 1150,
+			"lift": 1.7
+		}
+	],
+	"pads": [
+		{
+			"x": 630,
+			"z": 0,
+			"speed": 1000
+		}
+	],
+	"portals": [
+		{
+			"x": 1120,
+			"z": 330,
+			"toX": 1680,
+			"toZ": 960
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1887,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2217,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2052,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "king",
+			"x": 2052,
+			"z": 395.0,
+			"width": 250,
+			"height": 250
+		},
+		{
+			"material": "target",
+			"x": 2052,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2342,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2642,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2492,
+			"z": 245.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2492,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2352,
+			"z": 370.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2632,
+			"z": 370.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2492,
+			"z": 495.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2492,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "wood",
+			"x": 2392,
+			"z": 620.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2592,
+			"z": 620.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2492,
+			"z": 745.0,
+			"width": 250,
+			"height": 50
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -518,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 520,
+			"z": 0,
+			"height": 280,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 868,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1772,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2440,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2954,
+			"z": 0,
+			"height": 280,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -553,
+			"z": -40,
+			"height": 115,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1708,
+			"z": -40,
+			"height": 165,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -840,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2492,
+			"z": 896
+		},
+		{
+			"x": 2837,
+			"z": 126
+		},
+		{
+			"x": 2052,
+			"z": 396
+		}
+	],
+	"eggs": [
+		{
+			"x": 1630,
+			"z": 1130
+		}
+	]
+}

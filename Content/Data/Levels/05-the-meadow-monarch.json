@@ -1,0 +1,205 @@
+{
+	"name": "The Meadow Monarch",
+	"world": "meadow",
+	"hint": "Hit the king three times",
+	"chapter": "Skyreach",
+	"look": {
+		"hue": -45,
+		"saturation": 1.2,
+		"skyTint": "FFC0D8",
+		"midTint": "F0B0D0",
+		"groundTint": "F8C8D8",
+		"air": "embers",
+		"glow": "FF60A0",
+		"dust": "FFB8D0",
+		"shade": "240018",
+		"rayStrength": 0.12,
+		"bFlip": false,
+		"skyShift": -250,
+		"midShift": -500,
+		"midLift": 150,
+		"midScale": 1.3
+	},
+	"birds": 7,
+	"flaps": 3,
+	"rewardId": "hat-crown",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 800,
+			"gapZ": 570,
+			"gapSize": 600,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1430,
+			"gapZ": 870,
+			"gapSize": 750,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 720
+		}
+	],
+	"pads": [
+		{
+			"x": 570,
+			"z": 0,
+			"speed": 1200
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1887,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2217,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2052,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "king",
+			"x": 2052,
+			"z": 395.0,
+			"width": 250,
+			"height": 250
+		},
+		{
+			"material": "target",
+			"x": 2052,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2342,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2642,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2492,
+			"z": 245.0,
+			"width": 374,
+			"height": 50
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": -450,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 499,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 831,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1421,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1716,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2376,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2930,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 597,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -920,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2492,
+			"z": 396
+		},
+		{
+			"x": 2837,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 2879,
+			"z": 600
+		}
+	]
+}

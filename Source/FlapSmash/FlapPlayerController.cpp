@@ -21,13 +21,18 @@ void AFlapPlayerController::BeginPlay()
 void AFlapPlayerController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
-	InputComponent->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &AFlapPlayerController::Press);
-	InputComponent->BindKey(EKeys::LeftMouseButton, IE_Released, this, &AFlapPlayerController::Unpress);
-	InputComponent->BindKey(EKeys::SpaceBar, IE_Pressed, this, &AFlapPlayerController::Flap);
-	InputComponent->BindKey(EKeys::R, IE_Pressed, this, &AFlapPlayerController::Retry);
-	InputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &AFlapPlayerController::Back);
-	InputComponent->BindKey(EKeys::RightMouseButton, IE_Pressed, this, &AFlapPlayerController::Power);
-	InputComponent->BindKey(EKeys::E, IE_Pressed, this, &AFlapPlayerController::Power);
+	// Every binding also runs while paused; each handler decides what is allowed then.
+	const auto Bind = [this](const FKey& Key, EInputEvent Event, void (AFlapPlayerController::*Handler)())
+	{
+		InputComponent->BindKey(Key, Event, this, Handler).bExecuteWhenPaused = true;
+	};
+	Bind(EKeys::LeftMouseButton, IE_Pressed, &AFlapPlayerController::Press);
+	Bind(EKeys::LeftMouseButton, IE_Released, &AFlapPlayerController::Unpress);
+	Bind(EKeys::SpaceBar, IE_Pressed, &AFlapPlayerController::Flap);
+	Bind(EKeys::R, IE_Pressed, &AFlapPlayerController::Retry);
+	Bind(EKeys::Escape, IE_Pressed, &AFlapPlayerController::Back);
+	Bind(EKeys::RightMouseButton, IE_Pressed, &AFlapPlayerController::Power);
+	Bind(EKeys::E, IE_Pressed, &AFlapPlayerController::Power);
 	for (const FKey& Key : { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four })
 	{
 		InputComponent->BindKey(Key, IE_Pressed, this, &AFlapPlayerController::EquipSlot);
@@ -45,7 +50,7 @@ void AFlapPlayerController::PlayerTick(float DeltaTime)
 	Super::PlayerTick(DeltaTime);
 	AFlapGameMode* Mode = Game();
 	FVector2D Pull;
-	if (bDragging && Mode && GetMousePull(Pull))
+	if (bDragging && Mode && !Mode->IsPaused() && GetMousePull(Pull))
 	{
 		Mode->SetPull(Pull);
 	}
@@ -80,7 +85,7 @@ void AFlapPlayerController::Press()
 {
 	AFlapGameMode* Mode = Game();
 	AFlapHUD* Hud = Cast<AFlapHUD>(GetHUD());
-	if (!Mode || (Hud && Hud->Click()))
+	if (!Mode || !Hud || Hud->Click() || Mode->IsPaused())
 	{
 		return;
 	}
@@ -90,14 +95,15 @@ void AFlapPlayerController::Press()
 	case EFlapState::Intro: Mode->SkipIntro(); break;
 	case EFlapState::Aiming: bDragging = GetMousePull(Pull) && Pull.Size() < FlapRules::GrabRadius; break;
 	case EFlapState::Flying: Mode->Flap(); break;
-	default: break; // Menus and results only react to their buttons.
+	case EFlapState::Won: Hud->SkipResult(); break;
+	default: break; // Menus only react to their buttons.
 	}
 }
 
 void AFlapPlayerController::Unpress()
 {
 	AFlapGameMode* Mode = Game();
-	if (bDragging && Mode)
+	if (bDragging && Mode && !Mode->IsPaused())
 	{
 		Mode->Release();
 	}
@@ -106,7 +112,8 @@ void AFlapPlayerController::Unpress()
 
 void AFlapPlayerController::Flap()
 {
-	if (AFlapGameMode* Mode = Game())
+	AFlapGameMode* Mode = Game();
+	if (Mode && !Mode->IsPaused())
 	{
 		Mode->Flap();
 	}
@@ -114,7 +121,8 @@ void AFlapPlayerController::Flap()
 
 void AFlapPlayerController::Power()
 {
-	if (AFlapGameMode* Mode = Game())
+	AFlapGameMode* Mode = Game();
+	if (Mode && !Mode->IsPaused())
 	{
 		FVector2D Pointer = FVector2D::ZeroVector;
 		GetMousePull(Pointer); // Measured from the sling.
@@ -125,10 +133,24 @@ void AFlapPlayerController::Power()
 void AFlapPlayerController::EquipSlot(FKey Key)
 {
 	AFlapGameMode* Mode = Game();
-	const int32 Slot = Key == EKeys::One ? 0 : Key == EKeys::Two ? 1 : Key == EKeys::Three ? 2 : 3;
-	if (Mode && Mode->Data().Rewards.IsValidIndex(Slot))
+	if (!Mode || Mode->IsPaused())
 	{
-		Mode->Equip(Mode->Data().Rewards[Slot].Id);
+		return;
+	}
+	// Keys 1 to 4 pick among the powers only.
+	int32 Slot = Key == EKeys::One ? 0 : Key == EKeys::Two ? 1 : Key == EKeys::Three ? 2 : 3;
+	if (Mode->State == EFlapState::Draft)
+	{
+		Mode->TakeCard(Slot);
+		return;
+	}
+	for (const FRewardDef& Reward : Mode->Data().Rewards)
+	{
+		if (Reward.Kind == TEXT("power") && Slot-- == 0)
+		{
+			Mode->Equip(Reward.Id);
+			return;
+		}
 	}
 }
 
@@ -138,15 +160,28 @@ void AFlapPlayerController::Retry()
 	AFlapGameMode* Mode = Game();
 	if (Mode && Mode->IsPlaying())
 	{
+		Mode->SetPaused(false);
 		Mode->Retry();
 	}
 }
 
 void AFlapPlayerController::Back()
 {
-	bDragging = false;
 	AFlapGameMode* Mode = Game();
-	if (Mode && Mode->IsPlaying())
+	if (Mode && bDragging)
+	{
+		Mode->SetPull(FVector2D::ZeroVector); // Pausing drops the pull.
+	}
+	bDragging = false;
+	if (Mode && Mode->Run.bOn && (Mode->State == EFlapState::Won || Mode->State == EFlapState::Draft))
+	{
+		return; // One key must not throw a whole run away.
+	}
+	if (Mode && Mode->IsPlaying() && Mode->State != EFlapState::Won)
+	{
+		Mode->SetPaused(!Mode->IsPaused());
+	}
+	else if (Mode && (Mode->State == EFlapState::Won || Mode->State == EFlapState::Locker))
 	{
 		Mode->ShowMap();
 	}

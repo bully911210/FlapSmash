@@ -2,8 +2,26 @@
 	"name": "Skyreach Meadows",
 	"world": "meadow",
 	"hint": "Flap to thread the ruins",
+	"chapter": "Skyreach",
+	"look": {
+		"hue": 0,
+		"saturation": 1.0,
+		"skyTint": "FFFFFF",
+		"midTint": "FFFFFF",
+		"groundTint": "FFFFFF",
+		"air": "petals",
+		"glow": "FFF0A8",
+		"dust": "FFFFFF",
+		"shade": "04241F",
+		"rayStrength": 0.16,
+		"bFlip": true,
+		"skyShift": 0,
+		"midShift": 450,
+		"midLift": 225,
+		"midScale": 1.09
+	},
 	"flaps": 3,
-	"birds": 3,
+	"birds": 4,
 	"rewardId": "ember-comet",
 	"slingX": 0,
 	"slingZ": 310,
@@ -165,6 +183,12 @@
 			"height": 900,
 			"layer": 2,
 			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 2720,
+			"z": 620
 		}
 	]
 }

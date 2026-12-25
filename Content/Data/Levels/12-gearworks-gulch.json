@@ -1,0 +1,274 @@
+{
+	"name": "Gearworks Gulch",
+	"world": "foundry",
+	"hint": "Barrels go boom!",
+	"chapter": "Foundry",
+	"look": {
+		"hue": 15,
+		"saturation": 1.25,
+		"skyTint": "FFC0A0",
+		"midTint": "F8A890",
+		"groundTint": "F0B8A8",
+		"air": "embers",
+		"glow": "FF6020",
+		"dust": "FFB080",
+		"shade": "200400",
+		"rayStrength": 0.11,
+		"bFlip": false,
+		"skyShift": -550,
+		"midShift": -500,
+		"midLift": 50,
+		"midScale": 0.99
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "big-blast",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 810,
+			"gapZ": 550,
+			"gapSize": 420,
+			"travel": 80,
+			"seconds": 4.0
+		},
+		{
+			"x": 1410,
+			"gapZ": 890,
+			"gapSize": 570,
+			"travel": 80,
+			"seconds": 5.0
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 670
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1887,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2227,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2057,
+			"z": 251.0,
+			"width": 414,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 1972,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2117,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 1917,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2197,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2057,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2057,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2319,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2529,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2739,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2949,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 2424,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2634,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2844,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2424,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2634,
+			"z": 323.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_foundry",
+			"x": -441,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 532,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 953,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1284,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1738,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2385,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 3000,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -508,
+			"z": -40,
+			"height": 110,
+			"layer": 1,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 661,
+			"z": -40,
+			"height": 170,
+			"layer": 1,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1648,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -820,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 3174,
+			"z": 550
+		}
+	]
+}

@@ -1,0 +1,295 @@
+{
+	"name": "Piston Panic",
+	"world": "foundry",
+	"hint": "Save flaps to hit harder",
+	"chapter": "Foundry",
+	"look": {
+		"hue": -120,
+		"saturation": 0.85,
+		"skyTint": "C8F0D8",
+		"midTint": "B8E0C8",
+		"groundTint": "C8E8D0",
+		"air": "embers",
+		"glow": "60E0B0",
+		"dust": "A0D8C0",
+		"shade": "041C14",
+		"rayStrength": 0.07,
+		"bFlip": true,
+		"skyShift": -800,
+		"midShift": 150,
+		"midLift": -75,
+		"midScale": 1.05
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "trail-ember",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 800,
+			"gapZ": 570,
+			"gapSize": 370,
+			"travel": 100,
+			"seconds": 3.5
+		},
+		{
+			"x": 1390,
+			"gapZ": 890,
+			"gapSize": 520,
+			"travel": 100,
+			"seconds": 4.5
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 720
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1887,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2187,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2037,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2037,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 1907,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2167,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2037,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2037,
+			"z": 342.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "armored",
+			"x": 2037,
+			"z": 615.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2279,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2479,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2679,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2879,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2579,
+			"z": 245.0,
+			"width": 650,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2379,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2579,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2779,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2489,
+			"z": 335.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "metal",
+			"x": 2669,
+			"z": 335.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "metal",
+			"x": 2579,
+			"z": 425.0,
+			"width": 330,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2579,
+			"z": 523.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_foundry",
+			"x": -575,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 426,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 867,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1411,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1785,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2363,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2970,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -563,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 645,
+			"z": -40,
+			"height": 150,
+			"layer": 1,
+			"spin": 9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1631,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -860,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": -14
+		}
+	],
+	"eggs": [
+		{
+			"x": 1620,
+			"z": 1100
+		}
+	]
+}

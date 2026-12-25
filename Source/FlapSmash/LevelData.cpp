@@ -46,6 +46,11 @@ namespace
 	}
 }
 
+bool LevelData::IsVillain(const FMaterialDef& Material)
+{
+	return Material.Id == TargetMaterial || Material.Id == KingMaterial || Material.Kind == TEXT("target");
+}
+
 bool LevelData::ParseCatalog(const FString& Json, FCatalog& Out, FString& OutError)
 {
 	if (!FromJson(Json, Out, OutError))
@@ -62,9 +67,18 @@ bool LevelData::ParseCatalog(const FString& Json, FCatalog& Out, FString& OutErr
 	}
 	for (const FRewardDef& R : Out.Rewards)
 	{
-		if (R.Id.IsEmpty() || R.Name.IsEmpty() || R.Power.IsEmpty())
+		static const TSet<FString> Kinds = { TEXT("power"), TEXT("hat"), TEXT("trail"), TEXT("skin"), TEXT("perk") };
+		if (R.Id.IsEmpty() || R.Name.IsEmpty() || !Kinds.Contains(R.Kind) || ((R.Kind == TEXT("power") || R.Kind == TEXT("perk")) && R.Power.IsEmpty()))
 		{
-			OutError = FString::Printf(TEXT("reward '%s' needs an id, a name and a power"), *R.Id);
+			OutError = FString::Printf(TEXT("reward '%s' needs an id, a name and a known kind, and powers and perks need a power"), *R.Id);
+			return false;
+		}
+	}
+	for (const FUpgradeDef& U : Out.Upgrades)
+	{
+		if (U.Id.IsEmpty() || U.Name.IsEmpty() || U.Max < 1 || U.Weight <= 0.f)
+		{
+			OutError = FString::Printf(TEXT("upgrade '%s' needs an id, a name, and max and weight above 0"), *U.Id);
 			return false;
 		}
 	}
@@ -108,10 +122,33 @@ bool LevelData::ParseLevel(const FString& Json, const FCatalog& Catalog, FLevelD
 		}
 	}
 
+	for (const FPortalDef& Portal : Out.Portals)
+	{
+		if (Portal.Z <= 0.f || Portal.ToZ <= 0.f || FVector2D::Distance(FVector2D(Portal.X, Portal.Z), FVector2D(Portal.ToX, Portal.ToZ)) < 300.f)
+		{
+			OutError = TEXT("a portal's two ends must be above the ground and at least 300 apart");
+			return false;
+		}
+	}
+	for (const FPadDef& Pad : Out.Pads)
+	{
+		if (Pad.Speed <= 0.f || Pad.Z < 0.f)
+		{
+			OutError = TEXT("a pad needs a speed above 0 and must not be under the ground");
+			return false;
+		}
+	}
+	if (Out.Eggs.Num() > 1)
+	{
+		OutError = TEXT("a level can hide only one golden egg");
+		return false;
+	}
+
 	bool bHasTarget = false;
 	for (const FBlockDef& Block : Out.Blocks)
 	{
-		if (!Catalog.FindMaterial(Block.Material))
+		const FMaterialDef* Material = Catalog.FindMaterial(Block.Material);
+		if (!Material)
 		{
 			OutError = FString::Printf(TEXT("unknown material '%s'"), *Block.Material);
 			return false;
@@ -121,7 +158,7 @@ bool LevelData::ParseLevel(const FString& Json, const FCatalog& Catalog, FLevelD
 			OutError = TEXT("every block needs a width and height above 0");
 			return false;
 		}
-		bHasTarget |= Block.Material == TargetMaterial || Block.Material == KingMaterial;
+		bHasTarget |= IsVillain(*Material);
 	}
 	if (!bHasTarget)
 	{
@@ -149,6 +186,11 @@ bool LevelData::LoadAll(FCatalog& OutCatalog, TArray<FLevelDef>& OutLevels, FStr
 		if (!ReadFile(DataDir / TEXT("Levels") / File, Json, OutError) || !ParseLevel(Json, OutCatalog, Level, OutError))
 		{
 			OutError = File + TEXT(": ") + OutError;
+			return false;
+		}
+		if (OutLevels.ContainsByPredicate([&Level](const FLevelDef& L) { return L.Name == Level.Name; }))
+		{
+			OutError = File + TEXT(": another level already has the name '") + Level.Name + TEXT("'");
 			return false;
 		}
 		OutLevels.Add(MoveTemp(Level));

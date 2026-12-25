@@ -42,8 +42,14 @@ public:
 
 	/** Shows the hit: a white flash and a jolt. */
 	void Jolt(float Strength, bool bFlash = true);
+	/** Drops the white flash of a hit. */
+	void Calm() { Flash = 0.f; }
 	void Freeze();
 	void Push(const FVector& From, float Strength);
+	/** Moves it upright to a new spot with a fresh physics body. A plain teleport can lose the ground contact, and it would sink. */
+	void MoveTo(const FVector2D& At);
+	/** Pops the balloon and lets the block fall. Safe to call twice. */
+	void Drop();
 	FVector2D Spot() const { return FVector2D(GetActorLocation().X, GetActorLocation().Z); }
 	bool IsVillain() const { return Kind == EBlockKind::Target || Kind == EBlockKind::King; }
 
@@ -53,6 +59,10 @@ public:
 	float GraceUntil = 0.f;
 	bool bScared = false;
 	bool bFrozen = false;
+	/** True while the helmet is still on. */
+	bool bArmored = false;
+	/** True while the balloon still holds it. */
+	bool bFloating = false;
 	FVector2D Size = FVector2D::ZeroVector;
 	FMaterialDef Material;
 	FOnBlockHit OnHit;
@@ -62,6 +72,12 @@ public:
 private:
 	UFUNCTION() void HandleHit(UPrimitiveComponent* HitComponent, AActor* Other, UPrimitiveComponent* OtherComp,
 		FVector NormalImpulse, const FHitResult& Hit);
+	void Hover();
+	void SwayBalloon();
+	UPROPERTY() TObjectPtr<USprite> Helmet;
+	UPROPERTY() TObjectPtr<USprite> Balloon;
+	FVector Home = FVector::ZeroVector;
+	float Bob = 0.f;
 	float Flash = 0.f;
 	float Clock = 0.f;
 	FSpring Squash;
@@ -85,21 +101,35 @@ public:
 	FVector2D Velocity() const;
 	FVector2D Spot() const { return FVector2D(GetActorLocation().X, GetActorLocation().Z); }
 	void Celebrate() { Mood = EBirdMood::Happy; }
+	/** Puts on the worn hat and colours. Null takes them off. */
+	void Dress(const FRewardDef* Hat, const FRewardDef* Skin);
 
 	int32 FlapsLeft = 0;
 	FVector2D Pull = FVector2D::ZeroVector;
 	EBirdMood Mood = EBirdMood::Ready;
 	/** Tinted while a power is burning. */
 	FLinearColor Aura = FLinearColor::Transparent;
+	float PowerTime = 0.f;
+	bool bComet = false;
+	bool bIce = false;
+	/** The worn skin's colour, in degrees around the wheel. A power paints over it. */
+	float SkinHue = 0.f;
+	/** True after its first knock. */
+	bool bKnocked = false;
 	/** Called with the contact point, its normal and the speed of the knock. */
 	TFunction<void(const FHitResult&, float)> OnKnock;
 	UPROPERTY() TObjectPtr<USphereComponent> Body;
+	/** Real seconds it has lain still. */
+	float Rest = 0.f;
 
 private:
 	UFUNCTION() void HandleHit(UPrimitiveComponent* HitComponent, AActor* Other, UPrimitiveComponent* OtherComp,
 		FVector NormalImpulse, const FHitResult& Hit);
 	UPROPERTY() TObjectPtr<USprite> Picture;
 	UPROPERTY() TObjectPtr<USprite> Wing;
+	void PoseHat(float DeltaSeconds, const FVector2D& Offset, float Degrees, const FVector2D& Scale);
+	UPROPERTY() TObjectPtr<USprite> HatPicture;
+	FSpring HatLag;
 	FSpring Squash;
 	FSpring WingAngle;
 	FVector2D LastVelocity = FVector2D::ZeroVector;

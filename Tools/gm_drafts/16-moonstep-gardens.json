@@ -1,0 +1,186 @@
+{
+	"name": "Moonstep Gardens",
+	"world": "cosmos",
+	"hint": "Low gravity so go gently",
+	"chapter": "Starfall",
+	"look": {
+		"hue": 0,
+		"saturation": 1.0,
+		"skyTint": "FFFFFF",
+		"midTint": "FFFFFF",
+		"groundTint": "FFFFFF",
+		"air": "stars",
+		"glow": "8BF5D0",
+		"dust": "8C8AD8",
+		"shade": "04061A",
+		"rayStrength": 0.06,
+		"bFlip": true,
+		"skyShift": -200,
+		"midShift": -850,
+		"midLift": 125,
+		"midScale": 0.89
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "skin-violet",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 800,
+			"gapZ": 570,
+			"gapSize": 470,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1410,
+			"gapZ": 920,
+			"gapSize": 620,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1120,
+			"z": 690
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 2230,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "marble",
+			"x": 2315,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2525,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2735,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2945,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2420,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2630,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2840,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2630,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2630,
+			"z": 323.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_cosmos",
+			"x": -551,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 475,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 892,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1332,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1872,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 2452,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -860,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1130,
+			"z": 945
+		}
+	]
+}

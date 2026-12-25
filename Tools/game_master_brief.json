@@ -1,0 +1,45 @@
+{
+	"judgeOn": "plain",
+	"steps": {
+		"easy": {"blocks": [4, 10], "buildings": [1, 1], "storeys": [1, 3], "bays": [1, 2], "villains": [1, 3], "shelter": 0.3, "armour": 0.0, "barrels": 0, "ideas": 1, "gates": 1, "gap": 520, "piston": 0, "pistonSeconds": 5.0, "birds": 4, "flaps": 4, "winRate": [75, 100]},
+		"steady": {"blocks": [8, 16], "buildings": [1, 2], "storeys": [2, 4], "bays": [1, 3], "villains": [2, 4], "shelter": 0.5, "armour": 0.0, "barrels": 1, "ideas": 1, "gates": 2, "gap": 470, "piston": 50, "pistonSeconds": 4.6, "birds": 4, "flaps": 3, "winRate": [60, 85]},
+		"tricky": {"blocks": [14, 22], "buildings": [2, 2], "storeys": [3, 6], "bays": [2, 4], "villains": [3, 5], "shelter": 0.6, "armour": 0.2, "barrels": 1, "ideas": 2, "gates": 2, "gap": 420, "piston": 80, "pistonSeconds": 4.0, "birds": 3, "flaps": 3, "winRate": [45, 70]},
+		"hard": {"blocks": [18, 28], "buildings": [2, 3], "storeys": [4, 7], "bays": [2, 5], "villains": [3, 6], "shelter": 0.7, "armour": 0.35, "barrels": 2, "ideas": 3, "gates": 2, "gap": 370, "piston": 100, "pistonSeconds": 3.5, "birds": 3, "flaps": 3, "winRate": [30, 55]},
+		"adept": {"blocks": [22, 40], "buildings": [2, 3], "storeys": [4, 9], "bays": [3, 6], "villains": [4, 7], "shelter": 0.75, "armour": 0.5, "barrels": 3, "ideas": 4, "gates": 2, "gap": 330, "piston": 120, "pistonSeconds": 3.0, "birds": 3, "flaps": 3, "winRate": [15, 40]}
+	},
+	"principles": [
+		"Teach, test, twist: show an idea safely, ask for it, then bend it.",
+		"One new idea at a time.",
+		"Every building has a weakness: a barrel, a thin post or a wall to topple.",
+		"Silhouettes read at a glance: vary height and never repeat the neighbour's skyline.",
+		"Fairness first: a loss should look like the player's aim, not the designer's trick.",
+		"Each chapter opens with a breather."
+	],
+	"slots": {
+		"1": {"step": "easy", "intent": "Hand made. Learn to aim and flap."},
+		"2": {"step": "easy", "intent": "One small house and a ring."},
+		"3": {"step": "easy", "intent": "A second silhouette, still forgiving."},
+		"4": {"step": "steady", "intent": "Bounce pad, two targets to plan."},
+		"5": {"step": "steady", "intent": "First king."},
+		"6": {"step": "easy", "intent": "Hand made. Breather that teaches wind."},
+		"7": {"step": "steady", "intent": "Balloons appear."},
+		"8": {"step": "steady", "intent": "Wind over taller buildings."},
+		"9": {"step": "tricky", "intent": "Balloons twisted with a pad."},
+		"10": {"step": "tricky", "intent": "Hand made. Frost king; already in its band."},
+		"11": {"step": "steady", "intent": "Hand made. Breather that teaches pistons and barrels."},
+		"12": {"step": "tricky", "intent": "Barrels as the key."},
+		"13": {"step": "tricky", "intent": "Armour appears."},
+		"14": {"step": "hard", "intent": "Pistons, armour and barrels together."},
+		"15": {"step": "hard", "intent": "Foundry king."},
+		"16": {"step": "steady", "intent": "Breather in low gravity."},
+		"17": {"step": "tricky", "intent": "Portals appear."},
+		"18": {"step": "hard", "intent": "Portals and balloons."},
+		"19": {"step": "hard", "intent": "Exam for Starfall."},
+		"20": {"step": "hard", "intent": "Hand made king."},
+		"21": {"step": "tricky", "intent": "Breather for the last chapter."},
+		"22": {"step": "hard", "intent": "Frost returns with teeth."},
+		"23": {"step": "adept", "intent": "Fortress furnace; find the barrel."},
+		"24": {"step": "hard", "intent": "Short rest before the crown."},
+		"25": {"step": "adept", "intent": "Final king, every trick."}
+	}
+}

@@ -2,6 +2,24 @@
 	"name": "Ember Foundry",
 	"world": "foundry",
 	"hint": "Time the pistons! Hit the barrels!",
+	"chapter": "Foundry",
+	"look": {
+		"hue": -35,
+		"saturation": 0.9,
+		"skyTint": "FFD8B8",
+		"midTint": "F0C8A8",
+		"groundTint": "F0D0B8",
+		"air": "embers",
+		"glow": "FFB060",
+		"dust": "F0C8A0",
+		"shade": "281004",
+		"rayStrength": 0.09,
+		"bFlip": false,
+		"skyShift": 650,
+		"midShift": -700,
+		"midLift": -125,
+		"midScale": 0.91
+	},
 	"flaps": 3,
 	"birds": 3,
 	"rewardId": "thunder-dive",
@@ -185,6 +203,12 @@
 			"height": 1100,
 			"layer": 2,
 			"spin": 7
+		}
+	],
+	"eggs": [
+		{
+			"x": 3060,
+			"z": 620
 		}
 	]
 }

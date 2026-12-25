@@ -46,6 +46,8 @@ public:
 	void Play(const FString& Name, float Volume = 1.f, float Pitch = 1.f);
 	/** Crossfades to a world's track. Volume can be called again to duck the music. */
 	void Music(const FString& World, float Volume = 0.55f);
+	/** The player's own volume settings, from 0 to 1. */
+	void SetVolumes(float MusicLevel, float SoundLevel);
 
 	UPROPERTY() TObjectPtr<UStaticMesh> Plane;
 	UPROPERTY() TObjectPtr<UMaterialInterface> SpriteMaterial;
@@ -59,6 +61,9 @@ private:
 	TMap<FString, FSpriteInfo> Sprites;
 	TMap<TCHAR, FGlyph> Glyphs;
 	FString TrackName;
+	float MusicLevel = 1.f;
+	float SoundLevel = 1.f;
+	float TrackVolume = 0.55f;
 };
 
 /** One painted picture facing the camera. */

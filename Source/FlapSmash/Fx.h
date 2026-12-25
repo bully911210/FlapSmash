@@ -6,8 +6,8 @@
 
 class UInstancedStaticMeshComponent;
 
-/** The pictures particles are made of. Glowing ones add light; the rest paint over. */
-enum class EFx : uint8 { Glow, Spark, Ring, Star, Ray, Wind, Smoke, Shard, Dot, Feather, Count };
+/** The pictures particles are made of. Glowing ones add light; the rest paint over. Core is a dot in front of the glow, for the dark inside of a black hole. */
+enum class EFx : uint8 { Glow, Spark, Ring, Star, Ray, Wind, Smoke, Shard, Dot, Core, Feather, Count };
 
 struct FParticle
 {

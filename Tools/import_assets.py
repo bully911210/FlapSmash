@@ -94,8 +94,18 @@ def sprite(node, link, out, custom, m):
     tint = node("VectorParameter", -900, 300, parameter_name="Tint", default_value=unreal.LinearColor(1, 1, 1, 1))
     flash = node("ScalarParameter", -900, 500, parameter_name="Flash", default_value=0)
     glow = node("ScalarParameter", -900, 600, parameter_name="Glow", default_value=0)
-    colour = custom("float b = dot(T, float3(.3,.6,.1)); return lerp(T * C, float3(1.6,1.5,1.3), F) + T * G * smoothstep(.25,.9,b);",
-                    {"T": (tex, "RGB"), "C": (tint, ""), "F": (flash, ""), "G": (glow, "")}, F3)
+    hue = node("ScalarParameter", -900, 700, parameter_name="Hue", default_value=0)
+    sat = node("ScalarParameter", -900, 750, parameter_name="Sat", default_value=1)
+    # The hue turns on screen values (gamma 2.2) and keeps lightness, so light and dark stay where they were painted.
+    colour = custom("""float3 g = pow(max(T, 0), 1 / 2.2);
+float y = dot(g, float3(.299, .587, .114));
+float2 iq = float2(dot(g, float3(.596, -.274, -.322)), dot(g, float3(.211, -.523, .312))) * Sa;
+float s, c; sincos(radians(H), s, c);
+iq = float2(iq.x * c - iq.y * s, iq.x * s + iq.y * c);
+float3 p = pow(saturate(float3(y + .956 * iq.x + .621 * iq.y, y - .272 * iq.x - .647 * iq.y, y - 1.106 * iq.x + 1.703 * iq.y)), 2.2);
+p = (abs(H) + abs(Sa - 1) < .001) ? T : p;
+float b = dot(p, float3(.3,.6,.1)); return lerp(p * C, float3(1.6,1.5,1.3), F) + p * G * smoothstep(.25,.9,b);""",
+                    {"T": (tex, "RGB"), "C": (tint, ""), "F": (flash, ""), "G": (glow, ""), "H": (hue, ""), "Sa": (sat, "")}, F3)
     out(colour, "", EMISSIVE)
     alpha = custom("return A * O;", {"A": (tex, "A"), "O": (tint, "A")}, F1, -300, 300)
     out(alpha, "", OPACITY)
