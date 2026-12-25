@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Builds the whole game: package.sh Win64 (then replaces Play/) or package.sh Android (test APK in Saved/packaged/Android).
+# Add Shipping as the second word for the version players get, without test tools.
 # Set UE_ROOT, ANDROID_HOME, NDKROOT or JAVA_HOME if they are somewhere else.
 platform="${1:?Win64 or Android}"
+config="${2:-Development}"
 here="$(cd "$(dirname "$0")/.." && pwd -W)"
 log="$here/Saved/package-$platform.log"
 out="$here/Saved/packaged"
@@ -15,7 +17,7 @@ mkdir -p "$here/Saved"
 # Only one packaging run fits on a computer, so wait for another one instead of failing.
 for _ in $(seq 1 40); do
 	"${UE_ROOT:-C:/Users/baden/Epic Games/UE_5.9}/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun "-project=$here/FlapSmash.uproject" \
-		-noP4 -utf8output -unattended "-platform=$platform" "${extra[@]}" -clientconfig=Development \
+		-noP4 -utf8output -unattended "-platform=$platform" "${extra[@]}" "-clientconfig=$config" \
 		-build -cook -stage -pak -package -archive "-archivedirectory=$out" > "$log" 2>&1
 	status=$?
 	grep -qiE "already running|conflicting instance" "$log" || break
