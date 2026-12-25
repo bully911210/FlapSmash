@@ -18,12 +18,7 @@ if [ "$platform" = Android ]; then
 	# Cascade stays on for this step only, because the editor counts its missing settings as errors.
 	# Naming the map keeps Unreal from packing everything it finds.
 	left_out="$here/Saved/phone_plugins_off.txt"
-	python - "$here/FlapSmash.uproject" "$left_out" <<-'EOF' || exit 1
-		import json, sys
-		plugins = json.load(open(sys.argv[1], encoding="utf-8"))["Plugins"]
-		names = [p["Name"] for p in plugins if "Android" in p.get("PlatformDenyList", []) and p["Name"] != "Cascade"]
-		open(sys.argv[2], "w", newline="\n").write("\n".join(names))
-	EOF
+	grep -vx "Cascade" "$here/Config/Android/PluginsLeftOut.txt" > "$left_out" || exit 1
 	extra=(-cookflavor=ASTC -map=/Engine/Maps/Entry "-AdditionalCookerOptions=-DisablePlugins=$left_out")
 	export MSYS2_ARG_CONV_EXCL="-map=;-AdditionalCookerOptions=" # Git Bash would change these into other paths.
 fi
