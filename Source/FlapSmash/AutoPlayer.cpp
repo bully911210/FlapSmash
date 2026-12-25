@@ -78,7 +78,8 @@ void AAutoPlayer::BeginPlay()
 		for (const FString& Pick : Picks)
 		{
 			FString Id, Count;
-			Stacks.Add(Pick.Split(TEXT(":"), &Id, &Count) ? Id : Pick, FMath::Max(1, FCString::Atoi(*Count)));
+			const bool bHasCount = Pick.Split(TEXT(":"), &Id, &Count); // On its own line: arguments may run in any order.
+			Stacks.Add(bHasCount ? Id : Pick, FMath::Max(1, FCString::Atoi(*Count)));
 		}
 	}
 	if (!RunPowers.IsEmpty() || !Stacks.IsEmpty())

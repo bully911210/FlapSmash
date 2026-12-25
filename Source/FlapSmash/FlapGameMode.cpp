@@ -395,7 +395,9 @@ void AFlapGameMode::Release()
 	Bird->Launch(Velocity);
 	for (int32 i = 0; i < Up(TEXT("twin")); ++i)
 	{
-		AddFlyer(Bird->Spot(), Velocity.GetRotated((i % 2 ? -1.f : 1.f) * (i / 2 + 1) * 5.f), 0.85f);
+		// A flap gives every bird the same speed, so the gaps between them have to be there from the start.
+		static const FVector2D Formation[] = { FVector2D(-95.f, 75.f), FVector2D(-95.f, -75.f), FVector2D(-190.f, 0.f) };
+		AddFlyer(Bird->Spot() + Formation[i % UE_ARRAY_COUNT(Formation)], Velocity, 0.85f);
 	}
 	StretchTick = 0.f;
 	UArt& Art = UArt::Get(this);
