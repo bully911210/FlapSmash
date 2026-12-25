@@ -120,7 +120,11 @@ void AFlapHUD::DrawRunStatus(AFlapGameMode& Mode, float Right)
 	const FString Lives = FString::Printf(TEXT("LIVES %d"), Run.Lives);
 	Words(Lives, FVector2D(Right, StatusLine), 32.f, UiCoral, 1.f);
 	Words(FString::Printf(TEXT("WILD RUN %d OF %d"), Run.Step + 1, FMath::Max(1, Run.Route.Num())), FVector2D(Right - WordsWidth(Lives, 32.f) - 34.f, StatusLine), 32.f, UiGold, 1.f);
-	DrawKit(Mode, FVector2D(Edge + (FlapTouch::IsOn() ? 290.f : 62.f), 236.f), 60.f, 9, true);
+	const bool bTouch = FlapTouch::IsOn();
+	if (!bTouch || Mode.State == EFlapState::Aiming) // On a phone they stand further in, so they step aside once things fly.
+	{
+		DrawKit(Mode, FVector2D(Edge + (bTouch ? 290.f : 62.f), 236.f), 60.f, 9, true);
+	}
 }
 
 void AFlapHUD::DrawRunOver(AFlapGameMode& Mode)
