@@ -199,7 +199,7 @@ void ABlock::Tick(float DeltaSeconds)
 		bArmored = false; // The game mode's effects cover it flying off.
 		Helmet->SetVisibility(false);
 	}
-	Picture->Set(TEXT("Flash"), Flash * (IsVillain() ? 0.5f : 0.35f));
+	Picture->Set(TEXT("Flash"), Flash * (IsVillain() ? 0.22f : 0.15f));
 	if (IsVillain())
 	{
 		const bool bBoss = Kind == EBlockKind::King;
@@ -216,11 +216,11 @@ void ABlock::Tick(float DeltaSeconds)
 		{
 			const FVector2D Brow = (FVector2D(0.f, HelmetUp * Picture->Size.Y) * Scale).GetRotated(Mock * 3.f);
 			Helmet->Pose(FVector2D(Tremble, Lift + Mock * 14.f) + Brow, Mock * 3.f, Scale);
-			Helmet->Set(TEXT("Flash"), Flash * 0.5f);
+			Helmet->Set(TEXT("Flash"), Flash * 0.22f);
 		}
 		if (bBoss)
 		{
-			Picture->Set(TEXT("Flash"), FMath::Max(Flash * 0.5f, GetWorld()->GetTimeSeconds() < GraceUntil ? 0.2f + 0.2f * FMath::Sin(Clock * 40.f) : 0.f));
+			Picture->Set(TEXT("Flash"), FMath::Max(Flash * 0.22f, GetWorld()->GetTimeSeconds() < GraceUntil ? 0.07f + 0.07f * FMath::Sin(Clock * 40.f) : 0.f));
 		}
 	}
 	else

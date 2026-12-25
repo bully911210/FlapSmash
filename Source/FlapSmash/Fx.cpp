@@ -277,6 +277,8 @@ void AFx::Explosion(const FVector2D& At, float Radius, const FLinearColor& Color
 	const float Dim = Now - LastBoom < 0.3f ? 0.3f : 1.f;
 	LastBoom = Now;
 	Shine(At, Radius * 5.f, Color * (1.6f * Dim), 0.7f);
+	const float Pale = 0.75f * FMath::Min3(Color.R, Color.G, Color.B), Full = FMath::Max3(Color.R, Color.G, Color.B);
+	const FLinearColor Deep = (Color - FLinearColor(Pale, Pale, Pale, 0.f)) * (Full / FMath::Max(Full - Pale, 0.01f)); // Pale colours burn out to white.
 	const float Turn = FMath::FRandRange(0.f, 360.f);
 	for (int32 i = 0; i < 4; ++i) // One big painted blast, then small ones that roll out of it.
 	{
@@ -291,7 +293,7 @@ void AFx::Explosion(const FVector2D& At, float Radius, const FLinearColor& Color
 		Blast.EndSize = Radius * (i ? Vary(1.5f, 0.2f) : 3.1f);
 		Blast.Angle = Turn + i * 77.f;
 		Blast.Spin = FMath::FRandRange(-22.f, 22.f);
-		Blast.Color = Color.CopyWithNewOpacity(1.f);
+		Blast.Color = Deep.CopyWithNewOpacity(1.f);
 		Emit(EFx::Boom, Blast);
 	}
 	FParticle Rays;
