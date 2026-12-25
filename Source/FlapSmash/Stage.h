@@ -57,6 +57,8 @@ public:
 
 private:
 	USprite* Paint(const FString& Name, const FVector2D& At, float Depth, const FVector2D& Size, int32 DrawOrder, float Mirror = 1.f, float Turn = 0.f);
+	/** Paints a backdrop with a mirrored copy on both sides, because wide phone screens see past its edges. */
+	void PaintWide(const FString& Name, const FVector2D& At, float Depth, const FVector2D& Size, int32 DrawOrder, float Mirror, float Turn, TFunctionRef<void(USprite&)> Finish);
 	void DrawAir(float DeltaSeconds);
 	/** Soft shadow behind and under everything that moves, so it stands on the ground and apart from the painting. */
 	void DrawShade();

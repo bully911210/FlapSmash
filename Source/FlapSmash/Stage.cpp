@@ -42,7 +42,7 @@ namespace
 		Sprite->Tint(Tint);
 	}
 
-	/** Slides a painting, but never so far that the camera can see past its edge. */
+	/** Slides a painting, but never so far that a 16:9 screen can see past its edge. Wider screens see the copies from PaintWide. */
 	float StageSlide(float Shift, float PaintWidth, float Depth, float RightEdge)
 	{
 		constexpr float PaintX = 1000.f, LeftView = -430.f, Spread = 0.268f; // tan(15 degrees)
@@ -168,6 +168,14 @@ USprite* AStage::Paint(const FString& Name, const FVector2D& At, float Depth, co
 	return Sprite;
 }
 
+void AStage::PaintWide(const FString& Name, const FVector2D& At, float Depth, const FVector2D& Size, int32 DrawOrder, float Mirror, float Turn, TFunctionRef<void(USprite&)> Finish)
+{
+	for (int32 Side = -1; Side <= 1; ++Side)
+	{
+		Finish(*Paint(Name, At + FVector2D(Size.X * Side, 0.f), Depth, Size, DrawOrder, Side ? -Mirror : Mirror, Turn));
+	}
+}
+
 void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 {
 	World = InWorld;
@@ -196,19 +204,22 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 	}
 	const float Mirrored = Paintwork.bFlip ? -1.f : 1.f;
 	const float SkyX = 1000.f + StageSlide(Paintwork.SkyShift, float(SkySize.X), SkyDepth, RightEdge);
-	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f), SkyDepth, SkySize, Layer::Sky, Mirrored), Paintwork, StageLookTint(Paintwork.SkyTint));
-	// The same sky upside down above it, for nearly square screens. It overlaps a little, so no line of nothing shows between them.
-	StageRecolour(Paint(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f + SkySize.Y - 8.f), SkyDepth, SkySize, Layer::Sky - 1, -Mirrored, 180.f), Paintwork, StageLookTint(Paintwork.SkyTint));
-	for (USprite* Sky : Set)
+	const auto FinishSky = [&Paintwork](USprite& Sky)
 	{
-		Sky->Set(TEXT("Lit"), SkyLit);
-	}
+		StageRecolour(&Sky, Paintwork, StageLookTint(Paintwork.SkyTint));
+		Sky.Set(TEXT("Lit"), SkyLit);
+	};
+	PaintWide(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f), SkyDepth, SkySize, Layer::Sky, Mirrored, 0.f, FinishSky);
+	// The same sky upside down above it, for nearly square screens. It overlaps a little, so no line of nothing shows between them.
+	PaintWide(TEXT("bg_") + World.Id, FVector2D(SkyX, 640.f + SkySize.Y - 8.f), SkyDepth, SkySize, Layer::Sky - 1, -Mirrored, 180.f, FinishSky);
 	if (UArt::Get(this).Has(TEXT("far_") + World.Id))
 	{
 		const float FarX = 1000.f + StageSlide(Paintwork.SkyShift * 0.8f, float(FarSize.X), FarDepth, RightEdge);
-		USprite* Far = Paint(TEXT("far_") + World.Id, FVector2D(FarX, 760.f), FarDepth, FarSize, Layer::Far, Mirrored);
-		StageRecolour(Far, Paintwork, StageLookTint(Paintwork.SkyTint));
-		Far->Set(TEXT("Lit"), FarLit);
+		PaintWide(TEXT("far_") + World.Id, FVector2D(FarX, 760.f), FarDepth, FarSize, Layer::Far, Mirrored, 0.f, [&Paintwork](USprite& Far)
+		{
+			StageRecolour(&Far, Paintwork, StageLookTint(Paintwork.SkyTint));
+			Far.Set(TEXT("Lit"), FarLit);
+		});
 	}
 	// Mist lies between the layers and pushes each one back.
 	const FLinearColor Dust = Hex(World.Dust) * StageLookTint(Paintwork.SkyTint);
@@ -226,9 +237,11 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 	const FVector2D Hills = MiddleSize * FMath::Max(Paintwork.MidScale, 0.5f) * Taller;
 	const float HillX = 1000.f + StageSlide(Paintwork.MidShift, float(Hills.X), MiddleDepth, RightEdge);
 	const float HillZ = 860.f + float(Hills.Y - MiddleSize.Y) * 0.5f + FMath::Min(Paintwork.MidLift, 0.f);
-	USprite* Middle = Paint(TEXT("mid_") + World.Id, FVector2D(HillX, HillZ), MiddleDepth, Hills, Layer::Middle, Mirrored);
-	StageRecolour(Middle, Paintwork, StageLookTint(Paintwork.MidTint));
-	Middle->Set(TEXT("Lit"), MiddleLit);
+	PaintWide(TEXT("mid_") + World.Id, FVector2D(HillX, HillZ), MiddleDepth, Hills, Layer::Middle, Mirrored, 0.f, [&Paintwork](USprite& Middle)
+	{
+		StageRecolour(&Middle, Paintwork, StageLookTint(Paintwork.MidTint));
+		Middle.Set(TEXT("Lit"), MiddleLit);
+	});
 
 	const FString Ground = TEXT("ground_") + World.Id;
 	const FSpriteInfo Info = UArt::Get(this).Info(Ground);
