@@ -162,7 +162,7 @@ class Scene:
                 self.spoken_until = self.clock + w.getnframes() / w.getframerate()
 
     def play_sound(self, name, volume=1.0, pitch=1.0):
-        volume *= 0.5 if self.clock < self.spoken_until else 1.0
+        volume *= 0.25 if self.clock < self.spoken_until else 1.0
         self.sounds.append((self.clock, name, volume, pitch * self.rng.uniform(0.94, 1.06), self.rng.randrange(1 << 16)))
 
     def shake(self, amount):

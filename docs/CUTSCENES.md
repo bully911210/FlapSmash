@@ -89,4 +89,4 @@ The kings and the chapter openings are spoken: 254 lines in 60 scenes, made with
 - A recording is `Art/raw/audio/voice_<scene>_<line>_0.mp3`, one take, without the dash of an ending (`voice_5end_1`). `Tools/build_art.py` levels it and `Tools/import_assets.py` brings it into Unreal.
 - The king is LysucvtFmzi1NVAE0rKp, the bird fjgAVa6FpNYGo4UpjqML, Nib o7bn7T3k6h58H9hn9j3y, the grumblins zauh4pbY6h1ZRErsRiAJ and m2FyY53BxwLLDu7VNDFb, the storyteller jToELStcsaVvWElEPTZn.
 - New words need a new recording. Without one, take `voice` off the cue and the cry comes back.
-- Give a line at least as many `secs` as its recording lasts. Skipping a scene ends the line being said.
+- Give a line at least as many `secs` as its recording lasts. Skipping a scene ends the line being said. While somebody speaks, the music and all other sounds are lowered, so a typical line is 13 dB louder than the rest.

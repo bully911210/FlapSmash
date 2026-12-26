@@ -72,8 +72,14 @@ private:
 	TMap<FString, FSpriteInfo> Sprites;
 	TMap<TCHAR, FGlyph> Glyphs;
 	FString TrackName;
-	/** How loud every other sound is while somebody speaks. */
-	static constexpr float UnderVoice = 0.5f;
+	/** Sounds that may still ring when somebody starts to speak. */
+	TArray<TWeakObjectPtr<UAudioComponent>> Ringing;
+	/** Sets the music to its place: lower while somebody speaks. */
+	void LevelMusic(float Seconds);
+	void VoiceEnded(UAudioComponent* Ended);
+	/** How loud other sounds and the music are while somebody speaks. */
+	static constexpr float UnderVoice = 0.25f;
+	static constexpr float MusicUnderVoice = 0.3f;
 	float MusicLevel = 1.f;
 	float SoundLevel = 1.f;
 	float TrackVolume = 0.55f;
