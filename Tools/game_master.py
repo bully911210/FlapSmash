@@ -3,15 +3,19 @@
   python Tools/game_master.py design all
   python Tools/game_master.py design 12 --step hard --seed 3
   python Tools/game_master.py judge results.json
+  python Tools/game_master.py ladder all                 # levels 26 and up, from Tools/ladder.json (needs pymunk)
+  python Tools/game_master.py ladder 41 --seed 3
   python Tools/game_master.py report
 Drafts go to Tools/gm_drafts. Only --ship writes into Content/Data/Levels.
 """
-import argparse, pathlib, sys
+import argparse, multiprocessing, pathlib, sys
 
 import remix_levels as rl
 import structures as st
+import techniques as tq
 
 BRIEF_PATH = rl.ROOT / "Tools/game_master_brief.json"
+LADDER_PATH = rl.ROOT / "Tools/ladder.json"
 DRAFTS = rl.ROOT / "Tools/gm_drafts"
 SHIPPED = rl.DATA / "Levels"
 CANDIDATES = 12
@@ -47,10 +51,71 @@ def recipe_for(slot, number, step, seed, brief):
             "archetypes": names, "knobs": knobs, "rounds": 0, "measured": None}
 
 
+def ladder_slots():
+    """Every level of the technique ladder by number, each with its chapter."""
+    chapters = rl.read_json(LADDER_PATH)["chapters"]
+    return {lv["slot"]: {**lv, "chapter": c["name"], "file": rl.file_of(lv["slot"], lv["name"])} for c in chapters for lv in c["levels"]}
+
+
+def ladder_recipe(slot, seed, brief):
+    """The knobs of a technique level. A limit takes flaps or birds away. Pure."""
+    rule, techniques, king = brief["steps"][slot["step"]], slot["techniques"], "king" in slot["techniques"]
+    birds = (4 if king else 2) if "marksman" in techniques else (6 if "feather" in techniques else 5) if king else rule["birds"]
+    flaps = 1 if "feather" in techniques else rule["flaps"] + (king or "downdraft" in techniques and not {"bounce", "fuse"} & set(techniques))
+    crowd = len([t for t in techniques if t != "king"]) - 1 + 2 * ("marksman" in techniques)  # more to do on the way, fewer to beat
+    # Drafts differ a little in strictness, so that one of them lands in the band.
+    dice = rl.rng_for("ladder-knobs", slot["slot"], seed)
+    birds = max(birds - dice.choice((0, 0, 1)), 4 if king else 2)
+    knobs = {"birds": birds, "flaps": flaps, "gap": rule["gap"] + dice.choice((-60, -30, 0, 0, 30)) + 50 * king + 40 * (king and "feather" in techniques),
+             "gates": rule["gates"], "piston": rule["piston"], "seconds": rule["pistonSeconds"],
+             "armour": max(rule["armour"], .25) if "armored" in slot["ideas"] else 0, "shelter": 0,
+             "maxVillains": max(3, rule["villains"][1] - crowd)}
+    keep = {k: slot[k] for k in ("file", "name", "chapter", "world", "hint", "rewardId", "landscape", "slot", "step", "techniques", "ideas")}
+    recipe = {**keep, "slotSeed": slot["seed"], "seed": seed, "knobs": knobs, "rounds": 0, "measured": None}
+    if king:
+        return {**recipe, "archetypes": ["court"]}
+    rng = rl.rng_for("ladder", slot["slot"], seed)
+    way_in, reach = tq.course(recipe, rl.rng_for("ladder-course", slot["slot"], seed))
+    start = tq.castle_start(slot["world"], reach, "portals" in way_in)
+    return {**recipe, "archetypes": tq.compose(recipe, rng, start, rule)}
+
+
+def build_ladder_level(recipe):
+    """Like build_level, for a level built around techniques. Same recipe, same level."""
+    knobs, world, seed = recipe["knobs"], recipe["world"], recipe["slotSeed"]
+    way_in, reach = tq.course(recipe, rl.rng_for("ladder-course", recipe["slot"], recipe["seed"]))
+    rng, start = rl.rng_for("ladder-build", recipe["slot"], recipe["seed"]), tq.castle_start(world, reach, "portals" in way_in)
+    spots = {}
+    if "king" in recipe["techniques"]:
+        blocks, width, places = tq.court(start, rl.MATERIAL[world], recipe["step"], rng, recipe["techniques"])
+        right, spots = start + width, {"kingSpots": places}
+    else:
+        blocks, right = tq.lay(recipe["archetypes"], world, recipe["step"], rng, start, knobs["shelter"] > 0)
+    if right > tq.RIGHT_LIMIT:
+        raise ValueError("the castle does not fit")
+    limit = knobs["maxVillains"]
+    if knobs["shelter"] < 0:
+        limit = max(1, min(limit, sum(map(st.is_villain, blocks))) - 1)
+    own = [tq.TARGET[t] for t in recipe["techniques"] if t in tq.TARGET]
+    if own and len(recipe["techniques"]) > 1 and st.level_of(recipe["step"]) >= 3 and "king" not in recipe["techniques"]:
+        # The villains stand where the technique works. Anything past that castle is there to be wrecked.
+        edge = tq.lay(own[:1], world, recipe["step"], rl.rng_for("ladder-build", recipe["slot"], recipe["seed"]), start)[1]
+        blocks = [b for b in blocks if not (st.is_villain(b) and b["x"] > edge and st.removable(blocks, b))]
+    blocks = arm(trim(blocks, limit, knobs["shelter"] >= 0), knobs["armour"])
+    look = rl.make_look(recipe["landscape"], world, seed)
+    if world == "meadow":  # its trees run out of the top of the painting, which the wide view of these levels would show
+        look = {**look, "midScale": max(look["midScale"], 1.15), "midLift": max(look["midLift"], 0)}
+    level = {"name": recipe["name"], "world": world, "hint": recipe["hint"], "chapter": recipe["chapter"],
+             "look": look, "birds": knobs["birds"], "flaps": knobs["flaps"],
+             "rewardId": recipe["rewardId"], "slingX": 0, "slingZ": 310, **way_in, "blocks": blocks,
+             "decos": rl.make_decos(world, seed), **spots}
+    return {**level, "eggs": [recipe["egg"]] if "egg" in recipe else rl.place_egg(level, rng)}
+
+
 def arm(blocks, share):
     spots = [i for i, b in enumerate(blocks) if st.is_villain(b) and not b.get("float")]
     hard = set(spots[:round(share * len(spots))])
-    return [{**b, "material": "armored" if i in hard else "target"} if i in spots else b for i, b in enumerate(blocks)]
+    return [{**b, "material": "armored" if i in hard or b["material"] == "armored" else "target"} if i in spots else b for i, b in enumerate(blocks)]
 
 
 def trim(blocks, limit, prefer_open):
@@ -91,6 +156,8 @@ def course_for(recipe, rng):
 
 def build_level(recipe):
     """Recipe to level file contents. Same recipe, same level. Raises ValueError when there is no room."""
+    if "techniques" in recipe:
+        return build_ladder_level(recipe)
     world, seed = recipe["world"], recipe["slotSeed"]
     rng = rl.rng_for("gm-course", recipe["slot"], recipe["seed"])
     blocks = blocks_for(recipe)
@@ -104,7 +171,15 @@ def build_level(recipe):
 
 
 def problems(level, catalog):
-    return rl.validate_level(level, catalog) + st.stability_errors(level["blocks"])
+    return rl.validate_level(level, catalog) + st.stability_errors(level["blocks"]) + view_errors(level) + tq.exit_errors(level)
+
+
+def view_errors(level):
+    """Villains must stand where the view was tested to keep them clear of every button."""
+    seen = [b for b in level["blocks"] if st.is_villain(b) or b["material"] == "king"]
+    high = any(rl.box(b, b.get("float", 0))[3] > tq.TOP_LIMIT for b in seen)
+    wide = any(rl.box(b)[1] > tq.RIGHT_LIMIT for b in level["blocks"])
+    return ["a villain stands too high for the view"] * high + ["the castle runs out of the view"] * wide
 
 
 def taste(recipe, level, brief, neighbours):
@@ -141,6 +216,121 @@ def design_slot(slot, number, step, seed, brief, catalog, neighbours=()):
     return max(found, key=lambda f: f[:2])[2:]
 
 
+# ---- the ladder ----
+
+QUICK, TUNE, SURE = 24, 48, 96  # attempts by the stand-in test player: to pick a design, to tune it, and to report on it
+
+
+def pick_egg(level, dice):
+    """A spot some birds really fly through, but most do not, clear of everything solid."""
+    import standin
+    flown = {}
+    for n in range(40):
+        game = standin.Game(level, n)
+        game.path = []
+        game.fly(standin.sloppy_shots(level, dice)[0])
+        seen = {(x // 100 * 100 + 50, z // 100 * 100 + 50) for x, z in game.path if 900 < x < 3200 and 250 < z < 1150}
+        for spot in seen:
+            flown[spot] = flown.get(spot, 0) + 1
+    good = [s for s, times in flown.items() if 3 <= times <= 12 and rl.egg_free(*s, level)]
+    return dict(zip("xz", dice.choice(sorted(good)))) if good else None
+
+
+def design_ladder(job):
+    """Designs one technique level: many drafts, each played by the stand-in, then knob turns until it is in its band."""
+    import random, standin
+    slot, seed, brief, catalog, drafts = job
+    rule = brief["steps"][slot["step"]]
+    low, high = rule["winRate"]
+    aim, found = (low + high) / 200, []
+    for n in range(drafts * 6):
+        try:
+            recipe = ladder_recipe(slot, seed * 1000 + n, brief)
+            level = build_level(recipe)
+        except ValueError:
+            continue
+        if problems(level, catalog):
+            continue
+        rate = standin.rate_job((level, 1, QUICK))[0] / QUICK
+        close = abs(rate - aim) < .3  # only then is it worth asking whether the technique is needed
+        needs = [standin.rate_job((other, 1, QUICK))[0] / QUICK for t in slot["techniques"] * close for other in [tq.without(level, t)] if other]
+        spare = sum(max(0, r - rate * .5) for r in needs)  # how well a player does who skips the technique
+        found.append((-abs(rate - aim) * 100 - 60 * spare + taste(recipe, level, brief, ()) / 8, -n, recipe, level))
+        if len(found) == drafts:
+            break
+    if not found:
+        raise ValueError(f"no valid design; try another --seed")
+    best = None
+    for *_, recipe, level in sorted(found, key=lambda f: f[:2], reverse=True)[:4]:
+        for _ in range(7):
+            rate = round(100 * standin.rate_job((level, 2, TUNE))[0] / TUNE)
+            miss = max(low + 3 - rate, 0, rate - high + 3)  # a little inside the band, as every rate is a sample
+            if best is None or miss < best[0]:
+                best = (miss, recipe, level)
+            turned, changed, _ = judge_one({**recipe, "measured": None}, rate / 100, brief, catalog) if miss else (None, None, "")
+            if changed is None:
+                break
+            recipe, level = {**turned, "measured": None}, changed
+        if best[0] == 0:
+            break
+    _, recipe, level = best
+    dice = random.Random(slot["slot"])
+    egg = pick_egg(level, dice)
+    if egg:
+        recipe = {**recipe, "egg": egg}
+        level = build_level(recipe)
+    return prove(recipe, level)
+
+
+def prove(recipe, level):
+    """Plays the finished level and notes what happened: how often the stand-in wins, the best win, and the rate without each technique."""
+    import standin
+    wins, best = standin.rate_job((level, 3, SURE))
+    skipped = {}
+    for t in recipe["techniques"]:
+        other = tq.without(level, t)
+        if other:
+            skipped[t] = round(100 * standin.rate_job((other, 3, TUNE))[0] / TUNE)
+    estimate = {"wins": round(100 * wins / SURE), "without": skipped, "proof": best}
+    return {**recipe, "estimate": estimate}, level
+
+
+def try_ladder(job):
+    try:
+        return design_ladder(job)
+    except (Exception, SystemExit) as e:  # one bad level must not stop the others
+        return f"slot {job[0]['slot']}: {e or type(e).__name__}", None
+
+
+def ladder(args, brief, catalog):
+    slots = ladder_slots()
+    wanted = sorted(slots) if args.slot == "all" else [int(n) for n in args.slot.split(",")]
+    if any(n not in slots for n in wanted):
+        raise SystemExit(f"the ladder has levels {min(slots)} to {max(slots)}")
+    jobs = [(slots[n], args.seed if args.seed is not None else slots[n]["seed"], brief, catalog, args.drafts) for n in wanted]
+    recipes, levels = load(args.out_dir), {}
+    with multiprocessing.Pool() as pool:
+        for recipe, level in pool.imap_unordered(try_ladder, jobs, chunksize=1):
+            if level is None:
+                print(recipe, flush=True)
+                continue
+            recipes, levels = {**recipes, str(recipe["slot"]): recipe}, {**levels, recipe["file"]: level}
+            save(args.out_dir, recipes, {recipe["file"]: level})
+            print(ladder_line(recipe, level, brief), flush=True)
+    if args.ship:
+        for file, level in levels.items():
+            rl.write_json(SHIPPED / file, level)
+
+
+def ladder_line(recipe, level, brief):
+    low, high = brief["steps"][recipe["step"]]["winRate"]
+    e = recipe["estimate"]
+    mark = " " if low <= e["wins"] <= high else "*"
+    skipped = " ".join(f"{k}:{v}%" for k, v in e["without"].items())
+    return (f"{recipe['slot']:<4}{recipe['name']:24}{recipe['step']:8}{low}-{high}%{mark}{e['wins']:>4}%  "
+            f"{'+'.join(recipe['techniques']):40}{'+'.join(recipe['archetypes']):34}{len(level['blocks']):<4}without {skipped}")
+
+
 # ---- files ----
 
 def load(out_dir):
@@ -158,7 +348,7 @@ def save(out_dir, recipes, levels):
 
 
 def design(args, plan, brief, catalog):
-    slots = {int(r["file"][:2]): r for r in plan["levels"]}
+    slots = {rl.number_of(r["file"]): r for r in plan["levels"]}
     wanted = [n for n, r in slots.items() if "base" not in r] if args.slot == "all" else [int(args.slot)]
     recipes, levels = {} if args.slot == "all" else load(args.out_dir), {}
     for n in wanted:
@@ -199,6 +389,8 @@ def judge_one(recipe, rate, brief, catalog):
     easier = percent < low
     wanted = 2 if max(low - percent, percent - high) > 15 else 1
     turns = changes(recipe["knobs"], easier)
+    if "marksman" in recipe.get("techniques", ()):  # the number of birds is the point of these levels
+        turns = [t for t in turns if t[0] != "birds"]
     start = recipe["rounds"] % max(len(turns), 1)
     current, level, done = seen, build_level(seen), []
     for knob, value, words in turns[start:] + turns[:start]:
@@ -237,21 +429,24 @@ def judge(args, brief, catalog):
 
 def report(args, plan, brief):
     recipes = load(args.out_dir)
-    print(f"{'#':3}{'name':22}{'step':8}{'archetypes':32}{'blocks':7}{'score':7}{'villains':9}{'birds':6}{'band':8}last")
-    for slot in plan["levels"]:
-        n = int(slot["file"][:2])
+    print(f"{'#':4}{'name':25}{'step':8}{'archetypes':32}{'blocks':7}{'score':7}{'villains':9}{'birds':6}{'band':8}last")
+    for slot in plan["levels"] + list(ladder_slots().values()):
+        n = rl.number_of(slot["file"])
         recipe = recipes.get(str(n))
         if recipe:
             level = rl.read_json(pathlib.Path(args.out_dir) / recipe["file"])
             step, names = recipe["step"], "+".join(recipe["archetypes"])
+        elif "techniques" in slot:
+            print(f"{n:<4}{slot['name']:25}{slot['step']:8}not designed")
+            continue
         else:
             level = rl.read_json(SHIPPED / slot["file"])
             step, names = brief["slots"][str(n)]["step"], "hand made" if "base" in slot else "not designed"
         blocks = level["blocks"]
         villains = sum(st.is_villain(b) or b["material"] == "king" for b in blocks)
         band = "-".join(map(str, brief["steps"][step]["winRate"]))
-        last = f"{recipe['measured']}%" if recipe and recipe["measured"] is not None else "-"
-        print(f"{n:<3}{slot['name']:22}{step:8}{names:32}{len(blocks):<7}{st.complexity_score(blocks):<7}"
+        last = "-" if not recipe else f"{recipe['measured']}%" if recipe["measured"] is not None else f"~{recipe['estimate']['wins']}% (stand-in)" if "estimate" in recipe else "-"
+        print(f"{n:<4}{slot['name']:25}{step:8}{names:32}{len(blocks):<7}{st.complexity_score(blocks):<7}"
               f"{villains:<9}{level.get('birds', 3):<6}{band:8}{last}")
 
 
@@ -265,6 +460,11 @@ def main(argv=None):
     make.add_argument("--step", choices=st.STEPS)
     make.add_argument("--seed", type=int)
     make.add_argument("--ship", action="store_true")
+    climb = sub.add_parser("ladder", parents=[common])
+    climb.add_argument("slot", help="a number, several split by commas, or all")
+    climb.add_argument("--seed", type=int)
+    climb.add_argument("--drafts", type=int, default=8)
+    climb.add_argument("--ship", action="store_true")
     sub.add_parser("judge", parents=[common]).add_argument("results")
     sub.add_parser("report", parents=[common])
     args = parser.parse_args(argv)
@@ -274,6 +474,8 @@ def main(argv=None):
     catalog = rl.read_json(rl.DATA / "Catalog.json")
     if args.cmd == "design":
         design(args, plan, brief, catalog)
+    elif args.cmd == "ladder":
+        ladder(args, brief, catalog)
     elif args.cmd == "judge":
         judge(args, brief, catalog)
     else:

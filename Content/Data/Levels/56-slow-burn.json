@@ -1,0 +1,281 @@
+{
+	"name": "Slow Burn",
+	"world": "foundry",
+	"hint": "One barrel lights the next",
+	"chapter": "Powderline",
+	"look": {
+		"hue": 6,
+		"saturation": 1.15,
+		"skyTint": "FFC0A0",
+		"midTint": "F8A890",
+		"groundTint": "F0B8A8",
+		"air": "embers",
+		"glow": "FF6020",
+		"dust": "FFB080",
+		"shade": "200400",
+		"rayStrength": 0.11,
+		"bFlip": false,
+		"skyShift": -50,
+		"midShift": -150,
+		"midLift": -150,
+		"midScale": 0.88
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "trail-mint-stars",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 630,
+			"gapZ": 560,
+			"gapSize": 310,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1190,
+			"gapZ": 870,
+			"gapSize": 410,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"blocks": [
+		{
+			"material": "barrel",
+			"x": 1908,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2021,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 2371,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "target",
+			"x": 2137,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2270,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2196,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2441,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 2791,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "target",
+			"x": 2675,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2542,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2616,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2616,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2893,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 3233,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 3063,
+			"z": 251.0,
+			"width": 414,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2978,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 3123,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2923,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 3203,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 3063,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 3063,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_foundry",
+			"x": -424,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 360,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 975,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1292,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2353,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2960,
+			"z": 0,
+			"height": 280,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -589,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 573,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1694,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -880,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 950,
+			"z": 550
+		}
+	]
+}

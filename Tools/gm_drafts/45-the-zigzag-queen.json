@@ -1,0 +1,247 @@
+{
+	"name": "The Zigzag Queen",
+	"world": "cosmos",
+	"hint": "Weave your way to the crown",
+	"chapter": "Switchback",
+	"look": {
+		"hue": -8,
+		"saturation": 1.0,
+		"skyTint": "90A0C8",
+		"midTint": "9098C0",
+		"groundTint": "9CA8C8",
+		"air": "snow",
+		"glow": "80A0FF",
+		"dust": "98A8E0",
+		"shade": "000210",
+		"rayStrength": 0.04,
+		"bFlip": true,
+		"skyShift": 0,
+		"midShift": 700,
+		"midLift": -25,
+		"midScale": 0.88
+	},
+	"birds": 6,
+	"flaps": 4,
+	"rewardId": "royal-switchback",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 640,
+			"gapZ": 470,
+			"gapSize": 460,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1223,
+			"gapZ": 750,
+			"gapSize": 520,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1860,
+			"gapZ": 580,
+			"gapSize": 570,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 2237,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2567,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2402,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2402,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2257,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2547,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2402,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2402,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "marble",
+			"x": 2667,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2997,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2832,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "king",
+			"x": 2402,
+			"z": 665.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_cosmos",
+			"x": -523,
+			"z": 0,
+			"height": 240,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 435,
+			"z": 0,
+			"height": 290,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 819,
+			"z": 0,
+			"height": 290,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1354,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1780,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 2388,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 2955,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -606,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 593,
+			"z": -40,
+			"height": 135,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1622,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -920,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2832,
+			"z": 396
+		},
+		{
+			"x": 2402,
+			"z": 666
+		},
+		{
+			"x": 3174,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 2650,
+			"z": 1050
+		}
+	]
+}

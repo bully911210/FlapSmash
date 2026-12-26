@@ -1,0 +1,237 @@
+{
+	"name": "Chain of Doors",
+	"world": "cosmos",
+	"hint": "Two portals light one fuse",
+	"chapter": "Relay",
+	"look": {
+		"hue": 29,
+		"saturation": 1.12,
+		"skyTint": "F0E8FF",
+		"midTint": "E8E0FF",
+		"groundTint": "E8E0F0",
+		"air": "embers",
+		"glow": "FFD040",
+		"dust": "D0B0E0",
+		"shade": "080018",
+		"rayStrength": 0.24,
+		"bFlip": true,
+		"skyShift": -300,
+		"midShift": -650,
+		"midLift": -50,
+		"midScale": 1.07
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "smash-copper-confetti",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 580,
+			"gapSize": 330,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1130,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1860,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"portals": [
+		{
+			"x": 930,
+			"z": 580,
+			"toX": 1330,
+			"toZ": 860
+		},
+		{
+			"x": 1660,
+			"z": 820,
+			"toX": 2060,
+			"toZ": 1100
+		}
+	],
+	"blocks": [
+		{
+			"material": "barrel",
+			"x": 2018,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "marble",
+			"x": 2131,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "marble",
+			"x": 2481,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "armored",
+			"x": 2247,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2380,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "marble",
+			"x": 2306,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2306,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2551,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "marble",
+			"x": 2901,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "target",
+			"x": 2785,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2652,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "marble",
+			"x": 2726,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2726,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 3066,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_cosmos",
+			"x": -480,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 439,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 968,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1389,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2374,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 633,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1631,
+			"z": -40,
+			"height": 145,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -840,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 2950,
+			"z": 450
+		}
+	]
+}

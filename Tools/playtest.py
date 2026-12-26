@@ -2,6 +2,7 @@
 
 python Tools/playtest.py all --out results.json
 python Tools/playtest.py 7 12 13 --attempts 40 --power
+python Tools/playtest.py 26-50 --out results.json          # a range of levels
 No window opens and no sound plays. Give --game to use another build than Play.
 """
 import argparse, json, os, pathlib, re, subprocess, sys, tempfile
@@ -13,6 +14,12 @@ DRAFTS = rl.ROOT / "Tools/gm_drafts"
 GAME = rl.ROOT / "Play"
 BELOW_NORMAL = 0x4000
 SEEDS = 2  # each level is split over this many runs, so one long level does not hold up the rest
+
+
+def numbers(text):
+    """"12" or a range such as "26-50"."""
+    first, _, last = text.partition("-")
+    return range(int(first), int(last or first) + 1)
 
 
 def command(exe, slot, draft, attempts, seed, mode, folder):
@@ -65,8 +72,8 @@ def main(argv=None):
     exe = pathlib.Path(args.game) / "FlapSmash/Binaries/Win64/FlapSmash.exe"
     if not exe.exists():
         raise SystemExit(f"no game at {exe}")
-    files = {int(f.name[:2]): f.resolve() for f in pathlib.Path(args.drafts).glob("[0-9][0-9]-*.json")}
-    wanted = sorted(files) if args.slots == ["all"] else [int(s) for s in args.slots]
+    files = {rl.number_of(f.name): f.resolve() for f in pathlib.Path(args.drafts).glob("[0-9]*-*.json")}
+    wanted = sorted(files) if args.slots == ["all"] else [n for s in args.slots for n in numbers(s)]
     missing = [s for s in wanted if s not in files]
     if missing:
         raise SystemExit(f"no draft for slot {missing}")

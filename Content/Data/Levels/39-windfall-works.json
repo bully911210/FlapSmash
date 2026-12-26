@@ -1,0 +1,284 @@
+{
+	"name": "Windfall Works",
+	"world": "foundry",
+	"hint": "Ride the wind to the barrels",
+	"chapter": "Bombardier",
+	"look": {
+		"hue": -26,
+		"saturation": 1.09,
+		"skyTint": "E0FFB0",
+		"midTint": "D0F8A0",
+		"groundTint": "D8F0B0",
+		"air": "embers",
+		"glow": "B0FF40",
+		"dust": "D0FF90",
+		"shade": "102000",
+		"rayStrength": 0.1,
+		"bFlip": false,
+		"skyShift": 450,
+		"midShift": -50,
+		"midLift": -100,
+		"midScale": 1.31
+	},
+	"birds": 2,
+	"flaps": 3,
+	"rewardId": "smash-coral-bubbles",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 680,
+			"gapZ": 380,
+			"gapSize": 270,
+			"travel": 100,
+			"seconds": 3.5
+		},
+		{
+			"x": 1240,
+			"gapZ": 900,
+			"gapSize": 330,
+			"travel": 100,
+			"seconds": 4.1
+		}
+	],
+	"winds": [
+		{
+			"x": 950,
+			"width": 340,
+			"height": 900,
+			"lift": 4.1
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1880,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "metal",
+			"x": 2015,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2165,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2475,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2785,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "armored",
+			"x": 2320,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2630,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2475,
+			"z": 175.0,
+			"width": 770,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2015,
+			"z": 223.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2320,
+			"z": 316.0,
+			"width": 116,
+			"height": 132,
+			"float": 25
+		},
+		{
+			"material": "barrel",
+			"x": 2630,
+			"z": 316.0,
+			"width": 116,
+			"height": 132,
+			"float": 25
+		},
+		{
+			"material": "metal",
+			"x": 2915,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 3115,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 3015,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2915,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 3115,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 3015,
+			"z": 475.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2915,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 3115,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "metal",
+			"x": 3015,
+			"z": 725.0,
+			"width": 250,
+			"height": 50
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_foundry",
+			"x": -533,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 503,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 862,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1430,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1872,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2421,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2960,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -574,
+			"z": -40,
+			"height": 125,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 585,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -920,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": -14
+		}
+	],
+	"eggs": [
+		{
+			"x": 1550,
+			"z": 750
+		}
+	]
+}

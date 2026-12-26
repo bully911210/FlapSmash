@@ -541,7 +541,8 @@ void AFlapGameMode::DrawTrail(float DeltaSeconds)
 			Stage->Fx->Emit(EFx::Dot, Dot);
 			continue;
 		}
-		const FLinearColor Color = Hex(Trail->Color);
+		bSecondColor = !bSecondColor && !Trail->Color2.IsEmpty();
+		const FLinearColor Color = Hex(bSecondColor ? Trail->Color2 : Trail->Color);
 		Dot.Color = Color.CopyWithNewOpacity(0.28f);
 		Stage->Fx->Emit(EFx::Dot, Dot);
 		if (FMath::RandHelper(Kind == EFx::Ring || Kind == EFx::Feather ? 4 : 2) == 0)
@@ -764,6 +765,29 @@ void AFlapGameMode::CatchEscapes()
 	}
 }
 
+void AFlapGameMode::SmashBurst(const FRewardDef& Smash, const FVector2D& At)
+{
+	const EFx Kind = TrailFx(Smash.Particle);
+	const FLinearColor Color = Hex(Smash.Color);
+	const bool bRing = Kind == EFx::Ring;
+	const int32 Count = bRing ? 5 : 26;
+	for (int32 i = 0; i < Count; ++i)
+	{
+		const float Angle = FMath::FRandRange(0.f, UE_TWO_PI);
+		const float Speed = FMath::FRandRange(180.f, bRing ? 420.f : 900.f);
+		FParticle P;
+		P.Position = At;
+		P.Velocity = FVector2D(FMath::Cos(Angle), FMath::Sin(Angle)) * Speed;
+		P.Life = FMath::FRandRange(0.6f, 1.2f);
+		P.StartSize = FMath::FRandRange(50.f, 105.f);
+		P.EndSize = bRing ? 330.f : 12.f;
+		P.Spin = FMath::FRandRange(-260.f, 260.f);
+		P.Gravity = Kind == EFx::Shard || Kind == EFx::Feather ? 420.f : 90.f;
+		P.Color = FLinearColor(Color.R * 1.5f, Color.G * 1.5f, Color.B * 1.5f, 0.9f);
+		Stage->Fx->Emit(Kind, P);
+	}
+}
+
 void AFlapGameMode::BreakBlock(ABlock* Block)
 {
 	static const TCHAR* const Cheers[] = { TEXT("SMASH!"), TEXT("DOUBLE SMASH!"), TEXT("TRIPLE SMASH!"), TEXT("MEGA SMASH!"), TEXT("TOTAL CHAOS!") };
@@ -780,8 +804,14 @@ void AFlapGameMode::BreakBlock(ABlock* Block)
 	if (bVillain)
 	{
 		Art.Play(TEXT("yelp"), 1.f, Kind == EBlockKind::King ? 0.6f : 0.9f);
-		Stage->Fx->Explosion(At, 210.f, Gold);
-		Stage->Fx->Sparkle(At, Gold, 24, 760.f);
+		const FRewardDef* Smash = Worn(TEXT("smash"));
+		const FLinearColor Color = Smash ? Hex(Smash->Color) : Gold;
+		Stage->Fx->Explosion(At, 210.f, Color);
+		Stage->Fx->Sparkle(At, Color, 24, 760.f);
+		if (Smash)
+		{
+			SmashBurst(*Smash, At);
+		}
 		Stage->Fx->Puff(At, FLinearColor(1.f, 0.45f, 0.5f, 0.75f), 12, 330.f, 170.f);
 		Stage->Shake(0.55f);
 		Stage->Shock(At, 1.f);

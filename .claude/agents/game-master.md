@@ -21,6 +21,13 @@ easy, steady, tricky, hard, adept. The numbers for each (blocks, buildings, vill
 ## Your tools
 `Tools/structures.py` (buildings), `Tools/game_master.py` (design, judge, report). Drafts live in `Tools/gm_drafts`.
 Slots 1, 6, 10, 11 and 20 are hand made and stay.
+Slots 26 to 100 are the technique ladder: `Tools/ladder.json` (what each level asks for), `Tools/techniques.py` (gates, gadgets and castles for each technique), `Tools/standin.py` (estimates win rates without Unreal; needs `pip install pymunk`).
+
+## The ladder
+- One new technique per chapter: shown alone, then armoured, then mixed with earlier ones, then a king.
+- The technique must be needed. The report's `without` figure is the win rate with its pad, wind, portal or barrel taken away. It should be far below the win rate.
+- A hard way in earns a compact castle. A hard castle earns a plain way in.
+- Draft with `python Tools/game_master.py ladder 54 --seed 3`; add `--ship` to put it in the game. The estimate is off by about 11 points, so say "estimated" until `playtest.py` has played it.
 
 ## The work loop
 1. Read the brief, `Tools/levels_plan.json` and README "Checking levels".

@@ -1,0 +1,247 @@
+{
+	"name": "Moonfall",
+	"world": "cosmos",
+	"hint": "Bounce into the portal",
+	"chapter": "Trapdoor",
+	"look": {
+		"hue": 24,
+		"saturation": 1.03,
+		"skyTint": "FFD8F8",
+		"midTint": "F0C8F0",
+		"groundTint": "F8E0F0",
+		"air": "petals",
+		"glow": "FFB0F0",
+		"dust": "FFE0F8",
+		"shade": "280828",
+		"rayStrength": 0.17,
+		"bFlip": false,
+		"skyShift": 900,
+		"midShift": -450,
+		"midLift": 50,
+		"midScale": 0.92
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "trail-ruby-mist",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 680,
+			"gapZ": 460,
+			"gapSize": 490,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1306,
+			"gapZ": 1180,
+			"gapSize": 610,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1776,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 950,
+			"z": 0,
+			"speed": 1339
+		}
+	],
+	"portals": [
+		{
+			"x": 1576,
+			"z": 1120,
+			"toX": 1976,
+			"toZ": 840
+		}
+	],
+	"blocks": [
+		{
+			"material": "target",
+			"x": 1976,
+			"z": 473.0,
+			"width": 146,
+			"height": 146,
+			"float": 51
+		},
+		{
+			"material": "target",
+			"x": 1976,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2143,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 2483,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 2313,
+			"z": 251.0,
+			"width": 414,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2228,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "ice",
+			"x": 2173,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 2453,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 2313,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2313,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2213,
+			"z": 642.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2413,
+			"z": 642.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2313,
+			"z": 767.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2313,
+			"z": 865.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_cosmos",
+			"x": -484,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 485,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1370,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2468,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 3028,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -529,
+			"z": -40,
+			"height": 125,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 585,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1675,
+			"z": -40,
+			"height": 115,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -900,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1050,
+			"z": 250
+		}
+	]
+}

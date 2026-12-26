@@ -1,0 +1,231 @@
+{
+	"name": "Ribbon Road",
+	"world": "cosmos",
+	"hint": "Three gates so save your flaps",
+	"chapter": "Switchback",
+	"look": {
+		"hue": 0,
+		"saturation": 1.0,
+		"skyTint": "FFFFFF",
+		"midTint": "FFFFFF",
+		"groundTint": "FFFFFF",
+		"air": "stars",
+		"glow": "8BF5D0",
+		"dust": "8C8AD8",
+		"shade": "04061A",
+		"rayStrength": 0.06,
+		"bFlip": true,
+		"skyShift": 350,
+		"midShift": 900,
+		"midLift": -150,
+		"midScale": 1.04
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "trail-cobalt-stars",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 630,
+			"gapZ": 470,
+			"gapSize": 470,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1213,
+			"gapZ": 750,
+			"gapSize": 530,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1850,
+			"gapZ": 580,
+			"gapSize": 580,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 2420,
+			"z": 120.0,
+			"width": 50,
+			"height": 240
+		},
+		{
+			"material": "marble",
+			"x": 2640,
+			"z": 120.0,
+			"width": 50,
+			"height": 240
+		},
+		{
+			"material": "marble",
+			"x": 2530,
+			"z": 265.0,
+			"width": 270,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2430,
+			"z": 390.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2630,
+			"z": 390.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "marble",
+			"x": 2530,
+			"z": 515.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2530,
+			"z": 613.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2355,
+			"z": 85.0,
+			"width": 50,
+			"height": 170
+		},
+		{
+			"material": "marble",
+			"x": 2225,
+			"z": 85.0,
+			"width": 50,
+			"height": 170
+		},
+		{
+			"material": "marble",
+			"x": 2290,
+			"z": 195.0,
+			"width": 180,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2705,
+			"z": 85.0,
+			"width": 50,
+			"height": 170
+		},
+		{
+			"material": "marble",
+			"x": 2835,
+			"z": 85.0,
+			"width": 50,
+			"height": 170
+		},
+		{
+			"material": "marble",
+			"x": 2770,
+			"z": 195.0,
+			"width": 180,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2770,
+			"z": 293.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_cosmos",
+			"x": 506,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 973,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1297,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1801,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 2417,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2956,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 646,
+			"z": -40,
+			"height": 150,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1614,
+			"z": -40,
+			"height": 160,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -860,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1550,
+			"z": 350
+		}
+	]
+}

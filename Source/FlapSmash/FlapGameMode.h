@@ -159,6 +159,8 @@ private:
 	void HandleBlockHit(ABlock* Block, float Damage, bool bByBird);
 	void HitKing(ABlock* King, bool bCounts);
 	void BreakBlock(ABlock* Block);
+	/** The worn smash: particles that fly out of a beaten villain. */
+	void SmashBurst(const FRewardDef& Smash, const FVector2D& At);
 	void Blast(const FBlast& B);
 	void Win(const FVector2D& LastSpot);
 	void OnKnock(ABird& B, const FHitResult& Hit, float Knock);
@@ -208,6 +210,8 @@ private:
 	bool bReborn = false;
 	FVector2D FocusSpot = FVector2D::ZeroVector;
 	FVector2D TrailSpot = FVector2D::ZeroVector;
+	/** Which of a royal trail's two colours came last. */
+	bool bSecondColor = false;
 	int32 LevelIndex = 0;
 	int32 Combo = 0;
 	int32 KingSpot = 0;

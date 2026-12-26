@@ -1,0 +1,249 @@
+{
+	"name": "Springboard Woods",
+	"world": "meadow",
+	"hint": "Bounce in and tip the walls",
+	"chapter": "Timberfall",
+	"look": {
+		"hue": -28,
+		"saturation": 0.91,
+		"skyTint": "C8F0D8",
+		"midTint": "B8E0C8",
+		"groundTint": "C8E8D0",
+		"air": "embers",
+		"glow": "60E0B0",
+		"dust": "A0D8C0",
+		"shade": "041C14",
+		"rayStrength": 0.07,
+		"bFlip": true,
+		"skyShift": 650,
+		"midShift": -150,
+		"midLift": 250,
+		"midScale": 1.15
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "trail-rose-petals",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 620,
+			"gapZ": 380,
+			"gapSize": 370,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1200,
+			"gapZ": 1040,
+			"gapSize": 430,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 870,
+			"z": 0,
+			"speed": 1488
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1900,
+			"z": 180.0,
+			"width": 60,
+			"height": 360
+		},
+		{
+			"material": "wood",
+			"x": 1900,
+			"z": 410.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "wood",
+			"x": 2090,
+			"z": 180.0,
+			"width": 60,
+			"height": 360
+		},
+		{
+			"material": "wood",
+			"x": 2090,
+			"z": 410.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "armored",
+			"x": 2233,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2393,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2313,
+			"z": 219.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2521,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2721,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2621,
+			"z": 185.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2521,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2721,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2621,
+			"z": 395.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2521,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2721,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2621,
+			"z": 605.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2521,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2721,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2621,
+			"z": 815.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2621,
+			"z": 906.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": -471,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 873,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1270,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2449,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 578,
+			"z": -40,
+			"height": 125,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -880,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1550,
+			"z": 850
+		}
+	]
+}

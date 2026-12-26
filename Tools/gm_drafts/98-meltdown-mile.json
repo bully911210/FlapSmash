@@ -1,0 +1,253 @@
+{
+	"name": "Meltdown Mile",
+	"world": "foundry",
+	"hint": "Tunnel and spring and light the fuse",
+	"chapter": "Daybreak",
+	"look": {
+		"hue": 6,
+		"saturation": 1.15,
+		"skyTint": "FFC0A0",
+		"midTint": "F8A890",
+		"groundTint": "F0B8A8",
+		"air": "embers",
+		"glow": "FF6020",
+		"dust": "FFB080",
+		"shade": "200400",
+		"rayStrength": 0.11,
+		"bFlip": false,
+		"skyShift": -350,
+		"midShift": -150,
+		"midLift": 75,
+		"midScale": 1.18
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "trail-silver-rings",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 430,
+			"gapSize": 290,
+			"travel": 120,
+			"seconds": 3.0
+		},
+		{
+			"x": 880,
+			"gapZ": 430,
+			"gapSize": 290,
+			"travel": 120,
+			"seconds": 3.0
+		},
+		{
+			"x": 1090,
+			"gapZ": 430,
+			"gapSize": 290,
+			"travel": 120,
+			"seconds": 3.0
+		},
+		{
+			"x": 1670,
+			"gapZ": 1080,
+			"gapSize": 350,
+			"travel": -120,
+			"seconds": 3.0
+		}
+	],
+	"pads": [
+		{
+			"x": 1340,
+			"z": 0,
+			"speed": 1514
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 2030,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "barrel",
+			"x": 2148,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2261,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 2611,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "armored",
+			"x": 2377,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2510,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2436,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2436,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2681,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 3031,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "target",
+			"x": 2915,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2782,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2856,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2856,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_foundry",
+			"x": 387,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 846,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1323,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1865,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2441,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 3017,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -527,
+			"z": -40,
+			"height": 170,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 673,
+			"z": -40,
+			"height": 150,
+			"layer": 1,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1669,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -880,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": -9
+		}
+	],
+	"eggs": [
+		{
+			"x": 2050,
+			"z": 450
+		}
+	]
+}

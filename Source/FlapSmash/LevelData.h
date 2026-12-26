@@ -29,13 +29,15 @@ struct FRewardDef
 	UPROPERTY() FString Description;
 	UPROPERTY() FString Color;
 	UPROPERTY() FString Icon;
-	/** power, hat, trail, skin or perk. One of each kind is worn at a time; perks always work once won. */
+	/** power, hat, trail, skin, smash or perk. One of each kind is worn at a time; perks always work once won. */
 	UPROPERTY() FString Kind = TEXT("power");
 	/** For a power: comet, frost, thunder or hole. For a perk: flap, blast, feather or luck. */
 	UPROPERTY() FString Power;
 	/** For a skin: how far the bird's colours turn, in degrees. */
 	UPROPERTY() float Hue = 0.f;
-	/** For a trail: the particle it is made of: dot, star, glow, shard, feather or ring. */
+	/** For a trail: a second colour that takes turns with the first. Empty means one colour. */
+	UPROPERTY() FString Color2;
+	/** For a trail or a smash: the particle it is made of: dot, star, glow, shard, feather or ring. */
 	UPROPERTY() FString Particle;
 };
 
@@ -155,7 +157,7 @@ struct FPortalDef
 	UPROPERTY() float ToZ = 0.f;
 };
 
-/** A column of rising air. Lift is the push, where 1 cancels normal gravity. */
+/** A column of moving air. Lift is the push, where 1 cancels normal gravity. Below 0 it blows down. */
 USTRUCT()
 struct FWindDef
 {

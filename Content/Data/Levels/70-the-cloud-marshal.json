@@ -1,0 +1,251 @@
+{
+	"name": "The Cloud Marshal",
+	"world": "meadow",
+	"hint": "Climb to his balcony",
+	"chapter": "Skystep",
+	"look": {
+		"hue": 16,
+		"saturation": 1.068,
+		"skyTint": "F7F2FF",
+		"midTint": "F2EEFF",
+		"groundTint": "F2EEF7",
+		"air": "embers",
+		"glow": "FFD040",
+		"dust": "D0B0E0",
+		"shade": "080018",
+		"rayStrength": 0.24,
+		"bFlip": true,
+		"skyShift": 50,
+		"midShift": 50,
+		"midLift": 250,
+		"midScale": 1.22
+	},
+	"birds": 4,
+	"flaps": 4,
+	"rewardId": "royal-skystep",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 640,
+			"gapZ": 380,
+			"gapSize": 410,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1630,
+			"gapZ": 1080,
+			"gapSize": 500,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 870,
+			"z": 0,
+			"speed": 1298
+		},
+		{
+			"x": 1300,
+			"z": 490,
+			"speed": 1120
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1907,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2237,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2072,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2072,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 1927,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2217,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2072,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2072,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "wood",
+			"x": 2337,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2667,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2502,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2502,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "king",
+			"x": 2072,
+			"z": 665.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -424,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 487,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 912,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1280,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1735,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2438,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2949,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -558,
+			"z": -40,
+			"height": 125,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 605,
+			"z": -40,
+			"height": 140,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -840,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2502,
+			"z": 396
+		},
+		{
+			"x": 2072,
+			"z": 666
+		},
+		{
+			"x": 2844,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 1250,
+			"z": 650
+		}
+	]
+}

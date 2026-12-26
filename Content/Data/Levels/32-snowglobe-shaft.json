@@ -1,0 +1,282 @@
+{
+	"name": "Snowglobe Shaft",
+	"world": "frost",
+	"hint": "Let the wind save your flaps",
+	"chapter": "Skylift",
+	"look": {
+		"hue": -20,
+		"saturation": 1.12,
+		"skyTint": "C8FFE8",
+		"midTint": "B0F0E8",
+		"groundTint": "D0F0FF",
+		"air": "stars",
+		"glow": "70FFC0",
+		"dust": "C0FFF0",
+		"shade": "042030",
+		"rayStrength": 0.14,
+		"bFlip": true,
+		"skyShift": 300,
+		"midShift": -100,
+		"midLift": 150,
+		"midScale": 0.86
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "smash-indigo-shockwave",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 650,
+			"gapZ": 380,
+			"gapSize": 420,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1210,
+			"gapZ": 980,
+			"gapSize": 480,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"winds": [
+		{
+			"x": 920,
+			"width": 340,
+			"height": 900,
+			"lift": 4.2
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1887,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 2227,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 2057,
+			"z": 251.0,
+			"width": 414,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 1972,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "armored",
+			"x": 2117,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 1917,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 2197,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 2057,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2057,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2319,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2519,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2419,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2419,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2319,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2519,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2419,
+			"z": 475.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2319,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2519,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2419,
+			"z": 725.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2419,
+			"z": 823.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -504,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 410,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 955,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1426,
+			"z": 0,
+			"height": 290,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1831,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2437,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 2946,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 675,
+			"z": -40,
+			"height": 145,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1663,
+			"z": -40,
+			"height": 165,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -820,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 250
+		}
+	]
+}

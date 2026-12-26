@@ -1,0 +1,275 @@
+{
+	"name": "The Hunted Huntsman",
+	"world": "frost",
+	"hint": "Four birds and three royal hits",
+	"chapter": "Marksman",
+	"look": {
+		"hue": 4,
+		"saturation": 1.112,
+		"skyTint": "FFD0B8",
+		"midTint": "FABEAC",
+		"groundTint": "F4CABE",
+		"air": "embers",
+		"glow": "FF6020",
+		"dust": "FFB080",
+		"shade": "200400",
+		"rayStrength": 0.11,
+		"bFlip": false,
+		"skyShift": -800,
+		"midShift": 100,
+		"midLift": -25,
+		"midScale": 1.31
+	},
+	"birds": 4,
+	"flaps": 4,
+	"rewardId": "royal-marksman",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 650,
+			"gapZ": 380,
+			"gapSize": 380,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1210,
+			"gapZ": 900,
+			"gapSize": 440,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"winds": [
+		{
+			"x": 920,
+			"width": 340,
+			"height": 900,
+			"lift": 4.0
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1887,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2217,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2052,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2052,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 1907,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2197,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2052,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2052,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "ice",
+			"x": 2317,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2647,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2482,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2482,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2337,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2627,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2482,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2482,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "king",
+			"x": 2052,
+			"z": 665.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -535,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 450,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 967,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1828,
+			"z": 0,
+			"height": 280,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 2330,
+			"z": 0,
+			"height": 240,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 3031,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -539,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 583,
+			"z": -40,
+			"height": 150,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1648,
+			"z": -40,
+			"height": 140,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -880,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2482,
+			"z": 666
+		},
+		{
+			"x": 2052,
+			"z": 666
+		},
+		{
+			"x": 2824,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 1550,
+			"z": 350
+		}
+	]
+}

@@ -1,0 +1,260 @@
+{
+	"name": "The Gunpowder Earl",
+	"world": "foundry",
+	"hint": "Light his cellar",
+	"chapter": "Powderline",
+	"look": {
+		"hue": -8,
+		"saturation": 1.0,
+		"skyTint": "90A0C8",
+		"midTint": "9098C0",
+		"groundTint": "9CA8C8",
+		"air": "snow",
+		"glow": "80A0FF",
+		"dust": "98A8E0",
+		"shade": "000210",
+		"rayStrength": 0.04,
+		"bFlip": false,
+		"skyShift": 100,
+		"midShift": 50,
+		"midLift": 150,
+		"midScale": 1.17
+	},
+	"birds": 5,
+	"flaps": 4,
+	"rewardId": "royal-powderline",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 610,
+			"gapZ": 560,
+			"gapSize": 380,
+			"travel": 100,
+			"seconds": 3.5
+		},
+		{
+			"x": 1170,
+			"gapZ": 740,
+			"gapSize": 530,
+			"travel": 100,
+			"seconds": 4.1
+		}
+	],
+	"blocks": [
+		{
+			"material": "barrel",
+			"x": 1908,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2027,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2357,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2192,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2117,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2252,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2457,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2787,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2622,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2547,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2682,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2477,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2767,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2622,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2622,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "king",
+			"x": 2192,
+			"z": 395.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_foundry",
+			"x": -425,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 394,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 879,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1367,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1843,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2409,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2926,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 621,
+			"z": -40,
+			"height": 170,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1622,
+			"z": -40,
+			"height": 160,
+			"layer": 1,
+			"spin": -9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -820,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": -9
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2622,
+			"z": 666
+		},
+		{
+			"x": 2192,
+			"z": 396
+		},
+		{
+			"x": 2964,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 950,
+			"z": 750
+		}
+	]
+}

@@ -14,8 +14,11 @@ POWERS = ["", "comet", "frost", "thunder", "hole", "comet,frost,thunder,hole"]
 STRONG = "horizon:3,nova:3,keg:4,twin:3,storm:3,charge:2,birds:3"
 
 
+LEVELS = pathlib.Path(__file__).resolve().parent.parent / "Content/Data/Levels"
+
+
 def jobs(attempts, runs):
-    for level in range(25):
+    for level in range(len(list(LEVELS.glob("*.json")))):
         for power in POWERS:
             flags = [f"-Level={level}", f"-Random={attempts}", f"-Seed={level + 1}"]
             yield flags + ([f"-Powers={power}", f"-Upgrades={STRONG}"] if power else [])

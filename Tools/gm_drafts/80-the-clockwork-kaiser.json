@@ -1,0 +1,231 @@
+{
+	"name": "The Clockwork Kaiser",
+	"world": "foundry",
+	"hint": "Strike when both gates open",
+	"chapter": "Clockwork",
+	"look": {
+		"hue": -12,
+		"saturation": 1.06,
+		"skyTint": "D0F8FF",
+		"midTint": "C0ECFF",
+		"groundTint": "E0FAFF",
+		"air": "snow",
+		"glow": "90F0FF",
+		"dust": "E0FFFF",
+		"shade": "04283A",
+		"rayStrength": 0.15,
+		"bFlip": false,
+		"skyShift": 250,
+		"midShift": 350,
+		"midLift": 200,
+		"midScale": 1.12
+	},
+	"birds": 4,
+	"flaps": 4,
+	"rewardId": "royal-clockwork",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 560,
+			"gapSize": 360,
+			"travel": 120,
+			"seconds": 3.0
+		},
+		{
+			"x": 1230,
+			"gapZ": 720,
+			"gapSize": 470,
+			"travel": -120,
+			"seconds": 3.0
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1887,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2217,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2052,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2052,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 1907,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2197,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2052,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2052,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2317,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2647,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2482,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2482,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "king",
+			"x": 2052,
+			"z": 665.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_foundry",
+			"x": 465,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 826,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1418,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1740,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2372,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2869,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -575,
+			"z": -40,
+			"height": 165,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 659,
+			"z": -40,
+			"height": 110,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -820,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2482,
+			"z": 396
+		},
+		{
+			"x": 2052,
+			"z": 666
+		},
+		{
+			"x": 2824,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 450
+		}
+	]
+}

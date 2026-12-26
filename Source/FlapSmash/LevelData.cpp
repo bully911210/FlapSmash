@@ -67,7 +67,7 @@ bool LevelData::ParseCatalog(const FString& Json, FCatalog& Out, FString& OutErr
 	}
 	for (const FRewardDef& R : Out.Rewards)
 	{
-		static const TSet<FString> Kinds = { TEXT("power"), TEXT("hat"), TEXT("trail"), TEXT("skin"), TEXT("perk") };
+		static const TSet<FString> Kinds = { TEXT("power"), TEXT("hat"), TEXT("trail"), TEXT("skin"), TEXT("smash"), TEXT("perk") };
 		if (R.Id.IsEmpty() || R.Name.IsEmpty() || !Kinds.Contains(R.Kind) || ((R.Kind == TEXT("power") || R.Kind == TEXT("perk")) && R.Power.IsEmpty()))
 		{
 			OutError = FString::Printf(TEXT("reward '%s' needs an id, a name and a known kind, and powers and perks need a power"), *R.Id);
@@ -179,7 +179,12 @@ bool LevelData::LoadAll(FCatalog& OutCatalog, TArray<FLevelDef>& OutLevels, FStr
 
 	TArray<FString> Files;
 	IFileManager::Get().FindFiles(Files, *(DataDir / TEXT("Levels/*.json")), true, false);
-	Files.Sort();
+	// By number, not by letter, or level 100 would follow level 10.
+	Files.Sort([](const FString& A, const FString& B)
+	{
+		const int32 NumberA = FCString::Atoi(*A), NumberB = FCString::Atoi(*B);
+		return NumberA == NumberB ? A < B : NumberA < NumberB;
+	});
 	for (const FString& File : Files)
 	{
 		FLevelDef Level;

@@ -1,0 +1,268 @@
+{
+	"name": "Borrowed Wings",
+	"world": "meadow",
+	"hint": "One flap and the wind to the barrels",
+	"chapter": "Featherfall",
+	"look": {
+		"hue": -8,
+		"saturation": 1.028,
+		"skyTint": "F5FFE6",
+		"midTint": "F1FDE1",
+		"groundTint": "F2FAE6",
+		"air": "embers",
+		"glow": "B0FF40",
+		"dust": "D0FF90",
+		"shade": "102000",
+		"rayStrength": 0.1,
+		"bFlip": false,
+		"skyShift": -300,
+		"midShift": 400,
+		"midLift": 0,
+		"midScale": 1.34
+	},
+	"birds": 2,
+	"flaps": 1,
+	"rewardId": "trail-coral-petals",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 620,
+			"gapZ": 380,
+			"gapSize": 360,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1180,
+			"gapZ": 980,
+			"gapSize": 420,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 940,
+			"z": 720
+		}
+	],
+	"winds": [
+		{
+			"x": 890,
+			"width": 340,
+			"height": 900,
+			"lift": 4.0
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1925,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "wood",
+			"x": 2075,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "wood",
+			"x": 2385,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "wood",
+			"x": 2695,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "armored",
+			"x": 2230,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2540,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2385,
+			"z": 175.0,
+			"width": 770,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 1925,
+			"z": 223.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2230,
+			"z": 309.0,
+			"width": 116,
+			"height": 132,
+			"float": 28
+		},
+		{
+			"material": "barrel",
+			"x": 2540,
+			"z": 329.0,
+			"width": 116,
+			"height": 132,
+			"float": 28
+		},
+		{
+			"material": "wood",
+			"x": 2825,
+			"z": 95.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "wood",
+			"x": 3025,
+			"z": 95.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "wood",
+			"x": 3225,
+			"z": 95.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "wood",
+			"x": 3025,
+			"z": 215.0,
+			"width": 450,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2825,
+			"z": 335.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "wood",
+			"x": 3025,
+			"z": 335.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "wood",
+			"x": 3225,
+			"z": 335.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "wood",
+			"x": 3025,
+			"z": 455.0,
+			"width": 450,
+			"height": 50
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -521,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 511,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 831,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1429,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2365,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2955,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -581,
+			"z": -40,
+			"height": 125,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1622,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -860,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 2750,
+			"z": 750
+		}
+	]
+}

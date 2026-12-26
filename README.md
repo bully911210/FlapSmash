@@ -2,7 +2,7 @@
 
 Pull the slingshot, flap through the gates, then blow the whole tower apart.
 
-A 2D PC game made in Unreal Engine 5.9: 25 levels, five kings, four bird powers, and a Wild Run mode where the powers stack.
+A 2D PC game made in Unreal Engine 5.9: 100 levels, 20 kings, four bird powers, and a Wild Run mode where the powers stack.
 
 ![A bird uses all four powers at once in a Wild Run](docs/fusion.gif)
 
@@ -43,8 +43,25 @@ Ten levels, three lives. Pick a power to start, then one of three upgrade cards 
 | Foundry | 11 to 15 | Moving pistons, exploding barrels, armoured villains |
 | Starfall | 16 to 20 | Low gravity, portals |
 | Eclipse | 21 to 25 | Everything together, in all four worlds |
+| Springstep | 26 to 30 | Bouncing through a high gate |
+| Skylift | 31 to 35 | Riding a rising wind |
+| Bombardier | 36 to 40 | Dropping hanging barrels through a thick roof |
+| Switchback | 41 to 45 | Three gates: up, down and up again |
+| Timberfall | 46 to 50 | Tipping tall walls onto villains |
+| Undertow | 51 to 55 | Falling wind that drags the bird down |
+| Powderline | 56 to 60 | One barrel that lights a whole chain |
+| Trapdoor | 61 to 65 | A walled off castle, entered by portal from above |
+| Skystep | 66 to 70 | Climbing from pad to pad |
+| Needle | 71 to 75 | A long narrow tunnel |
+| Clockwork | 76 to 80 | Gates that move against each other |
+| Relay | 81 to 85 | Two portals in a row |
+| Featherfall | 86 to 90 | One flap for the whole flight |
+| Marksman | 91 to 95 | Two birds only |
+| Daybreak | 96 to 100 | Three or more techniques in every level |
 
 The last level of each chapter is a king. He jumps away each time he is hit.
+
+![Levels 26 to 100, drawn from the level files with the game's sprites](docs/levels-26-100.jpg)
 
 ![The Meadow Monarch loses his platform](docs/king.gif)
 
@@ -77,7 +94,7 @@ Everything on screen is spawned from C++ and data files. There are no Blueprints
 
 ## The Game Master
 
-20 of the 25 levels were designed by the Game Master: a level designer persona in `.claude/agents/game-master.md` with Python tools. It works in five steps, easy, steady, tricky, hard and adept. Each step sets the size of the buildings, the armour, the gaps, and how often a test player should win. Levels 1, 6, 10, 11 and 20 are made from recipes in `Tools/levels_plan.json`.
+95 of the 100 levels were designed by the Game Master: a level designer persona in `.claude/agents/game-master.md` with Python tools. It works in five steps, easy, steady, tricky, hard and adept. Each step sets the size of the buildings, the armour, the gaps, and how often a test player should win. Levels 1, 6, 10, 11 and 20 are made from recipes in `Tools/levels_plan.json`.
 
 ```
 python Tools/game_master.py design 12 --step hard --seed 3   # draft a level
@@ -86,6 +103,20 @@ python Tools/game_master.py judge results.json               # make it easier or
 ```
 
 Drafts go to `Tools/gm_drafts`. Copy one into `Content/Data/Levels` to ship it.
+
+### The technique ladder
+
+Levels 26 to 100 each ask for a technique. A chapter teaches one, mixes it with earlier ones, and ends with a king. `Tools/ladder.json` lists them and `Tools/techniques.py` builds them.
+
+```
+python Tools/game_master.py ladder 26,27 --seed 4    # draft these levels again
+python Tools/game_master.py ladder all --ship        # draft all 75 and put them in the game
+python Tools/standin.py play 26 27                   # estimate a win rate without Unreal (needs pymunk)
+```
+
+The stand-in (`Tools/standin.py`) copies the game's rules and its sloppy test player into a small Python physics engine. For each draft it estimates the win rate, and the win rate with the technique's pad, wind, portal or barrel taken away. On the first 25 levels its estimates were 11 points off on average, so the real test player has the last word. What is still to be checked in the game is in `docs/LEVELS-26-100.md`.
+
+`python Tools/draw_maps.py 26-50 --sheet 5` draws maps with the real sprites, without starting Unreal (run `Tools/build_art.py` once first).
 
 ## Remixing levels
 
@@ -121,11 +152,11 @@ python Tools/playtest.py all --out results.json            # win rate of every l
 python Tools/check_view.py --game Play                     # every living enemy stays on screen and uncovered
 ```
 
-`check_view.py` plays all 25 levels with each power, plus whole Wild Runs, and fails if an enemy was ever out of view, or behind a button, icon or word on a PC, phone or tablet screen.
+`check_view.py` plays all 100 levels with each power, plus whole Wild Runs, and fails if an enemy was ever out of view, or behind a button, icon or word on a PC, phone or tablet screen.
 
 To drive the bot yourself, run the game with `-AutoPlay`. It plays, logs each result and quits. It never touches your save.
 
-- `-Level=0` to `24` picks the level.
+- `-Level=0` to `99` picks the level.
 - `-Random=40 -Seed=1` plays 40 attempts like a sloppy player and logs how many it wins.
 - `-MaxFlaps=0` checks that a level cannot be won without flapping.
 - `-Equip=ember-comet` (or any reward id in the catalog) gives it a reward.

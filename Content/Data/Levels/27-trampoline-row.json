@@ -1,0 +1,258 @@
+{
+	"name": "Trampoline Row",
+	"world": "meadow",
+	"hint": "Low gate then pad then high gate",
+	"chapter": "Springstep",
+	"look": {
+		"hue": 3,
+		"saturation": 1.12,
+		"skyTint": "F0FFFF",
+		"midTint": "E8FFF0",
+		"groundTint": "FAFFE8",
+		"air": "petals",
+		"glow": "FFFFD0",
+		"dust": "FFFFFF",
+		"shade": "033028",
+		"rayStrength": 0.22,
+		"bFlip": false,
+		"skyShift": 300,
+		"midShift": -200,
+		"midLift": 100,
+		"midScale": 1.15
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "smash-sky-fireworks",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 380,
+			"gapSize": 460,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1250,
+			"gapZ": 1000,
+			"gapSize": 520,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 920,
+			"z": 0,
+			"speed": 1462
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1880,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "wood",
+			"x": 1967,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "wood",
+			"x": 2267,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "wood",
+			"x": 2117,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2117,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 1987,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "wood",
+			"x": 2247,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "wood",
+			"x": 2117,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2405,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2547,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2689,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2831,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2618,
+			"z": 165.0,
+			"width": 568,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2553,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2683,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2618,
+			"z": 345.0,
+			"width": 260,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2618,
+			"z": 443.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2412,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2824,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": -433,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 902,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1388,
+			"z": 0,
+			"height": 240,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1766,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2448,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 3039,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -599,
+			"z": -40,
+			"height": 160,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -880,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 350
+		}
+	]
+}

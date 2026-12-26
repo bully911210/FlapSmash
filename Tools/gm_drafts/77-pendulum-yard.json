@@ -1,0 +1,315 @@
+{
+	"name": "Pendulum Yard",
+	"world": "foundry",
+	"hint": "Wait and count then launch",
+	"chapter": "Clockwork",
+	"look": {
+		"hue": -26,
+		"saturation": 1.09,
+		"skyTint": "E0FFB0",
+		"midTint": "D0F8A0",
+		"groundTint": "D8F0B0",
+		"air": "embers",
+		"glow": "B0FF40",
+		"dust": "D0FF90",
+		"shade": "102000",
+		"rayStrength": 0.1,
+		"bFlip": true,
+		"skyShift": 850,
+		"midShift": -550,
+		"midLift": -150,
+		"midScale": 1.04
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "smash-coral-starburst",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 560,
+			"gapSize": 350,
+			"travel": 100,
+			"seconds": 3.5
+		},
+		{
+			"x": 1230,
+			"gapZ": 720,
+			"gapSize": 460,
+			"travel": -100,
+			"seconds": 3.5
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1921,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "metal",
+			"x": 2063,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "metal",
+			"x": 2205,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "metal",
+			"x": 2347,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "metal",
+			"x": 2134,
+			"z": 165.0,
+			"width": 568,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2069,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "metal",
+			"x": 2199,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "metal",
+			"x": 2134,
+			"z": 345.0,
+			"width": 260,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2134,
+			"z": 443.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 1928,
+			"z": 256.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "armored",
+			"x": 2340,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2668,
+			"z": 120.0,
+			"width": 50,
+			"height": 240
+		},
+		{
+			"material": "wood",
+			"x": 2888,
+			"z": 120.0,
+			"width": 50,
+			"height": 240
+		},
+		{
+			"material": "wood",
+			"x": 2778,
+			"z": 265.0,
+			"width": 270,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2678,
+			"z": 390.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2878,
+			"z": 390.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2778,
+			"z": 515.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2778,
+			"z": 613.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2603,
+			"z": 85.0,
+			"width": 50,
+			"height": 170
+		},
+		{
+			"material": "wood",
+			"x": 2473,
+			"z": 85.0,
+			"width": 50,
+			"height": 170
+		},
+		{
+			"material": "wood",
+			"x": 2538,
+			"z": 195.0,
+			"width": 180,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2538,
+			"z": 293.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2953,
+			"z": 85.0,
+			"width": 50,
+			"height": 170
+		},
+		{
+			"material": "wood",
+			"x": 3083,
+			"z": 85.0,
+			"width": 50,
+			"height": 170
+		},
+		{
+			"material": "wood",
+			"x": 3018,
+			"z": 195.0,
+			"width": 180,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 3018,
+			"z": 293.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2778,
+			"z": 356.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_foundry",
+			"x": -430,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 539,
+			"z": 0,
+			"height": 290,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1361,
+			"z": 0,
+			"height": 280,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1729,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2486,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 3014,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -611,
+			"z": -40,
+			"height": 145,
+			"layer": 1,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1664,
+			"z": -40,
+			"height": 165,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -860,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 650
+		}
+	]
+}

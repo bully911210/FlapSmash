@@ -540,8 +540,9 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 			const FLevelDef& Wanted = Mode->AllLevels()[LevelIndex];
 			const APlayerController* Player = GetWorld()->GetFirstPlayerController();
 			const AFlapHUD* Hud = Cast<AFlapHUD>(Player->GetHUD());
-			// Turns to the level's chapter first when its card is on another page.
-			ClickButton(Hud && Hud->ButtonSpot(Wanted.Name).X < 0.f ? Wanted.Chapter : Wanted.Name);
+			// Turns to the level's chapter first when its card is on another page, and page by page to a chapter whose tab is not on show.
+			const auto OnShow = [Hud](const FString& Label) { return !Hud || Hud->ButtonSpot(Label).X >= 0.f; };
+			ClickButton(OnShow(Wanted.Name) ? Wanted.Name : OnShow(Wanted.Chapter) ? Wanted.Chapter : FString(OnShow(TEXT("NEXT")) ? TEXT("NEXT") : TEXT("PREV")));
 		}
 		break;
 	case EFlapState::Intro:

@@ -1,0 +1,208 @@
+{
+	"name": "One Flap Wonder",
+	"world": "meadow",
+	"hint": "You get one flap so choose well",
+	"chapter": "Featherfall",
+	"look": {
+		"hue": 0,
+		"saturation": 1.0,
+		"skyTint": "FFFFFF",
+		"midTint": "FFFFFF",
+		"groundTint": "FFFFFF",
+		"air": "stars",
+		"glow": "8BF5D0",
+		"dust": "8C8AD8",
+		"shade": "04061A",
+		"rayStrength": 0.06,
+		"bFlip": true,
+		"skyShift": -50,
+		"midShift": 450,
+		"midLift": 150,
+		"midScale": 1.15
+	},
+	"birds": 5,
+	"flaps": 1,
+	"rewardId": "trail-rose-feathers",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 640,
+			"gapZ": 380,
+			"gapSize": 370,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1220,
+			"gapZ": 1000,
+			"gapSize": 430,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 970,
+			"z": 730
+		}
+	],
+	"pads": [
+		{
+			"x": 890,
+			"z": 0,
+			"speed": 1462
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1880,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "wood",
+			"x": 2005,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2005,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2005,
+			"z": 325.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2285,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2285,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2285,
+			"z": 325.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "wood",
+			"x": 2145,
+			"z": 415.0,
+			"width": 410,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2145,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2050,
+			"z": 506.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2240,
+			"z": 513.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": 519,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 842,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1314,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1879,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2947,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -582,
+			"z": -40,
+			"height": 110,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 658,
+			"z": -40,
+			"height": 160,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -880,
+			"z": -430,
+			"height": 800,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1550,
+			"z": 850
+		}
+	]
+}

@@ -119,7 +119,8 @@ bool FFlapLevelDataTest::RunTest(const FString&)
 	FString Error;
 	const bool bLoaded = LevelData::LoadAll(Catalog, Levels, Error);
 	TestTrue(TEXT("The shipped data loads: ") + Error, bLoaded);
-	TestEqual(TEXT("There are 25 levels"), Levels.Num(), 25);
+	TestEqual(TEXT("There are 100 levels"), Levels.Num(), 100);
+	TestTrue(TEXT("Level 100 comes last, not after level 10"), !Levels.IsEmpty() && Levels.Last().Chapter == TEXT("Daybreak") && !Levels.Last().KingSpots.IsEmpty());
 	TSet<FString> Prizes;
 	for (const FLevelDef& L : Levels)
 	{

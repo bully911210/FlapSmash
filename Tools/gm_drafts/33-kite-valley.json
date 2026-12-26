@@ -1,0 +1,261 @@
+{
+	"name": "Kite Valley",
+	"world": "frost",
+	"hint": "Leave the wind with speed",
+	"chapter": "Skylift",
+	"look": {
+		"hue": 12,
+		"saturation": 1.051,
+		"skyTint": "FFFBE0",
+		"midTint": "F7F2D7",
+		"groundTint": "FBF7E5",
+		"air": "snow",
+		"glow": "FFF080",
+		"dust": "FFF8D0",
+		"shade": "241C00",
+		"rayStrength": 0.28,
+		"bFlip": true,
+		"skyShift": 150,
+		"midShift": 150,
+		"midLift": 225,
+		"midScale": 1.23
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "trail-emerald-petals",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 680,
+			"gapZ": 380,
+			"gapSize": 420,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1240,
+			"gapZ": 920,
+			"gapSize": 480,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1000,
+			"z": 690
+		}
+	],
+	"winds": [
+		{
+			"x": 950,
+			"width": 340,
+			"height": 900,
+			"lift": 4.2
+		}
+	],
+	"blocks": [
+		{
+			"material": "target",
+			"x": 1950,
+			"z": 473.0,
+			"width": 146,
+			"height": 146,
+			"float": 44
+		},
+		{
+			"material": "target",
+			"x": 1950,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2105,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 2305,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 2205,
+			"z": 185.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2205,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2105,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 2305,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 2205,
+			"z": 395.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2105,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 2305,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 2205,
+			"z": 605.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2105,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 2305,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 2205,
+			"z": 815.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2205,
+			"z": 906.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -561,
+			"z": 0,
+			"height": 290,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 413,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 924,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1273,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1835,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 2490,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 3025,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -529,
+			"z": -40,
+			"height": 110,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 634,
+			"z": -40,
+			"height": 140,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -900,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1750,
+			"z": 1050
+		}
+	]
+}

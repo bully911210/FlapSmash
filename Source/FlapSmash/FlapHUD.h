@@ -81,7 +81,10 @@ private:
 	void DrawPowerIcon(AFlapGameMode& Mode, const FRewardDef& Reward, const FVector2D& At, float Size, bool bOn);
 
 	// Map, locker and pause live in FlapHUDMenus.cpp.
+	/** The tabs of the act on show: five chapters. Above them, one tab for every act. */
 	void DrawChapterTabs(AFlapGameMode& Mode, const TArray<FString>& Chapters);
+	void DrawActTabs(AFlapGameMode& Mode, const TArray<FString>& Chapters);
+	void Tab(const FString& Text, const FVector2D& At, const FVector2D& Size, float WordHeight, bool bOn, float Pop, TFunction<void()> Action);
 	void DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At, const FVector2D& Card, float Pop);
 	void DrawCardView(const FLevelDef& L, const FVector2D& At, const FVector2D& Card, int32 Index, bool bOpen);
 	void DrawTotals(AFlapGameMode& Mode);
@@ -135,6 +138,7 @@ private:
 	bool bWasOver = false;
 	int32 MapPage = 0;
 	int32 WantedPage = -1;
+	int32 LockerPage = 0;
 	/** Restarts the card drop when the page turns. */
 	float PageTurnedAt = 0.f;
 	bool bWasMap = false;

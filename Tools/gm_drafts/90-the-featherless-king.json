@@ -1,0 +1,229 @@
+{
+	"name": "The Featherless King",
+	"world": "meadow",
+	"hint": "One flap to reach the crown",
+	"chapter": "Featherfall",
+	"look": {
+		"hue": 5,
+		"saturation": 1.021,
+		"skyTint": "FFFEF2",
+		"midTint": "FBFAEE",
+		"groundTint": "FEFBF4",
+		"air": "snow",
+		"glow": "FFF080",
+		"dust": "FFF8D0",
+		"shade": "241C00",
+		"rayStrength": 0.28,
+		"bFlip": false,
+		"skyShift": 700,
+		"midShift": -750,
+		"midLift": 0,
+		"midScale": 1.15
+	},
+	"birds": 6,
+	"flaps": 1,
+	"rewardId": "royal-featherfall",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 620,
+			"gapZ": 380,
+			"gapSize": 390,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1610,
+			"gapZ": 1080,
+			"gapSize": 480,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1155,
+			"z": 770
+		}
+	],
+	"pads": [
+		{
+			"x": 850,
+			"z": 0,
+			"speed": 1298
+		},
+		{
+			"x": 1280,
+			"z": 470,
+			"speed": 1120
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1887,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2217,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2052,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2052,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2317,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2647,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2482,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2482,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "king",
+			"x": 2052,
+			"z": 395.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": -446,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 919,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1402,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1820,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2329,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2963,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -597,
+			"z": -40,
+			"height": 170,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 639,
+			"z": -40,
+			"height": 150,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1659,
+			"z": -40,
+			"height": 110,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -960,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2482,
+			"z": 396
+		},
+		{
+			"x": 2052,
+			"z": 396
+		},
+		{
+			"x": 2824,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 1050
+		}
+	]
+}

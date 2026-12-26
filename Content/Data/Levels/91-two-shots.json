@@ -1,0 +1,262 @@
+{
+	"name": "Two Shots",
+	"world": "frost",
+	"hint": "Only two birds so aim well",
+	"chapter": "Marksman",
+	"look": {
+		"hue": 2,
+		"saturation": 0.73,
+		"skyTint": "B0BCC8",
+		"midTint": "A0ACBC",
+		"groundTint": "B0B8C0",
+		"air": "snow",
+		"glow": "D0E0FF",
+		"dust": "C0C8D8",
+		"shade": "0A1018",
+		"rayStrength": 0.03,
+		"bFlip": false,
+		"skyShift": 300,
+		"midShift": -500,
+		"midLift": 250,
+		"midScale": 1.13
+	},
+	"birds": 2,
+	"flaps": 3,
+	"rewardId": "trail-ivory-embers",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 640,
+			"gapZ": 560,
+			"gapSize": 330,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1200,
+			"gapZ": 870,
+			"gapSize": 430,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1880,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "ice",
+			"x": 2015,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "ice",
+			"x": 2165,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "ice",
+			"x": 2475,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "ice",
+			"x": 2785,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "armored",
+			"x": 2320,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2630,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2475,
+			"z": 175.0,
+			"width": 770,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2015,
+			"z": 223.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2320,
+			"z": 306.0,
+			"width": 116,
+			"height": 132,
+			"float": 25
+		},
+		{
+			"material": "barrel",
+			"x": 2630,
+			"z": 326.0,
+			"width": 116,
+			"height": 132,
+			"float": 25
+		},
+		{
+			"material": "ice",
+			"x": 2927,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 3227,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 3077,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2947,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 3207,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 3077,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 3077,
+			"z": 342.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -438,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 853,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1422,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1822,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2411,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2887,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -553,
+			"z": -40,
+			"height": 135,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 592,
+			"z": -40,
+			"height": 135,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1601,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -900,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 650
+		}
+	]
+}

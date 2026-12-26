@@ -1,692 +1,4848 @@
 {
- "recipes": {
-  "2": {
-   "file": "02-petal-passage.json",
-   "name": "Petal Passage",
-   "chapter": "Skyreach",
-   "world": "meadow",
-   "hint": "Thread the gate then drop",
-   "rewardId": "hat-pirate",
-   "landscape": "dawn",
-   "slot": 2,
-   "slotSeed": 102,
-   "seed": 102004,
-   "step": "easy",
-   "ideas": [
-    "rings"
-   ],
-   "archetypes": [
-    "temple"
-   ],
-   "knobs": {
-    "birds": 4,
-    "flaps": 4,
-    "gap": 520,
-    "gates": 1,
-    "piston": 0,
-    "seconds": 5.0,
-    "armour": 0.0,
-    "shelter": 0,
-    "maxVillains": 3
-   },
-   "rounds": 0,
-   "measured": 85
-  },
-  "3": {
-   "file": "03-windmill-walk.json",
-   "name": "Windmill Walk",
-   "chapter": "Skyreach",
-   "world": "meadow",
-   "hint": "Golden hoops give a flap back",
-   "rewardId": "trail-petal",
-   "landscape": "noon",
-   "slot": 3,
-   "slotSeed": 103,
-   "seed": 103003,
-   "step": "easy",
-   "ideas": [
-    "rings"
-   ],
-   "archetypes": [
-    "aqueduct"
-   ],
-   "knobs": {
-    "birds": 4,
-    "flaps": 4,
-    "gap": 520,
-    "gates": 1,
-    "piston": 0,
-    "seconds": 5.0,
-    "armour": 0.0,
-    "shelter": 0,
-    "maxVillains": 3
-   },
-   "rounds": 0,
-   "measured": 90
-  },
-  "4": {
-   "file": "04-bouncing-brook.json",
-   "name": "Bouncing Brook",
-   "chapter": "Skyreach",
-   "world": "meadow",
-   "hint": "Fall on the pad to bounce!",
-   "rewardId": "extra-flap",
-   "landscape": "lagoon",
-   "slot": 4,
-   "slotSeed": 104,
-   "seed": 11005,
-   "step": "steady",
-   "ideas": [
-    "pads"
-   ],
-   "archetypes": [
-    "gatehouse",
-    "keep"
-   ],
-   "knobs": {
-    "birds": 4,
-    "flaps": 3,
-    "gap": 470,
-    "gates": 2,
-    "piston": 50,
-    "seconds": 4.6,
-    "armour": 0.0,
-    "shelter": -1,
-    "maxVillains": 4
-   },
-   "rounds": 1,
-   "measured": 75
-  },
-  "5": {
-   "file": "05-the-meadow-monarch.json",
-   "name": "The Meadow Monarch",
-   "chapter": "Skyreach",
-   "world": "meadow",
-   "hint": "Hit the king three times",
-   "rewardId": "hat-crown",
-   "landscape": "rosefire",
-   "slot": 5,
-   "slotSeed": 105,
-   "seed": 105000,
-   "step": "steady",
-   "ideas": [
-    "king",
-    "pads"
-   ],
-   "archetypes": [
-    "throne"
-   ],
-   "knobs": {
-    "birds": 6,
-    "flaps": 3,
-    "gap": 550,
-    "gates": 2,
-    "piston": 50,
-    "seconds": 4.6,
-    "armour": 0.0,
-    "shelter": -1,
-    "maxVillains": 4
-   },
-   "rounds": 2,
-   "measured": 62
-  },
-  "7": {
-   "file": "07-balloon-hollow.json",
-   "name": "Balloon Hollow",
-   "chapter": "Frostfall",
-   "world": "frost",
-   "hint": "Pop the floating ones",
-   "rewardId": "skin-azure",
-   "landscape": "nebula",
-   "slot": 7,
-   "slotSeed": 107,
-   "seed": 107009,
-   "step": "steady",
-   "ideas": [
-    "balloons"
-   ],
-   "archetypes": [
-    "barrelfort",
-    "balloons"
-   ],
-   "knobs": {
-    "birds": 4,
-    "flaps": 3,
-    "gap": 470,
-    "gates": 2,
-    "piston": 50,
-    "seconds": 4.6,
-    "armour": 0.0,
-    "shelter": -1,
-    "maxVillains": 4
-   },
-   "rounds": 1,
-   "measured": 62
-  },
-  "8": {
-   "file": "08-snowdrift-span.json",
-   "name": "Snowdrift Span",
-   "chapter": "Frostfall",
-   "world": "frost",
-   "hint": "The wind will lift you",
-   "rewardId": "lucky-egg",
-   "landscape": "blizzard",
-   "slot": 8,
-   "slotSeed": 108,
-   "seed": 21004,
-   "step": "steady",
-   "ideas": [
-    "wind"
-   ],
-   "archetypes": [
-    "temple"
-   ],
-   "knobs": {
-    "birds": 4,
-    "flaps": 3,
-    "gap": 470,
-    "gates": 2,
-    "piston": 50,
-    "seconds": 4.6,
-    "armour": 0.0,
-    "shelter": 0,
-    "maxVillains": 4
-   },
-   "rounds": 0,
-   "measured": 83
-  },
-  "9": {
-   "file": "09-icicle-alley.json",
-   "name": "Icicle Alley",
-   "chapter": "Frostfall",
-   "world": "frost",
-   "hint": "Balloons bob so time it",
-   "rewardId": "trail-frost",
-   "landscape": "dusk",
-   "slot": 9,
-   "slotSeed": 109,
-   "seed": 31000,
-   "step": "tricky",
-   "ideas": [
-    "balloons",
-    "pads"
-   ],
-   "archetypes": [
-    "balloons",
-    "twins"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 420,
-    "gates": 2,
-    "piston": 80,
-    "seconds": 4.0,
-    "armour": 0.2,
-    "shelter": 0,
-    "maxVillains": 5
-   },
-   "rounds": 0,
-   "measured": 62
-  },
-  "12": {
-   "file": "12-gearworks-gulch.json",
-   "name": "Gearworks Gulch",
-   "chapter": "Foundry",
-   "world": "foundry",
-   "hint": "Barrels go boom!",
-   "rewardId": "big-blast",
-   "landscape": "inferno",
-   "slot": 12,
-   "slotSeed": 112,
-   "seed": 112004,
-   "step": "tricky",
-   "ideas": [
-    "barrels",
-    "pistons"
-   ],
-   "archetypes": [
-    "barrelfort",
-    "aqueduct"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 420,
-    "gates": 2,
-    "piston": 80,
-    "seconds": 4.0,
-    "armour": 0.2,
-    "shelter": -1,
-    "maxVillains": 5
-   },
-   "rounds": 1,
-   "measured": 54
-  },
-  "13": {
-   "file": "13-iron-guard-row.json",
-   "name": "Iron Guard Row",
-   "chapter": "Foundry",
-   "world": "foundry",
-   "hint": "Grey ones need a hard hit",
-   "rewardId": "skin-jade",
-   "landscape": "toxic",
-   "slot": 13,
-   "slotSeed": 113,
-   "seed": 113009,
-   "step": "tricky",
-   "ideas": [
-    "armored",
-    "wind"
-   ],
-   "archetypes": [
-    "keep",
-    "watchtower"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 420,
-    "gates": 2,
-    "piston": 80,
-    "seconds": 4.0,
-    "armour": 0.2,
-    "shelter": -1,
-    "maxVillains": 5
-   },
-   "rounds": 1,
-   "measured": 54
-  },
-  "14": {
-   "file": "14-piston-panic.json",
-   "name": "Piston Panic",
-   "chapter": "Foundry",
-   "world": "foundry",
-   "hint": "Save flaps to hit harder",
-   "rewardId": "trail-ember",
-   "landscape": "verdigris",
-   "slot": 14,
-   "slotSeed": 114,
-   "seed": 114003,
-   "step": "hard",
-   "ideas": [
-    "pistons",
-    "armored",
-    "barrels"
-   ],
-   "archetypes": [
-    "hut",
-    "temple"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 370,
-    "gates": 2,
-    "piston": 100,
-    "seconds": 3.5,
-    "armour": 0.35,
-    "shelter": 0,
-    "maxVillains": 6
-   },
-   "rounds": 0,
-   "measured": 45
-  },
-  "15": {
-   "file": "15-the-furnace-king.json",
-   "name": "The Furnace King",
-   "chapter": "Foundry",
-   "world": "foundry",
-   "hint": "Use the barrels on him!",
-   "rewardId": "hat-viking",
-   "landscape": "orchid",
-   "slot": 15,
-   "slotSeed": 115,
-   "seed": 115000,
-   "step": "hard",
-   "ideas": [
-    "king",
-    "barrels",
-    "pistons",
-    "armored"
-   ],
-   "archetypes": [
-    "throne"
-   ],
-   "knobs": {
-    "birds": 5,
-    "flaps": 3,
-    "gap": 370,
-    "gates": 2,
-    "piston": 100,
-    "seconds": 3.5,
-    "armour": 0.35,
-    "shelter": 0,
-    "maxVillains": 6
-   },
-   "rounds": 0,
-   "measured": 35
-  },
-  "16": {
-   "file": "16-moonstep-gardens.json",
-   "name": "Moonstep Gardens",
-   "chapter": "Starfall",
-   "world": "cosmos",
-   "hint": "Low gravity so go gently",
-   "rewardId": "skin-violet",
-   "landscape": "starlit",
-   "slot": 16,
-   "slotSeed": 116,
-   "seed": 116010,
-   "step": "steady",
-   "ideas": [
-    "lowgravity",
-    "rings"
-   ],
-   "archetypes": [
-    "aqueduct"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 470,
-    "gates": 2,
-    "piston": 50,
-    "seconds": 4.6,
-    "armour": 0.0,
-    "shelter": 1,
-    "maxVillains": 4
-   },
-   "rounds": 2,
-   "measured": 79
-  },
-  "17": {
-   "file": "17-wormhole-way.json",
-   "name": "Wormhole Way",
-   "chapter": "Starfall",
-   "world": "cosmos",
-   "hint": "Fly into the portal",
-   "rewardId": "trail-star",
-   "landscape": "storm",
-   "slot": 17,
-   "slotSeed": 117,
-   "seed": 117003,
-   "step": "tricky",
-   "ideas": [
-    "portals",
-    "pads"
-   ],
-   "archetypes": [
-    "watchtower",
-    "temple"
-   ],
-   "knobs": {
-    "birds": 5,
-    "flaps": 3,
-    "gap": 420,
-    "gates": 2,
-    "piston": 80,
-    "seconds": 4.0,
-    "armour": 0,
-    "shelter": -1,
-    "maxVillains": 5
-   },
-   "rounds": 4,
-   "measured": 50
-  },
-  "18": {
-   "file": "18-comet-cloisters.json",
-   "name": "Comet Cloisters",
-   "chapter": "Starfall",
-   "world": "cosmos",
-   "hint": "Portals and balloons",
-   "rewardId": "hat-tophat",
-   "landscape": "golden",
-   "slot": 18,
-   "slotSeed": 118,
-   "seed": 118002,
-   "step": "hard",
-   "ideas": [
-    "portals",
-    "balloons",
-    "pistons"
-   ],
-   "archetypes": [
-    "barrelfort",
-    "gatehouse",
-    "balloons"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 330,
-    "gates": 2,
-    "piston": 100,
-    "seconds": 3.5,
-    "armour": 0.35,
-    "shelter": 0,
-    "maxVillains": 6
-   },
-   "rounds": 1,
-   "measured": 54
-  },
-  "19": {
-   "file": "19-gravity-forge.json",
-   "name": "Gravity Forge",
-   "chapter": "Starfall",
-   "world": "cosmos",
-   "hint": "Every trick you know",
-   "rewardId": "heavy-feather",
-   "landscape": "solstice",
-   "slot": 19,
-   "slotSeed": 119,
-   "seed": 119001,
-   "step": "hard",
-   "ideas": [
-    "portals",
-    "armored",
-    "barrels",
-    "pistons"
-   ],
-   "archetypes": [
-    "pyramid",
-    "keep"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 370,
-    "gates": 2,
-    "piston": 100,
-    "seconds": 3.5,
-    "armour": 0.35,
-    "shelter": 0,
-    "maxVillains": 6
-   },
-   "rounds": 0,
-   "measured": 35
-  },
-  "21": {
-   "file": "21-blackened-meadow.json",
-   "name": "Blackened Meadow",
-   "chapter": "Eclipse",
-   "world": "meadow",
-   "hint": "The sun has gone dark",
-   "rewardId": "skin-rose",
-   "landscape": "midnight",
-   "slot": 21,
-   "slotSeed": 121,
-   "seed": 121008,
-   "step": "tricky",
-   "ideas": [
-    "pads",
-    "armored"
-   ],
-   "archetypes": [
-    "watchtower",
-    "temple"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 420,
-    "gates": 2,
-    "piston": 80,
-    "seconds": 4.0,
-    "armour": 0.2,
-    "shelter": 0,
-    "maxVillains": 5
-   },
-   "rounds": 0,
-   "measured": 60
-  },
-  "22": {
-   "file": "22-ghostlight-glacier.json",
-   "name": "Ghostlight Glacier",
-   "chapter": "Eclipse",
-   "world": "frost",
-   "hint": "Ride the cold wind up",
-   "rewardId": "trail-halo",
-   "landscape": "bloodmoon",
-   "slot": 22,
-   "slotSeed": 122,
-   "seed": 122001,
-   "step": "hard",
-   "ideas": [
-    "wind",
-    "balloons",
-    "armored",
-    "pistons"
-   ],
-   "archetypes": [
-    "balloons",
-    "barrelfort",
-    "gatehouse"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 370,
-    "gates": 2,
-    "piston": 100,
-    "seconds": 3.5,
-    "armour": 0.35,
-    "shelter": 1,
-    "maxVillains": 6
-   },
-   "rounds": 1,
-   "measured": 46
-  },
-  "23": {
-   "file": "23-cinder-twilight.json",
-   "name": "Cinder Twilight",
-   "chapter": "Eclipse",
-   "world": "foundry",
-   "hint": "Portals in the furnace",
-   "rewardId": "hat-aviator",
-   "landscape": "corona",
-   "slot": 23,
-   "slotSeed": 123,
-   "seed": 123008,
-   "step": "adept",
-   "ideas": [
-    "portals",
-    "barrels",
-    "armored",
-    "pistons"
-   ],
-   "archetypes": [
-    "barrelfort",
-    "aqueduct"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 330,
-    "gates": 2,
-    "piston": 120,
-    "seconds": 3.0,
-    "armour": 0.5,
-    "shelter": 0,
-    "maxVillains": 7
-   },
-   "rounds": 0,
-   "measured": 30
-  },
-  "24": {
-   "file": "24-the-last-lantern.json",
-   "name": "The Last Lantern",
-   "chapter": "Eclipse",
-   "world": "cosmos",
-   "hint": "One more before the crown",
-   "rewardId": "trail-feather",
-   "landscape": "void",
-   "slot": 24,
-   "slotSeed": 124,
-   "seed": 124008,
-   "step": "hard",
-   "ideas": [
-    "portals",
-    "balloons",
-    "armored",
-    "pistons"
-   ],
-   "archetypes": [
-    "balloons",
-    "keep",
-    "hut"
-   ],
-   "knobs": {
-    "birds": 3,
-    "flaps": 3,
-    "gap": 410,
-    "gates": 2,
-    "piston": 100,
-    "seconds": 3.5,
-    "armour": 0.35,
-    "shelter": -1,
-    "maxVillains": 6
-   },
-   "rounds": 1,
-   "measured": 42
-  },
-  "25": {
-   "file": "25-crown-of-the-eclipse.json",
-   "name": "Crown of the Eclipse",
-   "chapter": "Eclipse",
-   "world": "meadow",
-   "hint": "End the king's long night!",
-   "rewardId": "skin-shadow",
-   "landscape": "aurora",
-   "slot": 25,
-   "slotSeed": 125,
-   "seed": 125000,
-   "step": "adept",
-   "ideas": [
-    "king",
-    "pads",
-    "pistons",
-    "barrels",
-    "armored",
-    "wind",
-    "portals"
-   ],
-   "archetypes": [
-    "throne"
-   ],
-   "knobs": {
-    "birds": 6,
-    "flaps": 3,
-    "gap": 370,
-    "gates": 2,
-    "piston": 120,
-    "seconds": 3.0,
-    "armour": 0.25,
-    "shelter": -1,
-    "maxVillains": 7
-   },
-   "rounds": 4,
-   "measured": 17
-  }
- }
+	"recipes": {
+		"2": {
+			"file": "02-petal-passage.json",
+			"name": "Petal Passage",
+			"chapter": "Skyreach",
+			"world": "meadow",
+			"hint": "Thread the gate then drop",
+			"rewardId": "hat-pirate",
+			"landscape": "dawn",
+			"slot": 2,
+			"slotSeed": 102,
+			"seed": 102004,
+			"step": "easy",
+			"ideas": [
+				"rings"
+			],
+			"archetypes": [
+				"temple"
+			],
+			"knobs": {
+				"birds": 4,
+				"flaps": 4,
+				"gap": 520,
+				"gates": 1,
+				"piston": 0,
+				"seconds": 5.0,
+				"armour": 0.0,
+				"shelter": 0,
+				"maxVillains": 3
+			},
+			"rounds": 0,
+			"measured": 85
+		},
+		"3": {
+			"file": "03-windmill-walk.json",
+			"name": "Windmill Walk",
+			"chapter": "Skyreach",
+			"world": "meadow",
+			"hint": "Golden hoops give a flap back",
+			"rewardId": "trail-petal",
+			"landscape": "noon",
+			"slot": 3,
+			"slotSeed": 103,
+			"seed": 103003,
+			"step": "easy",
+			"ideas": [
+				"rings"
+			],
+			"archetypes": [
+				"aqueduct"
+			],
+			"knobs": {
+				"birds": 4,
+				"flaps": 4,
+				"gap": 520,
+				"gates": 1,
+				"piston": 0,
+				"seconds": 5.0,
+				"armour": 0.0,
+				"shelter": 0,
+				"maxVillains": 3
+			},
+			"rounds": 0,
+			"measured": 90
+		},
+		"4": {
+			"file": "04-bouncing-brook.json",
+			"name": "Bouncing Brook",
+			"chapter": "Skyreach",
+			"world": "meadow",
+			"hint": "Fall on the pad to bounce!",
+			"rewardId": "extra-flap",
+			"landscape": "lagoon",
+			"slot": 4,
+			"slotSeed": 104,
+			"seed": 11005,
+			"step": "steady",
+			"ideas": [
+				"pads"
+			],
+			"archetypes": [
+				"gatehouse",
+				"keep"
+			],
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 470,
+				"gates": 2,
+				"piston": 50,
+				"seconds": 4.6,
+				"armour": 0.0,
+				"shelter": -1,
+				"maxVillains": 4
+			},
+			"rounds": 1,
+			"measured": 75
+		},
+		"5": {
+			"file": "05-the-meadow-monarch.json",
+			"name": "The Meadow Monarch",
+			"chapter": "Skyreach",
+			"world": "meadow",
+			"hint": "Hit the king three times",
+			"rewardId": "hat-crown",
+			"landscape": "rosefire",
+			"slot": 5,
+			"slotSeed": 105,
+			"seed": 105000,
+			"step": "steady",
+			"ideas": [
+				"king",
+				"pads"
+			],
+			"archetypes": [
+				"throne"
+			],
+			"knobs": {
+				"birds": 6,
+				"flaps": 3,
+				"gap": 550,
+				"gates": 2,
+				"piston": 50,
+				"seconds": 4.6,
+				"armour": 0.0,
+				"shelter": -1,
+				"maxVillains": 4
+			},
+			"rounds": 2,
+			"measured": 62
+		},
+		"7": {
+			"file": "07-balloon-hollow.json",
+			"name": "Balloon Hollow",
+			"chapter": "Frostfall",
+			"world": "frost",
+			"hint": "Pop the floating ones",
+			"rewardId": "skin-azure",
+			"landscape": "nebula",
+			"slot": 7,
+			"slotSeed": 107,
+			"seed": 107009,
+			"step": "steady",
+			"ideas": [
+				"balloons"
+			],
+			"archetypes": [
+				"barrelfort",
+				"balloons"
+			],
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 470,
+				"gates": 2,
+				"piston": 50,
+				"seconds": 4.6,
+				"armour": 0.0,
+				"shelter": -1,
+				"maxVillains": 4
+			},
+			"rounds": 1,
+			"measured": 62
+		},
+		"8": {
+			"file": "08-snowdrift-span.json",
+			"name": "Snowdrift Span",
+			"chapter": "Frostfall",
+			"world": "frost",
+			"hint": "The wind will lift you",
+			"rewardId": "lucky-egg",
+			"landscape": "blizzard",
+			"slot": 8,
+			"slotSeed": 108,
+			"seed": 21004,
+			"step": "steady",
+			"ideas": [
+				"wind"
+			],
+			"archetypes": [
+				"temple"
+			],
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 470,
+				"gates": 2,
+				"piston": 50,
+				"seconds": 4.6,
+				"armour": 0.0,
+				"shelter": 0,
+				"maxVillains": 4
+			},
+			"rounds": 0,
+			"measured": 83
+		},
+		"9": {
+			"file": "09-icicle-alley.json",
+			"name": "Icicle Alley",
+			"chapter": "Frostfall",
+			"world": "frost",
+			"hint": "Balloons bob so time it",
+			"rewardId": "trail-frost",
+			"landscape": "dusk",
+			"slot": 9,
+			"slotSeed": 109,
+			"seed": 31000,
+			"step": "tricky",
+			"ideas": [
+				"balloons",
+				"pads"
+			],
+			"archetypes": [
+				"balloons",
+				"twins"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.2,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": 62
+		},
+		"12": {
+			"file": "12-gearworks-gulch.json",
+			"name": "Gearworks Gulch",
+			"chapter": "Foundry",
+			"world": "foundry",
+			"hint": "Barrels go boom!",
+			"rewardId": "big-blast",
+			"landscape": "inferno",
+			"slot": 12,
+			"slotSeed": 112,
+			"seed": 112004,
+			"step": "tricky",
+			"ideas": [
+				"barrels",
+				"pistons"
+			],
+			"archetypes": [
+				"barrelfort",
+				"aqueduct"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.2,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 1,
+			"measured": 54
+		},
+		"13": {
+			"file": "13-iron-guard-row.json",
+			"name": "Iron Guard Row",
+			"chapter": "Foundry",
+			"world": "foundry",
+			"hint": "Grey ones need a hard hit",
+			"rewardId": "skin-jade",
+			"landscape": "toxic",
+			"slot": 13,
+			"slotSeed": 113,
+			"seed": 113009,
+			"step": "tricky",
+			"ideas": [
+				"armored",
+				"wind"
+			],
+			"archetypes": [
+				"keep",
+				"watchtower"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.2,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 1,
+			"measured": 54
+		},
+		"14": {
+			"file": "14-piston-panic.json",
+			"name": "Piston Panic",
+			"chapter": "Foundry",
+			"world": "foundry",
+			"hint": "Save flaps to hit harder",
+			"rewardId": "trail-ember",
+			"landscape": "verdigris",
+			"slot": 14,
+			"slotSeed": 114,
+			"seed": 114003,
+			"step": "hard",
+			"ideas": [
+				"pistons",
+				"armored",
+				"barrels"
+			],
+			"archetypes": [
+				"hut",
+				"temple"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 0,
+			"measured": 45
+		},
+		"15": {
+			"file": "15-the-furnace-king.json",
+			"name": "The Furnace King",
+			"chapter": "Foundry",
+			"world": "foundry",
+			"hint": "Use the barrels on him!",
+			"rewardId": "hat-viking",
+			"landscape": "orchid",
+			"slot": 15,
+			"slotSeed": 115,
+			"seed": 115000,
+			"step": "hard",
+			"ideas": [
+				"king",
+				"barrels",
+				"pistons",
+				"armored"
+			],
+			"archetypes": [
+				"throne"
+			],
+			"knobs": {
+				"birds": 5,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 0,
+			"measured": 35
+		},
+		"16": {
+			"file": "16-moonstep-gardens.json",
+			"name": "Moonstep Gardens",
+			"chapter": "Starfall",
+			"world": "cosmos",
+			"hint": "Low gravity so go gently",
+			"rewardId": "skin-violet",
+			"landscape": "starlit",
+			"slot": 16,
+			"slotSeed": 116,
+			"seed": 116010,
+			"step": "steady",
+			"ideas": [
+				"lowgravity",
+				"rings"
+			],
+			"archetypes": [
+				"aqueduct"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 470,
+				"gates": 2,
+				"piston": 50,
+				"seconds": 4.6,
+				"armour": 0.0,
+				"shelter": 1,
+				"maxVillains": 4
+			},
+			"rounds": 2,
+			"measured": 79
+		},
+		"17": {
+			"file": "17-wormhole-way.json",
+			"name": "Wormhole Way",
+			"chapter": "Starfall",
+			"world": "cosmos",
+			"hint": "Fly into the portal",
+			"rewardId": "trail-star",
+			"landscape": "storm",
+			"slot": 17,
+			"slotSeed": 117,
+			"seed": 117003,
+			"step": "tricky",
+			"ideas": [
+				"portals",
+				"pads"
+			],
+			"archetypes": [
+				"watchtower",
+				"temple"
+			],
+			"knobs": {
+				"birds": 5,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 4,
+			"measured": 50
+		},
+		"18": {
+			"file": "18-comet-cloisters.json",
+			"name": "Comet Cloisters",
+			"chapter": "Starfall",
+			"world": "cosmos",
+			"hint": "Portals and balloons",
+			"rewardId": "hat-tophat",
+			"landscape": "golden",
+			"slot": 18,
+			"slotSeed": 118,
+			"seed": 118002,
+			"step": "hard",
+			"ideas": [
+				"portals",
+				"balloons",
+				"pistons"
+			],
+			"archetypes": [
+				"barrelfort",
+				"gatehouse",
+				"balloons"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 330,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 1,
+			"measured": 54
+		},
+		"19": {
+			"file": "19-gravity-forge.json",
+			"name": "Gravity Forge",
+			"chapter": "Starfall",
+			"world": "cosmos",
+			"hint": "Every trick you know",
+			"rewardId": "heavy-feather",
+			"landscape": "solstice",
+			"slot": 19,
+			"slotSeed": 119,
+			"seed": 119001,
+			"step": "hard",
+			"ideas": [
+				"portals",
+				"armored",
+				"barrels",
+				"pistons"
+			],
+			"archetypes": [
+				"pyramid",
+				"keep"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 0,
+			"measured": 35
+		},
+		"21": {
+			"file": "21-blackened-meadow.json",
+			"name": "Blackened Meadow",
+			"chapter": "Eclipse",
+			"world": "meadow",
+			"hint": "The sun has gone dark",
+			"rewardId": "skin-rose",
+			"landscape": "midnight",
+			"slot": 21,
+			"slotSeed": 121,
+			"seed": 121008,
+			"step": "tricky",
+			"ideas": [
+				"pads",
+				"armored"
+			],
+			"archetypes": [
+				"watchtower",
+				"temple"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.2,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": 60
+		},
+		"22": {
+			"file": "22-ghostlight-glacier.json",
+			"name": "Ghostlight Glacier",
+			"chapter": "Eclipse",
+			"world": "frost",
+			"hint": "Ride the cold wind up",
+			"rewardId": "trail-halo",
+			"landscape": "bloodmoon",
+			"slot": 22,
+			"slotSeed": 122,
+			"seed": 122001,
+			"step": "hard",
+			"ideas": [
+				"wind",
+				"balloons",
+				"armored",
+				"pistons"
+			],
+			"archetypes": [
+				"balloons",
+				"barrelfort",
+				"gatehouse"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 1,
+				"maxVillains": 6
+			},
+			"rounds": 1,
+			"measured": 46
+		},
+		"23": {
+			"file": "23-cinder-twilight.json",
+			"name": "Cinder Twilight",
+			"chapter": "Eclipse",
+			"world": "foundry",
+			"hint": "Portals in the furnace",
+			"rewardId": "hat-aviator",
+			"landscape": "corona",
+			"slot": 23,
+			"slotSeed": 123,
+			"seed": 123008,
+			"step": "adept",
+			"ideas": [
+				"portals",
+				"barrels",
+				"armored",
+				"pistons"
+			],
+			"archetypes": [
+				"barrelfort",
+				"aqueduct"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 330,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 7
+			},
+			"rounds": 0,
+			"measured": 30
+		},
+		"24": {
+			"file": "24-the-last-lantern.json",
+			"name": "The Last Lantern",
+			"chapter": "Eclipse",
+			"world": "cosmos",
+			"hint": "One more before the crown",
+			"rewardId": "trail-feather",
+			"landscape": "void",
+			"slot": 24,
+			"slotSeed": 124,
+			"seed": 124008,
+			"step": "hard",
+			"ideas": [
+				"portals",
+				"balloons",
+				"armored",
+				"pistons"
+			],
+			"archetypes": [
+				"balloons",
+				"keep",
+				"hut"
+			],
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 410,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": -1,
+				"maxVillains": 6
+			},
+			"rounds": 1,
+			"measured": 42
+		},
+		"25": {
+			"file": "25-crown-of-the-eclipse.json",
+			"name": "Crown of the Eclipse",
+			"chapter": "Eclipse",
+			"world": "meadow",
+			"hint": "End the king's long night!",
+			"rewardId": "skin-shadow",
+			"landscape": "aurora",
+			"slot": 25,
+			"slotSeed": 125,
+			"seed": 125000,
+			"step": "adept",
+			"ideas": [
+				"king",
+				"pads",
+				"pistons",
+				"barrels",
+				"armored",
+				"wind",
+				"portals"
+			],
+			"archetypes": [
+				"throne"
+			],
+			"knobs": {
+				"birds": 6,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.25,
+				"shelter": -1,
+				"maxVillains": 7
+			},
+			"rounds": 4,
+			"measured": 17
+		},
+		"26": {
+			"file": "26-hopscotch-hill.json",
+			"name": "Hopscotch Hill",
+			"chapter": "Springstep",
+			"world": "meadow",
+			"hint": "Land on the pad for the high gate",
+			"rewardId": "trail-ruby-stars",
+			"landscape": "dawn",
+			"slot": 26,
+			"step": "steady",
+			"techniques": [
+				"bounce"
+			],
+			"ideas": [],
+			"slotSeed": 2626,
+			"seed": 2626002,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 470,
+				"gates": 2,
+				"piston": 50,
+				"seconds": 4.6,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 4
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"watchtower"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 73,
+				"without": {
+					"bounce": 10
+				},
+				"proof": [
+					[
+						27,
+						0.75,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"27": {
+			"file": "27-trampoline-row.json",
+			"name": "Trampoline Row",
+			"chapter": "Springstep",
+			"world": "meadow",
+			"hint": "Low gate then pad then high gate",
+			"rewardId": "smash-sky-fireworks",
+			"landscape": "noon",
+			"slot": 27,
+			"step": "tricky",
+			"techniques": [
+				"bounce"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2627,
+			"seed": 2627003,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 460,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.25,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"keep",
+				"ziggurat"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 350
+			},
+			"estimate": {
+				"wins": 68,
+				"without": {
+					"bounce": 4
+				},
+				"proof": [
+					[
+						38,
+						0.95,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"28": {
+			"file": "28-balloon-bounce.json",
+			"name": "Balloon Bounce",
+			"chapter": "Springstep",
+			"world": "meadow",
+			"hint": "Bounce up to the floating ones",
+			"rewardId": "trail-amber-rings",
+			"landscape": "lagoon",
+			"slot": 28,
+			"step": "tricky",
+			"techniques": [
+				"bounce"
+			],
+			"ideas": [
+				"balloons"
+			],
+			"slotSeed": 2628,
+			"seed": 501000,
+			"knobs": {
+				"birds": 5,
+				"flaps": 3,
+				"gap": 580,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 5,
+			"measured": null,
+			"archetypes": [
+				"balloons",
+				"ziggurat",
+				"pyramid"
+			],
+			"egg": {
+				"x": 2150,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 56,
+				"without": {
+					"bounce": 0
+				},
+				"proof": [
+					[
+						23,
+						0.85,
+						3,
+						-3
+					],
+					[
+						28,
+						0.85,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"29": {
+			"file": "29-piston-playground.json",
+			"name": "Piston Playground",
+			"chapter": "Springstep",
+			"world": "meadow",
+			"hint": "Bounce when the gate comes down",
+			"rewardId": "smash-cobalt-confetti",
+			"landscape": "storm",
+			"slot": 29,
+			"step": "hard",
+			"techniques": [
+				"bounce"
+			],
+			"ideas": [
+				"pistons",
+				"barrels"
+			],
+			"slotSeed": 2629,
+			"seed": 2629000,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 6
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"keep",
+				"pyramid"
+			],
+			"egg": {
+				"x": 1450,
+				"z": 1050
+			},
+			"estimate": {
+				"wins": 33,
+				"without": {
+					"bounce": 8
+				},
+				"proof": [
+					[
+						28,
+						0.9,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"30": {
+			"file": "30-the-bouncing-baron.json",
+			"name": "The Bouncing Baron",
+			"chapter": "Springstep",
+			"world": "meadow",
+			"hint": "Bounce over his guards",
+			"rewardId": "royal-springstep",
+			"landscape": "orchid",
+			"slot": 30,
+			"step": "hard",
+			"techniques": [
+				"bounce",
+				"king"
+			],
+			"ideas": [],
+			"slotSeed": 2630,
+			"seed": 2630000,
+			"knobs": {
+				"birds": 4,
+				"flaps": 4,
+				"gap": 420,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 3,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 44,
+				"without": {
+					"bounce": 0
+				},
+				"proof": [
+					[
+						22,
+						0.85,
+						3,
+						-2
+					],
+					[
+						19,
+						0.8,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"31": {
+			"file": "31-chimney-winds.json",
+			"name": "Chimney Winds",
+			"chapter": "Skylift",
+			"world": "frost",
+			"hint": "Fly low into the rising wind",
+			"rewardId": "trail-lime-feathers",
+			"landscape": "glacier",
+			"slot": 31,
+			"step": "steady",
+			"techniques": [
+				"updraft"
+			],
+			"ideas": [],
+			"slotSeed": 2631,
+			"seed": 2631000,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 470,
+				"gates": 2,
+				"piston": 50,
+				"seconds": 4.6,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 4
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"pyramid",
+				"watchtower"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 350
+			},
+			"estimate": {
+				"wins": 69,
+				"without": {
+					"updraft": 31
+				},
+				"proof": [
+					[
+						25,
+						1.0,
+						3,
+						-3
+					]
+				]
+			}
+		},
+		"32": {
+			"file": "32-snowglobe-shaft.json",
+			"name": "Snowglobe Shaft",
+			"chapter": "Skylift",
+			"world": "frost",
+			"hint": "Let the wind save your flaps",
+			"rewardId": "smash-indigo-shockwave",
+			"landscape": "aurora",
+			"slot": 32,
+			"step": "tricky",
+			"techniques": [
+				"updraft"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2632,
+			"seed": 501005,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.25,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"barrelfort",
+				"watchtower"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 250
+			},
+			"estimate": {
+				"wins": 55,
+				"without": {
+					"updraft": 4
+				},
+				"proof": [
+					[
+						36,
+						0.85,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"33": {
+			"file": "33-kite-valley.json",
+			"name": "Kite Valley",
+			"chapter": "Skylift",
+			"world": "frost",
+			"hint": "Leave the wind with speed",
+			"rewardId": "trail-emerald-petals",
+			"landscape": "solstice",
+			"slot": 33,
+			"step": "tricky",
+			"techniques": [
+				"updraft"
+			],
+			"ideas": [
+				"balloons",
+				"rings"
+			],
+			"slotSeed": 2633,
+			"seed": 2633005,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"balloons",
+				"spire"
+			],
+			"egg": {
+				"x": 1750,
+				"z": 1050
+			},
+			"estimate": {
+				"wins": 55,
+				"without": {
+					"updraft": 17
+				},
+				"proof": [
+					[
+						37,
+						0.95,
+						3,
+						-7
+					]
+				]
+			}
+		},
+		"34": {
+			"file": "34-bellows-gate.json",
+			"name": "Bellows Gate",
+			"chapter": "Skylift",
+			"world": "frost",
+			"hint": "Wind and pistons so be patient",
+			"rewardId": "smash-orchid-pillow-fight",
+			"landscape": "blizzard",
+			"slot": 34,
+			"step": "hard",
+			"techniques": [
+				"updraft"
+			],
+			"ideas": [
+				"pistons",
+				"armored"
+			],
+			"slotSeed": 2634,
+			"seed": 501006,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"aqueduct",
+				"gatehouse"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 33,
+				"without": {
+					"updraft": 15
+				},
+				"proof": [
+					[
+						28,
+						0.9,
+						3,
+						-2
+					]
+				]
+			}
+		},
+		"35": {
+			"file": "35-the-whistling-king.json",
+			"name": "The Whistling King",
+			"chapter": "Skylift",
+			"world": "frost",
+			"hint": "Ride the wind to his balcony",
+			"rewardId": "royal-skylift",
+			"landscape": "night",
+			"slot": 35,
+			"step": "hard",
+			"techniques": [
+				"updraft",
+				"king"
+			],
+			"ideas": [],
+			"slotSeed": 2635,
+			"seed": 501005,
+			"knobs": {
+				"birds": 5,
+				"flaps": 4,
+				"gap": 420,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 6
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1750,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 32,
+				"without": {
+					"updraft": 10
+				},
+				"proof": [
+					[
+						31,
+						0.8,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"36": {
+			"file": "36-hanging-kegs.json",
+			"name": "Hanging Kegs",
+			"chapter": "Bombardier",
+			"world": "foundry",
+			"hint": "Hit the hanging barrel",
+			"rewardId": "trail-teal-embers",
+			"landscape": "copper",
+			"slot": 36,
+			"step": "steady",
+			"techniques": [
+				"bombs"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2636,
+			"seed": 2636000,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 470,
+				"gates": 2,
+				"piston": 50,
+				"seconds": 4.6,
+				"armour": 0.25,
+				"shelter": 0,
+				"maxVillains": 4
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"bombnest",
+				"gatehouse"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 850
+			},
+			"estimate": {
+				"wins": 71,
+				"without": {
+					"bombs": 27
+				},
+				"proof": [
+					[
+						25,
+						0.95,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"37": {
+			"file": "37-lantern-street.json",
+			"name": "Lantern Street",
+			"chapter": "Bombardier",
+			"world": "foundry",
+			"hint": "Barrels break thick roofs",
+			"rewardId": "smash-rose-starburst",
+			"landscape": "rosefire",
+			"slot": 37,
+			"step": "tricky",
+			"techniques": [
+				"bombs"
+			],
+			"ideas": [
+				"armored",
+				"pistons"
+			],
+			"slotSeed": 2637,
+			"seed": 2637000,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 460,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.25,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"bombnest",
+				"barrelfort"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 54,
+				"without": {
+					"bombs": 15
+				},
+				"proof": [
+					[
+						37,
+						0.95,
+						3,
+						-7
+					]
+				]
+			}
+		},
+		"38": {
+			"file": "38-bouncing-bombs.json",
+			"name": "Bouncing Bombs",
+			"chapter": "Bombardier",
+			"world": "foundry",
+			"hint": "Bounce up and hit the barrel",
+			"rewardId": "trail-sky-mist",
+			"landscape": "golden",
+			"slot": 38,
+			"step": "tricky",
+			"techniques": [
+				"bombs",
+				"bounce"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2638,
+			"seed": 2638005,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.25,
+				"shelter": 0,
+				"maxVillains": 4
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"bombnest",
+				"spire"
+			],
+			"egg": {
+				"x": 2050,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 62,
+				"without": {
+					"bombs": 6,
+					"bounce": 6
+				},
+				"proof": [
+					[
+						37,
+						0.75,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"39": {
+			"file": "39-windfall-works.json",
+			"name": "Windfall Works",
+			"chapter": "Bombardier",
+			"world": "foundry",
+			"hint": "Ride the wind to the barrels",
+			"rewardId": "smash-coral-bubbles",
+			"landscape": "toxic",
+			"slot": 39,
+			"step": "hard",
+			"techniques": [
+				"bombs",
+				"updraft"
+			],
+			"ideas": [
+				"armored",
+				"pistons"
+			],
+			"slotSeed": 2639,
+			"seed": 901004,
+			"knobs": {
+				"birds": 2,
+				"flaps": 3,
+				"gap": 270,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 1,
+				"maxVillains": 5
+			},
+			"rounds": 3,
+			"measured": null,
+			"archetypes": [
+				"bombnest",
+				"watchtower"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 46,
+				"without": {
+					"bombs": 0,
+					"updraft": 2
+				},
+				"proof": [
+					[
+						38,
+						0.95,
+						3,
+						-2
+					]
+				]
+			}
+		},
+		"40": {
+			"file": "40-the-powder-prince.json",
+			"name": "The Powder Prince",
+			"chapter": "Bombardier",
+			"world": "foundry",
+			"hint": "Pop a barrel over his crown",
+			"rewardId": "royal-bombardier",
+			"landscape": "bloodmoon",
+			"slot": 40,
+			"step": "hard",
+			"techniques": [
+				"bombs",
+				"king"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2640,
+			"seed": 801004,
+			"knobs": {
+				"birds": 4,
+				"flaps": 4,
+				"gap": 320,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1750,
+				"z": 950
+			},
+			"estimate": {
+				"wins": 46,
+				"without": {
+					"bombs": 8
+				},
+				"proof": [
+					[
+						39,
+						1.0,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"41": {
+			"file": "41-ribbon-road.json",
+			"name": "Ribbon Road",
+			"chapter": "Switchback",
+			"world": "cosmos",
+			"hint": "Three gates so save your flaps",
+			"rewardId": "trail-cobalt-stars",
+			"landscape": "starlit",
+			"slot": 41,
+			"step": "steady",
+			"techniques": [
+				"switchback"
+			],
+			"ideas": [],
+			"slotSeed": 2641,
+			"seed": 2641004,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 470,
+				"gates": 2,
+				"piston": 50,
+				"seconds": 4.6,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 4
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"cathedral"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 350
+			},
+			"estimate": {
+				"wins": 76,
+				"without": {},
+				"proof": [
+					[
+						25,
+						0.95,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"42": {
+			"file": "42-zigzag-reach.json",
+			"name": "Zigzag Reach",
+			"chapter": "Switchback",
+			"world": "cosmos",
+			"hint": "Up then down then up again",
+			"rewardId": "smash-ivory-fireworks",
+			"landscape": "nebula",
+			"slot": 42,
+			"step": "tricky",
+			"techniques": [
+				"switchback"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2642,
+			"seed": 2642000,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.25,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"pyramid",
+				"keep"
+			],
+			"egg": {
+				"x": 950,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 56,
+				"without": {},
+				"proof": [
+					[
+						27,
+						0.75,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"43": {
+			"file": "43-comet-slalom.json",
+			"name": "Comet Slalom",
+			"chapter": "Switchback",
+			"world": "cosmos",
+			"hint": "Leave one flap for the end",
+			"rewardId": "trail-indigo-rings",
+			"landscape": "aurora",
+			"slot": 43,
+			"step": "tricky",
+			"techniques": [
+				"switchback"
+			],
+			"ideas": [
+				"balloons",
+				"rings"
+			],
+			"slotSeed": 2643,
+			"seed": 2643001,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"balloons",
+				"spire"
+			],
+			"egg": {
+				"x": 950,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 66,
+				"without": {},
+				"proof": [
+					[
+						25,
+						0.95,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"44": {
+			"file": "44-falling-star-bend.json",
+			"name": "Falling Star Bend",
+			"chapter": "Switchback",
+			"world": "cosmos",
+			"hint": "Weave through then hit the barrel",
+			"rewardId": "smash-mint-confetti",
+			"landscape": "eclipse",
+			"slot": 44,
+			"step": "hard",
+			"techniques": [
+				"switchback",
+				"bombs"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2644,
+			"seed": 2644001,
+			"knobs": {
+				"birds": 2,
+				"flaps": 3,
+				"gap": 290,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 1,
+				"maxVillains": 5
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"bombnest"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 55,
+				"without": {
+					"bombs": 0
+				},
+				"proof": [
+					[
+						25,
+						0.95,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"45": {
+			"file": "45-the-zigzag-queen.json",
+			"name": "The Zigzag Queen",
+			"chapter": "Switchback",
+			"world": "cosmos",
+			"hint": "Weave your way to the crown",
+			"rewardId": "royal-switchback",
+			"landscape": "midnight",
+			"slot": 45,
+			"step": "hard",
+			"techniques": [
+				"switchback",
+				"king"
+			],
+			"ideas": [
+				"barrels"
+			],
+			"slotSeed": 2645,
+			"seed": 2645002,
+			"knobs": {
+				"birds": 6,
+				"flaps": 4,
+				"gap": 460,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 6
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 2650,
+				"z": 1050
+			},
+			"estimate": {
+				"wins": 34,
+				"without": {},
+				"proof": [
+					[
+						30,
+						1.0,
+						3,
+						-6
+					],
+					[
+						23,
+						0.9,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"46": {
+			"file": "46-domino-dell.json",
+			"name": "Domino Dell",
+			"chapter": "Timberfall",
+			"world": "meadow",
+			"hint": "Push the first tall wall over",
+			"rewardId": "trail-orchid-feathers",
+			"landscape": "golden",
+			"slot": 46,
+			"step": "tricky",
+			"techniques": [
+				"topple"
+			],
+			"ideas": [],
+			"slotSeed": 2646,
+			"seed": 2646000,
+			"knobs": {
+				"birds": 6,
+				"flaps": 3,
+				"gap": 540,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 4,
+			"measured": null,
+			"archetypes": [
+				"dominoes",
+				"viaduct"
+			],
+			"egg": {
+				"x": 1850,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 69,
+				"without": {},
+				"proof": [
+					[
+						34,
+						0.9,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"47": {
+			"file": "47-lumber-lane.json",
+			"name": "Lumber Lane",
+			"chapter": "Timberfall",
+			"world": "meadow",
+			"hint": "Hit walls high to tip them",
+			"rewardId": "smash-copper-shockwave",
+			"landscape": "morning",
+			"slot": 47,
+			"step": "tricky",
+			"techniques": [
+				"topple"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2647,
+			"seed": 2647001,
+			"knobs": {
+				"birds": 5,
+				"flaps": 3,
+				"gap": 500,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 4,
+			"measured": null,
+			"archetypes": [
+				"dominoes",
+				"gatehouse"
+			],
+			"egg": {
+				"x": 950,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 51,
+				"without": {},
+				"proof": [
+					[
+						38,
+						0.9,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"48": {
+			"file": "48-springboard-woods.json",
+			"name": "Springboard Woods",
+			"chapter": "Timberfall",
+			"world": "meadow",
+			"hint": "Bounce in and tip the walls",
+			"rewardId": "trail-rose-petals",
+			"landscape": "verdigris",
+			"slot": 48,
+			"step": "hard",
+			"techniques": [
+				"topple",
+				"bounce"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2648,
+			"seed": 2648004,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"dominoes",
+				"spire"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 850
+			},
+			"estimate": {
+				"wins": 42,
+				"without": {
+					"bounce": 0
+				},
+				"proof": [
+					[
+						37,
+						0.75,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"49": {
+			"file": "49-timber-slalom.json",
+			"name": "Timber Slalom",
+			"chapter": "Timberfall",
+			"world": "meadow",
+			"hint": "Weave in and hit up high",
+			"rewardId": "smash-silver-pillow-fight",
+			"landscape": "dusk",
+			"slot": 49,
+			"step": "hard",
+			"techniques": [
+				"topple",
+				"switchback"
+			],
+			"ideas": [],
+			"slotSeed": 2649,
+			"seed": 2649002,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"dominoes",
+				"hut"
+			],
+			"egg": {
+				"x": 950,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 39,
+				"without": {},
+				"proof": [
+					[
+						37,
+						0.75,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"50": {
+			"file": "50-the-lumber-lord.json",
+			"name": "The Lumber Lord",
+			"chapter": "Timberfall",
+			"world": "meadow",
+			"hint": "Drop his own walls on him",
+			"rewardId": "royal-timberfall",
+			"landscape": "rosefire",
+			"slot": 50,
+			"step": "hard",
+			"techniques": [
+				"topple",
+				"king"
+			],
+			"ideas": [
+				"bounce"
+			],
+			"slotSeed": 2650,
+			"seed": 801006,
+			"knobs": {
+				"birds": 5,
+				"flaps": 4,
+				"gap": 390,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 6
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 48,
+				"without": {},
+				"proof": [
+					[
+						37,
+						1.0,
+						3,
+						-5
+					],
+					[
+						41,
+						0.9,
+						3,
+						-1
+					]
+				]
+			}
+		},
+		"51": {
+			"file": "51-sinking-air.json",
+			"name": "Sinking Air",
+			"chapter": "Undertow",
+			"world": "frost",
+			"hint": "This wind blows down",
+			"rewardId": "trail-coral-embers",
+			"landscape": "lagoon",
+			"slot": 51,
+			"step": "tricky",
+			"techniques": [
+				"downdraft"
+			],
+			"ideas": [],
+			"slotSeed": 2651,
+			"seed": 2651003,
+			"knobs": {
+				"birds": 3,
+				"flaps": 4,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"viaduct",
+				"hut"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 55,
+				"without": {},
+				"proof": [
+					[
+						42,
+						1.0,
+						3,
+						-6
+					]
+				]
+			}
+		},
+		"52": {
+			"file": "52-cold-plunge.json",
+			"name": "Cold Plunge",
+			"chapter": "Undertow",
+			"world": "frost",
+			"hint": "Go in high and save a flap",
+			"rewardId": "smash-ruby-starburst",
+			"landscape": "glacier",
+			"slot": 52,
+			"step": "tricky",
+			"techniques": [
+				"downdraft"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2652,
+			"seed": 501005,
+			"knobs": {
+				"birds": 5,
+				"flaps": 4,
+				"gap": 500,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 3,
+			"measured": null,
+			"archetypes": [
+				"gatehouse",
+				"watchtower"
+			],
+			"egg": {
+				"x": 1250,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 54,
+				"without": {},
+				"proof": [
+					[
+						41,
+						1.0,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"53": {
+			"file": "53-elevator-pass.json",
+			"name": "Elevator Pass",
+			"chapter": "Undertow",
+			"world": "frost",
+			"hint": "Wind up then wind down",
+			"rewardId": "trail-ivory-mist",
+			"landscape": "nebula",
+			"slot": 53,
+			"step": "hard",
+			"techniques": [
+				"downdraft",
+				"updraft"
+			],
+			"ideas": [],
+			"slotSeed": 2653,
+			"seed": 501001,
+			"knobs": {
+				"birds": 3,
+				"flaps": 4,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": 1,
+				"maxVillains": 5
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"barrelfort"
+			],
+			"egg": {
+				"x": 1450,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 30,
+				"without": {
+					"updraft": 0
+				},
+				"proof": [
+					[
+						36,
+						0.75,
+						3,
+						-1
+					]
+				]
+			}
+		},
+		"54": {
+			"file": "54-avalanche-alley.json",
+			"name": "Avalanche Alley",
+			"chapter": "Undertow",
+			"world": "frost",
+			"hint": "Beat the wind then tip the walls",
+			"rewardId": "smash-amber-bubbles",
+			"landscape": "storm",
+			"slot": 54,
+			"step": "hard",
+			"techniques": [
+				"downdraft",
+				"topple"
+			],
+			"ideas": [],
+			"slotSeed": 2654,
+			"seed": 2654000,
+			"knobs": {
+				"birds": 4,
+				"flaps": 4,
+				"gap": 490,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 3,
+			"measured": null,
+			"archetypes": [
+				"dominoes",
+				"gatehouse"
+			],
+			"egg": {
+				"x": 1150,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 30,
+				"without": {},
+				"proof": [
+					[
+						33,
+						0.85,
+						3,
+						-1
+					],
+					[
+						19,
+						0.8,
+						3,
+						-1
+					]
+				]
+			}
+		},
+		"55": {
+			"file": "55-the-sunken-duke.json",
+			"name": "The Sunken Duke",
+			"chapter": "Undertow",
+			"world": "frost",
+			"hint": "Keep your height past the wind",
+			"rewardId": "royal-undertow",
+			"landscape": "aurora",
+			"slot": 55,
+			"step": "hard",
+			"techniques": [
+				"downdraft",
+				"king"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2655,
+			"seed": 2655000,
+			"knobs": {
+				"birds": 6,
+				"flaps": 4,
+				"gap": 420,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": -1,
+				"maxVillains": 6
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1450,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 49,
+				"without": {},
+				"proof": [
+					[
+						25,
+						0.95,
+						3,
+						-9
+					],
+					[
+						22,
+						0.85,
+						3,
+						-8
+					],
+					[
+						38,
+						0.95,
+						3,
+						-2
+					]
+				]
+			}
+		},
+		"56": {
+			"file": "56-slow-burn.json",
+			"name": "Slow Burn",
+			"chapter": "Powderline",
+			"world": "foundry",
+			"hint": "One barrel lights the next",
+			"rewardId": "trail-mint-stars",
+			"landscape": "inferno",
+			"slot": 56,
+			"step": "tricky",
+			"techniques": [
+				"fuse"
+			],
+			"ideas": [],
+			"slotSeed": 2656,
+			"seed": 601001,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 310,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"fuseline",
+				"barrelfort"
+			],
+			"egg": {
+				"x": 950,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 65,
+				"without": {
+					"fuse": 2
+				},
+				"proof": [
+					[
+						35,
+						0.95,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"57": {
+			"file": "57-fuse-box.json",
+			"name": "Fuse Box",
+			"chapter": "Powderline",
+			"world": "foundry",
+			"hint": "Find the first barrel",
+			"rewardId": "smash-lime-fireworks",
+			"landscape": "corona",
+			"slot": 57,
+			"step": "tricky",
+			"techniques": [
+				"fuse"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2657,
+			"seed": 601002,
+			"knobs": {
+				"birds": 2,
+				"flaps": 3,
+				"gap": 450,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0.25,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"fuseline",
+				"hut"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 950
+			},
+			"estimate": {
+				"wins": 56,
+				"without": {
+					"fuse": 0
+				},
+				"proof": [
+					[
+						39,
+						0.75,
+						3,
+						-3
+					]
+				]
+			}
+		},
+		"58": {
+			"file": "58-spark-and-spring.json",
+			"name": "Spark and Spring",
+			"chapter": "Powderline",
+			"world": "foundry",
+			"hint": "Bounce in to light the chain",
+			"rewardId": "trail-copper-rings",
+			"landscape": "copper",
+			"slot": 58,
+			"step": "hard",
+			"techniques": [
+				"fuse",
+				"bounce"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2658,
+			"seed": 501002,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"fuseline"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 1150
+			},
+			"estimate": {
+				"wins": 53,
+				"without": {
+					"fuse": 2,
+					"bounce": 0
+				},
+				"proof": [
+					[
+						34,
+						0.9,
+						3,
+						-1
+					]
+				]
+			}
+		},
+		"59": {
+			"file": "59-bellows-and-bangs.json",
+			"name": "Bellows and Bangs",
+			"chapter": "Powderline",
+			"world": "foundry",
+			"hint": "Through the wind to the barrel",
+			"rewardId": "smash-emerald-confetti",
+			"landscape": "verdigris",
+			"slot": 59,
+			"step": "hard",
+			"techniques": [
+				"fuse",
+				"downdraft"
+			],
+			"ideas": [
+				"armored",
+				"pistons"
+			],
+			"slotSeed": 2659,
+			"seed": 901002,
+			"knobs": {
+				"birds": 2,
+				"flaps": 3,
+				"gap": 270,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.6,
+				"shelter": 1,
+				"maxVillains": 5
+			},
+			"rounds": 3,
+			"measured": null,
+			"archetypes": [
+				"fuseline",
+				"spire"
+			],
+			"egg": {
+				"x": 1150,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 50,
+				"without": {
+					"fuse": 0
+				},
+				"proof": [
+					[
+						22,
+						0.85,
+						3,
+						-2
+					]
+				]
+			}
+		},
+		"60": {
+			"file": "60-the-gunpowder-earl.json",
+			"name": "The Gunpowder Earl",
+			"chapter": "Powderline",
+			"world": "foundry",
+			"hint": "Light his cellar",
+			"rewardId": "royal-powderline",
+			"landscape": "midnight",
+			"slot": 60,
+			"step": "hard",
+			"techniques": [
+				"fuse",
+				"king"
+			],
+			"ideas": [
+				"pistons"
+			],
+			"slotSeed": 2660,
+			"seed": 2660000,
+			"knobs": {
+				"birds": 5,
+				"flaps": 4,
+				"gap": 380,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 950,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 53,
+				"without": {
+					"fuse": 8
+				},
+				"proof": [
+					[
+						40,
+						0.95,
+						3,
+						-7
+					],
+					[
+						29,
+						0.8,
+						3,
+						-7
+					]
+				]
+			}
+		},
+		"61": {
+			"file": "61-hole-in-the-sky.json",
+			"name": "Hole in the Sky",
+			"chapter": "Trapdoor",
+			"world": "cosmos",
+			"hint": "The wall is solid so use the portal",
+			"rewardId": "trail-silver-feathers",
+			"landscape": "void",
+			"slot": 61,
+			"step": "tricky",
+			"techniques": [
+				"drop"
+			],
+			"ideas": [],
+			"slotSeed": 2661,
+			"seed": 2661005,
+			"knobs": {
+				"birds": 6,
+				"flaps": 3,
+				"gap": 540,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 4,
+			"measured": null,
+			"archetypes": [
+				"temple",
+				"ziggurat"
+			],
+			"egg": {
+				"x": 3050,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 53,
+				"without": {
+					"drop": 0
+				},
+				"proof": [
+					[
+						27,
+						0.75,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"62": {
+			"file": "62-attic-entrance.json",
+			"name": "Attic Entrance",
+			"chapter": "Trapdoor",
+			"world": "cosmos",
+			"hint": "Come in through the ceiling",
+			"rewardId": "smash-teal-shockwave",
+			"landscape": "starlit",
+			"slot": 62,
+			"step": "tricky",
+			"techniques": [
+				"drop"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2662,
+			"seed": 2662002,
+			"knobs": {
+				"birds": 6,
+				"flaps": 3,
+				"gap": 500,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 4,
+			"measured": null,
+			"archetypes": [
+				"hut",
+				"gatehouse"
+			],
+			"egg": {
+				"x": 2550,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 56,
+				"without": {
+					"drop": 0
+				},
+				"proof": [
+					[
+						33,
+						0.75,
+						3,
+						-3
+					]
+				]
+			}
+		},
+		"63": {
+			"file": "63-moonfall.json",
+			"name": "Moonfall",
+			"chapter": "Trapdoor",
+			"world": "cosmos",
+			"hint": "Bounce into the portal",
+			"rewardId": "trail-ruby-mist",
+			"landscape": "orchid",
+			"slot": 63,
+			"step": "hard",
+			"techniques": [
+				"drop",
+				"bounce"
+			],
+			"ideas": [
+				"balloons"
+			],
+			"slotSeed": 2663,
+			"seed": 2663003,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 490,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 3,
+			"measured": null,
+			"archetypes": [
+				"balloons",
+				"barrelfort"
+			],
+			"egg": {
+				"x": 1050,
+				"z": 250
+			},
+			"estimate": {
+				"wins": 33,
+				"without": {
+					"drop": 0,
+					"bounce": 17
+				},
+				"proof": [
+					[
+						41,
+						0.85,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"64": {
+			"file": "64-orbital-fuse.json",
+			"name": "Orbital Fuse",
+			"chapter": "Trapdoor",
+			"world": "cosmos",
+			"hint": "Drop in on the first barrel",
+			"rewardId": "smash-sky-bubbles",
+			"landscape": "solstice",
+			"slot": 64,
+			"step": "hard",
+			"techniques": [
+				"drop",
+				"fuse"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2664,
+			"seed": 2664004,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"fuseline",
+				"spire"
+			],
+			"egg": {
+				"x": 2550,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 45,
+				"without": {
+					"drop": 0,
+					"fuse": 2
+				},
+				"proof": [
+					[
+						37,
+						0.75,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"65": {
+			"file": "65-the-hollow-regent.json",
+			"name": "The Hollow Regent",
+			"chapter": "Trapdoor",
+			"world": "cosmos",
+			"hint": "Fall on him from above",
+			"rewardId": "royal-trapdoor",
+			"landscape": "dusk",
+			"slot": 65,
+			"step": "hard",
+			"techniques": [
+				"drop",
+				"king"
+			],
+			"ideas": [
+				"barrels"
+			],
+			"slotSeed": 2665,
+			"seed": 2665002,
+			"knobs": {
+				"birds": 6,
+				"flaps": 4,
+				"gap": 420,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 6
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 2650,
+				"z": 950
+			},
+			"estimate": {
+				"wins": 38,
+				"without": {
+					"drop": 0
+				},
+				"proof": [
+					[
+						26,
+						0.95,
+						3,
+						-3
+					],
+					[
+						40,
+						0.85,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"66": {
+			"file": "66-stepping-clouds.json",
+			"name": "Stepping Clouds",
+			"chapter": "Skystep",
+			"world": "meadow",
+			"hint": "Bounce from pad to pad",
+			"rewardId": "trail-amber-stars",
+			"landscape": "noon",
+			"slot": 66,
+			"step": "tricky",
+			"techniques": [
+				"skystep"
+			],
+			"ideas": [],
+			"slotSeed": 2666,
+			"seed": 501006,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": 1,
+				"maxVillains": 5
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"temple",
+				"ziggurat"
+			],
+			"egg": {
+				"x": 950,
+				"z": 250
+			},
+			"estimate": {
+				"wins": 61,
+				"without": {
+					"skystep": 2
+				},
+				"proof": [
+					[
+						25,
+						0.95,
+						3,
+						-9
+					],
+					[
+						22,
+						0.85,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"67": {
+			"file": "67-cloud-stairs.json",
+			"name": "Cloud Stairs",
+			"chapter": "Skystep",
+			"world": "meadow",
+			"hint": "Two pads then the high gate",
+			"rewardId": "smash-cobalt-fireworks",
+			"landscape": "blizzard",
+			"slot": 67,
+			"step": "hard",
+			"techniques": [
+				"skystep"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2667,
+			"seed": 601003,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"ziggurat",
+				"pyramid"
+			],
+			"egg": {
+				"x": 2350,
+				"z": 850
+			},
+			"estimate": {
+				"wins": 47,
+				"without": {
+					"skystep": 2
+				},
+				"proof": [
+					[
+						24,
+						0.85,
+						3,
+						-7
+					]
+				]
+			}
+		},
+		"68": {
+			"file": "68-rooftop-rebound.json",
+			"name": "Rooftop Rebound",
+			"chapter": "Skystep",
+			"world": "meadow",
+			"hint": "Climb up and tip the walls",
+			"rewardId": "trail-lime-rings",
+			"landscape": "dawn",
+			"slot": 68,
+			"step": "hard",
+			"techniques": [
+				"skystep",
+				"topple"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2668,
+			"seed": 2668002,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"dominoes",
+				"pyramid"
+			],
+			"egg": {
+				"x": 2450,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 46,
+				"without": {
+					"skystep": 0
+				},
+				"proof": [
+					[
+						37,
+						0.75,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"69": {
+			"file": "69-high-tide-meadow.json",
+			"name": "High Tide Meadow",
+			"chapter": "Skystep",
+			"world": "meadow",
+			"hint": "Climb and hit the high barrels",
+			"rewardId": "smash-indigo-confetti",
+			"landscape": "golden",
+			"slot": 69,
+			"step": "adept",
+			"techniques": [
+				"skystep",
+				"bombs"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2669,
+			"seed": 2669000,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 290,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 1,
+				"maxVillains": 6
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"bombnest",
+				"spire"
+			],
+			"egg": {
+				"x": 1150,
+				"z": 350
+			},
+			"estimate": {
+				"wins": 20,
+				"without": {
+					"skystep": 0,
+					"bombs": 0
+				},
+				"proof": [
+					[
+						35,
+						0.95,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"70": {
+			"file": "70-the-cloud-marshal.json",
+			"name": "The Cloud Marshal",
+			"chapter": "Skystep",
+			"world": "meadow",
+			"hint": "Climb to his balcony",
+			"rewardId": "royal-skystep",
+			"landscape": "corona",
+			"slot": 70,
+			"step": "adept",
+			"techniques": [
+				"skystep",
+				"king"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2670,
+			"seed": 601005,
+			"knobs": {
+				"birds": 4,
+				"flaps": 4,
+				"gap": 410,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 7
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1250,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 18,
+				"without": {
+					"skystep": 0
+				},
+				"proof": [
+					[
+						30,
+						0.9,
+						3,
+						-8
+					],
+					[
+						34,
+						0.9,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"71": {
+			"file": "71-eye-of-the-needle.json",
+			"name": "Eye of the Needle",
+			"chapter": "Needle",
+			"world": "frost",
+			"hint": "Fly flat through the tunnel",
+			"rewardId": "trail-emerald-feathers",
+			"landscape": "midnight",
+			"slot": 71,
+			"step": "tricky",
+			"techniques": [
+				"tunnel"
+			],
+			"ideas": [],
+			"slotSeed": 2671,
+			"seed": 2671003,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"watchtower",
+				"keep"
+			],
+			"egg": {
+				"x": 1450,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 48,
+				"without": {},
+				"proof": [
+					[
+						21,
+						0.95,
+						3,
+						-6
+					]
+				]
+			}
+		},
+		"72": {
+			"file": "72-icebound-tunnel.json",
+			"name": "Icebound Tunnel",
+			"chapter": "Needle",
+			"world": "frost",
+			"hint": "Straight and fast and no flaps",
+			"rewardId": "smash-orchid-shockwave",
+			"landscape": "dusk",
+			"slot": 72,
+			"step": "hard",
+			"techniques": [
+				"tunnel"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2672,
+			"seed": 2672000,
+			"knobs": {
+				"birds": 2,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 1,
+				"maxVillains": 6
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"spire",
+				"viaduct"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 45,
+				"without": {},
+				"proof": [
+					[
+						25,
+						0.95,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"73": {
+			"file": "73-needle-and-thread.json",
+			"name": "Needle and Thread",
+			"chapter": "Needle",
+			"world": "frost",
+			"hint": "Out of the tunnel and up the wind",
+			"rewardId": "trail-teal-petals",
+			"landscape": "aurora",
+			"slot": 73,
+			"step": "hard",
+			"techniques": [
+				"tunnel",
+				"updraft"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2673,
+			"seed": 601004,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"twins"
+			],
+			"egg": {
+				"x": 2150,
+				"z": 1050
+			},
+			"estimate": {
+				"wins": 40,
+				"without": {
+					"updraft": 0
+				},
+				"proof": [
+					[
+						36,
+						0.85,
+						3,
+						-1
+					]
+				]
+			}
+		},
+		"74": {
+			"file": "74-cold-bore.json",
+			"name": "Cold Bore",
+			"chapter": "Needle",
+			"world": "frost",
+			"hint": "Tunnel then bounce then boom",
+			"rewardId": "smash-rose-pillow-fight",
+			"landscape": "bloodmoon",
+			"slot": 74,
+			"step": "adept",
+			"techniques": [
+				"tunnel",
+				"bounce",
+				"fuse"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2674,
+			"seed": 2674001,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 290,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 1,
+				"maxVillains": 5
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"fuseline"
+			],
+			"egg": {
+				"x": 2050,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 36,
+				"without": {
+					"bounce": 0,
+					"fuse": 0
+				},
+				"proof": [
+					[
+						34,
+						0.9,
+						3,
+						-1
+					]
+				]
+			}
+		},
+		"75": {
+			"file": "75-the-pinhole-tsar.json",
+			"name": "The Pinhole Tsar",
+			"chapter": "Needle",
+			"world": "frost",
+			"hint": "Thread the tunnel to his gate",
+			"rewardId": "royal-needle",
+			"landscape": "blizzard",
+			"slot": 75,
+			"step": "adept",
+			"techniques": [
+				"tunnel",
+				"king"
+			],
+			"ideas": [
+				"armored",
+				"barrels"
+			],
+			"slotSeed": 2675,
+			"seed": 2675001,
+			"knobs": {
+				"birds": 4,
+				"flaps": 4,
+				"gap": 340,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 7
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 26,
+				"without": {},
+				"proof": [
+					[
+						19,
+						1.0,
+						3,
+						-5
+					],
+					[
+						29,
+						0.85,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"76": {
+			"file": "76-tick-tock-gate.json",
+			"name": "Tick Tock Gate",
+			"chapter": "Clockwork",
+			"world": "foundry",
+			"hint": "One gate goes up as one goes down",
+			"rewardId": "trail-sky-embers",
+			"landscape": "corona",
+			"slot": 76,
+			"step": "tricky",
+			"techniques": [
+				"counter"
+			],
+			"ideas": [],
+			"slotSeed": 2676,
+			"seed": 2676003,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"barrelfort",
+				"temple"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 53,
+				"without": {},
+				"proof": [
+					[
+						21,
+						0.95,
+						3,
+						-6
+					]
+				]
+			}
+		},
+		"77": {
+			"file": "77-pendulum-yard.json",
+			"name": "Pendulum Yard",
+			"chapter": "Clockwork",
+			"world": "foundry",
+			"hint": "Wait and count then launch",
+			"rewardId": "smash-coral-starburst",
+			"landscape": "toxic",
+			"slot": 77,
+			"step": "hard",
+			"techniques": [
+				"counter"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2677,
+			"seed": 601002,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 310,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": -1,
+				"maxVillains": 6
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"ziggurat",
+				"cathedral"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 40,
+				"without": {},
+				"proof": [
+					[
+						21,
+						0.95,
+						3,
+						-6
+					],
+					[
+						28,
+						1.0,
+						3,
+						-4
+					]
+				]
+			}
+		},
+		"78": {
+			"file": "78-mainspring.json",
+			"name": "Mainspring",
+			"chapter": "Clockwork",
+			"world": "foundry",
+			"hint": "Time the gates and the pad",
+			"rewardId": "trail-cobalt-mist",
+			"landscape": "dusk",
+			"slot": 78,
+			"step": "hard",
+			"techniques": [
+				"counter",
+				"bounce"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2678,
+			"seed": 2678003,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"watchtower"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 250
+			},
+			"estimate": {
+				"wins": 41,
+				"without": {
+					"bounce": 6
+				},
+				"proof": [
+					[
+						42,
+						1.0,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"79": {
+			"file": "79-escapement.json",
+			"name": "Escapement",
+			"chapter": "Clockwork",
+			"world": "foundry",
+			"hint": "Three gates in three beats",
+			"rewardId": "smash-ivory-bubbles",
+			"landscape": "inferno",
+			"slot": 79,
+			"step": "adept",
+			"techniques": [
+				"counter",
+				"switchback",
+				"bombs"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2679,
+			"seed": 2679004,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 330,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"bombnest"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 26,
+				"without": {
+					"bombs": 0
+				},
+				"proof": [
+					[
+						36,
+						0.85,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"80": {
+			"file": "80-the-clockwork-kaiser.json",
+			"name": "The Clockwork Kaiser",
+			"chapter": "Clockwork",
+			"world": "foundry",
+			"hint": "Strike when both gates open",
+			"rewardId": "royal-clockwork",
+			"landscape": "glacier",
+			"slot": 80,
+			"step": "adept",
+			"techniques": [
+				"counter",
+				"king"
+			],
+			"ideas": [
+				"armored",
+				"barrels"
+			],
+			"slotSeed": 2680,
+			"seed": 601003,
+			"knobs": {
+				"birds": 4,
+				"flaps": 4,
+				"gap": 320,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 7
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 18,
+				"without": {},
+				"proof": [
+					[
+						20,
+						0.95,
+						3,
+						-3
+					],
+					[
+						19,
+						0.85,
+						3,
+						-8
+					],
+					[
+						37,
+						1.0,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"81": {
+			"file": "81-double-door.json",
+			"name": "Double Door",
+			"chapter": "Relay",
+			"world": "cosmos",
+			"hint": "Out of one portal into the next",
+			"rewardId": "trail-indigo-stars",
+			"landscape": "nebula",
+			"slot": 81,
+			"step": "tricky",
+			"techniques": [
+				"relay"
+			],
+			"ideas": [],
+			"slotSeed": 2681,
+			"seed": 2681005,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 420,
+				"gates": 2,
+				"piston": 80,
+				"seconds": 4.0,
+				"armour": 0,
+				"shelter": -1,
+				"maxVillains": 5
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"keep",
+				"barrelfort"
+			],
+			"egg": {
+				"x": 3150,
+				"z": 350
+			},
+			"estimate": {
+				"wins": 47,
+				"without": {
+					"relay": 0
+				},
+				"proof": [
+					[
+						27,
+						0.75,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"82": {
+			"file": "82-wormhole-relay.json",
+			"name": "Wormhole Relay",
+			"chapter": "Relay",
+			"world": "cosmos",
+			"hint": "Flap between the portals",
+			"rewardId": "smash-mint-fireworks",
+			"landscape": "void",
+			"slot": 82,
+			"step": "hard",
+			"techniques": [
+				"relay"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2682,
+			"seed": 2682002,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": -1,
+				"maxVillains": 6
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"viaduct",
+				"spire"
+			],
+			"egg": {
+				"x": 2850,
+				"z": 250
+			},
+			"estimate": {
+				"wins": 34,
+				"without": {
+					"relay": 0
+				},
+				"proof": [
+					[
+						27,
+						0.75,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"83": {
+			"file": "83-skipping-stars.json",
+			"name": "Skipping Stars",
+			"chapter": "Relay",
+			"world": "cosmos",
+			"hint": "Two portals then tip the walls",
+			"rewardId": "trail-orchid-rings",
+			"landscape": "eclipse",
+			"slot": 83,
+			"step": "hard",
+			"techniques": [
+				"relay",
+				"topple"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2683,
+			"seed": 2683001,
+			"knobs": {
+				"birds": 5,
+				"flaps": 3,
+				"gap": 450,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.1,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 4,
+			"measured": null,
+			"archetypes": [
+				"dominoes",
+				"viaduct"
+			],
+			"egg": {
+				"x": 2750,
+				"z": 950
+			},
+			"estimate": {
+				"wins": 41,
+				"without": {
+					"relay": 0
+				},
+				"proof": [
+					[
+						28,
+						0.75,
+						3,
+						-7
+					]
+				]
+			}
+		},
+		"84": {
+			"file": "84-chain-of-doors.json",
+			"name": "Chain of Doors",
+			"chapter": "Relay",
+			"world": "cosmos",
+			"hint": "Two portals light one fuse",
+			"rewardId": "smash-copper-confetti",
+			"landscape": "corona",
+			"slot": 84,
+			"step": "adept",
+			"techniques": [
+				"relay",
+				"fuse"
+			],
+			"ideas": [
+				"armored",
+				"balloons"
+			],
+			"slotSeed": 2684,
+			"seed": 2684003,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 330,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"fuseline",
+				"balloons"
+			],
+			"egg": {
+				"x": 2950,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 29,
+				"without": {
+					"relay": 0,
+					"fuse": 0
+				},
+				"proof": [
+					[
+						36,
+						0.75,
+						3,
+						-1
+					]
+				]
+			}
+		},
+		"85": {
+			"file": "85-the-doorway-emperor.json",
+			"name": "The Doorway Emperor",
+			"chapter": "Relay",
+			"world": "cosmos",
+			"hint": "Two doors to the throne",
+			"rewardId": "royal-relay",
+			"landscape": "lagoon",
+			"slot": 85,
+			"step": "adept",
+			"techniques": [
+				"relay",
+				"king"
+			],
+			"ideas": [
+				"armored",
+				"barrels"
+			],
+			"slotSeed": 2685,
+			"seed": 2685003,
+			"knobs": {
+				"birds": 5,
+				"flaps": 4,
+				"gap": 380,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 7
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 2550,
+				"z": 850
+			},
+			"estimate": {
+				"wins": 19,
+				"without": {
+					"relay": 0
+				},
+				"proof": [
+					[
+						28,
+						0.8,
+						3,
+						-8
+					],
+					[
+						28,
+						0.9,
+						3,
+						-6
+					]
+				]
+			}
+		},
+		"86": {
+			"file": "86-one-flap-wonder.json",
+			"name": "One Flap Wonder",
+			"chapter": "Featherfall",
+			"world": "meadow",
+			"hint": "You get one flap so choose well",
+			"rewardId": "trail-rose-feathers",
+			"landscape": "starlit",
+			"slot": 86,
+			"step": "hard",
+			"techniques": [
+				"feather",
+				"bounce"
+			],
+			"ideas": [],
+			"slotSeed": 2686,
+			"seed": 2686003,
+			"knobs": {
+				"birds": 5,
+				"flaps": 1,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": 1,
+				"maxVillains": 5
+			},
+			"rounds": 3,
+			"measured": null,
+			"archetypes": [
+				"gatehouse"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 850
+			},
+			"estimate": {
+				"wins": 43,
+				"without": {
+					"bounce": 0
+				},
+				"proof": [
+					[
+						42,
+						0.9,
+						3,
+						-1
+					],
+					[
+						34,
+						0.75,
+						3,
+						-2
+					]
+				]
+			}
+		},
+		"87": {
+			"file": "87-lighter-than-leaves.json",
+			"name": "Lighter Than Leaves",
+			"chapter": "Featherfall",
+			"world": "meadow",
+			"hint": "One flap and a lot of wind",
+			"rewardId": "smash-silver-shockwave",
+			"landscape": "rosefire",
+			"slot": 87,
+			"step": "hard",
+			"techniques": [
+				"feather",
+				"updraft"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2687,
+			"seed": 601001,
+			"knobs": {
+				"birds": 3,
+				"flaps": 1,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"cathedral"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 850
+			},
+			"estimate": {
+				"wins": 36,
+				"without": {
+					"updraft": 0
+				},
+				"proof": [
+					[
+						37,
+						0.75,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"88": {
+			"file": "88-borrowed-wings.json",
+			"name": "Borrowed Wings",
+			"chapter": "Featherfall",
+			"world": "meadow",
+			"hint": "One flap and the wind to the barrels",
+			"rewardId": "trail-coral-petals",
+			"landscape": "toxic",
+			"slot": 88,
+			"step": "adept",
+			"techniques": [
+				"feather",
+				"updraft",
+				"bombs"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2688,
+			"seed": 601003,
+			"knobs": {
+				"birds": 2,
+				"flaps": 1,
+				"gap": 360,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"bombnest",
+				"viaduct"
+			],
+			"egg": {
+				"x": 2750,
+				"z": 750
+			},
+			"estimate": {
+				"wins": 27,
+				"without": {
+					"updraft": 0,
+					"bombs": 0
+				},
+				"proof": [
+					[
+						38,
+						0.95,
+						3,
+						-2
+					]
+				]
+			}
+		},
+		"89": {
+			"file": "89-leaf-on-the-wind.json",
+			"name": "Leaf on the Wind",
+			"chapter": "Featherfall",
+			"world": "meadow",
+			"hint": "One flap and two sky pads",
+			"rewardId": "smash-ruby-pillow-fight",
+			"landscape": "nebula",
+			"slot": 89,
+			"step": "adept",
+			"techniques": [
+				"feather",
+				"skystep",
+				"fuse"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2689,
+			"seed": 2689000,
+			"knobs": {
+				"birds": 2,
+				"flaps": 1,
+				"gap": 290,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 1,
+				"maxVillains": 5
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"fuseline"
+			],
+			"egg": {
+				"x": 950,
+				"z": 550
+			},
+			"estimate": {
+				"wins": 29,
+				"without": {
+					"skystep": 0,
+					"fuse": 0
+				},
+				"proof": [
+					[
+						35,
+						0.95,
+						3,
+						-8
+					]
+				]
+			}
+		},
+		"90": {
+			"file": "90-the-featherless-king.json",
+			"name": "The Featherless King",
+			"chapter": "Featherfall",
+			"world": "meadow",
+			"hint": "One flap to reach the crown",
+			"rewardId": "royal-featherfall",
+			"landscape": "solstice",
+			"slot": 90,
+			"step": "adept",
+			"techniques": [
+				"feather",
+				"skystep",
+				"king"
+			],
+			"ideas": [
+				"armored",
+				"barrels"
+			],
+			"slotSeed": 2690,
+			"seed": 701004,
+			"knobs": {
+				"birds": 6,
+				"flaps": 1,
+				"gap": 390,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 6
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 1050
+			},
+			"estimate": {
+				"wins": 20,
+				"without": {
+					"skystep": 0
+				},
+				"proof": [
+					[
+						40,
+						0.9,
+						3,
+						-4
+					],
+					[
+						32,
+						0.95,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"91": {
+			"file": "91-two-shots.json",
+			"name": "Two Shots",
+			"chapter": "Marksman",
+			"world": "frost",
+			"hint": "Only two birds so aim well",
+			"rewardId": "trail-ivory-embers",
+			"landscape": "storm",
+			"slot": 91,
+			"step": "hard",
+			"techniques": [
+				"marksman",
+				"bombs"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2691,
+			"seed": 2691003,
+			"knobs": {
+				"birds": 2,
+				"flaps": 3,
+				"gap": 330,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 1,
+				"maxVillains": 3
+			},
+			"rounds": 2,
+			"measured": null,
+			"archetypes": [
+				"bombnest",
+				"hut"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 50,
+				"without": {
+					"bombs": 0
+				},
+				"proof": [
+					[
+						25,
+						0.95,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"92": {
+			"file": "92-cold-precision.json",
+			"name": "Cold Precision",
+			"chapter": "Marksman",
+			"world": "frost",
+			"hint": "One to open and one to finish",
+			"rewardId": "smash-amber-starburst",
+			"landscape": "solstice",
+			"slot": 92,
+			"step": "hard",
+			"techniques": [
+				"marksman",
+				"topple"
+			],
+			"ideas": [
+				"barrels"
+			],
+			"slotSeed": 2692,
+			"seed": 1201001,
+			"knobs": {
+				"birds": 2,
+				"flaps": 3,
+				"gap": 370,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0,
+				"shelter": 0,
+				"maxVillains": 3
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"dominoes",
+				"barrelfort"
+			],
+			"egg": {
+				"x": 2350,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 42,
+				"without": {},
+				"proof": [
+					[
+						38,
+						0.95,
+						3,
+						-2
+					]
+				]
+			}
+		},
+		"93": {
+			"file": "93-split-the-icicle.json",
+			"name": "Split the Icicle",
+			"chapter": "Marksman",
+			"world": "frost",
+			"hint": "Two birds and one tight tunnel",
+			"rewardId": "trail-mint-mist",
+			"landscape": "night",
+			"slot": 93,
+			"step": "adept",
+			"techniques": [
+				"marksman",
+				"tunnel",
+				"fuse"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2693,
+			"seed": 2693002,
+			"knobs": {
+				"birds": 2,
+				"flaps": 3,
+				"gap": 290,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 1,
+				"maxVillains": 3
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"fuseline"
+			],
+			"egg": {
+				"x": 1950,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 32,
+				"without": {
+					"fuse": 2
+				},
+				"proof": [
+					[
+						25,
+						0.95,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"94": {
+			"file": "94-last-arrow.json",
+			"name": "Last Arrow",
+			"chapter": "Marksman",
+			"world": "frost",
+			"hint": "Two birds and two winds",
+			"rewardId": "smash-lime-bubbles",
+			"landscape": "orchid",
+			"slot": 94,
+			"step": "adept",
+			"techniques": [
+				"marksman",
+				"updraft",
+				"downdraft",
+				"bombs"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2694,
+			"seed": 1001001,
+			"knobs": {
+				"birds": 2,
+				"flaps": 4,
+				"gap": 490,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": -1,
+				"maxVillains": 3
+			},
+			"rounds": 5,
+			"measured": null,
+			"archetypes": [
+				"bombnest",
+				"watchtower"
+			],
+			"egg": {
+				"x": 1650,
+				"z": 350
+			},
+			"estimate": {
+				"wins": 15,
+				"without": {
+					"updraft": 12,
+					"bombs": 6
+				},
+				"proof": [
+					[
+						38,
+						0.95,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"95": {
+			"file": "95-the-hunted-huntsman.json",
+			"name": "The Hunted Huntsman",
+			"chapter": "Marksman",
+			"world": "frost",
+			"hint": "Four birds and three royal hits",
+			"rewardId": "royal-marksman",
+			"landscape": "inferno",
+			"slot": 95,
+			"step": "adept",
+			"techniques": [
+				"marksman",
+				"updraft",
+				"king"
+			],
+			"ideas": [
+				"armored",
+				"barrels"
+			],
+			"slotSeed": 2695,
+			"seed": 2695000,
+			"knobs": {
+				"birds": 4,
+				"flaps": 4,
+				"gap": 380,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 4
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 1550,
+				"z": 350
+			},
+			"estimate": {
+				"wins": 28,
+				"without": {
+					"updraft": 12
+				},
+				"proof": [
+					[
+						31,
+						0.95,
+						3,
+						-7
+					]
+				]
+			}
+		},
+		"96": {
+			"file": "96-storm-the-orchard.json",
+			"name": "Storm the Orchard",
+			"chapter": "Daybreak",
+			"world": "meadow",
+			"hint": "Climb and time it and light it",
+			"rewardId": "trail-copper-stars",
+			"landscape": "bloodmoon",
+			"slot": 96,
+			"step": "hard",
+			"techniques": [
+				"skystep",
+				"counter",
+				"fuse"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2696,
+			"seed": 601000,
+			"knobs": {
+				"birds": 2,
+				"flaps": 3,
+				"gap": 270,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 1,
+				"maxVillains": 4
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"fuseline"
+			],
+			"egg": {
+				"x": 2050,
+				"z": 650
+			},
+			"estimate": {
+				"wins": 51,
+				"without": {
+					"skystep": 0,
+					"fuse": 0
+				},
+				"proof": [
+					[
+						38,
+						0.95,
+						3,
+						-2
+					]
+				]
+			}
+		},
+		"97": {
+			"file": "97-glacier-gauntlet.json",
+			"name": "Glacier Gauntlet",
+			"chapter": "Daybreak",
+			"world": "frost",
+			"hint": "Bounce past moving gates to the bomb",
+			"rewardId": "smash-emerald-fireworks",
+			"landscape": "void",
+			"slot": 97,
+			"step": "hard",
+			"techniques": [
+				"bounce",
+				"counter",
+				"bombs"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2697,
+			"seed": 901001,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 350,
+				"gates": 2,
+				"piston": 100,
+				"seconds": 3.5,
+				"armour": 0.35,
+				"shelter": 0,
+				"maxVillains": 4
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"bombnest",
+				"keep"
+			],
+			"egg": {
+				"x": 1450,
+				"z": 1050
+			},
+			"estimate": {
+				"wins": 33,
+				"without": {
+					"bounce": 8,
+					"bombs": 10
+				},
+				"proof": [
+					[
+						42,
+						1.0,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"98": {
+			"file": "98-meltdown-mile.json",
+			"name": "Meltdown Mile",
+			"chapter": "Daybreak",
+			"world": "foundry",
+			"hint": "Tunnel and spring and light the fuse",
+			"rewardId": "trail-silver-rings",
+			"landscape": "inferno",
+			"slot": 98,
+			"step": "adept",
+			"techniques": [
+				"tunnel",
+				"bounce",
+				"counter",
+				"fuse"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2698,
+			"seed": 2698004,
+			"knobs": {
+				"birds": 3,
+				"flaps": 3,
+				"gap": 290,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 1,
+				"maxVillains": 4
+			},
+			"rounds": 1,
+			"measured": null,
+			"archetypes": [
+				"fuseline"
+			],
+			"egg": {
+				"x": 2050,
+				"z": 450
+			},
+			"estimate": {
+				"wins": 32,
+				"without": {
+					"bounce": 4,
+					"fuse": 0
+				},
+				"proof": [
+					[
+						27,
+						0.9,
+						3,
+						-5
+					]
+				]
+			}
+		},
+		"99": {
+			"file": "99-the-long-way-home.json",
+			"name": "The Long Way Home",
+			"chapter": "Daybreak",
+			"world": "cosmos",
+			"hint": "Two doors and moving gates and walls",
+			"rewardId": "smash-teal-confetti",
+			"landscape": "eclipse",
+			"slot": 99,
+			"step": "adept",
+			"techniques": [
+				"relay",
+				"counter",
+				"topple"
+			],
+			"ideas": [
+				"armored"
+			],
+			"slotSeed": 2699,
+			"seed": 2699000,
+			"knobs": {
+				"birds": 4,
+				"flaps": 3,
+				"gap": 410,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 5
+			},
+			"rounds": 3,
+			"measured": null,
+			"archetypes": [
+				"dominoes",
+				"pyramid"
+			],
+			"egg": {
+				"x": 1450,
+				"z": 1050
+			},
+			"estimate": {
+				"wins": 22,
+				"without": {
+					"relay": 0
+				},
+				"proof": [
+					[
+						31,
+						0.95,
+						3,
+						-7
+					],
+					[
+						36,
+						0.85,
+						3,
+						-9
+					]
+				]
+			}
+		},
+		"100": {
+			"file": "100-the-last-sunrise.json",
+			"name": "The Last Sunrise",
+			"chapter": "Daybreak",
+			"world": "meadow",
+			"hint": "One king and every trick you know",
+			"rewardId": "royal-daybreak",
+			"landscape": "morning",
+			"slot": 100,
+			"step": "adept",
+			"techniques": [
+				"bounce",
+				"drop",
+				"counter",
+				"bombs",
+				"king"
+			],
+			"ideas": [
+				"armored",
+				"barrels"
+			],
+			"slotSeed": 2700,
+			"seed": 701003,
+			"knobs": {
+				"birds": 5,
+				"flaps": 4,
+				"gap": 380,
+				"gates": 2,
+				"piston": 120,
+				"seconds": 3.0,
+				"armour": 0.5,
+				"shelter": 0,
+				"maxVillains": 4
+			},
+			"rounds": 0,
+			"measured": null,
+			"archetypes": [
+				"court"
+			],
+			"egg": {
+				"x": 2150,
+				"z": 950
+			},
+			"estimate": {
+				"wins": 23,
+				"without": {
+					"bounce": 10,
+					"drop": 0,
+					"bombs": 2
+				},
+				"proof": [
+					[
+						28,
+						0.95,
+						3,
+						-3
+					]
+				]
+			}
+		}
+	}
 }

@@ -1,0 +1,252 @@
+{
+	"name": "Tick Tock Gate",
+	"world": "foundry",
+	"hint": "One gate goes up as one goes down",
+	"chapter": "Clockwork",
+	"look": {
+		"hue": 29,
+		"saturation": 1.12,
+		"skyTint": "F0E8FF",
+		"midTint": "E8E0FF",
+		"groundTint": "E8E0F0",
+		"air": "embers",
+		"glow": "FFD040",
+		"dust": "D0B0E0",
+		"shade": "080018",
+		"rayStrength": 0.24,
+		"bFlip": true,
+		"skyShift": -300,
+		"midShift": -250,
+		"midLift": -75,
+		"midScale": 0.91
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "trail-sky-embers",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 600,
+			"gapZ": 560,
+			"gapSize": 460,
+			"travel": 80,
+			"seconds": 4.0
+		},
+		{
+			"x": 1160,
+			"gapZ": 720,
+			"gapSize": 570,
+			"travel": -80,
+			"seconds": 4.0
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1887,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2227,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2057,
+			"z": 251.0,
+			"width": 414,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 1972,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2117,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 1917,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2197,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2057,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2057,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2319,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2519,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2719,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "metal",
+			"x": 2519,
+			"z": 245.0,
+			"width": 450,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2419,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2429,
+			"z": 335.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "metal",
+			"x": 2609,
+			"z": 335.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "metal",
+			"x": 2519,
+			"z": 425.0,
+			"width": 330,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2519,
+			"z": 523.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_foundry",
+			"x": -527,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 516,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 954,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1341,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1811,
+			"z": 0,
+			"height": 280,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2459,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -597,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1621,
+			"z": -40,
+			"height": 135,
+			"layer": 1,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -900,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1550,
+			"z": 550
+		}
+	]
+}
