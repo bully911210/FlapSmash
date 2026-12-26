@@ -5,6 +5,7 @@
 		{"id": "shroom", "look": "deco2_meadow", "x": -560, "z": -10, "high": 300, "depth": 120},
 		{"id": "leaf", "look": "deco1_meadow", "x": 760, "z": -330, "high": 380, "depth": -900},
 		{"id": "wall", "look": "pillar_meadow", "x": 120, "high": 440, "layer": -1},
+		{"id": "tuft", "look": "deco1_meadow", "x": 165, "z": -25, "high": 200, "layer": 1, "bHidden": true},
 		{"id": "g", "look": "grumblin", "x": -30, "turn": 15},
 		{"id": "bird", "look": "bird", "x": 560, "face": "left"}
 	],
@@ -50,6 +51,7 @@
 		{"at": 6.25, "act": "fx", "how": "puff", "x": 250, "z": 20, "power": 0.8},
 		{"at": 6.25, "act": "fx", "how": "puff", "x": 550, "z": 20, "power": 0.8},
 		{"at": 6.4, "act": "cam", "x": 330, "z": 200, "wide": 800},
+		{"at": 6.4, "who": "tuft", "act": "fade", "power": 1, "secs": 0.01},
 		{"at": 6.4, "act": "do", "who": "g", "how": "sleep", "secs": 2.4},
 		{"at": 6.7, "act": "say", "who": "g", "text": "Comfy", "secs": 1.4},
 		{"at": 8.1, "act": "cam", "x": -140, "z": 180, "wide": 1150},
