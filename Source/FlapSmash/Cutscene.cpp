@@ -28,10 +28,11 @@ namespace
 	}
 	/** Empty rows under the feet, as a share of the picture. */
 	float FeetRoom(const FString& Look) { return Look == TEXT("bird") ? 0.067f : Look == TEXT("grumblin") ? 0.048f : Look == TEXT("king") ? 0.038f : 0.f; }
+	/** Whoever acts stands in front of the grass, so small ones are not lost in the flowers. Things stand behind it. */
 	int32 OrderFor(const FCastDef& Def)
 	{
 		return Def.Depth > 0.f ? Layer::Behind + Def.Layer : Def.Depth < 0.f ? Layer::Near + Def.Layer
-			: Def.Look == TEXT("bird") ? Layer::Bird + Def.Layer * 3 : Def.Look == TEXT("king") ? Layer::Target + 2 + Def.Layer : Def.Look == TEXT("grumblin") ? Layer::Target + Def.Layer : Layer::Block + Def.Layer;
+			: Def.Look == TEXT("bird") ? Layer::Ground + 7 + Def.Layer : Def.Look == TEXT("king") ? Layer::Ground + 4 + Def.Layer : Def.Look == TEXT("grumblin") ? Layer::Ground + 3 + Def.Layer : Layer::Block + Def.Layer;
 	}
 	EFx ParticleFor(const FString& Name)
 	{

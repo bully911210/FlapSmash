@@ -103,7 +103,7 @@ class Puppet:
         self.high = d.get("high", 0) if d.get("high", 0) > 0 else usual
         self.depth, self.layer = d.get("depth", 0.0), d.get("layer", 0)
         self.spot = self.start = self.to = (d.get("x", 0.0), d.get("z", 0.0))
-        self.middle = (0.0, 0.0)
+        self.middle = (d.get("x", 0.0), d.get("z", 0.0) + 100)
         self.pose, self.rhythm = d.get("pose", ""), number * 1.7
         self.way = -1 if d.get("face") == "left" else 1 if d.get("face") == "right" else -1 if self.look in PAINTED_LEFT else 1
         self.how, self.move_age, self.move_secs, self.up = "", 0.0, 0.0, 0.0
@@ -113,8 +113,8 @@ class Puppet:
         self.squash, self.wing_angle, self.hat_lag = Spring(), Spring(), Spring()
         self.glow, self.glow_colour, self.trail, self.trail_colour, self.trail_due = 0.0, WHITE, "", WHITE, 0.0
         self.holder, self.grip = None, (0.0, 0.0)
-        self.order = (BEHIND + self.layer if self.depth > 0 else NEAR + self.layer if self.depth < 0 else BIRD + self.layer * 3 if bird
-                      else TARGET + 2 + self.layer if self.look == "king" else TARGET + self.layer if self.look == "grumblin" else BLOCK + self.layer)
+        self.order = (BEHIND + self.layer if self.depth > 0 else NEAR + self.layer if self.depth < 0 else GROUND + 7 + self.layer if bird
+                      else GROUND + 4 + self.layer if self.look == "king" else GROUND + 3 + self.layer if self.look == "grumblin" else BLOCK + self.layer)
         self.body_wide = None  # set from the first picture, as USprite keeps its size
         self.hat, self.draws = d.get("hat", ""), []
 
@@ -396,10 +396,8 @@ class Scene:
             pose = "blink"
         return "bird_" + (pose or "body") if bird else p.look + ("_" + pose if pose else "")
 
-    def land(self, p):
-        heavy, fell = p.look == "king", p.how in ("fall", "throw")
-        if p.how != "hop" and not fell:
-            return
+    def land(self, p, fell):
+        heavy = p.look == "king"
         p.squash.speed += 9 if fell else 5
         weight = 1.0 if heavy else 0.4 if p.acts() else 0.5
         self.puff((p.spot[0] + MIDDLE, p.spot[1]), WHITE, 0.5, 12 if heavy else 5, 200 + 160 * weight, 70 + 90 * weight)
@@ -438,7 +436,9 @@ class Scene:
                 lean -= 360 * t * (-p.way if p.to[0] < p.start[0] else p.way)
             if before < 1 and t >= 1:
                 p.spot = p.to
-                self.land(p)
+                fell = p.how in ("fall", "throw")
+                if fell or p.how == "hop":
+                    self.land(p, fell)
         if p.gesture_age < p.gesture_secs:
             p.gesture_age += dt
             a, g = p.gesture_age, p.gesture
@@ -485,8 +485,7 @@ class Scene:
                 beat = a * 1.9
                 oy += math.sin((beat % 1) * math.pi) * high * 0.16 * much
                 if math.floor(beat) != math.floor(beat - dt * 1.9):
-                    p.how = "hop"
-                    self.land(p)
+                    self.land(p, False)
         if p.say_age < p.say_secs:
             p.say_age += dt
             squeeze += math.sin(p.say_age * 19) * 0.035 * clamp((p.say_secs * 0.7 - p.say_age) * 5)
