@@ -20,30 +20,30 @@
 		"midLift": 0,
 		"midScale": 0.94
 	},
-	"birds": 6,
+	"birds": 3,
 	"flaps": 4,
 	"rewardId": "smash-ruby-starburst",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 960,
+			"x": 930,
 			"gapZ": 700,
-			"gapSize": 540,
+			"gapSize": 450,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1510,
+			"x": 1480,
 			"gapZ": 460,
-			"gapSize": 650,
+			"gapSize": 560,
 			"travel": 0,
 			"seconds": 0
 		}
 	],
 	"winds": [
 		{
-			"x": 1220,
+			"x": 1190,
 			"width": 350,
 			"height": 1500,
 			"lift": -1.2
@@ -52,120 +52,106 @@
 	"blocks": [
 		{
 			"material": "ice",
-			"x": 1915,
-			"z": 65.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "ice",
-			"x": 1915,
-			"z": 195.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "ice",
-			"x": 2195,
-			"z": 65.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "ice",
-			"x": 2195,
-			"z": 195.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "ice",
-			"x": 2055,
-			"z": 285.0,
-			"width": 410,
-			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2055,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2055,
-			"z": 383.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "marble",
-			"x": 2315,
+			"x": 1875,
 			"z": 100.0,
 			"width": 50,
 			"height": 200
 		},
 		{
-			"material": "marble",
-			"x": 2515,
+			"material": "ice",
+			"x": 2075,
 			"z": 100.0,
 			"width": 50,
 			"height": 200
 		},
 		{
-			"material": "marble",
-			"x": 2415,
+			"material": "ice",
+			"x": 1975,
 			"z": 225.0,
 			"width": 250,
 			"height": 50
 		},
 		{
-			"material": "marble",
-			"x": 2315,
+			"material": "ice",
+			"x": 1875,
 			"z": 350.0,
 			"width": 50,
 			"height": 200
 		},
 		{
-			"material": "marble",
-			"x": 2515,
+			"material": "ice",
+			"x": 2075,
 			"z": 350.0,
 			"width": 50,
 			"height": 200
 		},
 		{
-			"material": "marble",
-			"x": 2415,
+			"material": "ice",
+			"x": 1975,
 			"z": 475.0,
 			"width": 250,
 			"height": 50
 		},
 		{
-			"material": "marble",
-			"x": 2315,
+			"material": "ice",
+			"x": 1875,
 			"z": 600.0,
 			"width": 50,
 			"height": 200
 		},
 		{
-			"material": "marble",
-			"x": 2515,
+			"material": "ice",
+			"x": 2075,
 			"z": 600.0,
 			"width": 50,
 			"height": 200
 		},
 		{
-			"material": "marble",
-			"x": 2415,
+			"material": "ice",
+			"x": 1975,
 			"z": 725.0,
 			"width": 250,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2415,
+			"x": 1975,
 			"z": 823.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2201,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2343,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2485,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2343,
+			"z": 165.0,
+			"width": 426,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2343,
+			"z": 263.0,
 			"width": 146,
 			"height": 146
 		}
@@ -230,8 +216,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1250,
-			"z": 450
+			"x": 1180,
+			"z": 900
 		}
 	]
 }

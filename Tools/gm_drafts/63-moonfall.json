@@ -20,28 +20,28 @@
 		"midLift": 50,
 		"midScale": 0.92
 	},
-	"birds": 5,
+	"birds": 4,
 	"flaps": 3,
 	"rewardId": "trail-ruby-mist",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 680,
+			"x": 620,
 			"gapZ": 460,
-			"gapSize": 530,
+			"gapSize": 400,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1306,
-			"gapZ": 1180,
-			"gapSize": 650,
+			"x": 1246,
+			"gapZ": 1100,
+			"gapSize": 520,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1776,
+			"x": 1716,
 			"gapZ": 2262,
 			"gapSize": 270,
 			"travel": 0,
@@ -50,115 +50,115 @@
 	],
 	"pads": [
 		{
-			"x": 950,
+			"x": 890,
 			"z": 0,
-			"speed": 1339
+			"speed": 1296
 		}
 	],
 	"portals": [
 		{
-			"x": 1576,
-			"z": 1120,
-			"toX": 1976,
-			"toZ": 840
+			"x": 1516,
+			"z": 1100,
+			"toX": 1916,
+			"toZ": 860
 		}
 	],
 	"blocks": [
 		{
 			"material": "target",
-			"x": 1976,
-			"z": 473.0,
+			"x": 1950,
+			"z": 453.0,
 			"width": 146,
 			"height": 146,
 			"float": 51
 		},
 		{
 			"material": "target",
-			"x": 1976,
+			"x": 1950,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "ice",
-			"x": 2143,
+			"x": 2117,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "ice",
-			"x": 2483,
+			"x": 2457,
 			"z": 113.0,
 			"width": 50,
 			"height": 226
 		},
 		{
 			"material": "ice",
-			"x": 2313,
+			"x": 2287,
 			"z": 251.0,
 			"width": 414,
 			"height": 50
 		},
 		{
 			"material": "barrel",
-			"x": 2228,
+			"x": 2202,
 			"z": 66.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "ice",
-			"x": 2173,
+			"x": 2147,
 			"z": 384.0,
 			"width": 50,
 			"height": 216
 		},
 		{
 			"material": "ice",
-			"x": 2453,
+			"x": 2427,
 			"z": 384.0,
 			"width": 50,
 			"height": 216
 		},
 		{
 			"material": "ice",
-			"x": 2313,
+			"x": 2287,
 			"z": 517.0,
 			"width": 334,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2313,
+			"x": 2287,
 			"z": 349.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "ice",
-			"x": 2213,
+			"x": 2187,
 			"z": 642.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2413,
+			"x": 2387,
 			"z": 642.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2313,
+			"x": 2287,
 			"z": 767.0,
 			"width": 250,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2313,
+			"x": 2287,
 			"z": 865.0,
 			"width": 146,
 			"height": 146
@@ -240,8 +240,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1050,
-			"z": 250
+			"x": 1396,
+			"z": 1000
 		}
 	]
 }

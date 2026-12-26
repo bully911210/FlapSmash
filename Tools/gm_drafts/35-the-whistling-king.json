@@ -20,30 +20,30 @@
 		"midLift": -25,
 		"midScale": 1.05
 	},
-	"birds": 6,
+	"birds": 5,
 	"flaps": 4,
 	"rewardId": "royal-skylift",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 620,
+			"x": 630,
 			"gapZ": 380,
-			"gapSize": 420,
+			"gapSize": 450,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1180,
+			"x": 1190,
 			"gapZ": 900,
-			"gapSize": 480,
+			"gapSize": 510,
 			"travel": 0,
 			"seconds": 0
 		}
 	],
 	"winds": [
 		{
-			"x": 890,
+			"x": 900,
 			"width": 340,
 			"height": 900,
 			"lift": 4.1
@@ -80,6 +80,34 @@
 		},
 		{
 			"material": "ice",
+			"x": 1907,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2197,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2052,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2052,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "ice",
 			"x": 2317,
 			"z": 110.0,
 			"width": 50,
@@ -100,37 +128,16 @@
 			"height": 50
 		},
 		{
-			"material": "ice",
-			"x": 2337,
-			"z": 380.0,
-			"width": 50,
-			"height": 220
-		},
-		{
-			"material": "ice",
-			"x": 2627,
-			"z": 380.0,
-			"width": 50,
-			"height": 220
-		},
-		{
-			"material": "ice",
+			"material": "target",
 			"x": 2482,
-			"z": 515.0,
-			"width": 364,
-			"height": 50
-		},
-		{
-			"material": "barrel",
-			"x": 2482,
-			"z": 336.0,
-			"width": 116,
-			"height": 132
+			"z": 73.0,
+			"width": 146,
+			"height": 146
 		},
 		{
 			"material": "king",
 			"x": 2052,
-			"z": 395.0,
+			"z": 665.0,
 			"width": 250,
 			"height": 250
 		}
@@ -212,11 +219,11 @@
 	"kingSpots": [
 		{
 			"x": 2482,
-			"z": 666
+			"z": 396
 		},
 		{
 			"x": 2052,
-			"z": 396
+			"z": 666
 		},
 		{
 			"x": 2824,
@@ -225,8 +232,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1750,
-			"z": 650
+			"x": 1440,
+			"z": 1050
 		}
 	]
 }

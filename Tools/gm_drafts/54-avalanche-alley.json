@@ -20,30 +20,30 @@
 		"midLift": 150,
 		"midScale": 0.89
 	},
-	"birds": 4,
+	"birds": 3,
 	"flaps": 4,
 	"rewardId": "smash-amber-bubbles",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 950,
+			"x": 960,
 			"gapZ": 700,
-			"gapSize": 490,
+			"gapSize": 440,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1500,
+			"x": 1510,
 			"gapZ": 540,
-			"gapSize": 720,
+			"gapSize": 670,
 			"travel": 0,
 			"seconds": 0
 		}
 	],
 	"winds": [
 		{
-			"x": 1210,
+			"x": 1220,
 			"width": 350,
 			"height": 1500,
 			"lift": -0.9
@@ -53,28 +53,28 @@
 		{
 			"material": "ice",
 			"x": 1900,
-			"z": 190.0,
+			"z": 180.0,
 			"width": 60,
-			"height": 380
+			"height": 360
 		},
 		{
 			"material": "ice",
 			"x": 1900,
-			"z": 430.0,
+			"z": 410.0,
 			"width": 100,
 			"height": 100
 		},
 		{
 			"material": "ice",
 			"x": 2090,
-			"z": 190.0,
+			"z": 180.0,
 			"width": 60,
-			"height": 380
+			"height": 360
 		},
 		{
 			"material": "ice",
 			"x": 2090,
-			"z": 430.0,
+			"z": 410.0,
 			"width": 100,
 			"height": 100
 		},
@@ -101,57 +101,64 @@
 		},
 		{
 			"material": "marble",
-			"x": 2561,
-			"z": 65.0,
+			"x": 2567,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2709,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2851,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2993,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2780,
+			"z": 165.0,
+			"width": 568,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2715,
+			"z": 255.0,
 			"width": 130,
 			"height": 130
 		},
 		{
 			"material": "marble",
-			"x": 2561,
-			"z": 195.0,
+			"x": 2845,
+			"z": 255.0,
 			"width": 130,
 			"height": 130
 		},
 		{
 			"material": "marble",
-			"x": 2561,
-			"z": 325.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "marble",
-			"x": 2841,
-			"z": 65.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "marble",
-			"x": 2841,
-			"z": 195.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "marble",
-			"x": 2841,
-			"z": 325.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "marble",
-			"x": 2701,
-			"z": 415.0,
-			"width": 410,
+			"x": 2780,
+			"z": 345.0,
+			"width": 260,
 			"height": 50
 		},
 		{
 			"material": "barrel",
-			"x": 2606,
-			"z": 506.0,
+			"x": 2574,
+			"z": 256.0,
 			"width": 116,
 			"height": 132
 		}
@@ -232,8 +239,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1150,
-			"z": 550
+			"x": 1210,
+			"z": 900
 		}
 	]
 }
