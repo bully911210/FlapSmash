@@ -14,6 +14,7 @@
  * -Touch does the same with made-up fingers and leaves the real pointer alone. It also gives a PC the phone layout.
  * -Snap=seconds saves a picture that often. -Tour shows the title and map before the plan.
  * -Stories=26-30 plays those story scenes one after the other and quits, -Stories=30-end just that one. Nothing else shows them to the bot. With -Snap=0.5 it takes pictures: Story_026_00001 and so on.
+ * -StoryCheck proves the rules around the scenes: one click asks, two skip, a scene seen once stays away, STORY replays it, and a king has an ending. Quits with STORYCHECK ok or FAILED.
  * -ShowScreen=map|locker|pause opens that screen, saves one picture and quits. -Page=N picks the map page (from 0).
  */
 UCLASS()
@@ -49,6 +50,7 @@ private:
 	void Quit();
 	void TickShowScreen();
 	void TickStories();
+	void CheckStories();
 	TArray<FString> StoriesLeft;
 	bool bShowStories = false;
 	float StorySnapAt = 0.f;

@@ -163,6 +163,7 @@ To drive the bot yourself, run the game with `-AutoPlay`. It plays, logs each re
 - `-MaxFlaps=0` checks that a level cannot be won without flapping.
 - `-Equip=ember-comet` (or any reward id in the catalog) gives it a reward.
 - `-WildRun` plays a whole Wild Run.
+- `-Stories=1-25` plays those cutscenes, and `-StoryCheck` proves the rules around them: skipping, seen once, replay and endings.
 - `-ShowScreen=map` (or `locker`, `pause`) with `-Page=0` takes a picture of a menu.
 - `-nullrhi -benchmark -fps=60` runs it fast with no window. Add `-nothreading -dpcvars=p.Chaos.Solver.Deterministic=1` to make every attempt repeat exactly.
 
