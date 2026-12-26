@@ -1,5 +1,5 @@
 {
-	"secs": 9.5,
+	"secs": 10.8,
 	"actors": [
 		{"id": "col", "look": "pillar_cosmos", "x": -240, "z": -20, "high": 760, "depth": 300},
 		{"id": "orb", "look": "deco1_cosmos", "x": 250, "z": 0, "high": 280, "depth": 250},
@@ -8,8 +8,7 @@
 		{"id": "pb", "look": "portal", "x": -780, "z": -20, "high": 420, "layer": -4},
 		{"id": "keg", "look": "barrel", "x": 40, "high": 150, "layer": 30},
 		{"id": "g1", "look": "grumblin", "x": -200, "face": "right", "hue": 150},
-		{"id": "g2", "look": "grumblin", "x": -400, "face": "right", "hue": 50},
-		{"id": "bird", "look": "bird", "x": 1400, "face": "left"}
+		{"id": "g2", "look": "grumblin", "x": -400, "face": "right", "hue": 50}
 	],
 	"cues": [
 		{"at": 0, "act": "veil", "color": "060624", "power": 0.18},
@@ -74,15 +73,32 @@
 		{"at": 7.0, "act": "cam", "x": 150, "z": 310, "wide": 1600},
 		{"at": 7.0, "who": "g1", "act": "pose", "how": "hurt"},
 		{"at": 7.0, "who": "g2", "act": "pose", "how": "hurt"},
-		{"at": 7.0, "who": "g1", "act": "go", "how": "throw", "x": 620, "secs": 0.7, "z": 0, "up": 380},
-		{"at": 7.0, "who": "g2", "act": "go", "how": "throw", "x": -640, "secs": 0.7, "z": 0, "up": 420},
-		{"at": 7.7, "who": "bird", "act": "go", "how": "run", "x": -100, "secs": 0.6},
-		{"at": 8.3, "who": "bird", "act": "pose", "how": "blink"},
-		{"at": 8.3, "who": "bird", "act": "do", "how": "nod", "secs": 0.3},
-		{"at": 8.55, "who": "bird", "act": "pose", "how": "win"},
-		{"at": 8.6, "who": "bird", "act": "go", "how": "hop", "x": 640, "secs": 0.55, "z": 80, "up": 200},
-		{"at": 9.05, "who": "bird", "act": "fade", "power": 0, "secs": 0.1},
-		{"at": 9.1, "act": "sound", "how": "hole", "power": 0.8},
-		{"at": 9.1, "act": "fx", "how": "sparkle", "x": 640, "z": 190, "color": "C090FF"}
+		{"at": 7.0, "who": "g1", "act": "go", "how": "throw", "x": 150, "secs": 0.7, "z": 0, "up": 380},
+		{"at": 7.0, "who": "g2", "act": "go", "how": "throw", "x": -190, "secs": 0.7, "z": 0, "up": 420},
+		{"at": 7.9, "who": "g1", "act": "turn", "power": 14, "secs": 0.2},
+		{"at": 7.9, "who": "g2", "act": "turn", "power": -14, "secs": 0.2},
+		{"at": 8.0, "act": "cam", "x": -20, "z": 150, "wide": 800},
+		{"at": 8.0, "who": "g1", "act": "face", "how": "left"},
+		{"at": 8.0, "who": "g2", "act": "face", "how": "right"},
+		{"at": 8.0, "who": "g1", "act": "pose", "how": "blink"},
+		{"at": 8.0, "who": "g2", "act": "pose", "how": "blink"},
+		{"at": 8.0, "act": "fx", "how": "puff", "x": 150, "z": 200, "color": "403040", "power": 0.5},
+		{"at": 8.15, "act": "fx", "how": "puff", "x": -190, "z": 200, "color": "403040", "power": 0.5},
+		{"at": 8.4, "who": "g1", "act": "pose", "how": "scared"},
+		{"at": 8.4, "who": "g1", "act": "do", "how": "look", "secs": 0.01},
+		{"at": 8.55, "who": "g2", "act": "pose", "how": "scared"},
+		{"at": 8.8, "who": "g1", "act": "pose", "how": ""},
+		{"at": 8.8, "who": "g1", "act": "turn", "power": 0, "secs": 0.2},
+		{"at": 8.9, "who": "g1", "act": "say", "text": "Phew?", "secs": 1.2},
+		{"at": 8.9, "who": "g1", "act": "do", "how": "nod", "secs": 0.6},
+		{"at": 9.5, "who": "g2", "act": "pose", "how": "hurt"},
+		{"at": 9.6, "who": "g2", "act": "turn", "power": 85, "secs": 0.35},
+		{"at": 9.6, "who": "g2", "act": "go", "how": "slide", "x": -250, "secs": 0.35},
+		{"at": 9.95, "act": "sound", "how": "wood", "power": 1, "pitch": 0.8},
+		{"at": 9.95, "act": "fx", "how": "puff", "x": -280, "z": 20},
+		{"at": 9.95, "act": "shake", "power": 0.4},
+		{"at": 10.0, "who": "g1", "act": "pose", "how": "scared"},
+		{"at": 10.0, "who": "g1", "act": "do", "how": "jump", "secs": 0.4},
+		{"at": 10.05, "act": "sound", "how": "yelp", "power": 0.5, "pitch": 1.3}
 	]
 }
