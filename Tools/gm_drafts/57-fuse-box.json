@@ -27,16 +27,16 @@
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 640,
+			"x": 620,
 			"gapZ": 560,
-			"gapSize": 420,
+			"gapSize": 310,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1200,
+			"x": 1180,
 			"gapZ": 870,
-			"gapSize": 520,
+			"gapSize": 410,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -127,51 +127,58 @@
 			"height": 146
 		},
 		{
-			"material": "metal",
-			"x": 2921,
-			"z": 65.0,
-			"width": 130,
-			"height": 130
+			"material": "wood",
+			"x": 2893,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
 		},
 		{
-			"material": "metal",
-			"x": 2921,
-			"z": 195.0,
-			"width": 130,
-			"height": 130
+			"material": "wood",
+			"x": 3193,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
 		},
 		{
-			"material": "metal",
-			"x": 3201,
-			"z": 65.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "metal",
-			"x": 3201,
-			"z": 195.0,
-			"width": 130,
-			"height": 130
-		},
-		{
-			"material": "metal",
-			"x": 3061,
-			"z": 285.0,
-			"width": 410,
+			"material": "wood",
+			"x": 3043,
+			"z": 251.0,
+			"width": 374,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 3061,
+			"x": 3043,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
+			"material": "wood",
+			"x": 2913,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "wood",
+			"x": 3173,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "wood",
+			"x": 3043,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
 			"material": "target",
-			"x": 3061,
-			"z": 383.0,
+			"x": 3043,
+			"z": 349.0,
 			"width": 146,
 			"height": 146
 		}
@@ -268,7 +275,7 @@
 	],
 	"eggs": [
 		{
-			"x": 940,
+			"x": 920,
 			"z": 350
 		}
 	]

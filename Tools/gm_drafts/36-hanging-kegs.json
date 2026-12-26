@@ -20,7 +20,7 @@
 		"midLift": -125,
 		"midScale": 1.31
 	},
-	"birds": 4,
+	"birds": 5,
 	"flaps": 3,
 	"rewardId": "trail-teal-embers",
 	"slingX": 0,

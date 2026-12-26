@@ -82,6 +82,7 @@ def downdraft(c):
     climbing = bool(c.pads or c.winds)  # the bird is still on its way up, so the wind must push harder
     if not climbing:
         c.enter(700)
+        c.gates[-1]["gapZ"] -= c.knobs.get("lower", 0)  # a gentler way in, for a level that comes out too hard
     c.go(260)
     c.winds.append({"x": c.x, "width": 350, "height": 1500, "lift": -3.6 if climbing else -.9 if c.tall else -1.2})
     c.go(290)

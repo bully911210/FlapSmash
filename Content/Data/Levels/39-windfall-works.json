@@ -52,70 +52,63 @@
 	"blocks": [
 		{
 			"material": "metal",
-			"x": 1880,
-			"z": 150.0,
-			"width": 60,
-			"height": 300
-		},
-		{
-			"material": "metal",
-			"x": 2015,
+			"x": 1925,
 			"z": 75.0,
 			"width": 150,
 			"height": 150
 		},
 		{
 			"material": "metal",
-			"x": 2165,
+			"x": 2075,
 			"z": 75.0,
 			"width": 150,
 			"height": 150
 		},
 		{
 			"material": "metal",
-			"x": 2475,
+			"x": 2385,
 			"z": 75.0,
 			"width": 150,
 			"height": 150
 		},
 		{
 			"material": "metal",
-			"x": 2785,
+			"x": 2695,
 			"z": 75.0,
 			"width": 150,
 			"height": 150
 		},
 		{
 			"material": "armored",
-			"x": 2320,
+			"x": 2230,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "armored",
-			"x": 2630,
+			"x": 2540,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "metal",
-			"x": 2475,
+			"x": 2385,
 			"z": 175.0,
 			"width": 770,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2015,
+			"x": 1925,
 			"z": 223.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "barrel",
-			"x": 2320,
+			"x": 2230,
 			"z": 316.0,
 			"width": 116,
 			"height": 132,
@@ -123,7 +116,7 @@
 		},
 		{
 			"material": "barrel",
-			"x": 2630,
+			"x": 2540,
 			"z": 316.0,
 			"width": 116,
 			"height": 132,
@@ -131,63 +124,63 @@
 		},
 		{
 			"material": "metal",
-			"x": 2915,
+			"x": 2825,
 			"z": 100.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "metal",
-			"x": 3115,
+			"x": 3025,
 			"z": 100.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "metal",
-			"x": 3015,
+			"x": 2925,
 			"z": 225.0,
 			"width": 250,
 			"height": 50
 		},
 		{
 			"material": "metal",
-			"x": 2915,
+			"x": 2825,
 			"z": 350.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "metal",
-			"x": 3115,
+			"x": 3025,
 			"z": 350.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "metal",
-			"x": 3015,
+			"x": 2925,
 			"z": 475.0,
 			"width": 250,
 			"height": 50
 		},
 		{
 			"material": "metal",
-			"x": 2915,
+			"x": 2825,
 			"z": 600.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "metal",
-			"x": 3115,
+			"x": 3025,
 			"z": 600.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "metal",
-			"x": 3015,
+			"x": 2925,
 			"z": 725.0,
 			"width": 250,
 			"height": 50

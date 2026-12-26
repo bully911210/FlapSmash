@@ -20,36 +20,36 @@
 		"midLift": 75,
 		"midScale": 1.18
 	},
-	"birds": 2,
+	"birds": 3,
 	"flaps": 3,
 	"rewardId": "trail-silver-rings",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 670,
+			"x": 680,
 			"gapZ": 430,
 			"gapSize": 290,
 			"travel": 120,
 			"seconds": 3.0
 		},
 		{
-			"x": 880,
+			"x": 890,
 			"gapZ": 430,
 			"gapSize": 290,
 			"travel": 120,
 			"seconds": 3.0
 		},
 		{
-			"x": 1090,
+			"x": 1100,
 			"gapZ": 430,
 			"gapSize": 290,
 			"travel": 120,
 			"seconds": 3.0
 		},
 		{
-			"x": 1670,
-			"gapZ": 1080,
+			"x": 1680,
+			"gapZ": 1040,
 			"gapSize": 350,
 			"travel": -120,
 			"seconds": 3.0
@@ -57,106 +57,106 @@
 	],
 	"pads": [
 		{
-			"x": 1340,
+			"x": 1350,
 			"z": 0,
-			"speed": 1514
+			"speed": 1488
 		}
 	],
 	"blocks": [
 		{
 			"material": "metal",
-			"x": 2030,
+			"x": 2040,
 			"z": 150.0,
 			"width": 60,
 			"height": 300
 		},
 		{
 			"material": "barrel",
-			"x": 2148,
+			"x": 2158,
 			"z": 66.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "metal",
-			"x": 2261,
+			"x": 2271,
 			"z": 80.0,
 			"width": 70,
 			"height": 160
 		},
 		{
 			"material": "metal",
-			"x": 2611,
+			"x": 2621,
 			"z": 80.0,
 			"width": 70,
 			"height": 160
 		},
 		{
 			"material": "armored",
-			"x": 2377,
+			"x": 2387,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "barrel",
-			"x": 2510,
+			"x": 2520,
 			"z": 66.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "metal",
-			"x": 2436,
+			"x": 2446,
 			"z": 185.0,
 			"width": 420,
 			"height": 50
 		},
 		{
 			"material": "armored",
-			"x": 2436,
+			"x": 2446,
 			"z": 283.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "metal",
-			"x": 2681,
+			"x": 2691,
 			"z": 80.0,
 			"width": 70,
 			"height": 160
 		},
 		{
 			"material": "metal",
-			"x": 3031,
+			"x": 3041,
 			"z": 80.0,
 			"width": 70,
 			"height": 160
 		},
 		{
 			"material": "target",
-			"x": 2915,
+			"x": 2925,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "barrel",
-			"x": 2782,
+			"x": 2792,
 			"z": 66.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "metal",
-			"x": 2856,
+			"x": 2866,
 			"z": 185.0,
 			"width": 420,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2856,
+			"x": 2866,
 			"z": 283.0,
 			"width": 146,
 			"height": 146
@@ -246,8 +246,8 @@
 	],
 	"eggs": [
 		{
-			"x": 2050,
-			"z": 450
+			"x": 1930,
+			"z": 850
 		}
 	]
 }

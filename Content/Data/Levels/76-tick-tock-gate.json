@@ -20,7 +20,7 @@
 		"midLift": -75,
 		"midScale": 0.91
 	},
-	"birds": 2,
+	"birds": 3,
 	"flaps": 3,
 	"rewardId": "trail-sky-embers",
 	"slingX": 0,
@@ -146,13 +146,6 @@
 			"z": 66.0,
 			"width": 116,
 			"height": 132
-		},
-		{
-			"material": "target",
-			"x": 2397,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
 		},
 		{
 			"material": "wood",

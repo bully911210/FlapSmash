@@ -20,7 +20,7 @@
 		"midLift": 100,
 		"midScale": 1.15
 	},
-	"birds": 4,
+	"birds": 5,
 	"flaps": 3,
 	"rewardId": "smash-sky-fireworks",
 	"slingX": 0,
@@ -78,7 +78,7 @@
 			"height": 50
 		},
 		{
-			"material": "armored",
+			"material": "target",
 			"x": 2117,
 			"z": 73.0,
 			"width": 146,
