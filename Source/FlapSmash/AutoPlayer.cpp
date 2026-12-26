@@ -133,6 +133,25 @@ void AAutoPlayer::BeginPlay()
 		FParse::Value(Command, TEXT("Shots="), Limit);
 		Shots.SetNum(FMath::Clamp(Limit, 1, Shots.Num()));
 	}
+	FString Asked;
+	bShowStories = FParse::Value(Command, TEXT("Stories="), Asked, false);
+	if (bShowStories)
+	{
+		FString First, Last;
+		if (!Asked.Split(TEXT("-"), &First, &Last) || !Last.IsNumeric())
+		{
+			StoriesLeft.Add(Asked);
+		}
+		else
+		{
+			for (int32 i = FCString::Atoi(*First); i <= FCString::Atoi(*Last); ++i)
+			{
+				StoriesLeft.Add(FString::FromInt(i));
+				StoriesLeft.Add(FString::Printf(TEXT("%d-end"), i));
+			}
+		}
+		return;
+	}
 	if (!bTour && ShowScreen.IsEmpty())
 	{
 		Mode->StartLevel(LevelIndex);
@@ -309,6 +328,36 @@ void AAutoPlayer::TickShowScreen()
 		ShowScreen.Reset();
 		Current = Shots.Num() + 1;
 		UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
+	}
+}
+
+void AAutoPlayer::TickStories()
+{
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	if (Mode->State == EFlapState::Story)
+	{
+		if (SnapEvery > 0.f && Mode->StateClock >= StorySnapAt)
+		{
+			StorySnapAt += SnapEvery;
+			FScreenshotRequest::RequestScreenshot(FPaths::ScreenShotDir() / FString::Printf(TEXT("Story_%s_%05d"), *ShowScreen, SnapCount++), true, false);
+		}
+		return;
+	}
+	if (StoriesLeft.IsEmpty())
+	{
+		UE_LOG(LogAutoPlay, Display, TEXT("AUTOPLAY DONE stories"));
+		Current = Shots.Num() + 1;
+		UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
+		return;
+	}
+	const FString Name = StoriesLeft[0];
+	StoriesLeft.RemoveAt(0);
+	ShowScreen = Name;
+	SnapCount = 0;
+	StorySnapAt = 0.f;
+	if (Mode->PlayStory(Name, FCString::Atoi(*Name) - 1, [Mode]() { Mode->ShowTitle(); }))
+	{
+		UE_LOG(LogAutoPlay, Display, TEXT("STORY %s"), *Name);
 	}
 }
 
@@ -496,6 +545,11 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
 	if (!Mode || !Mode->Stage || Current >= Shots.Num() + 1)
 	{
+		return;
+	}
+	if (bShowStories)
+	{
+		TickStories();
 		return;
 	}
 	if (!ShowScreen.IsEmpty())

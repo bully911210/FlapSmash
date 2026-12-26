@@ -13,6 +13,7 @@
  * -Mouse plays with the real pointer and mouse buttons instead of calling the game directly. -KeepSave uses the save file, so give it a -userdir of its own.
  * -Touch does the same with made-up fingers and leaves the real pointer alone. It also gives a PC the phone layout.
  * -Snap=seconds saves a picture that often. -Tour shows the title and map before the plan.
+ * -Stories=26-30 plays those story scenes one after the other and quits, -Stories=30-end just that one. Nothing else shows them to the bot. With -Snap=0.5 it takes pictures: Story_026_00001 and so on.
  * -ShowScreen=map|locker|pause opens that screen, saves one picture and quits. -Page=N picks the map page (from 0).
  */
 UCLASS()
@@ -47,6 +48,10 @@ private:
 	void FinishShot();
 	void Quit();
 	void TickShowScreen();
+	void TickStories();
+	TArray<FString> StoriesLeft;
+	bool bShowStories = false;
+	float StorySnapAt = 0.f;
 	FString ShowScreen;
 	int32 ShowPage = 0;
 	/** Real seconds, so it runs while the game is paused. 0 means not reached yet. */

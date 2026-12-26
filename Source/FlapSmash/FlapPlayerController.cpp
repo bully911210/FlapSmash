@@ -108,6 +108,7 @@ void AFlapPlayerController::Press()
 	FVector2D Pull;
 	switch (Mode->State)
 	{
+	case EFlapState::Story: Mode->SkipStory(); break;
 	case EFlapState::Intro: Mode->SkipIntro(); break;
 	case EFlapState::Aiming: bDragging = GetMousePull(Pull) && Pull.Size() < FlapRules::GrabRadius; break;
 	case EFlapState::Flying: Mode->Flap(); break;
@@ -129,7 +130,11 @@ void AFlapPlayerController::Unpress()
 void AFlapPlayerController::Flap()
 {
 	AFlapGameMode* Mode = Game();
-	if (Mode && !Mode->IsPaused())
+	if (Mode && Mode->State == EFlapState::Story)
+	{
+		Mode->SkipStory();
+	}
+	else if (Mode && !Mode->IsPaused())
 	{
 		Mode->Flap();
 	}
@@ -189,6 +194,11 @@ void AFlapPlayerController::Back()
 		Mode->SetPull(FVector2D::ZeroVector); // Pausing drops the pull.
 	}
 	bDragging = false;
+	if (Mode && Mode->State == EFlapState::Story)
+	{
+		Mode->EndStory();
+		return;
+	}
 	if (Mode && Mode->Run.bOn && (Mode->State == EFlapState::Won || Mode->State == EFlapState::Draft))
 	{
 		return; // One key must not throw a whole run away.
@@ -199,7 +209,14 @@ void AFlapPlayerController::Back()
 	}
 	else if (Mode && (Mode->State == EFlapState::Won || Mode->State == EFlapState::Locker))
 	{
-		Mode->ShowMap();
+		if (Mode->State == EFlapState::Won)
+		{
+			Mode->LeaveLevel(true);
+		}
+		else
+		{
+			Mode->ShowMap();
+		}
 	}
 	else if (Mode && Mode->State == EFlapState::Map)
 	{

@@ -101,6 +101,7 @@ void AFlapHUD::DrawHUD()
 	case EFlapState::Map: DrawMap(*Mode); break;
 	case EFlapState::Locker: DrawLocker(*Mode); break;
 	case EFlapState::Draft: DrawDraft(*Mode); break;
+	case EFlapState::Story: DrawStory(*Mode); break;
 	case EFlapState::Won: DrawWon(*Mode); break;
 	case EFlapState::Lost: DrawStatus(*Mode); DrawLost(*Mode); break;
 	default: DrawStatus(*Mode); break;
@@ -338,7 +339,7 @@ void AFlapHUD::DrawTitle(AFlapGameMode& Mode)
 	Picture(TEXT("logo"), Middle, FVector2D(Logo, Logo / UArt::Get(this).Info(TEXT("logo")).Aspect), FLinearColor::White, FMath::Sin(Clock * 1.3f) * 1.2f);
 	// One click goes straight to the next level to beat.
 	const int32 Next = Mode.NextUnbeaten();
-	Button(Mode.TotalStars() > 0 ? TEXT("CONTINUE") : TEXT("PLAY"), FVector2D(Wide * 0.5f - 340.f, 850.f), 138.f, [&Mode, Next]() { if (Next < 0) { Mode.ShowMap(); } else { Mode.StartLevel(Next); } }, UiBounce((In - 0.3f) / 0.5f) * (1.f + 0.02f * FMath::Sin(Clock * 4.f)));
+	Button(Mode.TotalStars() > 0 ? TEXT("CONTINUE") : TEXT("PLAY"), FVector2D(Wide * 0.5f - 340.f, 850.f), 138.f, [&Mode, Next]() { if (Next < 0) { Mode.ShowMap(); } else { Mode.OpenLevel(Next); } }, UiBounce((In - 0.3f) / 0.5f) * (1.f + 0.02f * FMath::Sin(Clock * 4.f)));
 	Button(TEXT("MAP"), FVector2D(Wide * 0.5f + 480.f, 850.f), 100.f, [&Mode]() { Mode.ShowMap(); }, UiBounce((In - 0.5f) / 0.5f));
 	const float RunPop = UiBounce((In - 0.4f) / 0.5f);
 	Button(TEXT("WILD RUN"), FVector2D(Wide * 0.5f + 130.f, 850.f), 118.f, [&Mode]() { Mode.StartRun(); }, RunPop * (1.f + 0.02f * FMath::Sin(Clock * 4.f + 1.5f)));
@@ -574,10 +575,10 @@ void AFlapHUD::ResultButtons(AFlapGameMode& Mode, float Y, float Pop)
 	const bool bLast = Mode.Index() + 1 >= Mode.AllLevels().Num();
 	if (!bLast)
 	{
-		Button(TEXT("NEXT LEVEL"), FVector2D(X, Y), 112.f, [&Mode]() { Mode.NextLevel(); }, Pop);
+		Button(TEXT("NEXT LEVEL"), FVector2D(X, Y), 112.f, [&Mode]() { Mode.LeaveLevel(false); }, Pop);
 	}
 	Button(TEXT("AGAIN"), FVector2D(X - (bLast ? 150.f : 400.f), Y), 90.f, [&Mode]() { Mode.Retry(); }, Pop);
-	Button(TEXT("MAP"), FVector2D(X + (bLast ? 150.f : 380.f), Y), 90.f, [&Mode]() { Mode.ShowMap(); }, Pop);
+	Button(TEXT("MAP"), FVector2D(X + (bLast ? 150.f : 380.f), Y), 90.f, [&Mode]() { Mode.LeaveLevel(true); }, Pop);
 }
 
 void AFlapHUD::SkipResult()

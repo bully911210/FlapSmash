@@ -4,6 +4,7 @@
 #include "AutoPlayer.h"
 #include "Components/BoxComponent.h"
 #include "Components/SphereComponent.h"
+#include "Cutscene.h"
 #include "EngineUtils.h"
 #include "FlapHUD.h"
 #include "FlapPlayerController.h"
@@ -56,6 +57,7 @@ void AFlapGameMode::StartPlay()
 	Super::StartPlay();
 	const bool bAutoPlay = !UE_BUILD_SHIPPING && FParse::Param(FCommandLine::Get(), TEXT("AutoPlay"));
 	bPersist = !bAutoPlay || FParse::Param(FCommandLine::Get(), TEXT("KeepSave"));
+	bStories = !bAutoPlay;
 	int32 PlaySeed = 1; // A test always gets the same luck.
 	FParse::Value(FCommandLine::Get(), TEXT("Seed="), PlaySeed);
 	PlayDice.Initialize(bAutoPlay ? PlaySeed : int32(FPlatformTime::Cycles()));
@@ -150,6 +152,11 @@ void AFlapGameMode::ClearLevel()
 		{
 			Actor->Destroy();
 		}
+	}
+	if (Story)
+	{
+		Story->Destroy();
+		Story = nullptr;
 	}
 	LevelActors.Reset();
 	Rings.Reset();
@@ -295,7 +302,7 @@ void AFlapGameMode::NextLevel()
 		ShowMap();
 		return;
 	}
-	StartLevel(LevelIndex + 1);
+	OpenLevel(LevelIndex + 1);
 }
 
 void AFlapGameMode::SpawnBird()
@@ -985,6 +992,14 @@ void AFlapGameMode::Tick(float DeltaSeconds)
 		P.Age += Real;
 	}
 	Popups.RemoveAll([](const FPopup& P) { return P.Age > 1.25f; });
+	if (State == EFlapState::Story)
+	{
+		if (!Story || Story->IsOver())
+		{
+			EndStory();
+		}
+		return; // Only the scene moves. The level is not built yet.
+	}
 
 	for (int32 i = Blasts.Num() - 1; i >= 0; --i)
 	{

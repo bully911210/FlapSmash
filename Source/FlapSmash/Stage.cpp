@@ -279,6 +279,10 @@ void AStage::Dress(const FLevelDef& Level, const FWorldDef& InWorld)
 		}
 	}
 
+	if (Level.SlingZ <= 0.f)
+	{
+		return; // The bare set of a story scene.
+	}
 	const FVector2D Rest(Level.SlingX, Level.SlingZ);
 	Paint(TEXT("slingshot"), FVector2D(Rest.X, Rest.Y * 0.53f), 0.f, FVector2D(0.f, Rest.Y * 1.2f), Layer::SlingBack + 1);
 	for (const int32 Order : { int32(Layer::SlingBack), int32(Layer::SlingFront) })

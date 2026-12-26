@@ -18,6 +18,8 @@ public:
 	UPROPERTY() TMap<FString, FString> Worn;
 	/** Names of the levels whose golden egg was found. */
 	UPROPERTY() TSet<FString> Eggs;
+	/** Names of the story scenes the player has seen. */
+	UPROPERTY() TSet<FString> Stories;
 	/** Most levels cleared in one Wild Run. */
 	UPROPERTY() int32 BestRun = 0;
 	/** True once the game has set itself to the screen's own resolution. After that the player's choice stands. */
