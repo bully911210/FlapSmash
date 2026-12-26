@@ -25,6 +25,7 @@ namespace
 	{
 		if (Kind == TEXT("hat")) { return TEXT("NEW HAT!"); }
 		if (Kind == TEXT("trail")) { return TEXT("NEW TRAIL!"); }
+		if (Kind == TEXT("smash")) { return TEXT("NEW SMASH!"); }
 		if (Kind == TEXT("skin")) { return TEXT("NEW LOOK!"); }
 		if (Kind == TEXT("perk")) { return TEXT("NEW PERK!"); }
 		return TEXT("NEW POWER!");

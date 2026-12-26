@@ -144,12 +144,14 @@ The storybook paintings are in `Art/masters`. Recordings and older pictures are 
 
 ## Checking levels
 
-Three checks cover the game:
+These checks cover the game:
 
 ```
 python -m unittest discover -s Tools -p "test_*.py"
 python Tools/playtest.py all --out results.json            # win rate of every level
+python Tools/finish_levels.py 26-50                        # play, tune, play again, ship the best version
 python Tools/check_view.py --game Play                     # every living enemy stays on screen and uncovered
+python Tools/view_from_data.py                             # the same check from the level files alone, in a second
 ```
 
 `check_view.py` plays all 100 levels with each power, plus whole Wild Runs, and fails if an enemy was ever out of view, or behind a button, icon or word on a PC, phone or tablet screen.

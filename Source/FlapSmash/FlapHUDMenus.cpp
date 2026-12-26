@@ -275,6 +275,11 @@ void AFlapHUD::DrawLocker(AFlapGameMode& Mode)
 		const int32 Count = Mode.Data().Rewards.FilterByPredicate([Kind](const FRewardDef& R) { return R.Kind == Kind; }).Num();
 		Pages = FMath::Max(Pages, FMath::DivideAndRoundUp(Count, LockerRow));
 	}
+	if (WantedPage >= 0)
+	{
+		LockerPage = WantedPage;
+		WantedPage = -1;
+	}
 	LockerPage = FMath::Clamp(LockerPage, 0, Pages - 1);
 	FString Hover;
 	for (int32 Row = 0; Row < UE_ARRAY_COUNT(LockerKinds); ++Row)

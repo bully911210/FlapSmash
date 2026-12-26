@@ -48,7 +48,7 @@ public:
 	bool Covers(const FBox2D& OnScreen, FString& By) const;
 	/** Works out where everything on the playing screen goes, without drawing. Returns how many parts there are. */
 	int32 LayOut(AFlapGameMode& Mode, float Shape, bool bTouch);
-	/** Shows this chapter page the next time the map is drawn. */
+	/** Shows this page the next time the map or the locker is drawn. */
 	void OpenPage(int32 Page) { WantedPage = Page; }
 
 private:

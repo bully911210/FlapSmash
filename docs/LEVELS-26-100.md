@@ -17,16 +17,25 @@ These 75 levels were designed without Unreal. A stand-in test player (`Tools/sta
 2. Compile: `Tools/build_pc.sh`. The changed files are `LevelData`, `FlapGameMode`, `Stage`, `FlapRun`, `FlapHUD`, `FlapHUDMenus`, `AutoPlayer` and `FlapTests`.
 3. Package with `Tools/package.sh Win64`, so that `Play` holds the new data files.
 4. Run the `FlapSmash` automation tests and `python -m unittest discover -s Tools -p "test_*.py"`.
-5. Play the levels in parts:
+5. Play and tune the levels in parts:
 
    ```
-   python Tools/playtest.py 26-50 --attempts 48 --out results-26.json
-   python Tools/game_master.py judge results-26.json
+   python Tools/finish_levels.py 26-50
+   python Tools/finish_levels.py 51-75
+   python Tools/finish_levels.py 76-100
    ```
 
-   `judge` makes a level easier or harder in `Tools/gm_drafts`. Repeat for the levels it changed, then copy those files into `Content/Data/Levels`.
-6. `python Tools/check_view.py --game Play`: every living enemy must be on screen while aiming. The castles stop at x 3300 and the villains at z 960, the limits the first 25 levels were tested with.
-7. Look at the menus: `-ShowScreen=map -Page=0` to `19`, and `-ShowScreen=locker` with each page. Look at levels 51, 59 and 94 for the falling wind, and 40, 60 and 80 for the king on low castles.
+   Each part plays its levels, makes the ones outside their win band easier or harder, and plays those again, up to three rounds. It then copies the best version of each level into `Content/Data/Levels` and lists the levels still outside their band. Those need another run or a new design. Don't use it on levels 1 to 25, which stay as they are.
+6. Check that every villain is in view while aiming:
+
+   ```
+   python Tools/view_from_data.py
+   python Tools/check_view.py --game Play --levels 1 50
+   python Tools/check_view.py --game Play --levels 51 100 --runs 0
+   ```
+
+   The first one reads the level files and takes a second. It passed for all 100 levels before this list was written, but tuning can move things. The other two play the real game, and also see villains that have moved. Run step 3 again first, so that `Play` holds the tuned levels.
+7. Look at the menus: `-ShowScreen=map -Page=0` to `19`, and `-ShowScreen=locker` with `-Page=0`, `1` and so on. Look at levels 51, 59 and 94 for the falling wind, and 40, 60 and 80 for the king on low castles.
 
 ## What the numbers mean
 

@@ -279,6 +279,7 @@ void AAutoPlayer::TickShowScreen()
 		else if (ShowScreen == TEXT("locker"))
 		{
 			Mode->ShowLocker();
+			Hud->OpenPage(ShowPage);
 		}
 		else
 		{
