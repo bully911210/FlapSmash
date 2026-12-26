@@ -32,7 +32,7 @@ void AFlapHUD::DrawStory(AFlapGameMode& Mode)
 		{
 			continue;
 		}
-		const FVector2D Size(Widest + Corners * 1.25f, Lines.Num() * LineHigh + Corners * 0.75f);
+		const FVector2D Size(Widest + Corners * 1.9f, Lines.Num() * LineHigh + Corners * 0.95f);
 		const FVector Screen = Project(FVector(S.Head.X, 0.f, S.Head.Y));
 		const FVector2D Head(Screen.X / Scale, Screen.Y / Scale);
 		// Above the head, but always whole and between the bars.
