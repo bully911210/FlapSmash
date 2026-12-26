@@ -4,8 +4,8 @@
 		{"id": "flower", "look": "deco2_cosmos", "x": -720, "z": -10, "high": 330, "layer": -4},
 		{"id": "pil", "look": "pillar_cosmos", "x": 760, "z": -40, "high": 900, "depth": 300},
 		{"id": "fore", "look": "deco1_cosmos", "x": 720, "z": -340, "high": 420, "depth": -900},
-		{"id": "top", "look": "portal", "x": 0, "z": 420, "high": 230, "turn": 90},
-		{"id": "low", "look": "portal", "x": 0, "z": -90, "high": 230, "turn": 90, "layer": 2},
+		{"id": "top", "look": "portal", "x": 0, "z": 420, "high": 230, "turn": 180},
+		{"id": "low", "look": "portal", "x": 0, "z": -90, "high": 230, "layer": 2},
 		{"id": "pad", "look": "pad", "x": -390, "high": 150},
 		{"id": "g", "look": "grumblin", "x": 330, "face": "left"},
 		{"id": "bird", "look": "bird", "x": -390, "z": 140}

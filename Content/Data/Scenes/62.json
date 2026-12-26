@@ -7,7 +7,7 @@
 		{"id": "pr", "look": "pillar_cosmos", "x": 730, "high": 460},
 		{"id": "d1", "look": "block_cosmos", "x": 585, "high": 200},
 		{"id": "d2", "look": "block_cosmos", "x": 585, "z": 200, "high": 200},
-		{"id": "hole", "look": "portal", "x": -90, "z": 365, "high": 220, "turn": 90, "bHidden": true},
+		{"id": "hole", "look": "portal", "x": -90, "z": 365, "high": 220, "turn": 180, "bHidden": true},
 		{"id": "g1", "look": "grumblin", "x": -340, "face": "right"},
 		{"id": "g2", "look": "grumblin", "x": 170, "face": "right"},
 		{"id": "bird", "look": "bird", "x": -90, "z": 500, "bHidden": true}

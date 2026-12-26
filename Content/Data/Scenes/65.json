@@ -13,7 +13,7 @@
 		{"id": "king", "look": "king", "x": 715, "high": 400, "face": "left"},
 		{"id": "bird", "look": "bird", "x": -540},
 		{"id": "nib", "look": "grumblin", "x": -900, "high": 165, "hue": -45, "face": "right"},
-		{"id": "hole", "look": "portal", "x": 500, "z": 520, "high": 200, "turn": 90, "bHidden": true}
+		{"id": "hole", "look": "portal", "x": 500, "z": 520, "high": 200, "turn": 180, "bHidden": true}
 	],
 	"cues": [
 		{"at": 0, "act": "cam", "x": -90, "z": 200, "wide": 920},

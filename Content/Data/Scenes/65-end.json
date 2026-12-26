@@ -3,8 +3,8 @@
 	"actors": [
 		{"id": "fore", "look": "deco1_cosmos", "x": -800, "z": -340, "high": 420, "depth": -900},
 		{"id": "pil", "look": "pillar_cosmos", "x": 760, "z": -40, "high": 1000, "depth": 300},
-		{"id": "top", "look": "portal", "x": 0, "z": 560, "high": 520, "turn": 90},
-		{"id": "low", "look": "portal", "x": 0, "z": -250, "high": 520, "turn": 90, "layer": 30},
+		{"id": "top", "look": "portal", "x": 0, "z": 560, "high": 520, "turn": 180},
+		{"id": "low", "look": "portal", "x": 0, "z": -250, "high": 520, "layer": 30},
 		{"id": "king", "look": "king", "x": 0, "z": 120, "high": 380, "pose": "scared"},
 		{"id": "bird", "look": "bird", "x": -560},
 		{"id": "nib", "look": "grumblin", "x": 520, "high": 165, "hue": -45, "face": "left"},

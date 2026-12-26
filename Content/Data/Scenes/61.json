@@ -11,7 +11,7 @@
 		{"id": "w11", "look": "block_cosmos", "x": 192, "z": 150, "high": 154},
 		{"id": "w12", "look": "block_cosmos", "x": 192, "z": 300, "high": 154},
 		{"id": "pin", "look": "portal", "x": -540, "z": 0, "high": 300, "bHidden": true},
-		{"id": "pout", "look": "portal", "x": 510, "z": 430, "high": 220, "turn": 90, "bHidden": true},
+		{"id": "pout", "look": "portal", "x": 510, "z": 430, "high": 220, "turn": 180, "bHidden": true},
 		{"id": "king", "look": "king", "x": 535, "high": 400, "bHidden": true},
 		{"id": "nib", "look": "grumblin", "x": 900, "high": 165, "hue": -45, "face": "left"},
 		{"id": "bird", "look": "bird", "x": -520}

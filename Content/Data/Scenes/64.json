@@ -5,7 +5,7 @@
 		{"id": "pil", "look": "pillar_cosmos", "x": -900, "z": -40, "high": 900, "depth": 300},
 		{"id": "fore", "look": "deco2_cosmos", "x": -820, "z": -320, "high": 380, "depth": -900},
 		{"id": "pin", "look": "portal", "x": 180, "high": 300},
-		{"id": "pout", "look": "portal", "x": -310, "z": 460, "high": 220, "turn": 90, "bHidden": true},
+		{"id": "pout", "look": "portal", "x": -310, "z": 460, "high": 220, "turn": 180, "bHidden": true},
 		{"id": "g", "look": "grumblin", "x": -520, "face": "right"},
 		{"id": "nib", "look": "grumblin", "x": -60, "high": 165, "hue": -45, "face": "left", "bHidden": true},
 		{"id": "barrel", "look": "barrel", "x": -300, "high": 140, "layer": 3},
