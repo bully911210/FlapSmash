@@ -350,6 +350,15 @@ int32 AFlapGameMode::HiddenEnemies()
 	return Hidden + CoveredEnemies(Seen);
 }
 
+bool AFlapGameMode::IsEnemyIn(const FBox2D& Part, float Shape) const
+{
+	return Blocks().ContainsByPredicate([&](const ABlock* Block)
+	{
+		const FVector2D Half = Block->Size * 0.5;
+		return Block->IsVillain() && Part.Intersect(FBox2D(Stage->OnScreen(Block->Spot() + FVector2D(-Half.X, Half.Y), Shape), Stage->OnScreen(Block->Spot() + FVector2D(Half.X, -Half.Y), Shape)));
+	});
+}
+
 int32 AFlapGameMode::CoveredEnemies(const TArray<const ABlock*>& Seen)
 {
 	const APlayerController* Player = GetWorld()->GetFirstPlayerController();

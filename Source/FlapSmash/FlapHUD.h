@@ -109,6 +109,8 @@ private:
 	/** Align 0 starts at the point, 0.5 centres on it, 1 ends at it. Wave makes the letters bob. */
 	void Words(const FString& Text, const FVector2D& At, float Height, const FLinearColor& Color = FLinearColor::White, float Align = 0.5f, float Wave = 0.f);
 	float WordsWidth(const FString& Text, float Height) const;
+	/** One line under the top bar. It is left out while an enemy, such as a leaping king, passes behind it. */
+	void Hint(AFlapGameMode& Mode, const FString& Text, float Height, const FLinearColor& Color, float Wave = 0.f);
 	void ResultButtons(AFlapGameMode& Mode, float Y, float Pop);
 	void Button(const FString& Text, const FVector2D& Centre, float Height, TFunction<void()> Action, float Pop = 1.f);
 	void Panel(const FVector2D& Centre, const FVector2D& Size, float Alpha = 1.f);

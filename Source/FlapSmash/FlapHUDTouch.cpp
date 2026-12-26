@@ -68,5 +68,5 @@ void AFlapHUD::DrawTouchPowers(AFlapGameMode& Mode)
 	}
 	const int32 Left = Mode.PowerUsesLeft();
 	const FString Say = !bArmed ? FString(TEXT("TAP FOR POWER")) : Left > 1 ? FString::Printf(TEXT("TAP A TARGET! %d LEFT"), Left) : FString(TEXT("TAP A TARGET!"));
-	Words(Say, FVector2D(Wide * 0.5f, HintLine), bArmed ? 46.f : 38.f, UiGold, 0.5f, 4.f); // Under the top line, above every enemy.
+	Hint(Mode, Say, bArmed ? 46.f : 38.f, UiGold, 4.f);
 }

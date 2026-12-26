@@ -10,6 +10,8 @@ import re
 import subprocess
 import tempfile
 
+from playtest import STEADY
+
 POWERS = ["", "comet", "frost", "thunder", "hole", "comet,frost,thunder,hole"]
 STRONG = "horizon:3,nova:3,keg:4,twin:3,storm:3,charge:2,birds:3"
 
@@ -28,7 +30,7 @@ def jobs(attempts, runs, first, last):
 
 def play(exe, flags, folder, n):
     log = pathlib.Path(folder) / f"{n}.log"
-    subprocess.run([exe, "-AutoPlay", *flags, "-nullrhi", "-nosound", "-unattended", "-benchmark", "-fps=60",
+    subprocess.run([exe, "-AutoPlay", *flags, "-nullrhi", "-nosound", "-unattended", "-benchmark", "-fps=60", *STEADY,
                     f"-userdir={folder}/{n}", f"-abslog={log}"], timeout=500, check=False)
     return flags, log.read_text(encoding="utf8", errors="ignore")
 
