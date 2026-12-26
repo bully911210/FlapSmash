@@ -41,7 +41,7 @@
 		{"at": 4.5, "act": "cam", "x": 330, "z": 270, "wide": 900},
 		{"at": 4.5, "who": "king", "act": "pose", "how": "scared"},
 		{"at": 4.6, "who": "king", "act": "do", "how": "look", "secs": 1.0},
-		{"at": 5.4, "who": "king", "act": "say", "text": "Oops!", "secs": 1.4},
+		{"at": 5.4, "who": "king", "act": "say", "text": "Oops!", "secs": 1.4, "voice": "voice_20end_1"},
 		{"at": 5.5, "who": "king", "act": "do", "how": "nod", "secs": 0.5},
 		{"at": 6.9, "act": "cam", "x": 330, "z": 290, "wide": 720, "secs": 0.4},
 		{"at": 7.4, "who": "king", "act": "pose", "how": ""},

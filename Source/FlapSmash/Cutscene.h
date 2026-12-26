@@ -60,6 +60,8 @@ struct FCueDef
 	UPROPERTY() FString To;
 	UPROPERTY() FString Text;
 	UPROPERTY() FString Color;
+	/** The recorded line of a say or a title. */
+	UPROPERTY() FString Voice;
 };
 
 USTRUCT()

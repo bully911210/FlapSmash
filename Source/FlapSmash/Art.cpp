@@ -117,9 +117,35 @@ void UArt::Play(const FString& Name, float Volume, float Pitch)
 		return;
 	}
 	USoundBase* Pick = Takes[FMath::RandHelper(Takes.Num())];
+	if (IsValid(Voice) && Voice->IsPlaying())
+	{
+		Volume *= UnderVoice;
+	}
 	const float Detuned = Pitch * FMath::FRandRange(0.94f, 1.06f);
 	UE_LOG(LogFlapSound, Verbose, TEXT("SFX %.3f %s %.2f %.3f"), GetWorld()->GetAudioTimeSeconds(), *Pick->GetName(), Volume, Detuned);
 	UGameplayStatics::PlaySound2D(GetWorld(), Pick, Volume * SoundLevel, Detuned);
+}
+
+void UArt::Speak(const FString& Name)
+{
+	const FString Take = Name + TEXT("_0");
+	USoundBase* Line = LoadNamed<USoundBase>(TEXT("Sound"), Take);
+	if (!Line)
+	{
+		UE_LOG(LogFlapArt, Error, TEXT("Missing voice '%s'"), *Name);
+		return;
+	}
+	UE_LOG(LogFlapSound, Verbose, TEXT("SFX %.3f %s %.2f %.3f"), GetWorld()->GetAudioTimeSeconds(), *Take, 1.f, 1.f);
+	Voice = UGameplayStatics::SpawnSound2D(GetWorld(), Line, SoundLevel);
+}
+
+void UArt::Hush()
+{
+	if (IsValid(Voice))
+	{
+		Voice->FadeOut(0.1f, 0.f);
+	}
+	Voice = nullptr;
 }
 
 void UArt::SetVolumes(float InMusic, float InSound)

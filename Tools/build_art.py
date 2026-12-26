@@ -396,6 +396,10 @@ def sound(path):
         tail = x[-fade:] * np.cos(t) + x[:fade] * np.sin(t)       # the end blends into the start
         x = np.concatenate([x[fade:-fade], tail])
         x = x * min(0.13 / np.sqrt((x ** 2).mean()), 0.9 / np.abs(x).max())
+    elif path.stem.startswith("voice"):                         # already trimmed; whispers stay a little softer than shouts
+        x = x.mean(1, keepdims=True)
+        active = max(np.sqrt(np.sort(x[:, 0] ** 2)[-len(x) // 3:].mean()), 1e-5)
+        x = 0.89 * np.tanh(x * 0.25 * (active / 0.15) ** 0.35 / active / 0.89)
     else:
         start = max(int(np.argmax(level > 0.03 * level.max())) - 96, 0)
         end = len(level) - int(np.argmax(level[::-1] > 0.01 * level.max()))

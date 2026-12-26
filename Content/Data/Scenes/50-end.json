@@ -49,7 +49,7 @@
 		{"at": 2.6, "act": "cam", "x": 400, "z": 300, "wide": 1000},
 		{"at": 2.6, "act": "pose", "who": "king", "how": ""},
 		{"at": 2.6, "act": "do", "who": "king", "how": "nod", "secs": 0.8},
-		{"at": 2.9, "act": "say", "who": "king", "text": "So dark! Nice!", "secs": 1.8, "power": 0.5},
+		{"at": 2.9, "act": "say", "who": "king", "text": "So dark! Nice!", "secs": 1.8, "power": 0.5, "voice": "voice_50end_1"},
 		{"at": 3.7, "act": "do", "who": "king", "how": "sleep", "secs": 2.0},
 		{"at": 4.9, "act": "cam", "x": -520, "z": 180, "wide": 950},
 		{"at": 4.9, "act": "pose", "who": "bird", "how": "win"},
@@ -75,7 +75,7 @@
 		{"at": 6.35, "act": "do", "who": "bird", "how": "nod", "secs": 0.3},
 		{"at": 6.8, "act": "cam", "x": -300, "z": 300, "wide": 1700, "secs": 1.0},
 		{"at": 6.8, "act": "veil", "color": "FFC040", "power": 0.3, "secs": 1.2},
-		{"at": 6.9, "act": "title", "text": "50 sunrises home", "to": "halfway there!", "secs": 2.3},
+		{"at": 6.9, "act": "title", "text": "50 sunrises home", "to": "halfway there!", "secs": 2.3, "voice": "voice_50end_2"},
 		{"at": 6.9, "act": "sound", "how": "win", "power": 0.9},
 		{"at": 7.0, "act": "fx", "how": "confetti", "x": -600, "z": 400, "power": 1.2},
 		{"at": 7.0, "act": "pose", "who": "bird", "how": "win"},
@@ -87,7 +87,7 @@
 		{"at": 9.3, "act": "go", "who": "crown", "how": "hop", "x": 620, "z": -10, "secs": 0.5, "up": 300},
 		{"at": 9.3, "act": "fx", "how": "puff", "x": 400, "z": 200, "power": 1},
 		{"at": 9.3, "act": "sound", "how": "boom", "power": 0.4},
-		{"at": 9.5, "act": "say", "who": "king", "text": "Fifty more! FIFTY!", "secs": 2.2, "power": 1},
+		{"at": 9.5, "act": "say", "who": "king", "text": "Fifty more! FIFTY!", "secs": 2.25, "power": 1, "voice": "voice_50end_3"},
 		{"at": 9.8, "act": "do", "who": "king", "how": "shake", "secs": 1.5},
 		{"at": 9.8, "act": "shake", "power": 0.4}
 	]

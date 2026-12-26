@@ -52,6 +52,7 @@ void AFlapGameMode::SkipStory()
 	constexpr float AskSeconds = 2.5f;
 	if (RealClock - SkipAskedAt < AskSeconds)
 	{
+		UArt::Get(this).Hush();
 		EndStory();
 		return;
 	}

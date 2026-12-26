@@ -166,6 +166,10 @@ void ACutscene::Play(const FCueDef& Cue)
 		Subtitle = Cue.To;
 		TitleAge = 0.f;
 		TitleSecs = Cue.Secs > 0.f ? Cue.Secs : 2.5f;
+		if (!Cue.Voice.IsEmpty())
+		{
+			Art.Speak(Cue.Voice);
+		}
 	}
 	else if (Cue.Act == TEXT("sound"))
 	{
@@ -219,6 +223,11 @@ void ACutscene::Direct(FPuppet& P, const FCueDef& Cue)
 		P.Says = Cue.Text;
 		P.SayAge = 0.f;
 		P.SaySecs = Cue.Secs > 0.f ? Cue.Secs : 1.2f + Cue.Text.Len() * 0.05f;
+		if (!Cue.Voice.IsEmpty())
+		{
+			Art.Speak(Cue.Voice);
+			return;
+		}
 		const bool bBird = P.Def.Look == TEXT("bird"), bKing = P.Def.Look == TEXT("king");
 		Art.Play(bBird ? TEXT("cry") : bKing ? TEXT("roar") : TEXT("yelp"), (bKing ? 0.35f : 0.45f) * Cue.Power, Cue.Pitch * (bBird ? 1.15f : bKing ? 1.f : 0.9f));
 	}

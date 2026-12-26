@@ -63,7 +63,7 @@
 		{"at": 4.3, "who": "king", "act": "pose", "how": "laugh"},
 		{"at": 4.6, "who": "king", "act": "turn", "power": -9, "secs": 0.8},
 		{"at": 4.6, "who": "king", "act": "do", "how": "sleep", "secs": 3.6},
-		{"at": 5.0, "who": "king", "act": "say", "text": "Aaah! Quiet!", "secs": 1.4, "power": 0.5, "pitch": 0.7},
+		{"at": 5.0, "who": "king", "act": "say", "text": "Aaah! Quiet!", "secs": 1.4, "power": 0.5, "pitch": 0.7, "voice": "voice_80end_1"},
 		{"at": 6.5, "act": "cam", "x": 520, "z": 170, "wide": 800},
 		{"at": 6.5, "who": "bird", "act": "pose", "how": ""},
 		{"at": 6.5, "who": "bell", "act": "go", "how": "fall", "x": 440, "secs": 0.55, "z": 0},
@@ -85,6 +85,6 @@
 		{"at": 9.0, "who": "king", "act": "do", "how": "jump", "secs": 0.4},
 		{"at": 9.5, "who": "king", "act": "pose", "how": "hurt"},
 		{"at": 9.5, "who": "king", "act": "do", "how": "shake", "secs": 1.4},
-		{"at": 9.5, "who": "king", "act": "say", "text": "WAAAH! My nap!", "secs": 1.6, "power": 1.2}
+		{"at": 9.5, "who": "king", "act": "say", "text": "WAAAH! My nap!", "secs": 1.8, "power": 1.2, "voice": "voice_80end_2"}
 	]
 }
