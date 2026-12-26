@@ -237,7 +237,8 @@ void AAutoPlayer::StartShot()
 		PullTime = 0.f;
 		TargetsAtStart = Mode->TargetsLeft;
 		Mode->HiddenEnemies(); // Logs any the player could not have seen.
-		UE_LOG(LogAutoPlay, Display, TEXT("AIM CHECKED level=%d"), Mode->Index());
+		AFlapHUD* Hud = Cast<AFlapHUD>(GetWorld()->GetFirstPlayerController()->GetHUD());
+		UE_LOG(LogAutoPlay, Display, TEXT("AIM CHECKED level=%d screen parts=%d"), Mode->Index(), Hud ? Hud->LayOut(*Mode, 9.f / 16.f, false) : 0);
 		if (bMouse)
 		{
 			bHolding = false;
@@ -521,7 +522,7 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 		NextPowerTapAt = Mode->RealClock + 0.25f;
 		UE_LOG(LogAutoPlay, Display, TEXT("Clicked, now on screen %d, level %d, power ready %d"), int32(Mode->State), Mode->Index(), Mode->bPowerReady);
 	}
-	if ((Mode->State == EFlapState::Flying || Mode->State == EFlapState::Settling) && ++ViewTicks % 6 == 0)
+	if ((Mode->State == EFlapState::Aiming || Mode->State == EFlapState::Flying || Mode->State == EFlapState::Settling) && ++ViewTicks % 6 == 0)
 	{
 		Mode->HiddenEnemies();
 	}

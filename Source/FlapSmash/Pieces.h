@@ -38,7 +38,8 @@ class ABlock : public AActor
 public:
 	ABlock();
 	virtual void Tick(float DeltaSeconds) override;
-	void Setup(const FBlockDef& Def, const FMaterialDef& Material);
+	/** Rhythm is where its swaying starts. A balloon rider bobs with it, so it comes from the game's own dice. */
+	void Setup(const FBlockDef& Def, const FMaterialDef& Material, float Rhythm);
 
 	/** Shows the hit: a white flash and a jolt. */
 	void Jolt(float Strength, bool bFlash = true);
@@ -73,6 +74,10 @@ private:
 	UFUNCTION() void HandleHit(UPrimitiveComponent* HitComponent, AActor* Other, UPrimitiveComponent* OtherComp,
 		FVector NormalImpulse, const FHitResult& Hit);
 	void Hover();
+	/** The picture that fits what the villain is feeling now. */
+	const TCHAR* Feeling(float Mock);
+	float HurtFor = 0.f;
+	float LeapFor = 0.f;
 	void SwayBalloon();
 	UPROPERTY() TObjectPtr<USprite> Helmet;
 	UPROPERTY() TObjectPtr<USprite> Balloon;
@@ -132,6 +137,8 @@ private:
 	FSpring HatLag;
 	FSpring Squash;
 	FSpring WingAngle;
+	/** Shows the wing picture nearest to the angle and turns it the rest of the way. */
+	void PoseWing(const FVector2D& Offset, float Local, const FVector2D& Scale);
 	FVector2D LastVelocity = FVector2D::ZeroVector;
 	float Facing = 0.f;
 	float Clock = 0.f;

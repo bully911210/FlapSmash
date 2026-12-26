@@ -4,8 +4,8 @@
 	"hint": "Ride the rising wind",
 	"chapter": "Frostfall",
 	"look": {
-		"hue": -30,
-		"saturation": 1.1,
+		"hue": -12,
+		"saturation": 1.06,
 		"skyTint": "D0F8FF",
 		"midTint": "C0ECFF",
 		"groundTint": "E0FAFF",

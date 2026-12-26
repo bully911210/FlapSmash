@@ -85,7 +85,9 @@ public:
 	/** The first level is open, and each win opens the next. The test bot can play them all. */
 	bool IsOpen(int32 Index) const;
 	/** Living enemies the player cannot see whole. Must always be 0 while aiming; the test bot checks it. */
-	int32 HiddenEnemies() const;
+	int32 HiddenEnemies();
+	/** How many of these a button, icon or word covers, on every usual shape of screen. Logs them too. */
+	int32 CoveredEnemies(const TArray<const ABlock*>& Seen);
 	/** The living king, or null. */
 	const ABlock* King() const;
 	/** The first open level without a star, or -1 when every level is won. */
@@ -199,6 +201,8 @@ private:
 	TArray<FBolt> Bolts;
 	TArray<FHole> Holes;
 	FRandomStream RunDice;
+	/** Chance that changes how a level plays. Pictures and particles use FMath instead, so the look can never affect play. */
+	FRandomStream PlayDice;
 	int32 PowerUsed = 0;
 	float PowerRest = 0.f;
 	bool bReborn = false;

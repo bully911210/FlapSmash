@@ -32,6 +32,15 @@ namespace
 		Body->SetNotifyRigidBodyCollision(true);
 	}
 
+	/** True for a moment every few seconds. */
+	bool Blinks(float Clock) { return FMath::Fmod(Clock, 3.4f) < 0.13f || FMath::Fmod(Clock, 7.9f) < 0.11f; }
+
+	/** The wing pictures and the way each one points: degrees up from straight back. */
+	struct FWingPicture { const TCHAR* Name; float Up; };
+	const FWingPicture WingPictures[] = { { TEXT("wing_up"), 42.f }, { TEXT("wing_out"), 8.f }, { TEXT("wing_down"), -38.f } };
+	constexpr float WingSize = 1.02f; // As a share of BirdSize.
+	const FVector2D WingShoulder(0.3556f, 0.f); // From the middle of the picture, as a share of it.
+
 	/** Keeps the area the same, so a squashed body looks soft and not scaled. */
 	FVector2D Stretched(float Amount) { const float X = FMath::Clamp(1.f + Amount, 0.55f, 1.6f); return FVector2D(X, 1.f / X); }
 }
@@ -44,14 +53,14 @@ ABlock::ABlock()
 	RootComponent = Body;
 }
 
-void ABlock::Setup(const FBlockDef& Def, const FMaterialDef& InMaterial)
+void ABlock::Setup(const FBlockDef& Def, const FMaterialDef& InMaterial, float Rhythm)
 {
 	Material = InMaterial;
 	Kind = Def.Material == LevelData::KingMaterial ? EBlockKind::King
 		: Def.Material == LevelData::BarrelMaterial ? EBlockKind::Barrel : LevelData::IsVillain(Material) ? EBlockKind::Target : EBlockKind::Block;
 	Health = FullHealth = Material.Health;
 	Size = FVector2D(Def.Width, Def.Height);
-	Clock = FMath::FRandRange(0.f, 10.f);
+	Clock = Rhythm;
 	Body->SetBoxExtent(FVector(Size.X * 0.5f, HalfDepth, Size.Y * 0.5f));
 	if (IsVillain())
 	{
@@ -71,7 +80,7 @@ void ABlock::Setup(const FBlockDef& Def, const FMaterialDef& InMaterial)
 	bArmored = Def.Material == ArmoredMaterial;
 	if (bArmored)
 	{
-		Helmet = USprite::Add(this, TEXT("helmet"), FVector2D(Picture->Size.X * HelmetWidth, 0.f), Layer::Target + 1);
+		Helmet = USprite::Add(this, TEXT("helmet"), FVector2D(Picture->Size.Y * HelmetWidth, 0.f), Layer::Target + 1);
 	}
 	MakePhysical(Body, Size.X * Size.Y * Material.MassPerArea);
 	bFloating = Def.Float > 0.f;
@@ -100,6 +109,7 @@ void ABlock::HandleHit(UPrimitiveComponent*, AActor* Other, UPrimitiveComponent*
 void ABlock::Jolt(float Strength, bool bFlash)
 {
 	Flash = bFlash ? 1.f : Flash;
+	HurtFor = FMath::Max(HurtFor, FMath::Min(0.25f + Strength * 0.08f, 0.7f));
 	Squash.Speed += FMath::Clamp(Strength, 1.f, 8.f);
 }
 
@@ -125,6 +135,7 @@ void ABlock::MoveTo(const FVector2D& At)
 	Body->DestroyPhysicsState();
 	SetActorLocationAndRotation(Spot, FRotator::ZeroRotator);
 	Body->CreatePhysicsState();
+	LeapFor = 0.55f;
 	Body->SetPhysicsLinearVelocity(FVector::ZeroVector);
 	Body->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
 }
@@ -159,12 +170,26 @@ void ABlock::SwayBalloon()
 	Balloon->Pose(FVector2D(0.f, Head) + FVector2D(0.f, Rope).GetRotated(Lean), Lean);
 }
 
+const TCHAR* ABlock::Feeling(float Mock)
+{
+	const bool bFalls = !bFloating && Body->GetPhysicsLinearVelocity().Z < -260.f;
+	if (Kind == EBlockKind::King)
+	{
+		return HurtFor > 0.f ? TEXT("king_hurt") : LeapFor > 0.f || bFalls ? TEXT("king_leap") : GetWorld()->GetTimeSeconds() < GraceUntil ? TEXT("king_roar")
+			: bScared ? TEXT("king_scared") : Mock > 0.12f ? TEXT("king_laugh") : TEXT("king");
+	}
+	return HurtFor > 0.f ? TEXT("grumblin_hurt") : bFalls ? TEXT("grumblin_fall") : bScared ? TEXT("grumblin_scared")
+		: Mock > 0.12f ? TEXT("grumblin_laugh") : Blinks(Clock) ? TEXT("grumblin_blink") : TEXT("grumblin");
+}
+
 void ABlock::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	Clock += DeltaSeconds;
 	Flash = FMath::Max(0.f, Flash - DeltaSeconds * 6.f);
 	Squash.Step(DeltaSeconds, 0.f, 320.f, 13.f);
+	HurtFor = FMath::Max(0.f, HurtFor - DeltaSeconds);
+	LeapFor = FMath::Max(0.f, LeapFor - DeltaSeconds);
 	if (bFloating)
 	{
 		Hover();
@@ -174,20 +199,14 @@ void ABlock::Tick(float DeltaSeconds)
 		bArmored = false; // The game mode's effects cover it flying off.
 		Helmet->SetVisibility(false);
 	}
-	Picture->Set(TEXT("Flash"), Flash * (IsVillain() ? 0.8f : 0.5f));
+	Picture->Set(TEXT("Flash"), Flash * (IsVillain() ? 0.22f : 0.15f));
 	if (IsVillain())
 	{
 		const bool bBoss = Kind == EBlockKind::King;
-		if (!bBoss)
-		{
-			if (Material.Sprite == TEXT("grumblin"))
-			{
-				Picture->Show(bScared ? TEXT("grumblin_hurt") : TEXT("grumblin"));
-			}
-		}
 		// Smug and slow when safe: breathing plus a mocking bounce. Fast shivers when scared.
 		const float Breath = FMath::Sin(Clock * (bScared ? 26.f : 2.6f)) * (bScared ? 0.035f : 0.03f);
 		const float Mock = bScared ? 0.f : FMath::Max(0.f, FMath::Sin(Clock * 2.f)) * FMath::Square(FMath::Max(0.f, FMath::Sin(Clock * 0.7f)));
+		Picture->Show(Feeling(Mock));
 		const FVector2D Scale = Stretched(Breath - Mock * 0.06f - Squash.Value * 0.3f);
 		const float Tremble = bScared ? FMath::Sin(Clock * 61.f) * 3.f : 0.f;
 		// The feet stay planted while the body stretches.
@@ -197,11 +216,11 @@ void ABlock::Tick(float DeltaSeconds)
 		{
 			const FVector2D Brow = (FVector2D(0.f, HelmetUp * Picture->Size.Y) * Scale).GetRotated(Mock * 3.f);
 			Helmet->Pose(FVector2D(Tremble, Lift + Mock * 14.f) + Brow, Mock * 3.f, Scale);
-			Helmet->Set(TEXT("Flash"), Flash * 0.8f);
+			Helmet->Set(TEXT("Flash"), Flash * 0.22f);
 		}
 		if (bBoss)
 		{
-			Picture->Set(TEXT("Flash"), FMath::Max(Flash * 0.7f, GetWorld()->GetTimeSeconds() < GraceUntil ? 0.2f + 0.2f * FMath::Sin(Clock * 40.f) : 0.f));
+			Picture->Set(TEXT("Flash"), FMath::Max(Flash * 0.22f, GetWorld()->GetTimeSeconds() < GraceUntil ? 0.07f + 0.07f * FMath::Sin(Clock * 40.f) : 0.f));
 		}
 	}
 	else
@@ -230,8 +249,8 @@ void ABird::BeginPlay()
 {
 	Super::BeginPlay();
 	Picture = USprite::Add(this, TEXT("bird_body"), FVector2D(BirdSize, BirdSize), Layer::Bird);
-	Wing = USprite::Add(this, TEXT("bird_wing"), FVector2D(BirdSize, BirdSize) * 0.62f, Layer::Bird + 1);
-	WingAngle.Value = 40.f;
+	Wing = USprite::Add(this, TEXT("wing_fold"), FVector2D(BirdSize, BirdSize) * WingSize, Layer::Bird + 1);
+	WingAngle.Value = 0.f;
 	Body->OnComponentHit.AddDynamic(this, &ABird::HandleHit);
 }
 
@@ -274,7 +293,7 @@ void ABird::Launch(const FVector2D& Velocity)
 	Body->SetAngularDamping(3.f); // Stops it rolling for ages.
 	SetVelocity(Velocity);
 	Squash.Value = 0.45f;
-	WingAngle.Speed = -900.f;
+	WingAngle.Speed = -1500.f;
 }
 
 FVector2D ABird::Velocity() const
@@ -301,8 +320,8 @@ bool ABird::Flap()
 	bTouched = false;
 	HurtUntil = 0.f;
 	Squash.Speed = -7.f;
-	WingAngle.Value = 75.f;
-	WingAngle.Speed = -2600.f;
+	WingAngle.Value = 62.f; // Up first, then a hard beat down.
+	WingAngle.Speed = -2300.f;
 	return true;
 }
 
@@ -323,6 +342,26 @@ void ABird::HandleHit(UPrimitiveComponent*, AActor*, UPrimitiveComponent*, FVect
 	}
 }
 
+void ABird::PoseWing(const FVector2D& Offset, float Local, const FVector2D& Scale)
+{
+	const float Up = WingAngle.Value;
+	FWingPicture Best = { TEXT("wing_fold"), 0.f };
+	if (Mood != EBirdMood::Ready || Up > 12.f)
+	{
+		Best = WingPictures[0];
+		for (const FWingPicture& One : WingPictures)
+		{
+			Best = FMath::Abs(One.Up - Up) < FMath::Abs(Best.Up - Up) ? One : Best;
+		}
+	}
+	Wing->Show(Best.Name);
+	// The wing points left, so up is a clockwise turn. It swings around its shoulder.
+	const float Swing = Local - FMath::Clamp(Up - Best.Up, -30.f, 30.f);
+	const FVector2D Shoulder = (FVector2D(-16.f, -6.f) * Scale).GetRotated(Local);
+	const FVector2D Reach = (-WingShoulder * Wing->Size).GetRotated(Swing);
+	Wing->Pose(Offset + Shoulder + Reach, Swing);
+}
+
 void ABird::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
@@ -333,7 +372,7 @@ void ABird::Tick(float DeltaSeconds)
 	const float RootAngle = GetActorRotation().Pitch;
 	FVector2D Offset = FVector2D::ZeroVector;
 	FVector2D Scale = Stretched(Squash.Value);
-	float WingRest = 12.f;
+	float WingRest = 0.f; // Degrees up from straight back.
 	switch (Mood)
 	{
 	case EBirdMood::Ready:
@@ -344,8 +383,8 @@ void ABird::Tick(float DeltaSeconds)
 		Scale = Stretched(Squash.Value - Hop * 0.10f + FMath::Sin(Clock * 4.2f) * 0.022f);
 		Offset.Y = Hop * 34.f;
 		Facing = FMath::FInterpTo(Facing, FMath::Sin(Clock * 1.7f) * 3.5f, DeltaSeconds, 10.f);
-		WingRest = 8.f + Hop * 55.f;
-		Picture->Show(TEXT("bird_body"));
+		WingRest = Hop * 55.f;
+		Picture->Show(Blinks(Clock) ? TEXT("bird_blink") : TEXT("bird_body"));
 		break;
 	}
 	case EBirdMood::Pulled:
@@ -355,8 +394,8 @@ void ABird::Tick(float DeltaSeconds)
 		Facing = FMath::FInterpTo(Facing, FMath::Clamp(Aim, -75.f, 75.f), DeltaSeconds, 22.f);
 		Scale = Stretched(Squash.Value + Tension * 0.24f);
 		Offset = FVector2D(FMath::Sin(Clock * 71.f), FMath::Cos(Clock * 83.f)) * FMath::Square(Tension) * 3.5f;
-		WingRest = -30.f * Tension;
-		Picture->Show(Tension > 0.75f ? TEXT("bird_fly") : TEXT("bird_body"));
+		WingRest = 58.f * Tension;
+		Picture->Show(Tension > 0.2f ? TEXT("bird_pulled") : TEXT("bird_body"));
 		break;
 	}
 	case EBirdMood::Flying:
@@ -372,7 +411,7 @@ void ABird::Tick(float DeltaSeconds)
 			Facing = FMath::FInterpTo(Facing, FMath::Clamp(Along, -70.f, 60.f), DeltaSeconds, 14.f);
 		}
 		Scale = Stretched(Squash.Value + (bTouched ? 0.f : FMath::Clamp(Speed / 1700.f, 0.f, 1.3f) * 0.15f));
-		WingRest = bTouched ? 30.f : -14.f + FMath::Sin(Clock * 22.f) * 9.f;
+		WingRest = bTouched ? 30.f + FMath::Sin(Clock * 31.f) * 26.f : 12.f + FMath::Sin(Clock * 22.f) * 12.f;
 		Picture->Show(bHurt || (bTouched && Speed < 120.f) ? TEXT("bird_hurt") : TEXT("bird_fly"));
 		break;
 	}
@@ -382,6 +421,7 @@ void ABird::Tick(float DeltaSeconds)
 		Scale = Stretched(Squash.Value + 0.12f - Jump * 0.22f);
 		Offset.Y = Jump * 95.f + 10.f;
 		Facing = FMath::FInterpTo(Facing, FMath::Sin(Clock * 6.5f) * 9.f, DeltaSeconds, 16.f);
+		WingRest = 60.f - Jump * 95.f;
 		Picture->Show(TEXT("bird_win"));
 		break;
 	}
@@ -399,16 +439,7 @@ void ABird::Tick(float DeltaSeconds)
 
 	PoseHat(DeltaSeconds, Offset.GetRotated(-RootAngle), Local, Scale);
 
-	const bool bShowWing = Mood != EBirdMood::Happy;
-	Wing->SetVisibility(bShowWing);
-	if (bShowWing)
-	{
-		// The picture's shoulder is at its lower right, so swing around that corner.
-		const float Swing = Local + WingAngle.Value;
-		const FVector2D Shoulder = (FVector2D(-20.f, 0.f) * Scale).GetRotated(Local);
-		const FVector2D Reach = (FVector2D(-0.36f, 0.30f) * Wing->Size).GetRotated(Swing);
-		Wing->Pose(Offset.GetRotated(-RootAngle) + Shoulder + Reach, Swing);
-	}
+	PoseWing(Offset.GetRotated(-RootAngle), Local, Scale);
 	if (!bTouched || Speed > 1.f)
 	{
 		LastVelocity = V;

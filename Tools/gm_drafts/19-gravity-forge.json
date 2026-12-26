@@ -4,8 +4,8 @@
 	"hint": "Every trick you know",
 	"chapter": "Starfall",
 	"look": {
-		"hue": 60,
-		"saturation": 1.15,
+		"hue": 21,
+		"saturation": 1.09,
 		"skyTint": "FFF8C8",
 		"midTint": "F0E8B8",
 		"groundTint": "F8F0D0",

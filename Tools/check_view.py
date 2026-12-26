@@ -1,4 +1,4 @@
-"""Plays every level and whole Wild Runs, and fails if an enemy was ever out of view while the bird was ready.
+"""Plays every level and whole Wild Runs, and fails if an enemy was ever out of view, or behind a button, icon or word.
 
 python Tools/check_view.py --game <packaged Windows folder>
 """
@@ -38,23 +38,24 @@ def main():
     p.add_argument("--jobs", type=int, default=12)
     a = p.parse_args()
     exe = str(next(pathlib.Path(a.game).glob("*/Binaries/Win64/FlapSmash.exe")))
-    aims, hidden, unfinished = 0, collections.Counter(), []
+    aims, blind, hidden, unfinished = 0, 0, collections.Counter(), []
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder, cf.ThreadPoolExecutor(a.jobs) as pool:
         for done in cf.as_completed([pool.submit(play, exe, f, folder, n) for n, f in enumerate(jobs(a.attempts, a.runs))]):
             flags, text = done.result()
             aims += text.count("AIM CHECKED")
-            found = re.findall(r"HIDDEN ENEMY in '(.+?)' (.*)", text)
+            blind += len(re.findall(r"AIM CHECKED level=\d+ screen parts=0\b", text))
+            found = re.findall(r"(?:HIDDEN|COVERED) ENEMY in '(.+?)' (.*)", text)
             hidden.update(name for name, _ in found)
             for name, detail in found[:3]:
                 print(f"  {name}: {detail}")
             if "AUTOPLAY DONE" not in text and "RUN END" not in text:
                 unfinished.append(flags)
-    print(f"{aims} aims checked, {sum(hidden.values())} hidden enemies, {len(unfinished)} games did not finish")
+    print(f"{aims} aims checked, {sum(hidden.values())} hidden or covered enemies, {blind} aims without a known screen layout, {len(unfinished)} games did not finish")
     for name, count in hidden.most_common():
         print(f"  {name}: {count}")
     for flags in unfinished:
         print("  did not finish:", *flags)
-    raise SystemExit(bool(hidden or unfinished or not aims))
+    raise SystemExit(bool(hidden or unfinished or blind or not aims))
 
 
 if __name__ == "__main__":

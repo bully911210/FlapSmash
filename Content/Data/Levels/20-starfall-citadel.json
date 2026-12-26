@@ -4,8 +4,8 @@
 	"hint": "Hit the king three times",
 	"chapter": "Starfall",
 	"look": {
-		"hue": 48,
-		"saturation": 1.25,
+		"hue": 18,
+		"saturation": 1.15,
 		"skyTint": "FFD8E0",
 		"midTint": "F0C8E0",
 		"groundTint": "F0D0E0",

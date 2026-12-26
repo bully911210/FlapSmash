@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Builds the whole game: package.sh Win64 (then replaces Play/) or package.sh Android (test APK in Saved/packaged/Android).
+# Add Shipping as the second word for the version players get, without test tools.
 # Set UE_ROOT, ANDROID_HOME, NDKROOT or JAVA_HOME if they are somewhere else.
 platform="${1:?Win64 or Android}"
+config="${2:-Development}"
 here="$(cd "$(dirname "$0")/.." && pwd -W)"
 log="$here/Saved/package-$platform.log"
 out="$here/Saved/packaged"
@@ -10,12 +12,20 @@ export NDKROOT="${NDKROOT:-$ANDROID_HOME/ndk/27.2.12479018}"
 export NDK_ROOT="$NDKROOT"
 export JAVA_HOME="${JAVA_HOME:-C:/Program Files/Android/openjdk/jdk-21.0.13.1}"
 extra=()
-[ "$platform" = Android ] && extra=(-cookflavor=ASTC)
 mkdir -p "$here/Saved"
+if [ "$platform" = Android ]; then
+	# The packing step runs in the PC editor, so it needs to be told which plugins the phone app leaves out.
+	# Cascade stays on for this step only, because the editor counts its missing settings as errors.
+	# Naming the map keeps Unreal from packing everything it finds.
+	left_out="$here/Saved/phone_plugins_off.txt"
+	grep -vx "Cascade" "$here/Config/Android/PluginsLeftOut.txt" > "$left_out" || exit 1
+	extra=(-cookflavor=ASTC -map=/Engine/Maps/Entry "-AdditionalCookerOptions=-DisablePlugins=$left_out")
+	export MSYS2_ARG_CONV_EXCL="-map=;-AdditionalCookerOptions=" # Git Bash would change these into other paths.
+fi
 # Only one packaging run fits on a computer, so wait for another one instead of failing.
 for _ in $(seq 1 40); do
 	"${UE_ROOT:-C:/Users/baden/Epic Games/UE_5.9}/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun "-project=$here/FlapSmash.uproject" \
-		-noP4 -utf8output -unattended "-platform=$platform" "${extra[@]}" -clientconfig=Development \
+		-noP4 -utf8output -unattended "-platform=$platform" "${extra[@]}" "-clientconfig=$config" \
 		-build -cook -stage -pak -package -archive "-archivedirectory=$out" > "$log" 2>&1
 	status=$?
 	grep -qiE "already running|conflicting instance" "$log" || break

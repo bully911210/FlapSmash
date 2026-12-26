@@ -146,7 +146,7 @@ void AFlapHUD::DrawChapterTabs(AFlapGameMode& Mode, const TArray<FString>& Chapt
 		{
 			Picture(TEXT("fx_glow"), At, FVector2D(Width * 1.5f, 170.f), FLinearColor(UiGold.R, UiGold.G, UiGold.B, 0.7f));
 		}
-		Picture(TEXT("button"), At, Size * Grow, bOn ? FLinearColor(1.2f, 1.1f, 0.9f) : FLinearColor(0.45f, 0.4f, 0.55f));
+		Plate(At, Size * Grow, bOn ? FLinearColor(1.2f, 1.1f, 0.9f) : FLinearColor(0.45f, 0.4f, 0.55f));
 		Words(Chapters[i], At, FitHeight(Chapters[i], bTouch ? 38.f : 30.f, Size.X - 36.f) * Grow, bOn ? FLinearColor::White : UiQuiet);
 		Buttons.Add({ Area, [this, i]() { TurnPage(i); }, Chapters[i] });
 	}
@@ -202,7 +202,7 @@ void AFlapHUD::DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& Home,
 	const FString Villain = L.KingSpots.IsEmpty() ? TEXT("grumblin") : TEXT("king");
 	const float Bob = bOpen ? FMath::Abs(FMath::Sin(Clock * 2.4f + Index)) * 10.f : 0.f;
 	const float Face = FMath::Min(180.f, Card.X - 70.f);
-	Picture(Villain, At + FVector2D(0.f, -62.f - Bob), FVector2D(Face, Face), bOpen ? FLinearColor::White : FLinearColor(0.03f, 0.02f, 0.05f, 0.9f));
+	FitPicture(Villain, At + FVector2D(0.f, -62.f - Bob), Face * 1.25f, bOpen ? FLinearColor::White : FLinearColor(0.32f, 0.27f, 0.38f, 0.85f));
 	const float Top = -Card.Y * 0.5f;
 	Words(FString::FromInt(Index + 1), At + FVector2D(-Card.X * 0.5f + 62.f, Top + 108.f), 58.f, bOpen ? UiGold : UiQuiet);
 	FitPicture(TEXT("egg"), At + FVector2D(Card.X * 0.5f - 58.f, Top + 108.f), 50.f, Mode.HasEgg(L) ? FLinearColor::White : FLinearColor(0.06f, 0.04f, 0.08f, 0.85f));
@@ -281,7 +281,7 @@ void AFlapHUD::DrawLockerCell(AFlapGameMode& Mode, const FRewardDef& Reward, con
 		Picture(TEXT("fx_glow"), At, FVector2D(Size, Size) * 1.9f * Beat, UiGold);
 	}
 	Panel(At, FVector2D(Size, Size) * Grow, bOwned ? 1.f : 0.7f);
-	FitPicture(Reward.Icon, At, Size * 0.72f * Grow, bOwned ? IconTint(Reward) : FLinearColor(0.03f, 0.02f, 0.05f, 0.9f));
+	FitPicture(Reward.Icon, At, Size * 0.72f * Grow, bOwned ? IconTint(Reward) : FLinearColor(0.32f, 0.27f, 0.38f, 0.85f));
 
 	const FString Id = Reward.Id;
 	const bool bWearable = bOwned && Reward.Kind != TEXT("perk");
@@ -402,7 +402,7 @@ void AFlapHUD::StepButton(const FString& Label, const FVector2D& Centre, bool bP
 	const FVector2D Size(84.f, 76.f);
 	const FBox2D Area(Centre - Size * 0.5f, Centre + Size * 0.5f);
 	const float Grow = Hovered(Area) ? 1.1f : 1.f;
-	Picture(TEXT("button"), Centre, Size * Grow, Hovered(Area) ? FLinearColor(1.15f, 1.12f, 1.05f) : FLinearColor::White);
+	Plate(Centre, Size * Grow, Hovered(Area) ? FLinearColor(1.15f, 1.12f, 1.05f) : FLinearColor::White);
 	// The font has no minus, so both signs are drawn as bars.
 	Fill(Centre, FVector2D(32.f, 9.f) * Grow, FLinearColor::White);
 	if (bPlus)

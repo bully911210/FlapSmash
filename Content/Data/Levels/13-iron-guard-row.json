@@ -4,8 +4,8 @@
 	"hint": "Grey ones need a hard hit",
 	"chapter": "Foundry",
 	"look": {
-		"hue": -90,
-		"saturation": 1.15,
+		"hue": -26,
+		"saturation": 1.09,
 		"skyTint": "E0FFB0",
 		"midTint": "D0F8A0",
 		"groundTint": "D8F0B0",

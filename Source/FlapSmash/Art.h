@@ -8,13 +8,14 @@
 class UAudioComponent;
 class UMaterialInstanceDynamic;
 class UMaterialInterface;
+class UMaterialParameterCollection;
 class USoundBase;
 class UTexture2D;
 
 /** Draw order on the play plane. Higher is in front. */
 namespace Layer
 {
-	enum : int32 { Sky = 0, Rays = 5, Middle = 10, Behind = 20, Gate = 30, Block = 40, Target = 44, SlingBack = 47, SlingFront = 49, Bird = 50, Ground = 60, Front = 70, Smoke = 80, Glow = 90, Near = 100 };
+	enum : int32 { Sky = 0, Far = 3, Rays = 5, Middle = 10, Behind = 20, Gate = 30, Block = 40, Target = 44, SlingBack = 47, SlingFront = 49, Bird = 50, Ground = 60, Front = 70, Smoke = 80, Glow = 90, Near = 100 };
 }
 
 struct FSpriteInfo
@@ -39,6 +40,7 @@ public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 
 	UTexture2D* Texture(const FString& Name);
+	bool Has(const FString& Name) const { return Sprites.Contains(Name); }
 	FSpriteInfo Info(const FString& Name) const { return Sprites.FindRef(Name); }
 	const FGlyph* Glyph(TCHAR Letter) const { return Glyphs.Find(Letter); }
 
@@ -54,6 +56,10 @@ public:
 	UPROPERTY() TObjectPtr<UMaterialInterface> AddMaterial;
 	UPROPERTY() TObjectPtr<UMaterialInterface> BlendMaterial;
 	UPROPERTY() TObjectPtr<UMaterialInterface> LensMaterial;
+	/** Painted animations: several frames on one picture. */
+	UPROPERTY() TObjectPtr<UMaterialInterface> BookMaterial;
+	/** Where the light of fires and blasts is, for every painted picture. */
+	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Lights;
 
 private:
 	UPROPERTY() TMap<FString, TObjectPtr<UObject>> Loaded;

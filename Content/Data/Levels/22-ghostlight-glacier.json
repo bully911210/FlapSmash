@@ -4,8 +4,8 @@
 	"hint": "Ride the cold wind up",
 	"chapter": "Eclipse",
 	"look": {
-		"hue": 25,
-		"saturation": 0.976,
+		"hue": 10,
+		"saturation": 0.99,
 		"skyTint": "F4E7E7",
 		"midTint": "F1E5E7",
 		"groundTint": "F2E8E8",
