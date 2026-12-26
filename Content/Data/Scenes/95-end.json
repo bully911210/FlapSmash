@@ -6,9 +6,9 @@
 		{"id": "hole", "look": "fx_mist", "x": -100, "z": -60, "high": 110, "depth": -1, "layer": -15},
 		{"id": "king", "look": "king", "x": -600, "face": "right"},
 		{"id": "lip", "look": "ground_frost", "x": -100, "z": -285, "high": 300, "layer": 40},
-		{"id": "leaf1", "look": "feather", "x": -200, "z": -70, "high": 170, "layer": 45, "turn": -40, "hue": -80},
-		{"id": "leaf2", "look": "feather", "x": -90, "z": -80, "high": 190, "layer": 46, "turn": -55, "hue": -95},
-		{"id": "leaf3", "look": "feather", "x": 40, "z": -70, "high": 170, "layer": 45, "turn": -35, "hue": -70},
+		{"id": "leaf1", "look": "feather_ice", "x": -200, "z": -70, "high": 170, "layer": 45, "turn": -40, "hue": 0},
+		{"id": "leaf2", "look": "feather_ice", "x": -90, "z": -80, "high": 190, "layer": 46, "turn": -55, "hue": 0},
+		{"id": "leaf3", "look": "feather_ice", "x": 40, "z": -70, "high": 170, "layer": 45, "turn": -35, "hue": 0},
 		{"id": "nib", "look": "grumblin", "x": 360, "high": 165, "hue": -45, "layer": 2},
 		{"id": "bird", "look": "bird", "x": 710, "face": "left"}
 	],

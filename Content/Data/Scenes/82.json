@@ -6,7 +6,7 @@
 		{"id": "fg", "look": "deco2_cosmos", "x": 980, "z": -430, "high": 520, "depth": -900},
 		{"id": "p1", "look": "portal", "x": -820, "z": -20, "high": 400, "layer": -4},
 		{"id": "p2", "look": "portal", "x": -20, "z": -20, "high": 400, "layer": -4},
-		{"id": "g1", "look": "grumblin", "x": -1250, "hue": 200},
+		{"id": "g1", "look": "grumblin", "x": -1250, "hue": 150},
 		{"id": "g2", "look": "grumblin", "x": -520, "hue": 50, "face": "right"},
 		{"id": "nib", "look": "grumblin", "x": 280, "high": 165, "hue": -45, "face": "left"},
 		{"id": "baton", "look": "star", "x": -1180, "z": 110, "high": 110, "layer": 30},

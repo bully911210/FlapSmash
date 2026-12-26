@@ -28,7 +28,7 @@
 		{"at": 1.7, "act": "go", "who": "g", "how": "walk", "x": -340, "z": 0, "secs": 0.35},
 		{"at": 1.8, "act": "cam", "x": -150, "z": 170, "wide": 850},
 		{"at": 2.05, "act": "turn", "who": "g", "power": -16, "secs": 0.15},
-		{"at": 2.25, "act": "sound", "how": "wood", "power": 0.8, "pitch": 0.9500000000000001},
+		{"at": 2.25, "act": "sound", "how": "wood", "power": 0.8, "pitch": 0.95},
 		{"at": 2.25, "act": "squash", "who": "k1", "power": 1},
 		{"at": 2.25, "act": "do", "who": "g", "how": "nod", "secs": 0.3, "power": 0.6},
 		{"at": 2.55, "act": "turn", "who": "g", "power": 0, "secs": 0.12},

@@ -501,7 +501,7 @@ void ACutscene::StepPuppet(FPuppet& P, float DeltaSeconds)
 	{
 		P.HatLag.Step(DeltaSeconds, P.Squash.Value, 190.f, 9.f);
 		const float Lag = FMath::Clamp(P.HatLag.Value - P.Squash.Value, -0.4f, 0.4f);
-		const FVector2D Head = bBird ? FVector2D(0.02, 0.43) : P.Def.Look == TEXT("king") ? FVector2D(0.0, 0.47) : FVector2D(-0.02, 0.4);
+		const FVector2D Head = bBird ? FVector2D(0.02, 0.43) : P.Def.Look == TEXT("king") ? FVector2D(0.0, 0.41) : FVector2D(-0.02, 0.4);
 		P.Hat->Pose(At + (Head * High * FVector2D(Scale.X * Mirror, Scale.Y) + FVector2D(0.f, Lag * High * 0.35f)).GetRotated(Degrees), Degrees + Lag * 22.f, FVector2D(Scale.X * Mirror, Scale.Y));
 		P.Hat->Tint(Near.CopyWithNewOpacity(Seen));
 	}

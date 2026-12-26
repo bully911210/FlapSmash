@@ -14,7 +14,7 @@
 	],
 	"cues": [
 		{"at": 0, "act": "cam", "x": -300, "z": 200, "wide": 1300},
-		{"at": 0, "act": "veil", "color": "040830", "power": 0.56},
+		{"at": 0, "act": "veil", "color": "040830", "power": 0.4},
 		{"at": 0, "who": "egg", "act": "give", "to": "bird", "x": 105, "z": -5},
 		{"at": 0, "who": "egg", "act": "glow", "power": 1.8},
 		{"at": 0.8, "who": "bird", "act": "go", "how": "walk", "x": -420, "secs": 3.0},

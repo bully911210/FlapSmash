@@ -4,10 +4,10 @@
 		{"id": "tree", "look": "pillar_meadow", "x": 820, "z": -40, "high": 900, "depth": 300},
 		{"id": "bush", "look": "deco1_meadow", "x": -560, "z": -10, "high": 330, "depth": 200},
 		{"id": "fg", "look": "deco1_meadow", "x": 920, "z": -390, "high": 430, "depth": -900},
-		{"id": "g1", "look": "grumblin", "x": -520, "face": "right", "hue": 200},
+		{"id": "g1", "look": "grumblin", "x": -520, "face": "right", "hue": 150},
 		{"id": "g2", "look": "grumblin", "x": -760, "face": "right", "hue": 50},
 		{"id": "king", "look": "king", "x": -140, "high": 390, "face": "right"},
-		{"id": "pil", "look": "panel", "x": -340, "z": 0, "high": 80, "turn": 10, "layer": 30},
+		{"id": "pil", "look": "feather_gold", "x": -340, "z": 0, "high": 110, "turn": 10, "layer": 30},
 		{"id": "quill", "look": "feather", "x": 420, "z": 60, "high": 120, "layer": 60},
 		{"id": "bird", "look": "bird", "x": 330, "face": "left"}
 	],

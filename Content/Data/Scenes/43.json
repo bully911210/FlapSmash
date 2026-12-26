@@ -8,7 +8,7 @@
 		{"id": "ring", "look": "ring", "x": 760, "z": 0, "high": 330, "layer": 3},
 		{"id": "g1", "look": "grumblin", "x": -520, "high": 210, "face": "right"},
 		{"id": "g2", "look": "grumblin", "x": -300, "high": 230, "face": "right", "hue": 25},
-		{"id": "g3", "look": "grumblin", "x": -90, "high": 200, "face": "right", "hue": 200},
+		{"id": "g3", "look": "grumblin", "x": -90, "high": 200, "face": "right", "hue": 150},
 		{"id": "bird", "look": "bird", "x": 150, "face": "right"}
 	],
 	"cues": [

@@ -5,7 +5,7 @@
 		{"id": "colR", "look": "pillar_cosmos", "x": 620, "z": -20, "high": 780, "depth": 250},
 		{"id": "fg", "look": "deco2_cosmos", "x": -1000, "z": -430, "high": 520, "depth": -900},
 		{"id": "door", "look": "portal", "x": 0, "z": -30, "high": 520, "layer": -4},
-		{"id": "g1", "look": "grumblin", "x": -460, "face": "right", "hue": 200},
+		{"id": "g1", "look": "grumblin", "x": -460, "face": "right", "hue": 150},
 		{"id": "g2", "look": "grumblin", "x": 460, "hue": 50},
 		{"id": "king", "look": "king", "x": 0, "high": 380, "bHidden": true},
 		{"id": "bird", "look": "bird", "x": -1250}

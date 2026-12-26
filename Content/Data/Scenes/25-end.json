@@ -14,7 +14,7 @@
 	],
 	"cues": [
 		{"at": 0, "act": "cam", "x": -20, "z": 160, "wide": 800},
-		{"at": 0, "act": "veil", "color": "050418", "power": 0.65},
+		{"at": 0, "act": "veil", "color": "050418", "power": 0.5},
 		{"at": 0, "who": "egg", "act": "glow", "power": 1},
 		{"at": 0.1, "who": "egg", "act": "do", "how": "shake", "secs": 1.2},
 		{"at": 0.2, "act": "sound", "how": "click"},

@@ -67,7 +67,7 @@
 		{"at": 8.7, "act": "sound", "how": "flap", "power": 0.6, "pitch": 0.8},
 		{"at": 8.9, "who": "g2", "act": "go", "how": "fly", "x": -220, "z": 0, "secs": 0.55, "up": 60},
 		{"at": 8.9, "who": "g2", "act": "turn", "power": 60, "secs": 0.5},
-		{"at": 9.299999999999999, "who": "g1", "act": "go", "how": "fly", "x": 180, "z": 330, "secs": 0.55, "up": 60},
+		{"at": 9.3, "who": "g1", "act": "go", "how": "fly", "x": 180, "z": 330, "secs": 0.55, "up": 60},
 		{"at": 9.3, "who": "g1", "act": "turn", "power": 200, "secs": 0.6},
 		{"at": 9.3, "act": "sound", "how": "flap", "power": 0.6, "pitch": 0.5},
 		{"at": 9.5, "who": "g2", "act": "go", "how": "fly", "x": 80, "z": 330, "secs": 0.55, "up": 60},

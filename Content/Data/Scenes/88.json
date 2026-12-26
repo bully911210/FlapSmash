@@ -5,7 +5,7 @@
 		{"id": "bush", "look": "deco1_meadow", "x": 520, "z": -10, "high": 300, "depth": 200},
 		{"id": "fg", "look": "deco2_meadow", "x": -880, "z": -390, "high": 480, "depth": -900},
 		{"id": "loon", "look": "balloon", "x": -20, "z": 150, "high": 300, "layer": 1},
-		{"id": "g", "look": "grumblin", "x": -80, "face": "right", "hue": 200},
+		{"id": "g", "look": "grumblin", "x": -80, "face": "right", "hue": 150},
 		{"id": "quill", "look": "feather", "x": -900, "z": 900, "high": 100, "layer": 60},
 		{"id": "bird", "look": "bird", "x": 760, "face": "left"}
 	],

@@ -8,7 +8,7 @@
 		{"id": "p2", "look": "portal", "x": 2100, "z": -20, "high": 400, "layer": -4},
 		{"id": "bird", "look": "bird", "x": -330},
 		{"id": "star", "look": "star", "x": -250, "z": 70, "high": 90, "layer": 30},
-		{"id": "g", "look": "grumblin", "x": 2420, "hue": 200, "face": "right"}
+		{"id": "g", "look": "grumblin", "x": 2420, "hue": 150, "face": "right"}
 	],
 	"cues": [
 		{"at": 0, "act": "veil", "color": "060624", "power": 0.2},

@@ -532,7 +532,7 @@ class Scene:
         if p.hat:
             p.hat_lag.step(dt, p.squash.value, 190, 9)
             lag = clamp(p.hat_lag.value - p.squash.value, -0.4, 0.4)
-            head = (0.02, 0.43) if bird else (0.0, 0.47) if p.look == "king" else (-0.02, 0.4)
+            head = (0.02, 0.43) if bird else (0.0, 0.41) if p.look == "king" else (-0.02, 0.4)
             wide = high * (0.62 if bird else 0.36 if p.look == "king" else 0.5)
             px, py = turned(head[0] * high * sx, head[1] * high * sy + lag * high * 0.35, degrees)
             p.draws.append(dict(order=p.order + (2 if bird else 1), name=p.hat, x=at[0] + px, z=at[1] + py, w=wide * sx,

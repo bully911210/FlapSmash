@@ -6,7 +6,7 @@
 		{"id": "pil", "look": "pillar_cosmos", "x": 520, "high": 800, "depth": 300},
 		{"id": "g1", "look": "grumblin", "x": -340, "high": 230, "face": "right"},
 		{"id": "g2", "look": "grumblin", "x": 340, "high": 230, "face": "left", "hue": 25},
-		{"id": "map", "look": "panel", "x": -130, "z": 60, "high": 130, "layer": 30},
+		{"id": "map", "look": "deco1_cosmos", "x": -130, "z": 60, "high": 150, "layer": 30},
 		{"id": "bird", "look": "bird", "x": 0, "face": "left"}
 	],
 	"cues": [

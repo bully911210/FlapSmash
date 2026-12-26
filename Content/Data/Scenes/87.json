@@ -6,7 +6,7 @@
 		{"id": "fg", "look": "deco1_meadow", "x": 850, "z": -360, "high": 430, "depth": -900},
 		{"id": "leaf", "look": "feather", "x": -90, "z": 610, "high": 150, "layer": 40, "turn": 20},
 		{"id": "g1", "look": "grumblin", "x": -820, "face": "right"},
-		{"id": "g2", "look": "grumblin", "x": 820, "hue": 200},
+		{"id": "g2", "look": "grumblin", "x": 820, "hue": 150},
 		{"id": "bird", "look": "bird", "x": -240}
 	],
 	"cues": [

@@ -12,6 +12,8 @@ Beakwreck.exe -AutoPlay -Stories=7 -Snap=0.5    # plays it in the game and saves
 
 ## The story
 
+The idea behind each scene is in [STORY.md](STORY.md).
+
 **Every golden egg holds one sunrise.** The King of the Grumblins hates mornings. He steals all the eggs so that he can sleep in for ever. A small orange bird with goggles, who loves mornings, goes after him with a slingshot and wins the sunrises back.
 
 - **The bird** (`bird`): brave, stubborn, small. Acts more than it talks. Never named.
@@ -73,7 +75,9 @@ The font has only A to Z, 0 to 9 and `! ? + '`. No comma, full stop or dash.
 9. **End on the slingshot or on the bird leaving to the right,** mostly. The level starts next. Vary it: never end three scenes in a row the same way.
 10. **Don't repeat.** No two scenes share the same opening shot, joke and ending. Vary who opens the scene, where the camera starts, the size of the first shot, and whether anybody talks at all. About one scene in five has no words.
 
+Never use interface pictures (`panel`, `button`) as props.
+
 Lengths: chapter openers 14 to 20 s, king levels 14 to 20 s, the others 6 to 9 s, `-end` scenes of kings 8 to 12 s. `100-end` about 40 s.
 
-Things worth knowing: a bird sitting in the slingshot (420 high, at `z` 0) has `z` 268. A character needs `bHidden` and `fade` to appear from nothing. The king runs badly and hops well (`up` 300). The pictures of the king and grumblins already hold a golden egg, so only add an `egg` when it leaves their hands. To show wind, send feathers, small `deco` pieces or a `trail` of `dot` upwards or downwards. There is no gate sprite: build one from two `pillar_` pieces, or show it with `block_` pieces that move.
+Things worth knowing: a hop into the slingshot needs `fly`, because `hop` lands in a dust cloud that hides the bird. Two `go` cues for one actor at the same `at` drop the first. Keep a nearly black picture under 2 seconds. No other grumblin is green (`hue` 25 to 50 is pink, 150 is blue). a bird sitting in the slingshot (420 high, at `z` 0) has `z` 268. A character needs `bHidden` and `fade` to appear from nothing. The king runs badly and hops well (`up` 300). The pictures of the king and grumblins already hold a golden egg, so only add an `egg` when it leaves their hands. To show wind, send feathers, small `deco` pieces or a `trail` of `dot` upwards or downwards. There is no gate sprite: build one from two `pillar_` pieces, or show it with `block_` pieces that move.
 

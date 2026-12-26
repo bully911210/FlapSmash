@@ -89,7 +89,7 @@
 		{"at": 14.0, "act": "cam", "x": -1420, "z": 330, "wide": 1000},
 		{"at": 14.0, "who": "bird", "act": "go", "how": "slide", "x": -1800, "z": 0, "secs": 0.01},
 		{"at": 14.02, "who": "bird", "act": "face", "how": "right"},
-		{"at": 14.1, "who": "bird", "act": "go", "how": "hop", "x": -1500, "z": 268, "secs": 0.45, "up": 230},
+		{"at": 14.1, "who": "bird", "act": "go", "how": "fly", "x": -1500, "z": 268, "secs": 0.45, "up": 230},
 		{"at": 14.65, "act": "sound", "how": "stretch", "power": 0.9},
 		{"at": 14.7, "who": "bird", "act": "go", "how": "slide", "x": -1690, "z": 200, "secs": 0.6},
 		{"at": 14.7, "who": "bird", "act": "pose", "how": "pulled"},

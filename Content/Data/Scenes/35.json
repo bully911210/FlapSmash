@@ -110,7 +110,7 @@
 		{"at": 17.6, "who": "hat", "act": "fade", "power": 0, "secs": 0.01},
 		{"at": 17.6, "who": "bird", "act": "hat", "how": "hat_tophat"},
 		{"at": 17.6, "who": "bird", "act": "go", "how": "slide", "x": -800, "z": 0, "secs": 0.01},
-		{"at": 17.65, "who": "bird", "act": "go", "how": "hop", "x": -1180, "z": 268, "secs": 0.8, "up": 220},
+		{"at": 17.65, "who": "bird", "act": "go", "how": "fly", "x": -1180, "z": 268, "secs": 0.8, "up": 220},
 		{"at": 18.4, "who": "bird", "act": "pose", "how": "pulled"},
 		{"at": 18.45, "act": "sound", "how": "stretch", "power": 0.8}
 	]
