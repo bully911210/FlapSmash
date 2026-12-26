@@ -8,13 +8,14 @@
 
 class ABird;
 class ABlock;
+class ACutscene;
 class APad;
 class APortal;
 class AStage;
 class UFlapSave;
 class USprite;
 
-enum class EFlapState : uint8 { Title, Map, Locker, Draft, Intro, Aiming, Flying, Settling, Won, Lost };
+enum class EFlapState : uint8 { Title, Map, Locker, Draft, Story, Intro, Aiming, Flying, Settling, Won, Lost };
 
 /** Words that jump out of the action. */
 struct FPopup
@@ -57,6 +58,20 @@ public:
 	int32 PowerUsesLeft() const;
 	void NextLevel();
 	void StartLevel(int32 Index);
+	/** Starts a level the way a player does: with its story scene first, if that has not been seen yet. */
+	void OpenLevel(int32 Index);
+	/** Leaves a won level for the next one or the map. A scene about the ending comes first. */
+	void LeaveLevel(bool bToMap);
+	/** Plays the scene of this level again, from the pause menu. */
+	void ReplayStory();
+	bool HasStory() const;
+	/** Asks once, then skips. */
+	void SkipStory();
+	void EndStory();
+	/** Plays a scene by name, seen before or not. False when there is none. */
+	bool PlayStory(const FString& Name, int32 Index, TFunction<void()> Then);
+	/** How long ago the player asked to skip, in seconds. */
+	float SkipAskedAt = -100.f;
 	void ShowTitle();
 	void ShowMap();
 	void ShowLocker();
@@ -118,6 +133,8 @@ public:
 	TArray<FPopup> Popups;
 	UPROPERTY() TObjectPtr<ABird> Bird;
 	UPROPERTY() TObjectPtr<AStage> Stage;
+	/** The scene on show, only in the Story state. */
+	UPROPERTY() TObjectPtr<ACutscene> Story;
 	FFlapRun Run;
 	/** 0 deals differently every time. */
 	int32 RunSeed = 0;
@@ -125,6 +142,8 @@ public:
 	bool bPersist = true;
 	/** The test bot judges one bird at a time. */
 	bool bSingleBird = false;
+	/** The test bot goes straight to the levels. */
+	bool bStories = true;
 
 private:
 	struct FBlast { float Due; FVector2D At; float Radius; float Damage; FLinearColor Color; bool bIce = false; };
@@ -193,6 +212,8 @@ private:
 
 	FCatalog Catalog;
 	TArray<FLevelDef> Levels;
+	FString StoryName;
+	TFunction<void()> AfterStory;
 	TArray<FBlast> Blasts;
 	TArray<FRing> Rings;
 	UPROPERTY() TArray<TObjectPtr<APad>> Pads;

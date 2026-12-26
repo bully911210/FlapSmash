@@ -254,7 +254,7 @@ void AFlapHUD::DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& Home,
 	}
 	if (Pop > 0.5f)
 	{
-		Buttons.Add({ Area, [&Mode, Index]() { Mode.StartLevel(Index); }, L.Name });
+		Buttons.Add({ Area, [&Mode, Index]() { Mode.OpenLevel(Index); }, L.Name });
 	}
 }
 
@@ -408,8 +408,14 @@ void AFlapHUD::DrawPause(AFlapGameMode& Mode)
 	}
 	else
 	{
-		Button(TEXT("RETRY"), FVector2D(X - 165.f, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.Retry(); }, Pop);
-		Button(TEXT("MAP"), FVector2D(X + 165.f, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.ShowMap(); }, Pop);
+		const bool bStory = Mode.HasStory();
+		const float Apart = bStory ? 265.f : 165.f;
+		Button(TEXT("RETRY"), FVector2D(X - Apart, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.Retry(); }, Pop);
+		if (bStory)
+		{
+			Button(TEXT("STORY"), FVector2D(X, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.ReplayStory(); }, Pop);
+		}
+		Button(TEXT("MAP"), FVector2D(X + Apart, 455.f + Drop), 92.f, [&Mode]() { Mode.SetPaused(false); Mode.ShowMap(); }, Pop);
 	}
 	DrawVolume(Mode, true, 590.f + Drop);
 	DrawVolume(Mode, false, 700.f + Drop);

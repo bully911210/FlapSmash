@@ -133,6 +133,30 @@ void AAutoPlayer::BeginPlay()
 		FParse::Value(Command, TEXT("Shots="), Limit);
 		Shots.SetNum(FMath::Clamp(Limit, 1, Shots.Num()));
 	}
+	FString Asked;
+	bShowStories = FParse::Value(Command, TEXT("Stories="), Asked, false);
+	if (bShowStories)
+	{
+		FString First, Last;
+		if (!Asked.Split(TEXT("-"), &First, &Last) || !Last.IsNumeric())
+		{
+			StoriesLeft.Add(Asked);
+		}
+		else
+		{
+			for (int32 i = FCString::Atoi(*First); i <= FCString::Atoi(*Last); ++i)
+			{
+				StoriesLeft.Add(FString::FromInt(i));
+				StoriesLeft.Add(FString::Printf(TEXT("%d-end"), i));
+			}
+		}
+		return;
+	}
+	if (FParse::Param(Command, TEXT("StoryCheck")))
+	{
+		CheckStories();
+		return;
+	}
 	if (!bTour && ShowScreen.IsEmpty())
 	{
 		Mode->StartLevel(LevelIndex);
@@ -310,6 +334,75 @@ void AAutoPlayer::TickShowScreen()
 		Current = Shots.Num() + 1;
 		UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
 	}
+}
+
+void AAutoPlayer::TickStories()
+{
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	if (Mode->State == EFlapState::Story)
+	{
+		if (SnapEvery > 0.f && Mode->StateClock >= StorySnapAt)
+		{
+			StorySnapAt += SnapEvery;
+			FScreenshotRequest::RequestScreenshot(FPaths::ScreenShotDir() / FString::Printf(TEXT("Story_%s_%05d"), *ShowScreen, SnapCount++), true, false);
+		}
+		return;
+	}
+	if (StoriesLeft.IsEmpty())
+	{
+		UE_LOG(LogAutoPlay, Display, TEXT("AUTOPLAY DONE stories"));
+		Current = Shots.Num() + 1;
+		UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
+		return;
+	}
+	const FString Name = StoriesLeft[0];
+	StoriesLeft.RemoveAt(0);
+	ShowScreen = Name;
+	SnapCount = 0;
+	StorySnapAt = 0.f;
+	if (Mode->PlayStory(Name, FCString::Atoi(*Name) - 1, [Mode]() { Mode->ShowTitle(); }))
+	{
+		UE_LOG(LogAutoPlay, Display, TEXT("STORY %s"), *Name);
+	}
+}
+
+void AAutoPlayer::CheckStories()
+{
+	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
+	int32 Wrong = 0;
+	const auto Expect = [&Wrong](bool bRight, const TCHAR* What)
+	{
+		Wrong += bRight ? 0 : 1;
+		UE_LOG(LogAutoPlay, Display, TEXT("STORYCHECK %s: %s"), bRight ? TEXT("ok") : TEXT("FAILED"), What);
+	};
+	const auto Watching = [Mode]() { return Mode->State == EFlapState::Story; };
+	Mode->bStories = true;
+	UE_LOG(LogAutoPlay, Display, TEXT("STORYCHECK stars in the save %d"), Mode->TotalStars());
+	Mode->OpenLevel(0);
+	Expect(Watching(), TEXT("an unseen level opens with its scene"));
+	Mode->SkipStory();
+	Expect(Watching(), TEXT("one click does not skip it"));
+	Mode->SkipStory();
+	Expect(!Watching() && &Mode->Level() == &Mode->AllLevels()[0], TEXT("a second click starts the level"));
+	Mode->OpenLevel(0);
+	Expect(!Watching(), TEXT("a scene seen once does not come back by itself"));
+	Mode->ReplayStory();
+	Expect(Watching(), TEXT("STORY in the pause menu shows it again"));
+	Mode->EndStory();
+	Expect(!Watching() && &Mode->Level() == &Mode->AllLevels()[0], TEXT("the level starts after the replay"));
+	Mode->StartLevel(4);
+	Mode->LeaveLevel(false);
+	Expect(Watching() && &Mode->Level() == &Mode->AllLevels()[4], TEXT("the first king has an ending scene"));
+	Mode->EndStory();
+	Expect(Mode->IsOpen(5) ? Watching() && &Mode->Level() == &Mode->AllLevels()[5] : Mode->State == EFlapState::Map, TEXT("level 6 follows with its own scene, or the map if level 5 was never won"));
+	Mode->EndStory();
+	Mode->StartLevel(Mode->AllLevels().Num() - 1);
+	Mode->LeaveLevel(true);
+	Expect(Watching(), TEXT("the last king has an ending scene"));
+	Mode->EndStory();
+	Expect(Mode->State == EFlapState::Map, TEXT("the map follows the last ending"));
+	UE_LOG(LogAutoPlay, Display, TEXT("AUTOPLAY DONE storycheck wrong=%d"), Wrong);
+	FPlatformMisc::RequestExit(false);
 }
 
 void AAutoPlayer::FinishShot()
@@ -496,6 +589,11 @@ void AAutoPlayer::Tick(float DeltaSeconds)
 	AFlapGameMode* Mode = GetWorld()->GetAuthGameMode<AFlapGameMode>();
 	if (!Mode || !Mode->Stage || Current >= Shots.Num() + 1)
 	{
+		return;
+	}
+	if (bShowStories)
+	{
+		TickStories();
 		return;
 	}
 	if (!ShowScreen.IsEmpty())

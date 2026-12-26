@@ -1,0 +1,124 @@
+# Story plan
+
+The idea behind each scene. How to write one is in CUTSCENES.md.
+
+- 1 Skyreach Meadows OPENER: the theft at night, the bird swears to bring back the morning.
+- 2 Petal Passage: Two grumblins juggle an egg on the path. The bird watches from behind flowers, sneezes on a petal, gives itself away. Egg wobbles, everybody stares, egg lands on the bird's head. Chase right.
+- 3 Windmill Walk: Bird is out of breath, flapping lower and lower (flap sound weaker). It drops through a golden ring by accident: sparkle, fully awake, zooms. Nib tries the same ring and gets stuck/bonks.
+- 4 Bouncing Brook: A grumblin guards a pad, does not know what it is, prods it. Gets thrown straight up out of frame. Long wait. Lands. Bird politely asks "My turn?" and bounces.
+- 5 KING Meadow Monarch: The king, first title. In the flowers, trying to nap with egg as pillow. Announces himself "Meadow Monarch!" with a hat. Bird lands softly beside him and says GOOD MORNING! He is horrified by the word. Roars. Standoff. 
+- 5-end: King knocked down, eggs bounce free, first egg opens in warm light, one real sunrise tint. King covers eyes "Too bright!", flees to the cold "Where it is always dark". Bird puts on scarf attitude, follows.
+- 6 Frostfall Caverns OPENER: Bird arrives shivering, teeth rattling. Grumblins slide past on ice in a row like a train, crash. King far behind yawns "Cold is good for sleeping". Title "Frostfall / where mornings freeze". Bird discovers frost power idea: feathers sparkle blue.
+- 7 Balloon Hollow: Grumblins hang eggs on balloons so the bird cannot reach. Nib holds too many balloons, floats away waving. Bird pops one: slow fall.
+- 8 Snowdrift Span: Bridge of beams; a grumblin tests it step by step, bird tiptoes behind it copying each step, both turn, both scream, bridge falls.
+- 9 Icicle Alley: WORDLESS. Echo: bird steps, icicle (block_frost) drops. Steps back, another. Looks at camera. Sneezes. Everything drops off screen on the grumblins.
+- 10 KING Frozen Throne: King's bum/cape is frozen fast to his throne (blocks). He pretends it is on purpose. Guards push him. "I meant to do that". Bird laughs, he roars, ice cracks.
+- 10-end: The throne breaks, slides him downhill like a sled, screaming, past the camera out right. Egg opens, ice glows gold. He lands somewhere warm: "Finally! A warm bed!" 
+- 11 Ember Foundry OPENER: Heat. Grumblins make thousands of alarm-clock-proof doors: hammering shifts. King "Build walls! No sun gets in!" Bird peeks from inside a barrel wearing it as a disguise and walks through them. Title "The Foundry / where walls are made".
+- 12 Gearworks Gulch: Bird meets a pressing block that goes up and down; a grumblin is flattened in rhythm but does not care. Bird counts the beat, slips through.
+- 13 Iron Guard Row: A row of helmeted grumblins, inspection by a proud sergeant. Taps helmets: clang clang clang boing (Nib's helmet covers his whole face, he walks into a wall).
+- 14 Piston Panic: Wordless. Bird on one side, egg on other, moving block between. Three tries, squashed flat, third time the block stops exactly above it. Waits. Winks. 
+- 15 KING Furnace King: King toasting by the furnace, half asleep, sells himself "The Furnace King!"; his hat is smoking. Nobody dares tell him. Nib does. Explosion of puff. Nib gets blamed. Bird sees Nib sad.
+- 15-end: Furnace blows up in fireworks, king shot into sky like a rocket "Not agaaain!" becomes a star. Egg opens. Nib left behind, bird gives Nib a feather, Nib runs off, looks back once. 
+- 16 Moonstep Gardens OPENER: Low gravity: bird hops and floats far too long. The king asleep floating in the air upside down snoring; grumblins try to tie him down. Title "Starfall / where it is always night". King: "No sun here at all! Perfect!"
+- 17 Wormhole Way: A grumblin sticks its hand into one portal, hand/egg comes out of the other and pokes itself. Startled, chases itself through the portals. Bird goes in with a grin.
+- 18 Comet Cloisters: Wordless and beautiful: bird sits on a pillar, watches a star fall, makes a wish (eyes closed). Star turns, comes back right at it. Surfing on the star away.
+- 19 Gravity Forge: Black hole sucks props, grumblins cling on to a pillar in a chain, holding each other's feet. Nib is last and waves at bird. Bird pulls Nib out. Quiet look between them.
+- 20 KING Starfall Citadel: King as a wizard, "I am Lord of the Night!" tries magic to make bird vanish; vanishes his own guards one by one. Then his hat. 
+- 20-end: Spell backfires: he makes the SUN go out (veil goes dark, last light shrinks). Everyone is shocked, even him. "Oops!" Then he smiles slowly. Cliffhanger. Bird alone in the dark with one glowing egg.
+- 21 Blackened Meadow OPENER: The home meadow of scene 1 with no sun, dead quiet, same bush. Bird holds the one egg as lantern. Eyes blink in the dark: many grumblins, more afraid of the dark than the bird. Title "Eclipse / bring back the sun".
+- 22 Ghostlight Glacier: Grumblins tell ghost stories round a glowing egg; bird walks up with egg light under its chin, "Boo!". 
+- 23 Cinder Twilight: A grumblin lights matches/barrels to see. "Is this a barrel?" (it is). Boom. Bird reads the way in the light of the flash.
+- 24 The Last Lantern: Quiet emotional: bird's egg light is fading. Bird sits down, nearly gives up. Nib comes out of the dark with the king's own lantern (star/egg), sets it down, runs. Bird stands up.
+- 25 KING Crown of the Eclipse: King has now what he wanted, full dark, but cannot sleep: afraid of the dark! He won't admit it. Clutches guard. Bird: "Need a light?" He roars at the kindness.
+- 25-end: Biggest so far: light bursts back, sky turns gold, grumblins cheer by mistake, king furious, grabs last sack of eggs, "This is not over! I have a hundred plans!" (runs). Bird's flight into sunrise.
+- 26 Hopscotch Hill OPENER (Springstep): King on holiday mode: bouncy castle of pads. Grumblins hopscotch in line on pads, each thrown higher; king says "No bouncing before noon!" Title "Springstep / jump for it".
+- 27 Trampoline Row: A bounce contest with score cards by nods. Tiny Nib gets the highest bounce, never comes down. Bird follows.
+- 28 Balloon Bounce: Grumblin smug on a balloon up high, sticks out tongue. Bird bounces once too low, twice, third nose to nose. Pop.
+- 29 Piston Playground: Bounce into a closed gate: bonk. The timing told by a nodding grumblin who counts "One! Two!" and forgets three.
+- 30 KING Bouncing Baron: King insists on arriving with an elegant bounce; keeps bouncing and cannot stop during his whole speech, speech in pieces. Guards turn heads up and down.
+- 30-end: Final bounce sends him through the clouds; he likes the view, sees the edge of sunrise, for one second enjoys it, then shakes his head "No! Bed!".
+- 31 Chimney Winds OPENER (Skylift): A hat blows up out of a chimney, then a grumblin, then a second. Bird puts one feather in the wind, watches it rise, spreads wings. Title "Skylift / let the wind work".
+- 32 Snowglobe Shaft: Wordless. Bird lies on its back resting on rising air, drinking in stars; passes grumblins who flap arms furiously on the ground.
+- 33 Kite Valley: Grumblins fly Nib as a kite. The string snaps. Nib is delighted. 
+- 34 Bellows Gate: A grumblin pumps a bellows (block going up and down), each puff opens a gate and lifts his friends' hats; he sneezes and everything goes off at once.
+- 35 KING Whistling King: He whistles to make wind, badly: yelp sounds. Wind answers each whistle by taking something: his hat, his cape guard, his egg. "Stop helping!"
+- 35-end: He whistles for a retreat, giant wind comes, carries him away like a leaf. Guards wave goodbye politely.
+- 36 Hanging Kegs OPENER (Bombardier): Grumblin delivery line passing barrels hand to hand, "Careful!" x3, king comes in, yawns, stretches, knocks the pile. Title "Bombardier / mind the barrels".
+- 37 Lantern Street: Grumblins sit under a thick roof laughing, bird throws pebbles, tick tick. Roof is safe. Look up slowly: barrel hangs above.
+- 38 Bouncing Bombs: A barrel lands on a pad. Bounces. All heads follow up, down, up, down. Nobody runs. Then everyone does.
+- 39 Windfall Works: Barrel floats on the wind like a balloon, two grumblins tiptoe and try to blow it back at each other.
+- 40 KING Powder Prince: King powders his nose in finery, thinks "powder" means make-up, sits on barrel as dressing table. Guards sweating. Candle/flame trail near.
+- 40-end: Black soot (fade/dark veil/puff), king stands stiff, blinks, falls over. Nib dusts him with a feather. He sneezes himself out of the picture.
+- 41 Ribbon Road OPENER (Switchback): Bird follows glowing star trail up, down, up; grumblins chase in the same curve and get tied/knotted dizzy. Title "Switchback / up down up".
+- 42 Zigzag Reach: A grumblin with a map argues left/right with another, bird stands between them, nods both ways, leaves up.
+- 43 Comet Slalom: Race start: three grumblins and bird on the line, "Ready!" all explode off except the bird, who walks calmly and wins.
+- 44 Falling Star Bend: Star falls on a barrel almost, grumblin catches it with great relief, sits down on barrel to rest. Click.
+- 45 KING Zigzag Queen: King in disguise as a queen, high-pitched voice (pitch 1.5), guards giggle. Bird bows. Wig/hat falls. "Not one word!".
+- 45-end: Tries to run away zigzag, hits every pillar left and right. Nib quietly leaves an egg for the bird by the wayside.
+- 46 Domino Dell OPENER (Timberfall): Grumblins have set up a long row of blocks/pillars as dominoes, last one placed with tongue out with great care. Bird lands on the first. Slow motion look. Title "Timberfall / push!".
+- 47 Lumber Lane: Grumblin leans on a wall, bored. Pushing low does nothing (bird strains). Pushing high: falls the other way with grumblin attached, still leaning.
+- 48 Springboard Woods: "Timber!" shouted at wrong moments by a grumblin three times, and silent when the real one comes.
+- 49 Timber Slalom: Wordless chase among falling pillars, bird steps through a gap in the falling wall like a silent film star, does not notice.
+- 50 KING Lumber Lord: Halfway party! King has built a wooden statue of himself (stacked blocks with crown), unveils it, leans on it proudly. It leans too.
+- 50-end: Statue falls and crowns him by accident/buries him. Only his hand with a pillow comes out. Halfway: bird counts eggs, 50 sunrises home, sky glows. King "Fifty more! Fifty!".
+- 51 Sinking Air OPENER (Undertow): Everything falls faster: snow, hats, bird's face. Grumblin balloon goes DOWN. Title "Undertow / stay high". Nib now puts up a warning arrow (feather) on purpose.
+- 52 Cold Plunge: Grumblin diving contest from a block: dives before looking, lands stuck head first. Bird takes a deep breath.
+- 53 Elevator Pass: Two wind shafts as lifts: grumblin going up greets grumblin going down, each time politely "Morning!" Nib covers their mouths, king hates that word.
+- 54 Avalanche Alley: Whisper scene: everyone whispers (power low), tiptoe, then king snores off screen. Look up. Rumble.
+- 55 KING Sunken Duke: King has lost his voice's dignity: bathtub captain, pirate hat, on a sinking platform (beam) that goes lower while he talks, gets shorter in frame until only the hat is there.
+- 55-end: Fishes himself up holding wrong thing. Nib gets nearly caught helping: king: "Who helped the bird?" All point at each other; Nib points at himself; king laughs, does not believe it.
+- 56 Slow Burn OPENER (Powderline): A spark (trail) travels along from barrel to barrel over the ground, grumblins run ahead of it, spark passes them, waits for them politely, goes on. Title "Powderline / one spark".
+- 57 Fuse Box: Grumblin looks for the right barrel out of five by knocking on each, ear to it. Bird points helpfully. Oh no.
+- 58 Spark and Spring: Pad throws spark-lit barrel up; bird rides it for a moment, looks down, jumps off.
+- 59 Bellows and Bangs: Wordless: the wind blows out the spark every time grumblin lights it; the bird just lights it by landing with ember trail.
+- 60 KING Gunpowder Earl: King drinks tea in tophat on his cellar of barrels, polite: "Do you take sugar?" "One lump?" lumps are sparks. Bird bows, drops one.
+- 60-end: Chain of explosions as music, in time, king's cup intact, his chair not. "Splendid tea." falls (text without full stop).
+- 61 Hole in the Sky OPENER (Trapdoor): King has built a wall and is very proud: "No way round! No way over!" Portal opens above his head, bird drops on it. Title "Trapdoor / drop in".
+- 62 Attic Entrance: Two grumblins play cards/guard at the door, stare hard at the door. Bird sits behind them, staring at the door as well.
+- 63 Moonfall: Bird jumps in portal, falls, comes out on top, falls again, endless, waves each time, grumblin counts and gets dizzy.
+- 64 Orbital Fuse: A barrel is lost into a portal. "Where did it go?" shadow grows above them.
+- 65 KING Hollow Regent: Empty throne, echoing voice. King plays ghost ("Hollow Regent! Woooo!") behind pillar, Nib walks past and greets him by name.
+- 65-end: He falls into his own portal, comes out from above, again and again, shouting one word each time: "I" "will" "be" "back". 
+- 66 Stepping Clouds OPENER (Skystep): "The floor is lava" game: grumblins jump from block to block, touching ground forbidden, king walks across floor, all gasp. Title "Skystep / feet off the floor".
+- 67 Cloud Stairs: Snoring grumblins on steps, bird goes from belly to belly like on stairs (boing), Nib holds up pillow for last.
+- 68 Rooftop Rebound: Bird asks for silence, balancing on top of a wobbly tower, one feather lands on it. Slow fall.
+- 69 High Tide Meadow: Grumblins hoist an egg up on a barrel tower higher and higher so nobody can reach it, and now neither can they.
+- 70 KING Cloud Marshal: Aviator hat, parades balcony, salutes, counts his air force: one balloon. It leaks.
+- 70-end: Balloon whizzes around with him attached (go throw several ways), ends in snow. Quiet moment: king sits alone, takes out tiny pillow, sighs. Bird sees he is only tired.
+- 71 Eye of the Needle OPENER (Needle): Grumblins try to push a big egg through a narrow gap from both sides at once. Bird, flat like an arrow, goes through. Title "Needle / straight and fast".
+- 72 Icebound Tunnel: Bobsleigh: grumblin team of three sits one behind another, push start, forgets the driver.
+- 73 Needle and Thread: Bird unrolls star trail through gap, wind lifts it, draws a heart/loop. Nib claps, catches himself, boos.
+- 74 Cold Bore: Echo joke: grumblin shouts "Hello!" in tunnel, echo from bird small "hello" and then "Boom!" "Boom?".
+- 75 KING Pinhole Tsar: King's head too big for his own peephole gate; viking horns stuck; carries on ruling from there. "Bow to me! And push!"
+- 75-end: Pop! Comes out like a cork, bowls over the row of guards like skittles. Nib puts them up again. Eggs roll to bird. 
+- 76 Tick Tock Gate OPENER (Clockwork): Everything in rhythm: blocks go up/down, grumblins nod in time, king asleep on beat with tick tock metal sounds. Bird is off beat, breaks the whole line. Title "Clockwork / wait for it".
+- 77 Pendulum Yard: Barrel swings side to side, heads follow, all fall asleep one by one, bird too nearly.
+- 78 Mainspring: Grumblin winds a big spring, more, "One more!", "One more!" . Boing gone.
+- 79 Escapement: Heist: Nib and bird on signals: Nib looks left, bird moves; Nib looks right, bird freezes as a statue with a hat.
+- 80 KING Clockwork Kaiser: He has invented an ANTI alarm clock; demonstrates: it rings (ring sounds). Panic. Can't switch it off.
+- 80-end: Alarm clock explodes in feathers; silence; king smiles, sleeps standing; one last small ring. Cry. 
+- 81 Double Door OPENER (Relay): Hotel farce: bird, king in tophat, grumblins in and out of three portals, always missing each other, once meeting in the middle, all scream. Title "Relay / door to door".
+- 82 Wormhole Relay: Real relay race: grumblins pass egg as baton through portals; Nib at last hands it to bird, by "mistake".
+- 83 Skipping Stars: Quiet: bird skips a star over water/ground, one two three, goes through portal and hits grumblin on the back of the head off screen: yelp.
+- 84 Chain of Doors: Lit barrel goes through a portal, comes out behind the senders. They look relieved at the first portal.
+- 85 KING Doorway Emperor: Grand entrance with fanfare through portal: arrives feet first/backwards, too small (size), too big, third time right but the guards have gone home.
+- 85-end: Escape through door leads back to same place three times, bird holds the door open for him politely. 
+- 86 One Flap Wonder OPENER (Featherfall): Bird has worn out: only one good feather left. Holds it. Grumblins laugh. Nib does not. Wind comes, bird smiles. Title "Featherfall / one flap is enough".
+- 87 Lighter Than Leaves: Bird and leaf (feather) drift together, dance, wordless, grumblins jump for them and miss like cats.
+- 88 Borrowed Wings: Bird takes a grumblin's balloon with thanks and leaves an IOU/feather. 
+- 89 Leaf on the Wind: Nib gives bird a push from below on pad, first deliberate teamwork, high-five jump.
+- 90 KING Featherless King: King has pillow fight with own guards, feathers everywhere; pillow empty, cannot sleep: takes it personally. "You! Feather duster!".
+- 90-end: Bird offers him one feather for his pillow. He almost takes it. Guards watch. He grabs it, runs, comes back, "Thanks!", runs. 
+- 91 Two Shots OPENER (Marksman): Western duel: wide, close eyes, close feet, wind and feather passes by. Two birds only. Grumblin draws first: a flower/feather. Title "Marksman / make it count".
+- 92 Cold Precision: Bird aims with one eye, tongue out; Nib moves the target grumblin a bit left, a bit right, grumblin complies helpfully.
+- 93 Split the Icicle: Apple on head legend: egg on Nib's head, bird bows; the grumblins cannot watch.
+- 94 Last Arrow: Bird draws strategy with star trail, two winds blow it away twice, throws plan away, goes.
+- 95 KING Hunted Huntsman: King in camouflage (deco bush moving) hunts bird; bird walks behind him in step. Tap on shoulder.
+- 95-end: King has a net/pit with leaves, forgot where he put it. Falls. From below: "Nib! Help me up!" Nib looks at the hole, looks at the bird, walks over to the bird. King, quietly, "Nib?" Turning point, emotional.
+- 96 Storm the Orchard OPENER (Daybreak): Bird and Nib side by side. All grumblins of the kingdom on a ridge, one brave line. Nib steps forward: "I like mornings!". Gasps. One by one a few others look at their eggs. Title "Daybreak / the last eggs".
+- 97 Glacier Gauntlet: Nib leads the way, shows every trap by stepping in it.
+- 98 Meltdown Mile: Montage in one: tunnel, spring, spark, bird and Nib running from chain of explosions, laughing, side by side.
+- 99 The Long Way Home: Quiet night before: bird and Nib asleep/looking at stars by the slingshot. Nib asks: "What is a sunrise like?" Bird: "You will see!".
+- 100 KING The Last Sunrise: Same place as scene 1: bush, three empty nests, bird. King guards the very last egg himself, hugging it, exhausted, eyes red. "One more night! Please!" (soft). Then pride: roar. Guards all sit down, refuse. King alone. Biggest standoff, bird into slingshot, Nib pulls it back.
+- 100-end (about 40 s): last egg free, in the air, slow motion; king catches it! Holds it. Everyone waits. Nib: "Open it!" He opens it. The light rises (veil from dark night to gold, flash soft). The king, who always slept, sees his first sunrise. Long close-up: face changes. "Is it always like this?" Bird: "Every day!" King cries/laughs, lies down in the warm light, sleeps at last, snoring, happy. All grumblins hold their eggs: "Keep one! Bring it back at dawn!". They become the keepers of the morning. Wide final tableau with everybody, sparkle, confetti, title "Good morning / the end". Last joke: king opens one eye: "Five more minutes!".

@@ -65,6 +65,8 @@ private:
 	// Phone screens live in FlapHUDTouch.cpp.
 	void ReadSafeArea();
 	void DrawTouchPowers(AFlapGameMode& Mode);
+	// The words of story scenes live in FlapHUDStory.cpp.
+	void DrawStory(AFlapGameMode& Mode);
 	void DrawPopups(const AFlapGameMode& Mode);
 	void DrawWon(AFlapGameMode& Mode);
 	void DrawLost(AFlapGameMode& Mode);
