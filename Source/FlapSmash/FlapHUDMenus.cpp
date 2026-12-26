@@ -235,7 +235,7 @@ void AFlapHUD::DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& Home,
 	const float Face = FMath::Min(180.f, Card.X - 70.f);
 	FitPicture(Villain, At + FVector2D(0.f, -62.f - Bob), Face * 1.25f, bOpen ? FLinearColor::White : FLinearColor(0.32f, 0.27f, 0.38f, 0.85f));
 	const float Top = -Card.Y * 0.5f;
-	Words(FString::FromInt(Index + 1), At + FVector2D(-Card.X * 0.5f + 62.f, Top + 108.f), 58.f, bOpen ? UiGold : UiQuiet);
+	Words(FString::FromInt(Index + 1), At + FVector2D(-Card.X * 0.5f + 40.f, Top + 108.f), 58.f, bOpen ? UiGold : UiQuiet, 0.f); // From the frame inwards, so 100 fits too.
 	FitPicture(TEXT("egg"), At + FVector2D(Card.X * 0.5f - 58.f, Top + 108.f), 50.f, Mode.HasEgg(L) ? FLinearColor::White : FLinearColor(0.06f, 0.04f, 0.08f, 0.85f));
 	Words(L.Name, At + FVector2D(0.f, 76.f), FitHeight(L.Name, 40.f, Room), bOpen ? FLinearColor::White : UiQuiet);
 
