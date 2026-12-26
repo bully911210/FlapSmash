@@ -20,7 +20,7 @@
 		"midLift": 150,
 		"midScale": 0.92
 	},
-	"birds": 4,
+	"birds": 3,
 	"flaps": 4,
 	"rewardId": "trail-ivory-mist",
 	"slingX": 0,
@@ -29,21 +29,21 @@
 		{
 			"x": 640,
 			"gapZ": 380,
-			"gapSize": 410,
+			"gapSize": 310,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1200,
 			"gapZ": 980,
-			"gapSize": 470,
+			"gapSize": 370,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1750,
 			"gapZ": 550,
-			"gapSize": 640,
+			"gapSize": 540,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -65,106 +65,78 @@
 	"blocks": [
 		{
 			"material": "ice",
-			"x": 2110,
-			"z": 150.0,
-			"width": 60,
-			"height": 300
+			"x": 2151,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
 		},
 		{
 			"material": "ice",
-			"x": 2207,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
+			"x": 2293,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
 		},
 		{
 			"material": "ice",
-			"x": 2547,
-			"z": 113.0,
-			"width": 50,
-			"height": 226
+			"x": 2435,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
 		},
 		{
 			"material": "ice",
-			"x": 2377,
-			"z": 251.0,
-			"width": 414,
+			"x": 2577,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "ice",
+			"x": 2364,
+			"z": 165.0,
+			"width": 568,
 			"height": 50
 		},
 		{
+			"material": "ice",
+			"x": 2299,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "ice",
+			"x": 2429,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "ice",
+			"x": 2364,
+			"z": 345.0,
+			"width": 260,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2364,
+			"z": 443.0,
+			"width": 146,
+			"height": 146
+		},
+		{
 			"material": "barrel",
-			"x": 2292,
-			"z": 66.0,
+			"x": 2158,
+			"z": 256.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "target",
-			"x": 2437,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "ice",
-			"x": 2237,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "ice",
-			"x": 2517,
-			"z": 384.0,
-			"width": 50,
-			"height": 216
-		},
-		{
-			"material": "ice",
-			"x": 2377,
-			"z": 517.0,
-			"width": 334,
-			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2377,
-			"z": 349.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "ice",
-			"x": 2277,
-			"z": 642.0,
-			"width": 50,
-			"height": 200
-		},
-		{
-			"material": "ice",
-			"x": 2477,
-			"z": 642.0,
-			"width": 50,
-			"height": 200
-		},
-		{
-			"material": "ice",
-			"x": 2377,
-			"z": 767.0,
-			"width": 250,
-			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2377,
-			"z": 615.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2377,
-			"z": 865.0,
+			"x": 2570,
+			"z": 263.0,
 			"width": 146,
 			"height": 146
 		}
@@ -237,8 +209,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1450,
-			"z": 650
+			"x": 1500,
+			"z": 900
 		}
 	]
 }

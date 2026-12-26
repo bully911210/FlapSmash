@@ -13,6 +13,8 @@ import remix_levels as rl
 DRAFTS = rl.ROOT / "Tools/gm_drafts"
 GAME = rl.ROOT / "Play"
 BELOW_NORMAL = 0x4000
+# Without these a busy computer changes who wins: one level went from 33% to 85% with 24 games at once.
+STEADY = ["-nothreading", "-dpcvars=p.Chaos.Solver.Deterministic=1"]
 SEEDS = 2  # each level is split over this many runs, so one long level does not hold up the rest
 
 
@@ -26,7 +28,7 @@ def command(exe, slot, draft, attempts, seed, mode, folder):
     log = folder / f"{slot}-{mode}-{seed}.log"
     extra = {"plain": [], "power": ["-Equip=ember-comet"], "noflap": ["-MaxFlaps=0"]}[mode]
     return log, [str(exe), "-AutoPlay", f"-Level={slot - 1}", f"-Try={draft}", f"-Random={attempts}", f"-Seed={seed}",
-                 "-unattended", "-nullrhi", "-nosound", "-benchmark", "-fps=60",
+                 "-unattended", "-nullrhi", "-nosound", "-benchmark", "-fps=60", *STEADY,
                  f"-userdir={folder / f'user-{slot}-{mode}-{seed}'}", f"-abslog={log}", *extra]
 
 

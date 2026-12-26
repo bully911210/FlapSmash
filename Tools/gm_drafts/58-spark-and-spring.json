@@ -27,23 +27,23 @@
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 680,
+			"x": 670,
 			"gapZ": 380,
-			"gapSize": 330,
+			"gapSize": 400,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1260,
+			"x": 1250,
 			"gapZ": 1040,
-			"gapSize": 390,
+			"gapSize": 460,
 			"travel": 0,
 			"seconds": 0
 		}
 	],
 	"pads": [
 		{
-			"x": 930,
+			"x": 920,
 			"z": 0,
 			"speed": 1488
 		}
@@ -99,7 +99,7 @@
 			"height": 50
 		},
 		{
-			"material": "armored",
+			"material": "target",
 			"x": 2286,
 			"z": 283.0,
 			"width": 146,
@@ -146,6 +146,97 @@
 			"z": 283.0,
 			"width": 146,
 			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2971,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 3171,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 3071,
+			"z": 185.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2971,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 3171,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 3071,
+			"z": 395.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2971,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 3171,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 3071,
+			"z": 605.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "metal",
+			"x": 2971,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 3171,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 3071,
+			"z": 815.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 3071,
+			"z": 906.0,
+			"width": 116,
+			"height": 132
 		}
 	],
 	"decos": [
@@ -232,8 +323,8 @@
 	],
 	"eggs": [
 		{
-			"x": 1650,
-			"z": 1150
+			"x": 1550,
+			"z": 950
 		}
 	]
 }

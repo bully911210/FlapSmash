@@ -101,6 +101,8 @@ public:
 	bool IsOpen(int32 Index) const;
 	/** Living enemies the player cannot see whole. Must always be 0 while aiming; the test bot checks it. */
 	int32 HiddenEnemies();
+	/** Whether an enemy still in play reaches into this part of the screen. Both corners go from 0 to 1. */
+	bool IsEnemyIn(const FBox2D& Part, float Shape) const;
 	/** How many of these a button, icon or word covers, on every usual shape of screen. Logs them too. */
 	int32 CoveredEnemies(const TArray<const ABlock*>& Seen);
 	/** The living king, or null. */

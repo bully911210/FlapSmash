@@ -203,6 +203,15 @@ float AFlapHUD::WordsWidth(const FString& Text, float Height) const
 	return Width;
 }
 
+void AFlapHUD::Hint(AFlapGameMode& Mode, const FString& Text, float Height, const FLinearColor& Color, float Wave)
+{
+	const FVector2D At(Wide * 0.5f, HintLine), Half(WordsWidth(Text.ToUpper(), Height) * 0.5f, Height * 0.5f), Screen(Wide, 1080.0);
+	if (!Mode.IsEnemyIn(FBox2D((At - Half) / Screen, (At + Half) / Screen), 1080.f / Wide))
+	{
+		Words(Text, At, Height, Color, 0.5f, Wave);
+	}
+}
+
 void AFlapHUD::Words(const FString& Text, const FVector2D& At, float Height, const FLinearColor& Color, float Align, float Wave)
 {
 	const FString Upper = Text.ToUpper();
@@ -409,11 +418,11 @@ void AFlapHUD::DrawStatus(AFlapGameMode& Mode)
 	if (Mode.State == EFlapState::Aiming && Mode.Pull.IsNearlyZero())
 	{
 		const FString Say = TEXT("PULL THE BIRD BACK AND LET GO");
-		Words(Say, FVector2D(Wide * 0.5f, HintLine), 38.f, FLinearColor(1.f, 1.f, 1.f, 0.75f + 0.25f * FMath::Sin(Clock * 4.f)));
+		Hint(Mode, Say, 38.f, FLinearColor(1.f, 1.f, 1.f, 0.75f + 0.25f * FMath::Sin(Clock * 4.f)));
 	}
 	else if (Mode.State == EFlapState::Flying && Mode.Index() == 0 && Mode.Bird && Mode.Bird->FlapsLeft > 0)
 	{
-		Words(FlapTouch::IsOn() ? TEXT("TAP TO FLAP!") : TEXT("CLICK TO FLAP!"), FVector2D(Wide * 0.5f, HintLine), 46.f, UiGold, 0.5f, 5.f);
+		Hint(Mode, FlapTouch::IsOn() ? TEXT("TAP TO FLAP!") : TEXT("CLICK TO FLAP!"), 46.f, UiGold, 5.f);
 	}
 	DrawPowers(Mode);
 }

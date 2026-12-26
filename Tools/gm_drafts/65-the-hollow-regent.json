@@ -20,21 +20,21 @@
 		"midLift": 50,
 		"midScale": 1.03
 	},
-	"birds": 6,
+	"birds": 5,
 	"flaps": 4,
 	"rewardId": "royal-trapdoor",
 	"slingX": 0,
 	"slingZ": 310,
 	"gates": [
 		{
-			"x": 620,
+			"x": 660,
 			"gapZ": 580,
 			"gapSize": 420,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
-			"x": 1090,
+			"x": 1130,
 			"gapZ": 2262,
 			"gapSize": 270,
 			"travel": 0,
@@ -43,10 +43,10 @@
 	],
 	"portals": [
 		{
-			"x": 890,
+			"x": 930,
 			"z": 580,
-			"toX": 1290,
-			"toZ": 960
+			"toX": 1330,
+			"toZ": 900
 		}
 	],
 	"blocks": [
@@ -233,8 +233,8 @@
 	],
 	"eggs": [
 		{
-			"x": 2650,
-			"z": 950
+			"x": 2884,
+			"z": 500
 		}
 	]
 }
