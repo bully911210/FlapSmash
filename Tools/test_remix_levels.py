@@ -12,7 +12,7 @@ def built():
 
 
 class RemixLevelsTest(unittest.TestCase):
-    def test_all_25_valid_with_unique_rewards(self):
+    def test_the_first_25_are_valid_with_unique_rewards(self):
         levels = built()
         originals = {r["file"] for r in PLAN["levels"] if "base" in r}
         self.assertEqual(25, len(levels))
@@ -27,9 +27,15 @@ class RemixLevelsTest(unittest.TestCase):
 
     def test_the_game_masters_levels_are_in_the_game(self):
         drafts = pathlib.Path(rl.__file__).parent / "gm_drafts"
-        self.assertEqual(20, len(rl.kept_levels()))
+        self.assertEqual(95, len(rl.kept_levels()))
         for file in rl.kept_levels():
             self.assertEqual(rl.read_json(drafts / file), rl.read_json(rl.DATA / "Levels" / file), file)
+
+    def test_there_are_100_levels_in_order(self):
+        files = sorted((f.name for f in (rl.DATA / "Levels").glob("*.json")), key=rl.number_of)
+        self.assertEqual(list(range(1, 101)), [rl.number_of(f) for f in files])
+        self.assertEqual([], rl.validate_all([(f, rl.read_json(rl.DATA / "Levels" / f)) for f in files], CATALOG,
+                                             {r["file"] for r in PLAN["levels"] if "base" in r}))
 
     def test_originals_keep_their_gameplay(self):
         for recipe in PLAN["levels"]:
@@ -56,10 +62,10 @@ class RemixLevelsTest(unittest.TestCase):
             levels = pathlib.Path(tmp) / "levels"
             with contextlib.redirect_stdout(io.StringIO()):
                 rl.main(["build"], plan, levels)
-                for number in (r["file"][:2] for r in PLAN["levels"] if "base" not in r):
+                for number in (rl.number_of(r["file"]) for r in PLAN["levels"] if "base" not in r):
                     before = rl.find(rl.read_json(plan), number)[1]["file"]
                     old = rl.read_json(levels / before)["gates"]
-                    rl.main(["tune", number, "+0.1" if int(number) < 24 else "-0.1"], plan, levels)
+                    rl.main(["tune", str(number), "+0.1" if number < 24 else "-0.1"], plan, levels)
                     self.assertNotEqual(old, rl.read_json(levels / before)["gates"], number)
                 self.assertEqual(0, rl.main(["check"], plan, levels))
                 rl.main(["remix", "7", "--landscape", "dusk", "--seed", "9"], plan, levels)

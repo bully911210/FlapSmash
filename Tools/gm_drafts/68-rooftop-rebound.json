@@ -1,0 +1,236 @@
+{
+	"name": "Rooftop Rebound",
+	"world": "meadow",
+	"hint": "Climb up and tip the walls",
+	"chapter": "Skystep",
+	"look": {
+		"hue": -8,
+		"saturation": 1.03,
+		"skyTint": "FFDCE4",
+		"midTint": "F6D0DC",
+		"groundTint": "F0E0D8",
+		"air": "petals",
+		"glow": "FFC8B0",
+		"dust": "FFE4EC",
+		"shade": "2A1030",
+		"rayStrength": 0.18,
+		"bFlip": false,
+		"skyShift": 650,
+		"midShift": 450,
+		"midLift": 0,
+		"midScale": 1.23
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "trail-lime-rings",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 380,
+			"gapSize": 410,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1660,
+			"gapZ": 1080,
+			"gapSize": 500,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 900,
+			"z": 0,
+			"speed": 1298
+		},
+		{
+			"x": 1330,
+			"z": 530,
+			"speed": 1120
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 2040,
+			"z": 210.0,
+			"width": 60,
+			"height": 420
+		},
+		{
+			"material": "wood",
+			"x": 2040,
+			"z": 470.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "wood",
+			"x": 2230,
+			"z": 210.0,
+			"width": 60,
+			"height": 420
+		},
+		{
+			"material": "wood",
+			"x": 2230,
+			"z": 470.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "armored",
+			"x": 2373,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2533,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2453,
+			"z": 219.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2707,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2849,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2991,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2849,
+			"z": 165.0,
+			"width": 426,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2778,
+			"z": 260.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2920,
+			"z": 260.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2849,
+			"z": 355.0,
+			"width": 284,
+			"height": 50
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": -480,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 412,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1270,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1821,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 3002,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -556,
+			"z": -40,
+			"height": 150,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 571,
+			"z": -40,
+			"height": 160,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1610,
+			"z": -40,
+			"height": 170,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -880,
+			"z": -430,
+			"height": 800,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 2450,
+			"z": 550
+		}
+	]
+}

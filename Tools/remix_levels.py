@@ -1,4 +1,4 @@
-"""Builds the 25 shipped levels from Tools/levels_plan.json and remixes their complexity and landscape.
+"""Builds levels 1 to 25 from Tools/levels_plan.json and remixes their complexity and landscape.
 
   python Tools/remix_levels.py build
   python Tools/remix_levels.py remix 07 --complexity 0.7 --landscape dusk --seed 9 [--out file]
@@ -55,6 +55,15 @@ def read_json(path):
 
 def write_json(path, data):
     pathlib.Path(path).write_text(json.dumps(data, indent="\t") + "\n", encoding="utf-8", newline="\n")
+
+
+def number_of(file):
+    """The level number a file name starts with: 7 for 07-balloon-hollow.json, 100 for 100-the-last-sunrise.json."""
+    return int(file.split("-")[0])
+
+
+def file_of(number, name):
+    return f"{number:02}-{re.sub('[^a-z0-9]+', '-', name.lower()).strip('-')}.json"
 
 
 def rng_for(*parts):
@@ -378,8 +387,8 @@ def validate_level(level, catalog, original=False):
     for b in blocks:
         if b["material"] not in materials or b["width"] <= 0 or b["height"] <= 0:
             return errors + ["unknown material or empty block"]
-        if b.get("float", 0) and b["material"] != "target":
-            errors.append("only targets may float")
+        if b.get("float", 0) and b["material"] not in ("target", "barrel"):
+            errors.append("only villains and barrels may float")
     villains = [b for b in blocks if b["material"] in ("target", "king") or materials[b["material"]].get("kind") == "target"]
     if not villains:
         return errors + ["no target"]
@@ -409,7 +418,7 @@ def validate_all(levels, catalog, originals=()):
     for key in ("name", "rewardId", "look"):
         if len({json.dumps(lv.get(key), sort_keys=True) for _, lv in levels}) != len(levels):
             errors.append(f"duplicate {key}")
-    if {lv.get("rewardId") for _, lv in levels} != {r["id"] for r in catalog["rewards"]}:
+    if len(levels) >= len(catalog["rewards"]) and {lv.get("rewardId") for _, lv in levels} != {r["id"] for r in catalog["rewards"]}:
         errors.append("not every reward is used once")
     return errors
 
@@ -418,19 +427,23 @@ def validate_all(levels, catalog, originals=()):
 
 def find(plan, number):
     for i, r in enumerate(plan["levels"]):
-        if int(r["file"][:2]) == int(number):
+        if number_of(r["file"]) == int(number):
             return i, r
-    raise SystemExit(f"no level {number}")
+    raise SystemExit(f"level {number} is not in the plan; levels 26 and up are made by game_master.py ladder")
 
 
 def with_recipe(plan, index, recipe):
     return {**plan, "levels": plan["levels"][:index] + [recipe] + plan["levels"][index + 1:]}
 
 
+def kept_recipes():
+    path = pathlib.Path(__file__).parent / "gm_drafts/recipes.json"
+    return list(read_json(path)["recipes"].values()) if path.exists() else []
+
+
 def kept_levels():
     """Levels the Game Master designed. Building the plan must not write over them."""
-    path = pathlib.Path(__file__).parent / "gm_drafts/recipes.json"
-    return {r["file"] for r in read_json(path)["recipes"].values()} if path.exists() else set()
+    return {r["file"] for r in kept_recipes()}
 
 
 def build(plan, out_dir):
@@ -441,8 +454,8 @@ def build(plan, out_dir):
     for file, level in levels:
         if file not in kept:
             write_json(out_dir / file, level)
-    wanted = {file for file, _ in levels}
-    for old in out_dir.glob("[0-9][0-9]-*.json"):
+    wanted = {file for file, _ in levels} | kept
+    for old in out_dir.glob("[0-9]*-*.json"):
         if old.name not in wanted:
             old.unlink()
     return levels
@@ -463,18 +476,20 @@ def override(recipe, complexity=None, landscape=None, seed=None):
 
 def check(plan, level_dir):
     catalog = read_json(DATA / "Catalog.json")
-    files = sorted(pathlib.Path(level_dir).glob("*.json"))
+    files = sorted(pathlib.Path(level_dir).glob("*.json"), key=lambda f: number_of(f.name))
     levels = [(f.name, read_json(f)) for f in files]
     recipes = {r["file"]: r for r in plan["levels"]}
     errors = validate_all(levels, catalog, {f for f, r in recipes.items() if "base" in r})
-    if sorted(recipes) != [f for f, _ in levels]:
+    shipped = pathlib.Path(level_dir).resolve() == (DATA / "Levels").resolve()
+    climbed = {r["file"]: r for r in kept_recipes() if "techniques" in r} if shipped else {}
+    if {**recipes, **climbed}.keys() != {f for f, _ in levels}:
         errors.append("level folder does not match the plan; run build")
-    print(f"{'#':3}{'name':22}{'world':9}{'c':5}{'birds':6}{'contrast':9}{'landscape':11}{'egg':11}ideas")
+    print(f"{'#':4}{'name':25}{'world':9}{'c':8}{'birds':6}{'contrast':9}{'landscape':11}{'egg':11}ideas")
     for file, lv in levels:
-        r = recipes.get(file, {})
-        c = "orig" if "base" in r else f"{r.get('complexity', 0):.2f}"
-        print(f"{file[:2]:3}{lv['name']:22}{lv['world']:9}{c:5}{lv.get('birds', 3):<6}"
-              f"{contrast(lv['world'], lv['look']) if 'look' in lv else 0:<9.2f}{r.get('landscape', '?'):11}{','.join(str(v) for e in lv.get('eggs', []) for v in e.values()):11}{'+'.join(r.get('ideas', []))}")
+        r = recipes.get(file) or climbed.get(file, {})
+        c = r["step"] if "techniques" in r else "orig" if "base" in r else f"{r.get('complexity', 0):.2f}"
+        print(f"{number_of(file):<4}{lv['name']:25}{lv['world']:9}{c:8}{lv.get('birds', 3):<6}"
+              f"{contrast(lv['world'], lv['look']) if 'look' in lv else 0:<9.2f}{r.get('landscape', '?'):11}{','.join(str(v) for e in lv.get('eggs', []) for v in e.values()):11}{'+'.join(r.get('techniques', []) + r.get('ideas', []))}")
     for e in errors:
         print("ERROR", e)
     print("PASS" if not errors else "FAIL")

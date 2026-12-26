@@ -1,0 +1,217 @@
+{
+	"name": "Lumber Lane",
+	"world": "meadow",
+	"hint": "Hit walls high to tip them",
+	"chapter": "Timberfall",
+	"look": {
+		"hue": 0,
+		"saturation": 1.0,
+		"skyTint": "FFFFFF",
+		"midTint": "FFFFFF",
+		"groundTint": "FFFFFF",
+		"air": "petals",
+		"glow": "FFF0A8",
+		"dust": "FFFFFF",
+		"shade": "04241F",
+		"rayStrength": 0.16,
+		"bFlip": false,
+		"skyShift": 600,
+		"midShift": 900,
+		"midLift": 125,
+		"midScale": 1.15
+	},
+	"birds": 5,
+	"flaps": 3,
+	"rewardId": "smash-copper-shockwave",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 560,
+			"gapSize": 500,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1230,
+			"gapZ": 870,
+			"gapSize": 600,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1900,
+			"z": 180.0,
+			"width": 60,
+			"height": 360
+		},
+		{
+			"material": "wood",
+			"x": 1900,
+			"z": 410.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "wood",
+			"x": 2090,
+			"z": 180.0,
+			"width": 60,
+			"height": 360
+		},
+		{
+			"material": "wood",
+			"x": 2090,
+			"z": 410.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "target",
+			"x": 2233,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2393,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2313,
+			"z": 219.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2561,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2561,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2841,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2841,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2701,
+			"z": 285.0,
+			"width": 410,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2701,
+			"z": 383.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -464,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 426,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 970,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1291,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1731,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2395,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2920,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 623,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -840,
+			"z": -430,
+			"height": 800,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 950,
+			"z": 750
+		}
+	]
+}

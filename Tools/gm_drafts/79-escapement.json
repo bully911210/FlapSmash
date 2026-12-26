@@ -1,0 +1,189 @@
+{
+	"name": "Escapement",
+	"world": "foundry",
+	"hint": "Three gates in three beats",
+	"chapter": "Clockwork",
+	"look": {
+		"hue": 6,
+		"saturation": 1.15,
+		"skyTint": "FFC0A0",
+		"midTint": "F8A890",
+		"groundTint": "F0B8A8",
+		"air": "embers",
+		"glow": "FF6020",
+		"dust": "FFB080",
+		"shade": "200400",
+		"rayStrength": 0.11,
+		"bFlip": true,
+		"skyShift": -200,
+		"midShift": 800,
+		"midLift": 25,
+		"midScale": 1.07
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "smash-ivory-bubbles",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 650,
+			"gapZ": 470,
+			"gapSize": 330,
+			"travel": 120,
+			"seconds": 3.0
+		},
+		{
+			"x": 1190,
+			"gapZ": 750,
+			"gapSize": 390,
+			"travel": -120,
+			"seconds": 3.0
+		},
+		{
+			"x": 1780,
+			"gapZ": 510,
+			"gapSize": 440,
+			"travel": 120,
+			"seconds": 3.0
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 2185,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2335,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2645,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2955,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "armored",
+			"x": 2490,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2800,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2645,
+			"z": 175.0,
+			"width": 770,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2185,
+			"z": 223.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2490,
+			"z": 329.0,
+			"width": 116,
+			"height": 132,
+			"float": 28
+		},
+		{
+			"material": "barrel",
+			"x": 2800,
+			"z": 319.0,
+			"width": 116,
+			"height": 132,
+			"float": 28
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_foundry",
+			"x": -587,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 501,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 862,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2956,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 646,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1698,
+			"z": -40,
+			"height": 145,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -860,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": -14
+		}
+	],
+	"eggs": [
+		{
+			"x": 1550,
+			"z": 750
+		}
+	]
+}

@@ -1,0 +1,245 @@
+{
+	"name": "Cold Bore",
+	"world": "frost",
+	"hint": "Tunnel then bounce then boom",
+	"chapter": "Needle",
+	"look": {
+		"hue": 15,
+		"saturation": 0.966,
+		"skyTint": "E5C5C5",
+		"midTint": "DCC1C5",
+		"groundTint": "E0CACA",
+		"air": "stars",
+		"glow": "FF3030",
+		"dust": "C89090",
+		"shade": "180000",
+		"rayStrength": 0.21,
+		"bFlip": true,
+		"skyShift": 900,
+		"midShift": 350,
+		"midLift": 250,
+		"midScale": 1.08
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "smash-rose-pillow-fight",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 660,
+			"gapZ": 430,
+			"gapSize": 290,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 870,
+			"gapZ": 430,
+			"gapSize": 290,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1080,
+			"gapZ": 430,
+			"gapSize": 290,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1660,
+			"gapZ": 1040,
+			"gapSize": 350,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 1330,
+			"z": 0,
+			"speed": 1488
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 2020,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "barrel",
+			"x": 2138,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "ice",
+			"x": 2251,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 2601,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "armored",
+			"x": 2367,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2500,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "ice",
+			"x": 2426,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2426,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2671,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "ice",
+			"x": 3021,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "target",
+			"x": 2905,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2772,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "ice",
+			"x": 2846,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2846,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_frost",
+			"x": -425,
+			"z": 0,
+			"height": 290,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 413,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 814,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1309,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1818,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 2465,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2988,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1640,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -920,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 2050,
+			"z": 450
+		}
+	]
+}

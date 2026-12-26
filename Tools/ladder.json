@@ -1,0 +1,109 @@
+{
+	"chapters": [
+		{"name": "Springstep", "technique": "bounce", "teaches": "Land on a pad to be thrown through a high gate.", "levels": [
+			{"slot": 26, "name": "Hopscotch Hill", "hint": "Land on the pad for the high gate", "step": "steady", "techniques": ["bounce"], "ideas": [], "world": "meadow", "landscape": "dawn", "rewardId": "trail-ruby-stars", "seed": 2626},
+			{"slot": 27, "name": "Trampoline Row", "hint": "Low gate then pad then high gate", "step": "tricky", "techniques": ["bounce"], "ideas": ["armored"], "world": "meadow", "landscape": "noon", "rewardId": "smash-sky-fireworks", "seed": 2627},
+			{"slot": 28, "name": "Balloon Bounce", "hint": "Bounce up to the floating ones", "step": "tricky", "techniques": ["bounce"], "ideas": ["balloons"], "world": "meadow", "landscape": "lagoon", "rewardId": "trail-amber-rings", "seed": 2628},
+			{"slot": 29, "name": "Piston Playground", "hint": "Bounce when the gate comes down", "step": "hard", "techniques": ["bounce"], "ideas": ["pistons", "barrels"], "world": "meadow", "landscape": "storm", "rewardId": "smash-cobalt-confetti", "seed": 2629},
+			{"slot": 30, "name": "The Bouncing Baron", "hint": "Bounce over his guards", "step": "hard", "techniques": ["bounce", "king"], "ideas": [], "world": "meadow", "landscape": "orchid", "rewardId": "royal-springstep", "seed": 2630}
+		]},
+		{"name": "Skylift", "technique": "updraft", "teaches": "Fly low into the rising wind and let it carry you.", "levels": [
+			{"slot": 31, "name": "Chimney Winds", "hint": "Fly low into the rising wind", "step": "steady", "techniques": ["updraft"], "ideas": [], "world": "frost", "landscape": "glacier", "rewardId": "trail-lime-feathers", "seed": 2631},
+			{"slot": 32, "name": "Snowglobe Shaft", "hint": "Let the wind save your flaps", "step": "tricky", "techniques": ["updraft"], "ideas": ["armored"], "world": "frost", "landscape": "aurora", "rewardId": "smash-indigo-shockwave", "seed": 2632},
+			{"slot": 33, "name": "Kite Valley", "hint": "Leave the wind with speed", "step": "tricky", "techniques": ["updraft"], "ideas": ["balloons", "rings"], "world": "frost", "landscape": "solstice", "rewardId": "trail-emerald-petals", "seed": 2633},
+			{"slot": 34, "name": "Bellows Gate", "hint": "Wind and pistons so be patient", "step": "hard", "techniques": ["updraft"], "ideas": ["pistons", "armored"], "world": "frost", "landscape": "blizzard", "rewardId": "smash-orchid-pillow-fight", "seed": 2634},
+			{"slot": 35, "name": "The Whistling King", "hint": "Ride the wind to his balcony", "step": "hard", "techniques": ["updraft", "king"], "ideas": [], "world": "frost", "landscape": "night", "rewardId": "royal-skylift", "seed": 2635}
+		]},
+		{"name": "Bombardier", "technique": "bombs", "teaches": "Drop a hanging barrel on villains under a thick roof.", "levels": [
+			{"slot": 36, "name": "Hanging Kegs", "hint": "Hit the hanging barrel", "step": "steady", "techniques": ["bombs"], "ideas": ["armored"], "world": "foundry", "landscape": "copper", "rewardId": "trail-teal-embers", "seed": 2636},
+			{"slot": 37, "name": "Lantern Street", "hint": "Barrels break thick roofs", "step": "tricky", "techniques": ["bombs"], "ideas": ["armored", "pistons"], "world": "foundry", "landscape": "rosefire", "rewardId": "smash-rose-starburst", "seed": 2637},
+			{"slot": 38, "name": "Bouncing Bombs", "hint": "Bounce up and hit the barrel", "step": "tricky", "techniques": ["bombs", "bounce"], "ideas": ["armored"], "world": "foundry", "landscape": "golden", "rewardId": "trail-sky-mist", "seed": 2638},
+			{"slot": 39, "name": "Windfall Works", "hint": "Ride the wind to the barrels", "step": "hard", "techniques": ["bombs", "updraft"], "ideas": ["armored", "pistons"], "world": "foundry", "landscape": "toxic", "rewardId": "smash-coral-bubbles", "seed": 2639},
+			{"slot": 40, "name": "The Powder Prince", "hint": "Pop a barrel over his crown", "step": "hard", "techniques": ["bombs", "king"], "ideas": ["armored"], "world": "foundry", "landscape": "bloodmoon", "rewardId": "royal-bombardier", "seed": 2640}
+		]},
+		{"name": "Switchback", "technique": "switchback", "teaches": "Three gates, up, down and up again.", "levels": [
+			{"slot": 41, "name": "Ribbon Road", "hint": "Three gates so save your flaps", "step": "steady", "techniques": ["switchback"], "ideas": [], "world": "cosmos", "landscape": "starlit", "rewardId": "trail-cobalt-stars", "seed": 2641},
+			{"slot": 42, "name": "Zigzag Reach", "hint": "Up then down then up again", "step": "tricky", "techniques": ["switchback"], "ideas": ["armored"], "world": "cosmos", "landscape": "nebula", "rewardId": "smash-ivory-fireworks", "seed": 2642},
+			{"slot": 43, "name": "Comet Slalom", "hint": "Leave one flap for the end", "step": "tricky", "techniques": ["switchback"], "ideas": ["balloons", "rings"], "world": "cosmos", "landscape": "aurora", "rewardId": "trail-indigo-rings", "seed": 2643},
+			{"slot": 44, "name": "Falling Star Bend", "hint": "Weave through then hit the barrel", "step": "hard", "techniques": ["switchback", "bombs"], "ideas": ["armored"], "world": "cosmos", "landscape": "eclipse", "rewardId": "smash-mint-confetti", "seed": 2644},
+			{"slot": 45, "name": "The Zigzag Queen", "hint": "Weave your way to the crown", "step": "hard", "techniques": ["switchback", "king"], "ideas": ["barrels"], "world": "cosmos", "landscape": "midnight", "rewardId": "royal-switchback", "seed": 2645}
+		]},
+		{"name": "Timberfall", "technique": "topple", "teaches": "Push tall walls so they fall on the villains behind.", "levels": [
+			{"slot": 46, "name": "Domino Dell", "hint": "Push the first tall wall over", "step": "tricky", "techniques": ["topple"], "ideas": [], "world": "meadow", "landscape": "golden", "rewardId": "trail-orchid-feathers", "seed": 2646},
+			{"slot": 47, "name": "Lumber Lane", "hint": "Hit walls high to tip them", "step": "tricky", "techniques": ["topple"], "ideas": ["armored"], "world": "meadow", "landscape": "morning", "rewardId": "smash-copper-shockwave", "seed": 2647},
+			{"slot": 48, "name": "Springboard Woods", "hint": "Bounce in and tip the walls", "step": "hard", "techniques": ["topple", "bounce"], "ideas": ["armored"], "world": "meadow", "landscape": "verdigris", "rewardId": "trail-rose-petals", "seed": 2648},
+			{"slot": 49, "name": "Timber Slalom", "hint": "Weave in and hit up high", "step": "hard", "techniques": ["topple", "switchback"], "ideas": [], "world": "meadow", "landscape": "dusk", "rewardId": "smash-silver-pillow-fight", "seed": 2649},
+			{"slot": 50, "name": "The Lumber Lord", "hint": "Drop his own walls on him", "step": "hard", "techniques": ["topple", "king"], "ideas": ["bounce"], "world": "meadow", "landscape": "rosefire", "rewardId": "royal-timberfall", "seed": 2650}
+		]},
+		{"name": "Undertow", "technique": "downdraft", "teaches": "Falling wind drags you down. Come in high and keep a flap ready.", "levels": [
+			{"slot": 51, "name": "Sinking Air", "hint": "This wind blows down", "step": "tricky", "techniques": ["downdraft"], "ideas": [], "world": "frost", "landscape": "lagoon", "rewardId": "trail-coral-embers", "seed": 2651},
+			{"slot": 52, "name": "Cold Plunge", "hint": "Go in high and save a flap", "step": "tricky", "techniques": ["downdraft"], "ideas": ["armored"], "world": "frost", "landscape": "glacier", "rewardId": "smash-ruby-starburst", "seed": 2652},
+			{"slot": 53, "name": "Elevator Pass", "hint": "Wind up then wind down", "step": "hard", "techniques": ["downdraft", "updraft"], "ideas": [], "world": "frost", "landscape": "nebula", "rewardId": "trail-ivory-mist", "seed": 2653},
+			{"slot": 54, "name": "Avalanche Alley", "hint": "Beat the wind then tip the walls", "step": "hard", "techniques": ["downdraft", "topple"], "ideas": [], "world": "frost", "landscape": "storm", "rewardId": "smash-amber-bubbles", "seed": 2654},
+			{"slot": 55, "name": "The Sunken Duke", "hint": "Keep your height past the wind", "step": "hard", "techniques": ["downdraft", "king"], "ideas": ["armored"], "world": "frost", "landscape": "aurora", "rewardId": "royal-undertow", "seed": 2655}
+		]},
+		{"name": "Powderline", "technique": "fuse", "teaches": "Light one barrel and let the chain reach the villains you cannot.", "levels": [
+			{"slot": 56, "name": "Slow Burn", "hint": "One barrel lights the next", "step": "tricky", "techniques": ["fuse"], "ideas": [], "world": "foundry", "landscape": "inferno", "rewardId": "trail-mint-stars", "seed": 2656},
+			{"slot": 57, "name": "Fuse Box", "hint": "Find the first barrel", "step": "tricky", "techniques": ["fuse"], "ideas": ["armored"], "world": "foundry", "landscape": "corona", "rewardId": "smash-lime-fireworks", "seed": 2657},
+			{"slot": 58, "name": "Spark and Spring", "hint": "Bounce in to light the chain", "step": "hard", "techniques": ["fuse", "bounce"], "ideas": ["armored"], "world": "foundry", "landscape": "copper", "rewardId": "trail-copper-rings", "seed": 2658},
+			{"slot": 59, "name": "Bellows and Bangs", "hint": "Through the wind to the barrel", "step": "hard", "techniques": ["fuse", "downdraft"], "ideas": ["armored", "pistons"], "world": "foundry", "landscape": "verdigris", "rewardId": "smash-emerald-confetti", "seed": 2659},
+			{"slot": 60, "name": "The Gunpowder Earl", "hint": "Light his cellar", "step": "hard", "techniques": ["fuse", "king"], "ideas": ["pistons"], "world": "foundry", "landscape": "midnight", "rewardId": "royal-powderline", "seed": 2660}
+		]},
+		{"name": "Trapdoor", "technique": "drop", "teaches": "The way is walled off. A portal drops you in from above.", "levels": [
+			{"slot": 61, "name": "Hole in the Sky", "hint": "The wall is solid so use the portal", "step": "tricky", "techniques": ["drop"], "ideas": [], "world": "cosmos", "landscape": "void", "rewardId": "trail-silver-feathers", "seed": 2661},
+			{"slot": 62, "name": "Attic Entrance", "hint": "Come in through the ceiling", "step": "tricky", "techniques": ["drop"], "ideas": ["armored"], "world": "cosmos", "landscape": "starlit", "rewardId": "smash-teal-shockwave", "seed": 2662},
+			{"slot": 63, "name": "Moonfall", "hint": "Bounce into the portal", "step": "hard", "techniques": ["drop", "bounce"], "ideas": ["balloons"], "world": "cosmos", "landscape": "orchid", "rewardId": "trail-ruby-mist", "seed": 2663},
+			{"slot": 64, "name": "Orbital Fuse", "hint": "Drop in on the first barrel", "step": "hard", "techniques": ["drop", "fuse"], "ideas": ["armored"], "world": "cosmos", "landscape": "solstice", "rewardId": "smash-sky-bubbles", "seed": 2664},
+			{"slot": 65, "name": "The Hollow Regent", "hint": "Fall on him from above", "step": "hard", "techniques": ["drop", "king"], "ideas": ["barrels"], "world": "cosmos", "landscape": "dusk", "rewardId": "royal-trapdoor", "seed": 2665}
+		]},
+		{"name": "Skystep", "technique": "skystep", "teaches": "Climb from pad to pad without touching the ground.", "levels": [
+			{"slot": 66, "name": "Stepping Clouds", "hint": "Bounce from pad to pad", "step": "tricky", "techniques": ["skystep"], "ideas": [], "world": "meadow", "landscape": "noon", "rewardId": "trail-amber-stars", "seed": 2666},
+			{"slot": 67, "name": "Cloud Stairs", "hint": "Two pads then the high gate", "step": "hard", "techniques": ["skystep"], "ideas": ["armored"], "world": "meadow", "landscape": "blizzard", "rewardId": "smash-cobalt-fireworks", "seed": 2667},
+			{"slot": 68, "name": "Rooftop Rebound", "hint": "Climb up and tip the walls", "step": "hard", "techniques": ["skystep", "topple"], "ideas": ["armored"], "world": "meadow", "landscape": "dawn", "rewardId": "trail-lime-rings", "seed": 2668},
+			{"slot": 69, "name": "High Tide Meadow", "hint": "Climb and hit the high barrels", "step": "adept", "techniques": ["skystep", "bombs"], "ideas": ["armored"], "world": "meadow", "landscape": "golden", "rewardId": "smash-indigo-confetti", "seed": 2669},
+			{"slot": 70, "name": "The Cloud Marshal", "hint": "Climb to his balcony", "step": "adept", "techniques": ["skystep", "king"], "ideas": ["armored"], "world": "meadow", "landscape": "corona", "rewardId": "royal-skystep", "seed": 2670}
+		]},
+		{"name": "Needle", "technique": "tunnel", "teaches": "Fly flat and fast through a long narrow tunnel.", "levels": [
+			{"slot": 71, "name": "Eye of the Needle", "hint": "Fly flat through the tunnel", "step": "tricky", "techniques": ["tunnel"], "ideas": [], "world": "frost", "landscape": "midnight", "rewardId": "trail-emerald-feathers", "seed": 2671},
+			{"slot": 72, "name": "Icebound Tunnel", "hint": "Straight and fast and no flaps", "step": "hard", "techniques": ["tunnel"], "ideas": ["armored"], "world": "frost", "landscape": "dusk", "rewardId": "smash-orchid-shockwave", "seed": 2672},
+			{"slot": 73, "name": "Needle and Thread", "hint": "Out of the tunnel and up the wind", "step": "hard", "techniques": ["tunnel", "updraft"], "ideas": ["armored"], "world": "frost", "landscape": "aurora", "rewardId": "trail-teal-petals", "seed": 2673},
+			{"slot": 74, "name": "Cold Bore", "hint": "Tunnel then bounce then boom", "step": "adept", "techniques": ["tunnel", "bounce", "fuse"], "ideas": ["armored"], "world": "frost", "landscape": "bloodmoon", "rewardId": "smash-rose-pillow-fight", "seed": 2674},
+			{"slot": 75, "name": "The Pinhole Tsar", "hint": "Thread the tunnel to his gate", "step": "adept", "techniques": ["tunnel", "king"], "ideas": ["armored", "barrels"], "world": "frost", "landscape": "blizzard", "rewardId": "royal-needle", "seed": 2675}
+		]},
+		{"name": "Clockwork", "technique": "counter", "teaches": "Gates that move against each other. Pick the moment both are open.", "levels": [
+			{"slot": 76, "name": "Tick Tock Gate", "hint": "One gate goes up as one goes down", "step": "tricky", "techniques": ["counter"], "ideas": [], "world": "foundry", "landscape": "corona", "rewardId": "trail-sky-embers", "seed": 2676},
+			{"slot": 77, "name": "Pendulum Yard", "hint": "Wait and count then launch", "step": "hard", "techniques": ["counter"], "ideas": ["armored"], "world": "foundry", "landscape": "toxic", "rewardId": "smash-coral-starburst", "seed": 2677},
+			{"slot": 78, "name": "Mainspring", "hint": "Time the gates and the pad", "step": "hard", "techniques": ["counter", "bounce"], "ideas": ["armored"], "world": "foundry", "landscape": "dusk", "rewardId": "trail-cobalt-mist", "seed": 2678},
+			{"slot": 79, "name": "Escapement", "hint": "Three gates in three beats", "step": "adept", "techniques": ["counter", "switchback", "bombs"], "ideas": ["armored"], "world": "foundry", "landscape": "inferno", "rewardId": "smash-ivory-bubbles", "seed": 2679},
+			{"slot": 80, "name": "The Clockwork Kaiser", "hint": "Strike when both gates open", "step": "adept", "techniques": ["counter", "king"], "ideas": ["armored", "barrels"], "world": "foundry", "landscape": "glacier", "rewardId": "royal-clockwork", "seed": 2680}
+		]},
+		{"name": "Relay", "technique": "relay", "teaches": "One portal leads to the next. Steer in between.", "levels": [
+			{"slot": 81, "name": "Double Door", "hint": "Out of one portal into the next", "step": "tricky", "techniques": ["relay"], "ideas": [], "world": "cosmos", "landscape": "nebula", "rewardId": "trail-indigo-stars", "seed": 2681},
+			{"slot": 82, "name": "Wormhole Relay", "hint": "Flap between the portals", "step": "hard", "techniques": ["relay"], "ideas": ["armored"], "world": "cosmos", "landscape": "void", "rewardId": "smash-mint-fireworks", "seed": 2682},
+			{"slot": 83, "name": "Skipping Stars", "hint": "Two portals then tip the walls", "step": "hard", "techniques": ["relay", "topple"], "ideas": ["armored"], "world": "cosmos", "landscape": "eclipse", "rewardId": "trail-orchid-rings", "seed": 2683},
+			{"slot": 84, "name": "Chain of Doors", "hint": "Two portals light one fuse", "step": "adept", "techniques": ["relay", "fuse"], "ideas": ["armored", "balloons"], "world": "cosmos", "landscape": "corona", "rewardId": "smash-copper-confetti", "seed": 2684},
+			{"slot": 85, "name": "The Doorway Emperor", "hint": "Two doors to the throne", "step": "adept", "techniques": ["relay", "king"], "ideas": ["armored", "barrels"], "world": "cosmos", "landscape": "lagoon", "rewardId": "royal-relay", "seed": 2685}
+		]},
+		{"name": "Featherfall", "technique": "feather", "teaches": "One flap for the whole flight. Pads and wind must do the rest.", "levels": [
+			{"slot": 86, "name": "One Flap Wonder", "hint": "You get one flap so choose well", "step": "hard", "techniques": ["feather", "bounce"], "ideas": [], "world": "meadow", "landscape": "starlit", "rewardId": "trail-rose-feathers", "seed": 2686},
+			{"slot": 87, "name": "Lighter Than Leaves", "hint": "One flap and a lot of wind", "step": "hard", "techniques": ["feather", "updraft"], "ideas": ["armored"], "world": "meadow", "landscape": "rosefire", "rewardId": "smash-silver-shockwave", "seed": 2687},
+			{"slot": 88, "name": "Borrowed Wings", "hint": "One flap and the wind to the barrels", "step": "adept", "techniques": ["feather", "updraft", "bombs"], "ideas": ["armored"], "world": "meadow", "landscape": "toxic", "rewardId": "trail-coral-petals", "seed": 2688},
+			{"slot": 89, "name": "Leaf on the Wind", "hint": "One flap and two sky pads", "step": "adept", "techniques": ["feather", "skystep", "fuse"], "ideas": ["armored"], "world": "meadow", "landscape": "nebula", "rewardId": "smash-ruby-pillow-fight", "seed": 2689},
+			{"slot": 90, "name": "The Featherless King", "hint": "One flap to reach the crown", "step": "adept", "techniques": ["feather", "skystep", "king"], "ideas": ["armored", "barrels"], "world": "meadow", "landscape": "solstice", "rewardId": "royal-featherfall", "seed": 2690}
+		]},
+		{"name": "Marksman", "technique": "marksman", "teaches": "Two birds only. Every shot has to count.", "levels": [
+			{"slot": 91, "name": "Two Shots", "hint": "Only two birds so aim well", "step": "hard", "techniques": ["marksman", "bombs"], "ideas": ["armored"], "world": "frost", "landscape": "storm", "rewardId": "trail-ivory-embers", "seed": 2691},
+			{"slot": 92, "name": "Cold Precision", "hint": "One to open and one to finish", "step": "hard", "techniques": ["marksman", "topple"], "ideas": ["barrels"], "world": "frost", "landscape": "solstice", "rewardId": "smash-amber-starburst", "seed": 2692},
+			{"slot": 93, "name": "Split the Icicle", "hint": "Two birds and one tight tunnel", "step": "adept", "techniques": ["marksman", "tunnel", "fuse"], "ideas": ["armored"], "world": "frost", "landscape": "night", "rewardId": "trail-mint-mist", "seed": 2693},
+			{"slot": 94, "name": "Last Arrow", "hint": "Two birds and two winds", "step": "adept", "techniques": ["marksman", "updraft", "downdraft", "bombs"], "ideas": ["armored"], "world": "frost", "landscape": "orchid", "rewardId": "smash-lime-bubbles", "seed": 2694},
+			{"slot": 95, "name": "The Hunted Huntsman", "hint": "Four birds and three royal hits", "step": "adept", "techniques": ["marksman", "updraft", "king"], "ideas": ["armored", "barrels"], "world": "frost", "landscape": "inferno", "rewardId": "royal-marksman", "seed": 2695}
+		]},
+		{"name": "Daybreak", "technique": "finale", "teaches": "Everything you have learned, all at once.", "levels": [
+			{"slot": 96, "name": "Storm the Orchard", "hint": "Climb and time it and light it", "step": "hard", "techniques": ["skystep", "counter", "fuse"], "ideas": ["armored"], "world": "meadow", "landscape": "bloodmoon", "rewardId": "trail-copper-stars", "seed": 2696},
+			{"slot": 97, "name": "Glacier Gauntlet", "hint": "Bounce past moving gates to the bomb", "step": "hard", "techniques": ["bounce", "counter", "bombs"], "ideas": ["armored"], "world": "frost", "landscape": "void", "rewardId": "smash-emerald-fireworks", "seed": 2697},
+			{"slot": 98, "name": "Meltdown Mile", "hint": "Tunnel and spring and light the fuse", "step": "adept", "techniques": ["tunnel", "bounce", "counter", "fuse"], "ideas": ["armored"], "world": "foundry", "landscape": "inferno", "rewardId": "trail-silver-rings", "seed": 2698},
+			{"slot": 99, "name": "The Long Way Home", "hint": "Two doors and moving gates and walls", "step": "adept", "techniques": ["relay", "counter", "topple"], "ideas": ["armored"], "world": "cosmos", "landscape": "eclipse", "rewardId": "smash-teal-confetti", "seed": 2699},
+			{"slot": 100, "name": "The Last Sunrise", "hint": "One king and every trick you know", "step": "adept", "techniques": ["bounce", "drop", "counter", "bombs", "king"], "ideas": ["armored", "barrels"], "world": "meadow", "landscape": "morning", "rewardId": "royal-daybreak", "seed": 2700}
+		]}
+	]
+}

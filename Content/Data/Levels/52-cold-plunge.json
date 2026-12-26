@@ -1,0 +1,223 @@
+{
+	"name": "Cold Plunge",
+	"world": "frost",
+	"hint": "Go in high and save a flap",
+	"chapter": "Undertow",
+	"look": {
+		"hue": -12,
+		"saturation": 1.06,
+		"skyTint": "D0F8FF",
+		"midTint": "C0ECFF",
+		"groundTint": "E0FAFF",
+		"air": "snow",
+		"glow": "90F0FF",
+		"dust": "E0FFFF",
+		"shade": "04283A",
+		"rayStrength": 0.15,
+		"bFlip": true,
+		"skyShift": 50,
+		"midShift": 750,
+		"midLift": 0,
+		"midScale": 0.94
+	},
+	"birds": 3,
+	"flaps": 4,
+	"rewardId": "smash-ruby-starburst",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 930,
+			"gapZ": 700,
+			"gapSize": 450,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1480,
+			"gapZ": 460,
+			"gapSize": 560,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"winds": [
+		{
+			"x": 1190,
+			"width": 350,
+			"height": 1500,
+			"lift": -1.2
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1875,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2075,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 1975,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 1875,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2075,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 1975,
+			"z": 475.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 1875,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2075,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 1975,
+			"z": 725.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 1975,
+			"z": 823.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2201,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2343,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2485,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2343,
+			"z": 165.0,
+			"width": 426,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2343,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -486,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 426,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 942,
+			"z": 0,
+			"height": 280,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1826,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2870,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 678,
+			"z": -40,
+			"height": 135,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -940,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1180,
+			"z": 900
+		}
+	]
+}

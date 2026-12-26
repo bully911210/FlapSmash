@@ -1,0 +1,273 @@
+{
+	"name": "Bellows Gate",
+	"world": "frost",
+	"hint": "Wind and pistons so be patient",
+	"chapter": "Skylift",
+	"look": {
+		"hue": 0,
+		"saturation": 0.76,
+		"skyTint": "F8FBFF",
+		"midTint": "E8F0FF",
+		"groundTint": "F0F8FF",
+		"air": "snow",
+		"glow": "E8F8FF",
+		"dust": "FFFFFF",
+		"shade": "203050",
+		"rayStrength": 0.08,
+		"bFlip": true,
+		"skyShift": 250,
+		"midShift": 0,
+		"midLift": 225,
+		"midScale": 1.32
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "smash-orchid-pillow-fight",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 640,
+			"gapZ": 380,
+			"gapSize": 410,
+			"travel": 100,
+			"seconds": 3.5
+		},
+		{
+			"x": 1200,
+			"gapZ": 920,
+			"gapSize": 470,
+			"travel": 100,
+			"seconds": 4.1
+		}
+	],
+	"winds": [
+		{
+			"x": 910,
+			"width": 340,
+			"height": 900,
+			"lift": 4.1
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1875,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2085,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2295,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 2505,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "ice",
+			"x": 1980,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2190,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2400,
+			"z": 225.0,
+			"width": 210,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 1980,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2400,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 1980,
+			"z": 323.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2400,
+			"z": 323.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2190,
+			"z": 316.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "marble",
+			"x": 2625,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2625,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2625,
+			"z": 325.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2905,
+			"z": 65.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2905,
+			"z": 195.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2905,
+			"z": 325.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2765,
+			"z": 415.0,
+			"width": 410,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2670,
+			"z": 506.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2860,
+			"z": 513.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -479,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1439,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1744,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2476,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 3032,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 578,
+			"z": -40,
+			"height": 125,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1627,
+			"z": -40,
+			"height": 140,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -860,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 650
+		}
+	]
+}

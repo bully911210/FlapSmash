@@ -1,0 +1,246 @@
+{
+	"name": "The Bouncing Baron",
+	"world": "meadow",
+	"hint": "Bounce over his guards",
+	"chapter": "Springstep",
+	"look": {
+		"hue": 14,
+		"saturation": 1.016,
+		"skyTint": "FFE9FB",
+		"midTint": "F7E0F7",
+		"groundTint": "FBEEF7",
+		"air": "petals",
+		"glow": "FFB0F0",
+		"dust": "FFE0F8",
+		"shade": "280828",
+		"rayStrength": 0.17,
+		"bFlip": true,
+		"skyShift": 750,
+		"midShift": -550,
+		"midLift": 0,
+		"midScale": 1.34
+	},
+	"birds": 4,
+	"flaps": 4,
+	"rewardId": "royal-springstep",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 380,
+			"gapSize": 420,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1250,
+			"gapZ": 1040,
+			"gapSize": 480,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 920,
+			"z": 0,
+			"speed": 1488
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1887,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2217,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2052,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2052,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2317,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2647,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2482,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2482,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2337,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2627,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2482,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2482,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "king",
+			"x": 2052,
+			"z": 395.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -413,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 534,
+			"z": 0,
+			"height": 240,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 961,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1348,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1779,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2979,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -543,
+			"z": -40,
+			"height": 160,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 679,
+			"z": -40,
+			"height": 125,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1695,
+			"z": -40,
+			"height": 115,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -860,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2482,
+			"z": 666
+		},
+		{
+			"x": 2052,
+			"z": 396
+		},
+		{
+			"x": 2824,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 1550,
+			"z": 550
+		}
+	]
+}

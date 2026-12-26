@@ -4,11 +4,12 @@ import contextlib, io, json, pathlib, random, shutil, tempfile, unittest
 import game_master as gm
 import remix_levels as rl
 import structures as st
+import techniques as tq
 
 PLAN = rl.read_json(rl.PLAN_PATH)
 BRIEF = rl.read_json(gm.BRIEF_PATH)
 CATALOG = rl.read_json(rl.DATA / "Catalog.json")
-SLOTS = {int(r["file"][:2]): r for r in PLAN["levels"]}
+SLOTS = {rl.number_of(r["file"]): r for r in PLAN["levels"]}
 
 
 def quiet(args):
@@ -24,7 +25,7 @@ def files(folder):
 
 class StructureTest(unittest.TestCase):
     def test_every_archetype_is_stable(self):
-        for name, make in {**st.ARCHETYPES, "throne": st.throne}.items():
+        for name, make in {**tq.CASTLES, "throne": st.throne}.items():
             for step in st.STEPS:
                 for seed in range(30):
                     blocks, _ = make(1850, "wood", step, random.Random(seed))
@@ -69,6 +70,36 @@ class GameMasterTest(unittest.TestCase):
                 if idea in SLOTS[recipe["slot"]]["ideas"]:
                     self.assertIn(material, [b["material"] for b in level["blocks"]], recipe["file"])
 
+    def test_the_ladder_climbs(self):
+        slots, seen, combos = gm.ladder_slots(), [], set()
+        self.assertEqual(list(range(26, 101)), sorted(slots))
+        for number, slot in slots.items():
+            self.assertLessEqual(set(slot["techniques"]), {*tq.FLIGHT, *tq.TARGET, *tq.LIMIT, "king"})
+            combo = (*sorted(slot["techniques"]), "|", *sorted(slot["ideas"]))
+            self.assertNotIn(combo, combos, slot["name"])  # no level asks for the same thing twice
+            combos.add(combo)
+            seen += [t for t in slot["techniques"] if t not in seen and t != "king"]
+        self.assertEqual(14, len(seen))
+        chapters = rl.read_json(gm.LADDER_PATH)["chapters"]
+        for chapter in chapters[:-1]:  # the last chapter only mixes
+            self.assertTrue(all(chapter["technique"] in lv["techniques"] for lv in chapter["levels"]), chapter["name"])
+        load = [sum(len(set(lv["techniques"]) - {"king"}) for c in act for lv in c["levels"]) for act in (chapters[:5], chapters[5:10], chapters[10:])]
+        self.assertEqual(sorted(set(load)), load)
+        steps = [sum(st.level_of(lv["step"]) for lv in c["levels"]) for c in chapters]
+        self.assertEqual(sorted(steps), steps)
+
+    def test_shipped_ladder_levels(self):
+        recipes = gm.load(gm.DRAFTS)
+        for number, slot in gm.ladder_slots().items():
+            recipe = recipes[str(number)]
+            level = rl.read_json(gm.SHIPPED / recipe["file"])
+            self.assertEqual(level, gm.build_level(recipe), slot["name"])
+            self.assertEqual([], gm.problems(level, CATALOG), slot["name"])
+            self.assertEqual((slot["techniques"], slot["hint"], slot["rewardId"]), (recipe["techniques"], level["hint"], level["rewardId"]))
+            self.assertTrue(recipe["estimate"]["proof"], slot["name"] + " was never won")
+            for technique, rate in recipe["estimate"]["without"].items():
+                self.assertLess(rate, recipe["estimate"]["wins"], (slot["name"], technique))
+
     def test_deterministic(self):
         with tempfile.TemporaryDirectory() as other:
             quiet(["design", "all", "--out-dir", other])
@@ -108,7 +139,7 @@ class GameMasterTest(unittest.TestCase):
             self.assertEqual(outputs[0], outputs[1])
 
     def test_report_and_guards(self):
-        self.assertEqual(26, len(quiet(["report", "--out-dir", self.folder]).splitlines()))
+        self.assertEqual(101, len(quiet(["report", "--out-dir", self.folder]).splitlines()))
         for bad in (["design", "1", "--out-dir", self.folder], ["design", "2", "--out-dir", str(gm.SHIPPED)]):
             with self.assertRaises(SystemExit):
                 quiet(bad)

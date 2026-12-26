@@ -1,0 +1,240 @@
+{
+	"name": "The Hollow Regent",
+	"world": "cosmos",
+	"hint": "Fall on him from above",
+	"chapter": "Trapdoor",
+	"look": {
+		"hue": 14,
+		"saturation": 0.97,
+		"skyTint": "E8C8F0",
+		"midTint": "D0B0E8",
+		"groundTint": "E0C8D8",
+		"air": "stars",
+		"glow": "FFA0C0",
+		"dust": "D8C0F0",
+		"shade": "1A0830",
+		"rayStrength": 0.12,
+		"bFlip": true,
+		"skyShift": 150,
+		"midShift": -400,
+		"midLift": 50,
+		"midScale": 1.03
+	},
+	"birds": 6,
+	"flaps": 4,
+	"rewardId": "royal-trapdoor",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 660,
+			"gapZ": 580,
+			"gapSize": 420,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1130,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"portals": [
+		{
+			"x": 930,
+			"z": 580,
+			"toX": 1330,
+			"toZ": 900
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 1887,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2217,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2052,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2052,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 1907,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2197,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2052,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2052,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "marble",
+			"x": 2317,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2647,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2482,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "king",
+			"x": 2052,
+			"z": 665.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_cosmos",
+			"x": -472,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 989,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1324,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1814,
+			"z": 0,
+			"height": 280,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 2384,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2860,
+			"z": 0,
+			"height": 240,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -535,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 595,
+			"z": -40,
+			"height": 115,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1605,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -880,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2482,
+			"z": 396
+		},
+		{
+			"x": 2824,
+			"z": 126
+		},
+		{
+			"x": 2052,
+			"z": 666
+		}
+	],
+	"eggs": [
+		{
+			"x": 2884,
+			"z": 500
+		}
+	]
+}

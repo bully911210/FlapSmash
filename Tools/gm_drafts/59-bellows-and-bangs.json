@@ -1,0 +1,300 @@
+{
+	"name": "Bellows and Bangs",
+	"world": "foundry",
+	"hint": "Through the wind to the barrel",
+	"chapter": "Powderline",
+	"look": {
+		"hue": -28,
+		"saturation": 0.91,
+		"skyTint": "C8F0D8",
+		"midTint": "B8E0C8",
+		"groundTint": "C8E8D0",
+		"air": "embers",
+		"glow": "60E0B0",
+		"dust": "A0D8C0",
+		"shade": "041C14",
+		"rayStrength": 0.07,
+		"bFlip": true,
+		"skyShift": 350,
+		"midShift": -50,
+		"midLift": 75,
+		"midScale": 1.03
+	},
+	"birds": 2,
+	"flaps": 3,
+	"rewardId": "smash-emerald-confetti",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 910,
+			"gapZ": 700,
+			"gapSize": 270,
+			"travel": 100,
+			"seconds": 3.5
+		},
+		{
+			"x": 1460,
+			"gapZ": 460,
+			"gapSize": 380,
+			"travel": 100,
+			"seconds": 4.1
+		}
+	],
+	"winds": [
+		{
+			"x": 1170,
+			"width": 350,
+			"height": 1500,
+			"lift": -1.2
+		}
+	],
+	"blocks": [
+		{
+			"material": "barrel",
+			"x": 1908,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2021,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 2371,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "armored",
+			"x": 2137,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2270,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2196,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2196,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2441,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 2791,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "target",
+			"x": 2675,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2542,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2616,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2616,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2881,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3081,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2981,
+			"z": 185.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2881,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3081,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2981,
+			"z": 395.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2881,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3081,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2981,
+			"z": 605.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2881,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3081,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2981,
+			"z": 815.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2981,
+			"z": 906.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_foundry",
+			"x": -554,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1863,
+			"z": 0,
+			"height": 240,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2459,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 3033,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 573,
+			"z": -40,
+			"height": 115,
+			"layer": 1,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1618,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -820,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": -14
+		}
+	],
+	"eggs": [
+		{
+			"x": 1150,
+			"z": 550
+		}
+	]
+}

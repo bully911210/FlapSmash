@@ -1,0 +1,283 @@
+{
+	"name": "Hole in the Sky",
+	"world": "cosmos",
+	"hint": "The wall is solid so use the portal",
+	"chapter": "Trapdoor",
+	"look": {
+		"hue": 24,
+		"saturation": 1.15,
+		"skyTint": "F0D8FF",
+		"midTint": "E8D0FF",
+		"groundTint": "E0D0F0",
+		"air": "stars",
+		"glow": "C0A0FF",
+		"dust": "9890C0",
+		"shade": "000008",
+		"rayStrength": 0.02,
+		"bFlip": false,
+		"skyShift": -550,
+		"midShift": -650,
+		"midLift": 150,
+		"midScale": 1.26
+	},
+	"birds": 2,
+	"flaps": 3,
+	"rewardId": "trail-silver-feathers",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 660,
+			"gapZ": 580,
+			"gapSize": 360,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1130,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"portals": [
+		{
+			"x": 930,
+			"z": 580,
+			"toX": 1330,
+			"toZ": 1120
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 1921,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2063,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2205,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2347,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2134,
+			"z": 165.0,
+			"width": 568,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2069,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2199,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "marble",
+			"x": 2134,
+			"z": 345.0,
+			"width": 260,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2134,
+			"z": 443.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 1928,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2340,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2485,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2825,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2655,
+			"z": 251.0,
+			"width": 414,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2570,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "marble",
+			"x": 2515,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 2795,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 2655,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2655,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_cosmos",
+			"x": -430,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 441,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 977,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1277,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1768,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2483,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2879,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -503,
+			"z": -40,
+			"height": 140,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 669,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1672,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -900,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1360,
+			"z": 2527
+		}
+	]
+}

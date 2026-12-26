@@ -1,0 +1,224 @@
+{
+	"name": "Zigzag Reach",
+	"world": "cosmos",
+	"hint": "Up then down then up again",
+	"chapter": "Switchback",
+	"look": {
+		"hue": 18,
+		"saturation": 1.18,
+		"skyTint": "F0C0FF",
+		"midTint": "D8B0FF",
+		"groundTint": "D0C0FF",
+		"air": "stars",
+		"glow": "FF80FF",
+		"dust": "E0B0FF",
+		"shade": "10002A",
+		"rayStrength": 0.13,
+		"bFlip": false,
+		"skyShift": -550,
+		"midShift": 850,
+		"midLift": 0,
+		"midScale": 1.01
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "smash-ivory-fireworks",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 660,
+			"gapZ": 470,
+			"gapSize": 420,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1243,
+			"gapZ": 750,
+			"gapSize": 480,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1880,
+			"gapZ": 580,
+			"gapSize": 530,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 2281,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2423,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2565,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "marble",
+			"x": 2423,
+			"z": 165.0,
+			"width": 426,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2423,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2696,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "ice",
+			"x": 2783,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 3083,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 2933,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2933,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2803,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 3063,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 2933,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_cosmos",
+			"x": -518,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 438,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 871,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1304,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1815,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2316,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2945,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -544,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -900,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 950,
+			"z": 450
+		}
+	]
+}

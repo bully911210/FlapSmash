@@ -48,7 +48,7 @@ public:
 	bool Covers(const FBox2D& OnScreen, FString& By) const;
 	/** Works out where everything on the playing screen goes, without drawing. Returns how many parts there are. */
 	int32 LayOut(AFlapGameMode& Mode, float Shape, bool bTouch);
-	/** Shows this chapter page the next time the map is drawn. */
+	/** Shows this page the next time the map or the locker is drawn. */
 	void OpenPage(int32 Page) { WantedPage = Page; }
 
 private:
@@ -81,7 +81,10 @@ private:
 	void DrawPowerIcon(AFlapGameMode& Mode, const FRewardDef& Reward, const FVector2D& At, float Size, bool bOn);
 
 	// Map, locker and pause live in FlapHUDMenus.cpp.
+	/** The tabs of the act on show: five chapters. Above them, one tab for every act. */
 	void DrawChapterTabs(AFlapGameMode& Mode, const TArray<FString>& Chapters);
+	void DrawActTabs(AFlapGameMode& Mode, const TArray<FString>& Chapters);
+	void Tab(const FString& Text, const FVector2D& At, const FVector2D& Size, float WordHeight, bool bOn, float Pop, TFunction<void()> Action);
 	void DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& At, const FVector2D& Card, float Pop);
 	void DrawCardView(const FLevelDef& L, const FVector2D& At, const FVector2D& Card, int32 Index, bool bOpen);
 	void DrawTotals(AFlapGameMode& Mode);
@@ -106,6 +109,8 @@ private:
 	/** Align 0 starts at the point, 0.5 centres on it, 1 ends at it. Wave makes the letters bob. */
 	void Words(const FString& Text, const FVector2D& At, float Height, const FLinearColor& Color = FLinearColor::White, float Align = 0.5f, float Wave = 0.f);
 	float WordsWidth(const FString& Text, float Height) const;
+	/** One line under the top bar. It is left out while an enemy, such as a leaping king, passes behind it. */
+	void Hint(AFlapGameMode& Mode, const FString& Text, float Height, const FLinearColor& Color, float Wave = 0.f);
 	void ResultButtons(AFlapGameMode& Mode, float Y, float Pop);
 	void Button(const FString& Text, const FVector2D& Centre, float Height, TFunction<void()> Action, float Pop = 1.f);
 	void Panel(const FVector2D& Centre, const FVector2D& Size, float Alpha = 1.f);
@@ -119,6 +124,8 @@ private:
 	/** Everything drawn over the level while playing, for the test that no enemy is ever covered. */
 	struct FPart { FBox2D Area; FString Name; };
 	TArray<FPart> Covering;
+	/** How wide the screen of the last LayOut was, which is not always the real one. */
+	float LaidOutWide = 1920.f;
 	bool bNoteParts = false;
 	bool bOnlyNote = false;
 	void Note(const FString& Name, const FVector2D& Centre, const FVector2D& Size);
@@ -135,6 +142,7 @@ private:
 	bool bWasOver = false;
 	int32 MapPage = 0;
 	int32 WantedPage = -1;
+	int32 LockerPage = 0;
 	/** Restarts the card drop when the page turns. */
 	float PageTurnedAt = 0.f;
 	bool bWasMap = false;

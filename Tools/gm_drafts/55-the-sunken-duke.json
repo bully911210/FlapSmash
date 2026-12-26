@@ -1,0 +1,224 @@
+{
+	"name": "The Sunken Duke",
+	"world": "frost",
+	"hint": "Keep your height past the wind",
+	"chapter": "Undertow",
+	"look": {
+		"hue": -20,
+		"saturation": 1.12,
+		"skyTint": "C8FFE8",
+		"midTint": "B0F0E8",
+		"groundTint": "D0F0FF",
+		"air": "stars",
+		"glow": "70FFC0",
+		"dust": "C0FFF0",
+		"shade": "042030",
+		"rayStrength": 0.14,
+		"bFlip": false,
+		"skyShift": -850,
+		"midShift": -150,
+		"midLift": 0,
+		"midScale": 0.92
+	},
+	"birds": 6,
+	"flaps": 4,
+	"rewardId": "royal-undertow",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 900,
+			"gapZ": 700,
+			"gapSize": 420,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1450,
+			"gapZ": 460,
+			"gapSize": 530,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"winds": [
+		{
+			"x": 1160,
+			"width": 350,
+			"height": 1500,
+			"lift": -1.2
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1887,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2217,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2052,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2052,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 1907,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2197,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2052,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2052,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "ice",
+			"x": 2317,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2647,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "ice",
+			"x": 2482,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "king",
+			"x": 2052,
+			"z": 665.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -533,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 361,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 871,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1419,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1845,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2369,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 2884,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -920,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2482,
+			"z": 396
+		},
+		{
+			"x": 2052,
+			"z": 666
+		},
+		{
+			"x": 2824,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 1450,
+			"z": 450
+		}
+	]
+}

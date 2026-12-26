@@ -1,0 +1,216 @@
+{
+	"name": "Elevator Pass",
+	"world": "frost",
+	"hint": "Wind up then wind down",
+	"chapter": "Undertow",
+	"look": {
+		"hue": 18,
+		"saturation": 1.18,
+		"skyTint": "F0C0FF",
+		"midTint": "D8B0FF",
+		"groundTint": "D0C0FF",
+		"air": "stars",
+		"glow": "FF80FF",
+		"dust": "E0B0FF",
+		"shade": "10002A",
+		"rayStrength": 0.13,
+		"bFlip": true,
+		"skyShift": -800,
+		"midShift": 250,
+		"midLift": 150,
+		"midScale": 0.92
+	},
+	"birds": 3,
+	"flaps": 4,
+	"rewardId": "trail-ivory-mist",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 640,
+			"gapZ": 380,
+			"gapSize": 310,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1200,
+			"gapZ": 980,
+			"gapSize": 370,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1750,
+			"gapZ": 550,
+			"gapSize": 540,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"winds": [
+		{
+			"x": 910,
+			"width": 340,
+			"height": 900,
+			"lift": 4.1
+		},
+		{
+			"x": 1460,
+			"width": 350,
+			"height": 1500,
+			"lift": -3.6
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 2151,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "ice",
+			"x": 2293,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "ice",
+			"x": 2435,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "ice",
+			"x": 2577,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "ice",
+			"x": 2364,
+			"z": 165.0,
+			"width": 568,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2299,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "ice",
+			"x": 2429,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "ice",
+			"x": 2364,
+			"z": 345.0,
+			"width": 260,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2364,
+			"z": 443.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2158,
+			"z": 256.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "target",
+			"x": 2570,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -521,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 488,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1389,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2379,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2980,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -574,
+			"z": -40,
+			"height": 145,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1653,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -920,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1500,
+			"z": 900
+		}
+	]
+}

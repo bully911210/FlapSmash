@@ -1,0 +1,212 @@
+{
+	"name": "Falling Star Bend",
+	"world": "cosmos",
+	"hint": "Weave through then hit the barrel",
+	"chapter": "Switchback",
+	"look": {
+		"hue": 18,
+		"saturation": 1.15,
+		"skyTint": "FFD8E0",
+		"midTint": "F0C8E0",
+		"groundTint": "F0D0E0",
+		"air": "embers",
+		"glow": "FF5030",
+		"dust": "B090A0",
+		"shade": "0C0008",
+		"rayStrength": 0.2,
+		"bFlip": true,
+		"skyShift": -50,
+		"midShift": 550,
+		"midLift": -25,
+		"midScale": 1.13
+	},
+	"birds": 2,
+	"flaps": 3,
+	"rewardId": "smash-mint-confetti",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 660,
+			"gapZ": 470,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1243,
+			"gapZ": 750,
+			"gapSize": 330,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1880,
+			"gapZ": 580,
+			"gapSize": 380,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 2240,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "marble",
+			"x": 2375,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "marble",
+			"x": 2525,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "marble",
+			"x": 2835,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "marble",
+			"x": 3145,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "armored",
+			"x": 2680,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2990,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2835,
+			"z": 175.0,
+			"width": 770,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2375,
+			"z": 223.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2680,
+			"z": 316.0,
+			"width": 116,
+			"height": 132,
+			"float": 25
+		},
+		{
+			"material": "barrel",
+			"x": 2990,
+			"z": 326.0,
+			"width": 116,
+			"height": 132,
+			"float": 25
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_cosmos",
+			"x": -533,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 516,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 869,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1400,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1867,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2390,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2904,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": -597,
+			"z": -40,
+			"height": 135,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -960,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 550
+		}
+	]
+}

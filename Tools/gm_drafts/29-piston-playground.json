@@ -1,0 +1,260 @@
+{
+	"name": "Piston Playground",
+	"world": "meadow",
+	"hint": "Bounce when the gate comes down",
+	"chapter": "Springstep",
+	"look": {
+		"hue": 2,
+		"saturation": 0.886,
+		"skyTint": "DEE3E8",
+		"midTint": "D7DCE3",
+		"groundTint": "DEE1E5",
+		"air": "snow",
+		"glow": "D0E0FF",
+		"dust": "C0C8D8",
+		"shade": "0A1018",
+		"rayStrength": 0.03,
+		"bFlip": false,
+		"skyShift": -400,
+		"midShift": -300,
+		"midLift": 75,
+		"midScale": 1.15
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "smash-cobalt-confetti",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 380,
+			"gapSize": 410,
+			"travel": 100,
+			"seconds": 3.5
+		},
+		{
+			"x": 1250,
+			"gapZ": 1020,
+			"gapSize": 470,
+			"travel": 100,
+			"seconds": 4.1
+		}
+	],
+	"pads": [
+		{
+			"x": 920,
+			"z": 0,
+			"speed": 1475
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1880,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "wood",
+			"x": 1967,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "wood",
+			"x": 2267,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "wood",
+			"x": 2117,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2117,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 1987,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "wood",
+			"x": 2247,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "wood",
+			"x": 2117,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2117,
+			"z": 608.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "wood",
+			"x": 2405,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2547,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2689,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2547,
+			"z": 165.0,
+			"width": 426,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2476,
+			"z": 260.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2618,
+			"z": 260.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "wood",
+			"x": 2547,
+			"z": 355.0,
+			"width": 284,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2547,
+			"z": 453.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": -555,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 502,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 861,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1366,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1890,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2380,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -513,
+			"z": -40,
+			"height": 135,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 576,
+			"z": -40,
+			"height": 115,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1706,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -940,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1450,
+			"z": 1050
+		}
+	]
+}

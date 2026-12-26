@@ -470,16 +470,18 @@ void AStage::DrawWind(float DeltaSeconds)
 	{
 		for (const FWindDef& Wind : Winds)
 		{
+			// Falling air starts high, streams down and is violet, so it never looks like a lift.
+			const bool bDown = Wind.Lift < 0.f;
 			FParticle P;
-			P.Position = FVector2D(Wind.X + FMath::FRandRange(-0.45f, 0.45f) * Wind.Width, FMath::FRandRange(0.f, 0.75f) * Wind.Height);
-			P.Velocity = FVector2D(0.f, FMath::FRandRange(520.f, 900.f));
+			P.Position = FVector2D(Wind.X + FMath::FRandRange(-0.45f, 0.45f) * Wind.Width, (bDown ? FMath::FRandRange(0.4f, 1.f) : FMath::FRandRange(0.f, 0.75f)) * Wind.Height);
+			P.Velocity = FVector2D(0.f, FMath::FRandRange(520.f, 900.f) * (bDown ? -1.f : 1.f));
 			P.Life = 0.7f;
 			P.FadeIn = 0.35f;
 			P.StartSize = FMath::FRandRange(60.f, 150.f);
 			P.EndSize = P.StartSize;
-			P.Angle = 90.f;
+			P.Angle = bDown ? -90.f : 90.f;
 			P.Aspect = 2.4f;
-			P.Color = FLinearColor(0.75f, 1.3f, 1.6f, 0.55f);
+			P.Color = bDown ? FLinearColor(1.25f, 0.75f, 1.6f, 0.55f) : FLinearColor(0.75f, 1.3f, 1.6f, 0.55f);
 			Fx->Emit(EFx::Wind, P);
 			// White streaks that also show against a bright sky.
 			P.Position.X = Wind.X + FMath::FRandRange(-0.48f, 0.48f) * Wind.Width;
@@ -492,7 +494,9 @@ void AStage::DrawWind(float DeltaSeconds)
 	}
 	for (const FWindDef& Wind : Winds)
 	{
-		Fx->Draw(EFx::Ray, FVector2D(Wind.X, Wind.Height * 0.45f), Wind.Height * 1.1f, FLinearColor(0.25f, 0.65f, 0.95f, 0.30f + 0.06f * FMath::Sin(Clock * 3.f)), 180.f, Wind.Width / Wind.Height * 1.5f);
+		const bool bDown = Wind.Lift < 0.f;
+		const float Glow = 0.30f + 0.06f * FMath::Sin(Clock * 3.f);
+		Fx->Draw(EFx::Ray, FVector2D(Wind.X, Wind.Height * 0.45f), Wind.Height * 1.1f, bDown ? FLinearColor(0.6f, 0.3f, 0.95f, Glow) : FLinearColor(0.25f, 0.65f, 0.95f, Glow), bDown ? 0.f : 180.f, Wind.Width / Wind.Height * 1.5f);
 	}
 }
 

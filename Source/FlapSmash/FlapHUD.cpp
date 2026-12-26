@@ -25,6 +25,7 @@ namespace
 	{
 		if (Kind == TEXT("hat")) { return TEXT("NEW HAT!"); }
 		if (Kind == TEXT("trail")) { return TEXT("NEW TRAIL!"); }
+		if (Kind == TEXT("smash")) { return TEXT("NEW SMASH!"); }
 		if (Kind == TEXT("skin")) { return TEXT("NEW LOOK!"); }
 		if (Kind == TEXT("perk")) { return TEXT("NEW PERK!"); }
 		return TEXT("NEW POWER!");
@@ -158,6 +159,7 @@ int32 AFlapHUD::LayOut(AFlapGameMode& Mode, float Shape, bool bTouch)
 	const TGuardValue<bool> Only(bOnlyNote, true), Pretend(FlapTouch::bPretend, bTouch);
 	const TGuardValue<float> KeepScale(Scale, 1.f), KeepWide(Wide, 1080.f / Shape), KeepEdge(Edge, bTouch ? NotchRoom : 0.f);
 	Covering.Reset();
+	LaidOutWide = Wide;
 	DrawStatus(Mode);
 	return Covering.Num();
 }
@@ -165,7 +167,7 @@ int32 AFlapHUD::LayOut(AFlapGameMode& Mode, float Shape, bool bTouch)
 bool AFlapHUD::Covers(const FBox2D& OnScreen, FString& By) const
 {
 	constexpr double Sliver = 0.1;
-	const FBox2D Box(OnScreen.Min * FVector2D(Wide, 1080.0), OnScreen.Max * FVector2D(Wide, 1080.0));
+	const FBox2D Box(OnScreen.Min * FVector2D(LaidOutWide, 1080.0), OnScreen.Max * FVector2D(LaidOutWide, 1080.0));
 	const FPart* Found = Covering.FindByPredicate([&Box](const FPart& P) { return P.Area.Intersect(Box) && P.Area.Overlap(Box).GetArea() > Box.GetArea() * Sliver; });
 	By = Found ? Found->Name : FString();
 	return Found != nullptr;
@@ -199,6 +201,15 @@ float AFlapHUD::WordsWidth(const FString& Text, float Height) const
 		Width += (Glyph ? Glyph->Aspect - LetterOverlap : SpaceWidth) * Height;
 	}
 	return Width;
+}
+
+void AFlapHUD::Hint(AFlapGameMode& Mode, const FString& Text, float Height, const FLinearColor& Color, float Wave)
+{
+	const FVector2D At(Wide * 0.5f, HintLine), Half(WordsWidth(Text.ToUpper(), Height) * 0.5f, Height * 0.5f), Screen(Wide, 1080.0);
+	if (!Mode.IsEnemyIn(FBox2D((At - Half) / Screen, (At + Half) / Screen), 1080.f / Wide))
+	{
+		Words(Text, At, Height, Color, 0.5f, Wave);
+	}
 }
 
 void AFlapHUD::Words(const FString& Text, const FVector2D& At, float Height, const FLinearColor& Color, float Align, float Wave)
@@ -407,11 +418,11 @@ void AFlapHUD::DrawStatus(AFlapGameMode& Mode)
 	if (Mode.State == EFlapState::Aiming && Mode.Pull.IsNearlyZero())
 	{
 		const FString Say = TEXT("PULL THE BIRD BACK AND LET GO");
-		Words(Say, FVector2D(Wide * 0.5f, HintLine), 38.f, FLinearColor(1.f, 1.f, 1.f, 0.75f + 0.25f * FMath::Sin(Clock * 4.f)));
+		Hint(Mode, Say, 38.f, FLinearColor(1.f, 1.f, 1.f, 0.75f + 0.25f * FMath::Sin(Clock * 4.f)));
 	}
 	else if (Mode.State == EFlapState::Flying && Mode.Index() == 0 && Mode.Bird && Mode.Bird->FlapsLeft > 0)
 	{
-		Words(FlapTouch::IsOn() ? TEXT("TAP TO FLAP!") : TEXT("CLICK TO FLAP!"), FVector2D(Wide * 0.5f, HintLine), 46.f, UiGold, 0.5f, 5.f);
+		Hint(Mode, FlapTouch::IsOn() ? TEXT("TAP TO FLAP!") : TEXT("CLICK TO FLAP!"), 46.f, UiGold, 5.f);
 	}
 	DrawPowers(Mode);
 }

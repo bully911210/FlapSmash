@@ -1,0 +1,250 @@
+{
+	"name": "Leaf on the Wind",
+	"world": "meadow",
+	"hint": "One flap and two sky pads",
+	"chapter": "Featherfall",
+	"look": {
+		"hue": 18,
+		"saturation": 1.18,
+		"skyTint": "F0C0FF",
+		"midTint": "D8B0FF",
+		"groundTint": "D0C0FF",
+		"air": "stars",
+		"glow": "FF80FF",
+		"dust": "E0B0FF",
+		"shade": "10002A",
+		"rayStrength": 0.13,
+		"bFlip": true,
+		"skyShift": 600,
+		"midShift": 500,
+		"midLift": 175,
+		"midScale": 1.15
+	},
+	"birds": 2,
+	"flaps": 1,
+	"rewardId": "smash-ruby-pillow-fight",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 660,
+			"gapZ": 380,
+			"gapSize": 290,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1650,
+			"gapZ": 1080,
+			"gapSize": 380,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 1195,
+			"z": 770
+		}
+	],
+	"pads": [
+		{
+			"x": 890,
+			"z": 0,
+			"speed": 1298
+		},
+		{
+			"x": 1320,
+			"z": 490,
+			"speed": 1120
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 2010,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "barrel",
+			"x": 2128,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "wood",
+			"x": 2241,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2591,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "armored",
+			"x": 2357,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2490,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "wood",
+			"x": 2416,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 2416,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2661,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3011,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "target",
+			"x": 2895,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2762,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "wood",
+			"x": 2836,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2836,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -491,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 397,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 831,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1851,
+			"z": 0,
+			"height": 420,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2480,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2870,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -558,
+			"z": -40,
+			"height": 140,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 568,
+			"z": -40,
+			"height": 140,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1714,
+			"z": -40,
+			"height": 160,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -860,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 950,
+			"z": 550
+		}
+	]
+}

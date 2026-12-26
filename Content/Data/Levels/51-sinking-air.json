@@ -1,0 +1,260 @@
+{
+	"name": "Sinking Air",
+	"world": "frost",
+	"hint": "This wind blows down",
+	"chapter": "Undertow",
+	"look": {
+		"hue": -23,
+		"saturation": 1.0,
+		"skyTint": "C0F8F0",
+		"midTint": "A8E8E0",
+		"groundTint": "C8F0E0",
+		"air": "petals",
+		"glow": "80FFE0",
+		"dust": "D0FFF0",
+		"shade": "002828",
+		"rayStrength": 0.19,
+		"bFlip": true,
+		"skyShift": -700,
+		"midShift": -400,
+		"midLift": -25,
+		"midScale": 1.13
+	},
+	"birds": 5,
+	"flaps": 4,
+	"rewardId": "trail-coral-embers",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 960,
+			"gapZ": 600,
+			"gapSize": 540,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1510,
+			"gapZ": 460,
+			"gapSize": 650,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"winds": [
+		{
+			"x": 1220,
+			"width": 350,
+			"height": 1500,
+			"lift": -1.2
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1921,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "ice",
+			"x": 2063,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "ice",
+			"x": 2205,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "ice",
+			"x": 2347,
+			"z": 70.0,
+			"width": 140,
+			"height": 140
+		},
+		{
+			"material": "ice",
+			"x": 2134,
+			"z": 165.0,
+			"width": 568,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2069,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "ice",
+			"x": 2199,
+			"z": 255.0,
+			"width": 130,
+			"height": 130
+		},
+		{
+			"material": "ice",
+			"x": 2134,
+			"z": 345.0,
+			"width": 260,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2134,
+			"z": 443.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 1928,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2340,
+			"z": 263.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2485,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 2785,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 2635,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2505,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 2765,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 2635,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2635,
+			"z": 615.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -468,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1437,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1878,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 2350,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 2978,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": -602,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 611,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1681,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -820,
+			"z": -430,
+			"height": 800,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1260,
+			"z": 850
+		}
+	]
+}

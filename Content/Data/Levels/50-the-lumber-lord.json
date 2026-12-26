@@ -1,0 +1,215 @@
+{
+	"name": "The Lumber Lord",
+	"world": "meadow",
+	"hint": "Drop his own walls on him",
+	"chapter": "Timberfall",
+	"look": {
+		"hue": -17,
+		"saturation": 1.12,
+		"skyTint": "FFC0D8",
+		"midTint": "F0B0D0",
+		"groundTint": "F8C8D8",
+		"air": "embers",
+		"glow": "FF60A0",
+		"dust": "FFB8D0",
+		"shade": "240018",
+		"rayStrength": 0.12,
+		"bFlip": true,
+		"skyShift": -800,
+		"midShift": 350,
+		"midLift": 0,
+		"midScale": 1.15
+	},
+	"birds": 5,
+	"flaps": 4,
+	"rewardId": "royal-timberfall",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 640,
+			"gapZ": 560,
+			"gapSize": 390,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1200,
+			"gapZ": 870,
+			"gapSize": 490,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1880,
+			"z": 220.0,
+			"width": 60,
+			"height": 440
+		},
+		{
+			"material": "wood",
+			"x": 2087,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2417,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2252,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2252,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2517,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2847,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2682,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2537,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2827,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2682,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2682,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "king",
+			"x": 2252,
+			"z": 395.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": -425,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 400,
+			"z": 0,
+			"height": 360,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 895,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1810,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2457,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -603,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -960,
+			"z": -430,
+			"height": 800,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2682,
+			"z": 666
+		},
+		{
+			"x": 2252,
+			"z": 396
+		},
+		{
+			"x": 3024,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 650
+		}
+	]
+}

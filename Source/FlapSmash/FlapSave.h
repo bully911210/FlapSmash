@@ -14,7 +14,7 @@ public:
 	UPROPERTY() TArray<FString> UnlockedRewards;
 	UPROPERTY() FString Equipped;
 	UPROPERTY() TMap<FString, int32> BestStars;
-	/** Reward ids being worn, by kind: hat, trail or skin. */
+	/** Reward ids being worn, by kind: hat, trail, skin or smash. */
 	UPROPERTY() TMap<FString, FString> Worn;
 	/** Names of the levels whose golden egg was found. */
 	UPROPERTY() TSet<FString> Eggs;

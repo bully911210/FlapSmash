@@ -1,0 +1,240 @@
+{
+	"name": "Lantern Street",
+	"world": "foundry",
+	"hint": "Barrels break thick roofs",
+	"chapter": "Bombardier",
+	"look": {
+		"hue": -17,
+		"saturation": 1.12,
+		"skyTint": "FFC0D8",
+		"midTint": "F0B0D0",
+		"groundTint": "F8C8D8",
+		"air": "embers",
+		"glow": "FF60A0",
+		"dust": "FFB8D0",
+		"shade": "240018",
+		"rayStrength": 0.12,
+		"bFlip": true,
+		"skyShift": -300,
+		"midShift": 450,
+		"midLift": -50,
+		"midScale": 1.09
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "smash-rose-starburst",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 650,
+			"gapZ": 560,
+			"gapSize": 460,
+			"travel": 80,
+			"seconds": 4.0
+		},
+		{
+			"x": 1210,
+			"gapZ": 740,
+			"gapSize": 610,
+			"travel": 80,
+			"seconds": 4.6
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1925,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2075,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2385,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "armored",
+			"x": 2230,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2230,
+			"z": 175.0,
+			"width": 460,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 1925,
+			"z": 223.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2230,
+			"z": 323.0,
+			"width": 116,
+			"height": 132,
+			"float": 22
+		},
+		{
+			"material": "metal",
+			"x": 2527,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2867,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "metal",
+			"x": 2697,
+			"z": 251.0,
+			"width": 414,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2612,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2557,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2837,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "metal",
+			"x": 2697,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2697,
+			"z": 349.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_foundry",
+			"x": -561,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 362,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 891,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1298,
+			"z": 0,
+			"height": 240,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1756,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2383,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2964,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -502,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": 14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 574,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -880,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 14
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 750
+		}
+	]
+}

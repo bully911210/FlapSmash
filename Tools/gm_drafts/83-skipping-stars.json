@@ -1,0 +1,259 @@
+{
+	"name": "Skipping Stars",
+	"world": "cosmos",
+	"hint": "Two portals then tip the walls",
+	"chapter": "Relay",
+	"look": {
+		"hue": 18,
+		"saturation": 1.15,
+		"skyTint": "FFD8E0",
+		"midTint": "F0C8E0",
+		"groundTint": "F0D0E0",
+		"air": "embers",
+		"glow": "FF5030",
+		"dust": "B090A0",
+		"shade": "0C0008",
+		"rayStrength": 0.2,
+		"bFlip": false,
+		"skyShift": 800,
+		"midShift": -700,
+		"midLift": 75,
+		"midScale": 1.13
+	},
+	"birds": 5,
+	"flaps": 3,
+	"rewardId": "trail-orchid-rings",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 640,
+			"gapZ": 580,
+			"gapSize": 450,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1100,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1830,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"portals": [
+		{
+			"x": 900,
+			"z": 580,
+			"toX": 1300,
+			"toZ": 880
+		},
+		{
+			"x": 1630,
+			"z": 840,
+			"toX": 2030,
+			"toZ": 700
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 2180,
+			"z": 210.0,
+			"width": 60,
+			"height": 420
+		},
+		{
+			"material": "marble",
+			"x": 2180,
+			"z": 470.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "marble",
+			"x": 2370,
+			"z": 210.0,
+			"width": 60,
+			"height": 420
+		},
+		{
+			"material": "marble",
+			"x": 2370,
+			"z": 470.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "target",
+			"x": 2513,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2673,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2593,
+			"z": 219.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2801,
+			"z": 95.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "marble",
+			"x": 3001,
+			"z": 95.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "marble",
+			"x": 3201,
+			"z": 95.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "marble",
+			"x": 3001,
+			"z": 215.0,
+			"width": 450,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 3101,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "marble",
+			"x": 2801,
+			"z": 335.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "marble",
+			"x": 3001,
+			"z": 335.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "marble",
+			"x": 3201,
+			"z": 335.0,
+			"width": 50,
+			"height": 190
+		},
+		{
+			"material": "marble",
+			"x": 3001,
+			"z": 455.0,
+			"width": 450,
+			"height": 50
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_cosmos",
+			"x": -575,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 401,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 862,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1292,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1874,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 2479,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -619,
+			"z": -40,
+			"height": 145,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 605,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -840,
+			"z": -430,
+			"height": 850,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 2750,
+			"z": 950
+		}
+	]
+}

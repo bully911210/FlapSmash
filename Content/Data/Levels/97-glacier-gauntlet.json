@@ -1,0 +1,277 @@
+{
+	"name": "Glacier Gauntlet",
+	"world": "frost",
+	"hint": "Bounce past moving gates to the bomb",
+	"chapter": "Daybreak",
+	"look": {
+		"hue": 24,
+		"saturation": 1.15,
+		"skyTint": "F0D8FF",
+		"midTint": "E8D0FF",
+		"groundTint": "E0D0F0",
+		"air": "stars",
+		"glow": "C0A0FF",
+		"dust": "9890C0",
+		"shade": "000008",
+		"rayStrength": 0.02,
+		"bFlip": true,
+		"skyShift": -700,
+		"midShift": 700,
+		"midLift": 0,
+		"midScale": 1.02
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "smash-emerald-fireworks",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 380,
+			"gapSize": 350,
+			"travel": 100,
+			"seconds": 3.5
+		},
+		{
+			"x": 1250,
+			"gapZ": 1060,
+			"gapSize": 410,
+			"travel": -100,
+			"seconds": 3.5
+		}
+	],
+	"pads": [
+		{
+			"x": 920,
+			"z": 0,
+			"speed": 1501
+		}
+	],
+	"blocks": [
+		{
+			"material": "ice",
+			"x": 1925,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "ice",
+			"x": 2075,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "ice",
+			"x": 2385,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "ice",
+			"x": 2695,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "armored",
+			"x": 2230,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2540,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "ice",
+			"x": 2385,
+			"z": 175.0,
+			"width": 770,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 1925,
+			"z": 223.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2230,
+			"z": 326.0,
+			"width": 116,
+			"height": 132,
+			"float": 25
+		},
+		{
+			"material": "barrel",
+			"x": 2540,
+			"z": 306.0,
+			"width": 116,
+			"height": 132,
+			"float": 25
+		},
+		{
+			"material": "ice",
+			"x": 2830,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "ice",
+			"x": 2917,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 3217,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "ice",
+			"x": 3067,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "ice",
+			"x": 2937,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 3197,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "ice",
+			"x": 3067,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 3067,
+			"z": 608.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_frost",
+			"x": -464,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 456,
+			"z": 0,
+			"height": 190,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 981,
+			"z": 0,
+			"height": 290,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 1274,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1758,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 2336,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 3023,
+			"z": 0,
+			"height": 210,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -577,
+			"z": -40,
+			"height": 150,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": 591,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_frost",
+			"x": 1613,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_frost",
+			"x": -840,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1450,
+			"z": 1050
+		}
+	]
+}

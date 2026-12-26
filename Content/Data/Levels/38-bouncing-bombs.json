@@ -1,0 +1,274 @@
+{
+	"name": "Bouncing Bombs",
+	"world": "foundry",
+	"hint": "Bounce up and hit the barrel",
+	"chapter": "Bombardier",
+	"look": {
+		"hue": -4,
+		"saturation": 1.06,
+		"skyTint": "FFF0C0",
+		"midTint": "FFE4A8",
+		"groundTint": "FFECC0",
+		"air": "petals",
+		"glow": "FFD060",
+		"dust": "FFE8B0",
+		"shade": "301800",
+		"rayStrength": 0.26,
+		"bFlip": true,
+		"skyShift": 150,
+		"midShift": 600,
+		"midLift": 150,
+		"midScale": 0.97
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "trail-sky-mist",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 680,
+			"gapZ": 380,
+			"gapSize": 460,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1260,
+			"gapZ": 980,
+			"gapSize": 520,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 930,
+			"z": 0,
+			"speed": 1448
+		}
+	],
+	"blocks": [
+		{
+			"material": "metal",
+			"x": 1925,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2075,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "metal",
+			"x": 2385,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "armored",
+			"x": 2230,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2230,
+			"z": 175.0,
+			"width": 460,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 1925,
+			"z": 223.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2230,
+			"z": 313.0,
+			"width": 116,
+			"height": 132,
+			"float": 22
+		},
+		{
+			"material": "wood",
+			"x": 2515,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2715,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2615,
+			"z": 185.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2515,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2715,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2615,
+			"z": 395.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2515,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2715,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2615,
+			"z": 605.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2515,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2715,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 2615,
+			"z": 815.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2615,
+			"z": 906.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_foundry",
+			"x": 372,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 862,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1407,
+			"z": 0,
+			"height": 230,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1761,
+			"z": 0,
+			"height": 370,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2336,
+			"z": 0,
+			"height": 340,
+			"layer": 0,
+			"spin": 9
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 2939,
+			"z": 0,
+			"height": 240,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": -573,
+			"z": -40,
+			"height": 135,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 1612,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -920,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": -14
+		}
+	],
+	"eggs": [
+		{
+			"x": 2050,
+			"z": 550
+		}
+	]
+}

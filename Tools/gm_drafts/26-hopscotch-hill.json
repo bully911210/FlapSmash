@@ -1,0 +1,226 @@
+{
+	"name": "Hopscotch Hill",
+	"world": "meadow",
+	"hint": "Land on the pad for the high gate",
+	"chapter": "Springstep",
+	"look": {
+		"hue": -8,
+		"saturation": 1.03,
+		"skyTint": "FFDCE4",
+		"midTint": "F6D0DC",
+		"groundTint": "F0E0D8",
+		"air": "petals",
+		"glow": "FFC8B0",
+		"dust": "FFE4EC",
+		"shade": "2A1030",
+		"rayStrength": 0.18,
+		"bFlip": true,
+		"skyShift": -900,
+		"midShift": 800,
+		"midLift": 150,
+		"midScale": 1.15
+	},
+	"birds": 4,
+	"flaps": 3,
+	"rewardId": "trail-ruby-stars",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 680,
+			"gapZ": 380,
+			"gapSize": 470,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1260,
+			"gapZ": 1020,
+			"gapSize": 530,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 930,
+			"z": 0,
+			"speed": 1475
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1875,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2075,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 1975,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 1975,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 1875,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2075,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 1975,
+			"z": 475.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 1875,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2075,
+			"z": 600.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 1975,
+			"z": 725.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 1975,
+			"z": 823.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -554,
+			"z": 0,
+			"height": 240,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 367,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 954,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1292,
+			"z": 0,
+			"height": 200,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1808,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2384,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2865,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -536,
+			"z": -40,
+			"height": 155,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 568,
+			"z": -40,
+			"height": 125,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1637,
+			"z": -40,
+			"height": 165,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -940,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1650,
+			"z": 650
+		}
+	]
+}

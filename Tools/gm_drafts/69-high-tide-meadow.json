@@ -1,0 +1,308 @@
+{
+	"name": "High Tide Meadow",
+	"world": "meadow",
+	"hint": "Climb and hit the high barrels",
+	"chapter": "Skystep",
+	"look": {
+		"hue": -2,
+		"saturation": 1.02,
+		"skyTint": "FFFAEC",
+		"midTint": "FFF7E3",
+		"groundTint": "FFF9EC",
+		"air": "petals",
+		"glow": "FFD060",
+		"dust": "FFE8B0",
+		"shade": "301800",
+		"rayStrength": 0.26,
+		"bFlip": true,
+		"skyShift": -500,
+		"midShift": 450,
+		"midLift": 175,
+		"midScale": 1.15
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "smash-indigo-confetti",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 630,
+			"gapZ": 380,
+			"gapSize": 330,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1620,
+			"gapZ": 1080,
+			"gapSize": 420,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 860,
+			"z": 0,
+			"speed": 1298
+		},
+		{
+			"x": 1290,
+			"z": 530,
+			"speed": 1120
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1980,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "wood",
+			"x": 2115,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "wood",
+			"x": 2265,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "wood",
+			"x": 2575,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "wood",
+			"x": 2885,
+			"z": 75.0,
+			"width": 150,
+			"height": 150
+		},
+		{
+			"material": "armored",
+			"x": 2420,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "armored",
+			"x": 2730,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2575,
+			"z": 175.0,
+			"width": 770,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2115,
+			"z": 223.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2420,
+			"z": 309.0,
+			"width": 116,
+			"height": 132,
+			"float": 28
+		},
+		{
+			"material": "barrel",
+			"x": 2730,
+			"z": 319.0,
+			"width": 116,
+			"height": 132,
+			"float": 28
+		},
+		{
+			"material": "wood",
+			"x": 3015,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3215,
+			"z": 80.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3115,
+			"z": 185.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 3015,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3215,
+			"z": 290.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3115,
+			"z": 395.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 3015,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3215,
+			"z": 500.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3115,
+			"z": 605.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 3015,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3215,
+			"z": 710.0,
+			"width": 50,
+			"height": 160
+		},
+		{
+			"material": "wood",
+			"x": 3115,
+			"z": 815.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 3115,
+			"z": 906.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": -554,
+			"z": 0,
+			"height": 270,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 470,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1378,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1764,
+			"z": 0,
+			"height": 220,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2459,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 3015,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -619,
+			"z": -40,
+			"height": 115,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1616,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -840,
+			"z": -430,
+			"height": 800,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 1150,
+			"z": 350
+		}
+	]
+}

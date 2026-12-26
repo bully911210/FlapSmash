@@ -3,6 +3,8 @@
 void FFlapRun::MakeRoute(const TArray<FLevelDef>& Levels, FRandomStream& Dice)
 {
 	Route.Reset();
+	struct FSpan { int32 From, To; };
+	TArray<FSpan> Chapters;
 	for (int32 From = 0; From < Levels.Num();)
 	{
 		int32 To = From;
@@ -10,12 +12,19 @@ void FFlapRun::MakeRoute(const TArray<FLevelDef>& Levels, FRandomStream& Dice)
 		{
 			++To;
 		}
-		if (To - From > 1)
-		{
-			Route.Add(Dice.RandRange(From, To - 2));
-		}
-		Route.Add(To - 1); // The king closes every chapter.
+		Chapters.Add({ From, To });
 		From = To;
+	}
+	// One chapter out of every fifth of the game, so a run always climbs from its first worlds to its last.
+	const int32 Legs = FMath::Min(ChaptersPerRun, Chapters.Num());
+	for (int32 Leg = 0; Leg < Legs; ++Leg)
+	{
+		const FSpan Pick = Chapters[Dice.RandRange(Leg * Chapters.Num() / Legs, (Leg + 1) * Chapters.Num() / Legs - 1)];
+		if (Pick.To - Pick.From > 1)
+		{
+			Route.Add(Dice.RandRange(Pick.From, Pick.To - 2));
+		}
+		Route.Add(Pick.To - 1); // The king closes every chapter.
 	}
 }
 

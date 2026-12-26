@@ -1,0 +1,245 @@
+{
+	"name": "The Doorway Emperor",
+	"world": "cosmos",
+	"hint": "Two doors to the throne",
+	"chapter": "Relay",
+	"look": {
+		"hue": -23,
+		"saturation": 1.0,
+		"skyTint": "C0F8F0",
+		"midTint": "A8E8E0",
+		"groundTint": "C8F0E0",
+		"air": "petals",
+		"glow": "80FFE0",
+		"dust": "D0FFF0",
+		"shade": "002828",
+		"rayStrength": 0.19,
+		"bFlip": false,
+		"skyShift": 450,
+		"midShift": -50,
+		"midLift": -100,
+		"midScale": 0.88
+	},
+	"birds": 5,
+	"flaps": 4,
+	"rewardId": "royal-relay",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 600,
+			"gapZ": 580,
+			"gapSize": 380,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1060,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1790,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"portals": [
+		{
+			"x": 860,
+			"z": 580,
+			"toX": 1260,
+			"toZ": 840
+		},
+		{
+			"x": 1590,
+			"z": 800,
+			"toX": 1990,
+			"toZ": 900
+		}
+	],
+	"blocks": [
+		{
+			"material": "marble",
+			"x": 2087,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2417,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2252,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2252,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2107,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2397,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2252,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2252,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "marble",
+			"x": 2517,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2847,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "marble",
+			"x": 2682,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "king",
+			"x": 2252,
+			"z": 665.0,
+			"width": 250,
+			"height": 250
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_cosmos",
+			"x": -578,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 505,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 988,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": 1714,
+			"z": 0,
+			"height": 310,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 2467,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -570,
+			"z": -40,
+			"height": 165,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 585,
+			"z": -40,
+			"height": 165,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_cosmos",
+			"x": 1626,
+			"z": -40,
+			"height": 140,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_cosmos",
+			"x": -840,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2682,
+			"z": 396
+		},
+		{
+			"x": 3024,
+			"z": 126
+		},
+		{
+			"x": 2252,
+			"z": 666
+		}
+	],
+	"eggs": [
+		{
+			"x": 2550,
+			"z": 850
+		}
+	]
+}

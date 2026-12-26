@@ -1,0 +1,239 @@
+{
+	"name": "Timber Slalom",
+	"world": "meadow",
+	"hint": "Weave in and hit up high",
+	"chapter": "Timberfall",
+	"look": {
+		"hue": 14,
+		"saturation": 0.97,
+		"skyTint": "E8C8F0",
+		"midTint": "D0B0E8",
+		"groundTint": "E0C8D8",
+		"air": "stars",
+		"glow": "FFA0C0",
+		"dust": "D8C0F0",
+		"shade": "1A0830",
+		"rayStrength": 0.12,
+		"bFlip": true,
+		"skyShift": -100,
+		"midShift": -300,
+		"midLift": 0,
+		"midScale": 1.3
+	},
+	"birds": 3,
+	"flaps": 3,
+	"rewardId": "smash-silver-pillow-fight",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 600,
+			"gapZ": 470,
+			"gapSize": 410,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1140,
+			"gapZ": 750,
+			"gapSize": 470,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1730,
+			"gapZ": 510,
+			"gapSize": 520,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 2110,
+			"z": 180.0,
+			"width": 60,
+			"height": 360
+		},
+		{
+			"material": "wood",
+			"x": 2110,
+			"z": 410.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "wood",
+			"x": 2300,
+			"z": 180.0,
+			"width": 60,
+			"height": 360
+		},
+		{
+			"material": "wood",
+			"x": 2300,
+			"z": 410.0,
+			"width": 100,
+			"height": 100
+		},
+		{
+			"material": "target",
+			"x": 2443,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2603,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 2523,
+			"z": 219.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "marble",
+			"x": 2743,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 3043,
+			"z": 113.0,
+			"width": 50,
+			"height": 226
+		},
+		{
+			"material": "marble",
+			"x": 2893,
+			"z": 251.0,
+			"width": 374,
+			"height": 50
+		},
+		{
+			"material": "marble",
+			"x": 2763,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 3023,
+			"z": 384.0,
+			"width": 50,
+			"height": 216
+		},
+		{
+			"material": "marble",
+			"x": 2893,
+			"z": 517.0,
+			"width": 334,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2893,
+			"z": 342.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -459,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 473,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 955,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1304,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2351,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2974,
+			"z": 0,
+			"height": 260,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -549,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 623,
+			"z": -40,
+			"height": 110,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1601,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -840,
+			"z": -430,
+			"height": 1000,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 950,
+			"z": 750
+		}
+	]
+}

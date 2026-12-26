@@ -19,6 +19,7 @@ struct FFlapRun
 {
 	static constexpr int32 StartLives = 3;
 	static constexpr int32 Cards = 3;
+	static constexpr int32 ChaptersPerRun = 5;
 
 	bool bOn = false;
 	/** The test bot's fixed set of upgrades, on a level of its choice. */
@@ -37,7 +38,7 @@ struct FFlapRun
 	int32 LevelIndex() const { return Route.IsValidIndex(Step) ? Route[Step] : 0; }
 	bool IsLastStep() const { return Step + 1 >= Route.Num(); }
 
-	/** Two levels from every chapter: any one of them, then its king. */
+	/** Two levels from each of five chapters, spread over the whole game: any one of them, then its king. */
 	void MakeRoute(const TArray<FLevelDef>& Levels, FRandomStream& Dice);
 	void MakeOffer(const FCatalog& Catalog, FRandomStream& Dice, bool bPowersOnly);
 	/** False when there is no such card. */

@@ -1,0 +1,232 @@
+{
+	"name": "Spark and Spring",
+	"world": "foundry",
+	"hint": "Bounce in to light the chain",
+	"chapter": "Powderline",
+	"look": {
+		"hue": -14,
+		"saturation": 0.94,
+		"skyTint": "FFD8B8",
+		"midTint": "F0C8A8",
+		"groundTint": "F0D0B8",
+		"air": "embers",
+		"glow": "FFB060",
+		"dust": "F0C8A0",
+		"shade": "281004",
+		"rayStrength": 0.09,
+		"bFlip": false,
+		"skyShift": 750,
+		"midShift": 700,
+		"midLift": 50,
+		"midScale": 1.13
+	},
+	"birds": 2,
+	"flaps": 3,
+	"rewardId": "trail-copper-rings",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 380,
+			"gapSize": 310,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1250,
+			"gapZ": 1040,
+			"gapSize": 370,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 920,
+			"z": 0,
+			"speed": 1488
+		}
+	],
+	"blocks": [
+		{
+			"material": "barrel",
+			"x": 1908,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2021,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 2371,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "armored",
+			"x": 2137,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2270,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2196,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2196,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "metal",
+			"x": 2441,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "metal",
+			"x": 2791,
+			"z": 80.0,
+			"width": 70,
+			"height": 160
+		},
+		{
+			"material": "target",
+			"x": 2675,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2542,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "metal",
+			"x": 2616,
+			"z": 185.0,
+			"width": 420,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2616,
+			"z": 283.0,
+			"width": 146,
+			"height": 146
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_foundry",
+			"x": -449,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 392,
+			"z": 0,
+			"height": 330,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 869,
+			"z": 0,
+			"height": 410,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1296,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": -14
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": 1777,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": -9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2435,
+			"z": 0,
+			"height": 450,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 2943,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -528,
+			"z": -40,
+			"height": 175,
+			"layer": 1,
+			"spin": -9
+		},
+		{
+			"sprite": "deco2_foundry",
+			"x": 674,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_foundry",
+			"x": -900,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": -9
+		}
+	],
+	"eggs": [
+		{
+			"x": 970,
+			"z": 550
+		}
+	]
+}

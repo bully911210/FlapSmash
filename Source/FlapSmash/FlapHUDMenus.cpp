@@ -13,10 +13,13 @@
 namespace
 {
 	constexpr int32 VolumeSteps = 5;
+	constexpr int32 ChaptersPerAct = 5;
+	/** Rewards in one row of the locker. A kind with more goes on to the next page. */
+	constexpr int32 LockerRow = 8;
 	/** How wide the painted sky is in the world, to turn a shift in cm into part of the picture. */
 	constexpr float PaintedSkyWidth = 11200.f;
-	const TCHAR* LockerKinds[] = { TEXT("power"), TEXT("hat"), TEXT("trail"), TEXT("skin"), TEXT("perk") };
-	const TCHAR* LockerTitles[] = { TEXT("POWERS"), TEXT("HATS"), TEXT("TRAILS"), TEXT("BIRD COLOURS"), TEXT("PERKS") };
+	const TCHAR* LockerKinds[] = { TEXT("power"), TEXT("hat"), TEXT("trail"), TEXT("smash"), TEXT("skin"), TEXT("perk") };
+	const TCHAR* LockerTitles[] = { TEXT("POWERS"), TEXT("HATS"), TEXT("TRAILS"), TEXT("SMASHES"), TEXT("BIRD COLOURS"), TEXT("PERKS") };
 
 	TArray<FString> MenuChapters(const TArray<FLevelDef>& Levels)
 	{
@@ -59,7 +62,7 @@ float AFlapHUD::FitHeight(const FString& Text, float Height, float Room) const
 
 FLinearColor AFlapHUD::IconTint(const FRewardDef& Reward)
 {
-	return Reward.Kind == TEXT("trail") ? FLinearColor(FColor::FromHex(Reward.Color)) : FLinearColor::White;
+	return Reward.Kind == TEXT("trail") || Reward.Kind == TEXT("smash") ? FLinearColor(FColor::FromHex(Reward.Color)) : FLinearColor::White;
 }
 
 void AFlapHUD::Fill(const FVector2D& Centre, const FVector2D& Size, const FLinearColor& Color)
@@ -95,8 +98,13 @@ void AFlapHUD::DrawMap(AFlapGameMode& Mode)
 
 	const float Turned = Clock - PageTurnedAt;
 	const FString& Chapter = Chapters[MapPage];
-	Words(Chapter, FVector2D(Wide * 0.5f, 80.f), FitHeight(Chapter, 88.f, Wide - 660.f) * UiBounce(Turned / 0.4f), FLinearColor::White, 0.5f, 5.f);
+	const bool bActs = Chapters.Num() > ChaptersPerAct;
+	Words(Chapter, FVector2D(Wide * 0.5f, bActs ? 56.f : 80.f), FitHeight(Chapter, bActs ? 72.f : 88.f, Wide - 720.f) * UiBounce(Turned / 0.4f), FLinearColor::White, 0.5f, 5.f);
 	DrawTotals(Mode);
+	if (bActs)
+	{
+		DrawActTabs(Mode, Chapters);
+	}
 
 	TArray<int32> Shown;
 	for (int32 i = 0; i < Levels.Num(); ++i)
@@ -130,25 +138,48 @@ void AFlapHUD::DrawMap(AFlapGameMode& Mode)
 	}
 }
 
+void AFlapHUD::Tab(const FString& Text, const FVector2D& At, const FVector2D& Size, float WordHeight, bool bOn, float Pop, TFunction<void()> Action)
+{
+	const FBox2D Area(At - Size * 0.5f, At + Size * 0.5f);
+	const float Grow = Pop * (bOn ? 1.06f : Hovered(Area) ? 1.04f : 0.96f);
+	if (bOn)
+	{
+		Picture(TEXT("fx_glow"), At, FVector2D(Size.X * 1.5f, Size.Y * 2.5f), FLinearColor(UiGold.R, UiGold.G, UiGold.B, 0.7f));
+	}
+	Plate(At, Size * Grow, bOn ? FLinearColor(1.2f, 1.1f, 0.9f) : FLinearColor(0.45f, 0.4f, 0.55f));
+	Words(Text, At, FitHeight(Text, WordHeight, Size.X - 36.f) * Grow, bOn ? FLinearColor::White : UiQuiet);
+	Buttons.Add({ Area, MoveTemp(Action), Text });
+}
+
 void AFlapHUD::DrawChapterTabs(AFlapGameMode& Mode, const TArray<FString>& Chapters)
 {
 	const bool bTouch = FlapTouch::IsOn();
-	const float Width = FMath::Min(bTouch ? 420.f : 350.f, (Wide - 2.f * Edge - 40.f) / Chapters.Num());
-	for (int32 i = 0; i < Chapters.Num(); ++i)
+	const bool bActs = Chapters.Num() > ChaptersPerAct;
+	const int32 First = MapPage / ChaptersPerAct * ChaptersPerAct;
+	const int32 Count = FMath::Min(ChaptersPerAct, Chapters.Num() - First);
+	const float Width = FMath::Min(bTouch ? 420.f : 350.f, (Wide - 2.f * Edge - 40.f) / Count);
+	const FVector2D Size(Width - 10.f, bActs ? 66.f : bTouch ? 84.f : 68.f);
+	for (int32 i = 0; i < Count; ++i)
 	{
-		const bool bOn = i == MapPage;
-		const float Pop = UiBounce((Mode.StateClock - 0.05f * i) / 0.4f);
-		const FVector2D At(Wide * 0.5f + (i - (Chapters.Num() - 1) * 0.5f) * Width, 185.f);
-		const FVector2D Size(Width - 10.f, bTouch ? 84.f : 68.f);
-		const FBox2D Area(At - Size * 0.5f, At + Size * 0.5f);
-		const float Grow = Pop * (bOn ? 1.06f : Hovered(Area) ? 1.04f : 0.96f);
-		if (bOn)
-		{
-			Picture(TEXT("fx_glow"), At, FVector2D(Width * 1.5f, 170.f), FLinearColor(UiGold.R, UiGold.G, UiGold.B, 0.7f));
-		}
-		Plate(At, Size * Grow, bOn ? FLinearColor(1.2f, 1.1f, 0.9f) : FLinearColor(0.45f, 0.4f, 0.55f));
-		Words(Chapters[i], At, FitHeight(Chapters[i], bTouch ? 38.f : 30.f, Size.X - 36.f) * Grow, bOn ? FLinearColor::White : UiQuiet);
-		Buttons.Add({ Area, [this, i]() { TurnPage(i); }, Chapters[i] });
+		const int32 Page = First + i;
+		const FVector2D At(Wide * 0.5f + (i - (Count - 1) * 0.5f) * Width, bActs ? 211.f : 185.f);
+		Tab(Chapters[Page], At, Size, bTouch ? 38.f : 30.f, Page == MapPage, UiBounce((Mode.StateClock - 0.05f * i) / 0.4f), [this, Page]() { TurnPage(Page); });
+	}
+}
+
+void AFlapHUD::DrawActTabs(AFlapGameMode& Mode, const TArray<FString>& Chapters)
+{
+	const TArray<FLevelDef>& Levels = Mode.AllLevels();
+	const int32 Acts = FMath::DivideAndRoundUp(Chapters.Num(), ChaptersPerAct);
+	const float Width = FMath::Min(300.f, (Wide - 2.f * Edge - 40.f) / Acts);
+	for (int32 Act = 0; Act < Acts; ++Act)
+	{
+		const int32 Page = Act * ChaptersPerAct;
+		// Named by the levels in it, such as 26 TO 50.
+		const auto InAct = [&](const FLevelDef& L) { return Chapters.Find(L.Chapter) / ChaptersPerAct == Act; };
+		const FString Range = FString::Printf(TEXT("%d TO %d"), Levels.IndexOfByPredicate(InAct) + 1, Levels.FindLastByPredicate(InAct) + 1);
+		const FVector2D At(Wide * 0.5f + (Act - (Acts - 1) * 0.5f) * Width, 137.f);
+		Tab(Range, At, FVector2D(Width - 10.f, 62.f), 30.f, Act == MapPage / ChaptersPerAct, UiBounce((Mode.StateClock - 0.05f * Act) / 0.4f), [this, Page]() { TurnPage(Page); });
 	}
 }
 
@@ -204,7 +235,7 @@ void AFlapHUD::DrawCard(AFlapGameMode& Mode, int32 Index, const FVector2D& Home,
 	const float Face = FMath::Min(180.f, Card.X - 70.f);
 	FitPicture(Villain, At + FVector2D(0.f, -62.f - Bob), Face * 1.25f, bOpen ? FLinearColor::White : FLinearColor(0.32f, 0.27f, 0.38f, 0.85f));
 	const float Top = -Card.Y * 0.5f;
-	Words(FString::FromInt(Index + 1), At + FVector2D(-Card.X * 0.5f + 62.f, Top + 108.f), 58.f, bOpen ? UiGold : UiQuiet);
+	Words(FString::FromInt(Index + 1), At + FVector2D(-Card.X * 0.5f + 40.f, Top + 108.f), 58.f, bOpen ? UiGold : UiQuiet, 0.f); // From the frame inwards, so 100 fits too.
 	FitPicture(TEXT("egg"), At + FVector2D(Card.X * 0.5f - 58.f, Top + 108.f), 50.f, Mode.HasEgg(L) ? FLinearColor::White : FLinearColor(0.06f, 0.04f, 0.08f, 0.85f));
 	Words(L.Name, At + FVector2D(0.f, 76.f), FitHeight(L.Name, 40.f, Room), bOpen ? FLinearColor::White : UiQuiet);
 
@@ -238,6 +269,18 @@ void AFlapHUD::DrawLocker(AFlapGameMode& Mode)
 	const float Grid = Total - Side - Names;
 	Words(TEXT("LOCKER"), FVector2D(Wide * 0.5f, 78.f), 90.f * UiBounce(Mode.StateClock / 0.45f), UiGold, 0.5f, 5.f);
 
+	int32 Pages = 1;
+	for (const TCHAR* Kind : LockerKinds)
+	{
+		const int32 Count = Mode.Data().Rewards.FilterByPredicate([Kind](const FRewardDef& R) { return R.Kind == Kind; }).Num();
+		Pages = FMath::Max(Pages, FMath::DivideAndRoundUp(Count, LockerRow));
+	}
+	if (WantedPage >= 0)
+	{
+		LockerPage = WantedPage;
+		WantedPage = -1;
+	}
+	LockerPage = FMath::Clamp(LockerPage, 0, Pages - 1);
 	FString Hover;
 	for (int32 Row = 0; Row < UE_ARRAY_COUNT(LockerKinds); ++Row)
 	{
@@ -249,10 +292,16 @@ void AFlapHUD::DrawLocker(AFlapGameMode& Mode)
 				Items.Add(&Reward);
 			}
 		}
-		const float Y = 218.f + Row * 138.f;
+		// A kind that fits in one row stays on every page. The others turn with the page.
+		if (Items.Num() > LockerRow)
+		{
+			const int32 From = FMath::Min(LockerPage * LockerRow, Items.Num());
+			Items = TArray<const FRewardDef*>(Items.GetData() + From, FMath::Min(LockerRow, Items.Num() - From));
+		}
+		const float Y = 196.f + Row * 114.f;
 		Words(LockerTitles[Row], FVector2D(Left, Y), FitHeight(LockerTitles[Row], 34.f, Names - 16.f), UiQuiet, 0.f);
-		const float Step = FMath::Min(150.f, Grid / FMath::Max(6, Items.Num()));
-		const float Size = FMath::Min(126.f, Step - 8.f);
+		const float Step = FMath::Min(130.f, Grid / LockerRow);
+		const float Size = FMath::Min(110.f, Step - 8.f);
 		for (int32 i = 0; i < Items.Num(); ++i)
 		{
 			const float Pop = UiBounce((Mode.StateClock - 0.05f * Row - 0.025f * i) / 0.4f);
@@ -262,6 +311,14 @@ void AFlapHUD::DrawLocker(AFlapGameMode& Mode)
 	DrawPreview(Mode, FVector2D(Left + Total - Side * 0.5f, 494.f), Side - 30.f);
 	DrawLockerInfo(Mode, Hover.IsEmpty() ? Picked : Hover, FVector2D(Wide * 0.5f, 900.f), FMath::Min(Total, 1200.f));
 	Button(TEXT("BACK"), FVector2D(Wide * 0.5f, 1022.f), 80.f, [&Mode]() { Mode.ShowMap(); });
+	if (LockerPage > 0)
+	{
+		Button(TEXT("PREV"), FVector2D(Wide * 0.5f - 260.f, 1022.f), 80.f, [this]() { --LockerPage; });
+	}
+	if (LockerPage + 1 < Pages)
+	{
+		Button(TEXT("NEXT"), FVector2D(Wide * 0.5f + 260.f, 1022.f), 80.f, [this]() { ++LockerPage; });
+	}
 }
 
 void AFlapHUD::DrawLockerCell(AFlapGameMode& Mode, const FRewardDef& Reward, const FVector2D& At, float Size, FString& Hover)

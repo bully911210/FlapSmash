@@ -1,0 +1,298 @@
+{
+	"name": "The Last Sunrise",
+	"world": "meadow",
+	"hint": "One king and every trick you know",
+	"chapter": "Daybreak",
+	"look": {
+		"hue": 0,
+		"saturation": 1.0,
+		"skyTint": "FFFFFF",
+		"midTint": "FFFFFF",
+		"groundTint": "FFFFFF",
+		"air": "petals",
+		"glow": "FFF0A8",
+		"dust": "FFFFFF",
+		"shade": "04241F",
+		"rayStrength": 0.16,
+		"bFlip": false,
+		"skyShift": 700,
+		"midShift": 850,
+		"midLift": 0,
+		"midScale": 1.15
+	},
+	"birds": 6,
+	"flaps": 4,
+	"rewardId": "royal-daybreak",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 680,
+			"gapZ": 380,
+			"gapSize": 380,
+			"travel": 120,
+			"seconds": 3.0
+		},
+		{
+			"x": 1260,
+			"gapZ": 1000,
+			"gapSize": 440,
+			"travel": -120,
+			"seconds": 3.0
+		},
+		{
+			"x": 1730,
+			"gapZ": 2262,
+			"gapSize": 270,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"pads": [
+		{
+			"x": 930,
+			"z": 0,
+			"speed": 1462
+		}
+	],
+	"portals": [
+		{
+			"x": 1530,
+			"z": 1000,
+			"toX": 1930,
+			"toZ": 900
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 2027,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2357,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2192,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2192,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2047,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2337,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2192,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2192,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "wood",
+			"x": 2457,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2787,
+			"z": 110.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2622,
+			"z": 245.0,
+			"width": 404,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2477,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2767,
+			"z": 380.0,
+			"width": 50,
+			"height": 220
+		},
+		{
+			"material": "wood",
+			"x": 2622,
+			"z": 515.0,
+			"width": 364,
+			"height": 50
+		},
+		{
+			"material": "barrel",
+			"x": 2622,
+			"z": 336.0,
+			"width": 116,
+			"height": 132
+		},
+		{
+			"material": "king",
+			"x": 2192,
+			"z": 665.0,
+			"width": 250,
+			"height": 250
+		},
+		{
+			"material": "barrel",
+			"x": 2407,
+			"z": 876.0,
+			"width": 116,
+			"height": 132,
+			"float": 20
+		},
+		{
+			"material": "barrel",
+			"x": 2852,
+			"z": 756.0,
+			"width": 116,
+			"height": 132,
+			"float": 26
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco2_meadow",
+			"x": -491,
+			"z": 0,
+			"height": 440,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 424,
+			"z": 0,
+			"height": 250,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 814,
+			"z": 0,
+			"height": 320,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1331,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 1819,
+			"z": 0,
+			"height": 300,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": 2398,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 3021,
+			"z": 0,
+			"height": 380,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -524,
+			"z": -40,
+			"height": 170,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1715,
+			"z": -40,
+			"height": 110,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -880,
+			"z": -430,
+			"height": 900,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"kingSpots": [
+		{
+			"x": 2622,
+			"z": 666
+		},
+		{
+			"x": 2192,
+			"z": 666
+		},
+		{
+			"x": 2964,
+			"z": 126
+		}
+	],
+	"eggs": [
+		{
+			"x": 2150,
+			"z": 950
+		}
+	]
+}

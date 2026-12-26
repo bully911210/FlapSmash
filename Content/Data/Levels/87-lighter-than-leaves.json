@@ -1,0 +1,244 @@
+{
+	"name": "Lighter Than Leaves",
+	"world": "meadow",
+	"hint": "One flap and a lot of wind",
+	"chapter": "Featherfall",
+	"look": {
+		"hue": -17,
+		"saturation": 1.12,
+		"skyTint": "FFC0D8",
+		"midTint": "F0B0D0",
+		"groundTint": "F8C8D8",
+		"air": "embers",
+		"glow": "FF60A0",
+		"dust": "FFB8D0",
+		"shade": "240018",
+		"rayStrength": 0.12,
+		"bFlip": true,
+		"skyShift": -250,
+		"midShift": -650,
+		"midLift": 0,
+		"midScale": 1.15
+	},
+	"birds": 3,
+	"flaps": 1,
+	"rewardId": "smash-silver-shockwave",
+	"slingX": 0,
+	"slingZ": 310,
+	"gates": [
+		{
+			"x": 670,
+			"gapZ": 380,
+			"gapSize": 400,
+			"travel": 0,
+			"seconds": 0
+		},
+		{
+			"x": 1230,
+			"gapZ": 920,
+			"gapSize": 460,
+			"travel": 0,
+			"seconds": 0
+		}
+	],
+	"rings": [
+		{
+			"x": 990,
+			"z": 690
+		}
+	],
+	"winds": [
+		{
+			"x": 940,
+			"width": 340,
+			"height": 900,
+			"lift": 4.1
+		}
+	],
+	"blocks": [
+		{
+			"material": "wood",
+			"x": 1875,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2075,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 1975,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 1875,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2075,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 1975,
+			"z": 475.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "armored",
+			"x": 1975,
+			"z": 573.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "target",
+			"x": 1975,
+			"z": 73.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "wood",
+			"x": 2285,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2485,
+			"z": 100.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2385,
+			"z": 225.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "wood",
+			"x": 2285,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2485,
+			"z": 350.0,
+			"width": 50,
+			"height": 200
+		},
+		{
+			"material": "wood",
+			"x": 2385,
+			"z": 475.0,
+			"width": 250,
+			"height": 50
+		},
+		{
+			"material": "target",
+			"x": 2385,
+			"z": 573.0,
+			"width": 146,
+			"height": 146
+		},
+		{
+			"material": "barrel",
+			"x": 2180,
+			"z": 66.0,
+			"width": 116,
+			"height": 132
+		}
+	],
+	"decos": [
+		{
+			"sprite": "deco1_meadow",
+			"x": -444,
+			"z": 0,
+			"height": 350,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 419,
+			"z": 0,
+			"height": 390,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1398,
+			"z": 0,
+			"height": 400,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1860,
+			"z": 0,
+			"height": 430,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 2330,
+			"z": 0,
+			"height": 460,
+			"layer": 0,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": -600,
+			"z": -40,
+			"height": 130,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco2_meadow",
+			"x": 1618,
+			"z": -40,
+			"height": 120,
+			"layer": 1,
+			"spin": 0
+		},
+		{
+			"sprite": "deco1_meadow",
+			"x": -920,
+			"z": -430,
+			"height": 950,
+			"layer": 2,
+			"spin": 0
+		}
+	],
+	"eggs": [
+		{
+			"x": 970,
+			"z": 300
+		}
+	]
+}
