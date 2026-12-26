@@ -15,7 +15,7 @@ import remix_levels as rl
 NUMBER, WORD, FLAG = (int, float), (str,), (bool,)
 SCENE_KEYS = {"secs": NUMBER, "actors": (list,), "cues": (list,)}
 ACTOR_KEYS = {**{k: WORD for k in "id look face pose hat".split()}, **{k: NUMBER for k in "x z high hue turn depth layer".split()}, "bHidden": FLAG}
-CUE_KEYS = {**{k: WORD for k in "who act how to text color".split()}, **{k: NUMBER for k in "at x z secs up wide power pitch".split()}}
+CUE_KEYS = {**{k: WORD for k in "who act how to text color voice".split()}, **{k: NUMBER for k in "at x z secs up wide power pitch".split()}}
 NEED_WHO = "go pose say do face turn size fade hat glow trail squash give".split()
 HOWS = {
     "go": "walk run back hop fly fall throw slide".split() + [""],
@@ -126,6 +126,8 @@ def check_words(scene, report):
             playable = False
         if act == "sound" and not ((ps.SFX / f"{how}_0.wav").exists() or (rl.ROOT / f"Content/Sound/{how}_0.uasset").exists()):
             report(f"{where}: there is no sound '{how}'")
+        if c.get("voice") and not any((rl.ROOT / f"Art/raw/audio/{c['voice']}_0{kind}").exists() for kind in (".mp3", ".wav")):
+            report(f"{where}: there is no recording '{c['voice']}'")
         if "color" in c and c["color"] and not re.fullmatch(r"[0-9A-Fa-f]{6}", c["color"]):
             report(f"{where}: a colour is 6 hex digits, not '{c['color']}'")
             playable = False

@@ -15,6 +15,7 @@
  * -Snap=seconds saves a picture that often. -Tour shows the title and map before the plan.
  * -Stories=26-30 plays those story scenes one after the other and quits, -Stories=30-end just that one. Nothing else shows them to the bot. With -Snap=0.5 it takes pictures: Story_026_00001 and so on.
  * -StoryCheck proves the rules around the scenes: one click asks, two skip, a scene seen once stays away, STORY replays it, and a king has an ending. Quits with STORYCHECK ok or FAILED.
+ * -SkipAt=1.5 with -Stories skips the first scene at that second with two clicks, logs if somebody was speaking before and half a second after, and quits. Needs sound, so leave out -nosound.
  * -ShowScreen=map|locker|pause opens that screen, saves one picture and quits. -Page=N picks the map page (from 0).
  */
 UCLASS()
@@ -54,6 +55,8 @@ private:
 	TArray<FString> StoriesLeft;
 	bool bShowStories = false;
 	float StorySnapAt = 0.f;
+	/** 0 means scenes play to the end. */
+	float SkipAt = 0.f;
 	FString ShowScreen;
 	int32 ShowPage = 0;
 	/** Real seconds, so it runs while the game is paused. 0 means not reached yet. */

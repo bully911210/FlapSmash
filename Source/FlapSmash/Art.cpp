@@ -22,6 +22,8 @@ namespace
 	/** Turns the engine's flat plane to face the camera, with the picture the right way up. */
 	const FQuat FaceCamera = FRotationMatrix::MakeFromXZ(FVector::XAxisVector, FVector::YAxisVector).ToQuat();
 	constexpr float MusicFade = 0.8f;
+	constexpr float DuckFade = 0.12f; // Other sounds make room for a voice quickly and come back gently.
+	constexpr float DuckRelease = 0.4f;
 	constexpr float SilentVolume = 0.001f; // A track at exactly 0 may be stopped and would not come back.
 	constexpr int32 MaxTakes = 4;
 
@@ -117,19 +119,83 @@ void UArt::Play(const FString& Name, float Volume, float Pitch)
 		return;
 	}
 	USoundBase* Pick = Takes[FMath::RandHelper(Takes.Num())];
+	if (IsSpeaking())
+	{
+		Volume *= UnderVoice;
+	}
 	const float Detuned = Pitch * FMath::FRandRange(0.94f, 1.06f);
 	UE_LOG(LogFlapSound, Verbose, TEXT("SFX %.3f %s %.2f %.3f"), GetWorld()->GetAudioTimeSeconds(), *Pick->GetName(), Volume, Detuned);
-	UGameplayStatics::PlaySound2D(GetWorld(), Pick, Volume * SoundLevel, Detuned);
+	Ringing.RemoveAllSwap([](const TWeakObjectPtr<UAudioComponent>& Sound) { return !Sound.IsValid() || !Sound->IsPlaying(); });
+	if (UAudioComponent* Sound = UGameplayStatics::SpawnSound2D(GetWorld(), Pick, Volume * SoundLevel, Detuned))
+	{
+		Ringing.Add(Sound);
+	}
+}
+
+void UArt::Speak(const FString& Name)
+{
+	const FString Take = Name + TEXT("_0");
+	USoundBase* Line = LoadNamed<USoundBase>(TEXT("Sound"), Take);
+	if (!Line)
+	{
+		UE_LOG(LogFlapArt, Error, TEXT("Missing voice '%s'"), *Name);
+		return;
+	}
+	UE_LOG(LogFlapSound, Verbose, TEXT("SFX %.3f %s %.2f %.3f"), GetWorld()->GetAudioTimeSeconds(), *Take, 1.f, 1.f);
+	Voice = UGameplayStatics::SpawnSound2D(GetWorld(), Line, SoundLevel);
+	if (!Voice)
+	{
+		return; // No sound device.
+	}
+	Voice->OnAudioFinishedNative.AddUObject(this, &UArt::VoiceEnded);
+	for (const TWeakObjectPtr<UAudioComponent>& Sound : Ringing)
+	{
+		if (Sound.IsValid() && Sound->IsPlaying())
+		{
+			Sound->AdjustVolume(DuckFade, UnderVoice);
+		}
+	}
+	Ringing.Reset(); // One drop each: they are short and end low.
+	LevelMusic(DuckFade);
+}
+
+void UArt::VoiceEnded(UAudioComponent* Ended)
+{
+	if (Ended == Voice)
+	{
+		Voice = nullptr;
+		LevelMusic(DuckRelease);
+	}
+}
+
+void UArt::LevelMusic(float Seconds)
+{
+	if (IsValid(Track))
+	{
+		const float Duck = IsSpeaking() ? MusicUnderVoice : 1.f;
+		UE_LOG(LogFlapSound, Verbose, TEXT("LEVEL %.3f %.3f"), GetWorld()->GetAudioTimeSeconds(), TrackVolume * MusicLevel * Duck);
+		Track->AdjustVolume(Seconds, FMath::Max(TrackVolume * MusicLevel * Duck, SilentVolume));
+	}
+}
+
+bool UArt::IsSpeaking() const
+{
+	return IsValid(Voice) && Voice->IsPlaying();
+}
+
+void UArt::Hush()
+{
+	if (IsValid(Voice))
+	{
+		Voice->FadeOut(0.1f, 0.f);
+	}
 }
 
 void UArt::SetVolumes(float InMusic, float InSound)
 {
 	MusicLevel = FMath::Clamp(InMusic, 0.f, 1.f);
 	SoundLevel = FMath::Clamp(InSound, 0.f, 1.f);
-	if (IsValid(Track))
-	{
-		Track->AdjustVolume(0.1f, FMath::Max(TrackVolume * MusicLevel, SilentVolume));
-	}
+	LevelMusic(0.1f);
 }
 
 void UArt::Music(const FString& World, float Volume)
@@ -138,7 +204,7 @@ void UArt::Music(const FString& World, float Volume)
 	const float Level = FMath::Max(Volume * MusicLevel, SilentVolume);
 	if (TrackName == World && IsValid(Track))
 	{
-		Track->AdjustVolume(MusicFade, Level);
+		LevelMusic(MusicFade);
 		UE_LOG(LogFlapSound, Verbose, TEXT("MUSIC %.3f %s %.2f"), GetWorld()->GetAudioTimeSeconds(), *World, Volume);
 		return;
 	}

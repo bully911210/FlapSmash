@@ -73,7 +73,7 @@
 		{"at": 7.9, "who": "king", "act": "go", "how": "hop", "x": -90, "secs": 0.6, "up": 260},
 		{"at": 8.5, "who": "king", "act": "pose", "how": ""},
 		{"at": 8.6, "who": "king", "act": "pose", "how": "laugh"},
-		{"at": 8.6, "who": "king", "act": "say", "text": "Thanks!", "secs": 1.2},
+		{"at": 8.6, "who": "king", "act": "say", "text": "Thanks!", "secs": 1.2, "voice": "voice_90end_1"},
 		{"at": 8.6, "who": "king", "act": "do", "how": "jump", "secs": 0.3},
 		{"at": 8.645, "who": "quill", "act": "give", "to": "king", "x": 142, "z": 21},
 		{"at": 8.645, "who": "quill", "act": "turn", "power": 24},

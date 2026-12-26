@@ -46,6 +46,10 @@ public:
 
 	/** Plays a random take of the sound, slightly detuned so repeats never sound the same. */
 	void Play(const FString& Name, float Volume = 1.f, float Pitch = 1.f);
+	/** Says a recorded line exactly as it was acted. Hush ends the last one early. */
+	void Speak(const FString& Name);
+	void Hush();
+	bool IsSpeaking() const;
 	/** Crossfades to a world's track. Volume can be called again to duck the music. */
 	void Music(const FString& World, float Volume = 0.55f);
 	/** The player's own volume settings, from 0 to 1. */
@@ -64,9 +68,18 @@ public:
 private:
 	UPROPERTY() TMap<FString, TObjectPtr<UObject>> Loaded;
 	UPROPERTY() TObjectPtr<UAudioComponent> Track;
+	UPROPERTY() TObjectPtr<UAudioComponent> Voice;
 	TMap<FString, FSpriteInfo> Sprites;
 	TMap<TCHAR, FGlyph> Glyphs;
 	FString TrackName;
+	/** Sounds that may still ring when somebody starts to speak. */
+	TArray<TWeakObjectPtr<UAudioComponent>> Ringing;
+	/** Sets the music to its place: lower while somebody speaks. */
+	void LevelMusic(float Seconds);
+	void VoiceEnded(UAudioComponent* Ended);
+	/** How loud other sounds and the music are while somebody speaks. */
+	static constexpr float UnderVoice = 0.25f;
+	static constexpr float MusicUnderVoice = 0.3f;
 	float MusicLevel = 1.f;
 	float SoundLevel = 1.f;
 	float TrackVolume = 0.55f;

@@ -47,6 +47,7 @@ Props: `balloon barrel chest egg feather_ember pad portal ring slingshot star`, 
 |---|---|
 | `cam` | `x z wide`, `secs` 0 is a cut, more is a smooth move. With `who` it follows them and `x z` are offsets. |
 | `say` | `text`, `secs`, `pitch` (Nib 1.4, bird 1.1, grumblin 1, king 0.8), `power` volume |
+| `voice` on a `say` or a `title` | plays a recorded line in place of the cry, such as `voice_40end_2` |
 | `go` | `how`: `walk run back fly hop slide fall throw`; `x z secs`, `up` is the arc height |
 | `do` | `how`: `jump nod shake shiver laugh sleep sad puff spin look flap float roll stomp`; `secs power` |
 | `pose` `face` `hat` | `how`; `face` can look at someone with `to` |
@@ -81,3 +82,11 @@ Lengths: chapter openers 14 to 20 s, king levels 14 to 20 s, the others 6 to 9 s
 
 Things worth knowing: a hop into the slingshot needs `fly`, because `hop` lands in a dust cloud that hides the bird. Two `go` cues for one actor at the same `at` drop the first. Keep a nearly black picture under 2 seconds. No other grumblin is green (`hue` 25 to 50 is pink, 150 is blue). a bird sitting in the slingshot (420 high, at `z` 0) has `z` 268. A character needs `bHidden` and `fade` to appear from nothing. The king runs badly and hops well (`up` 300). The pictures of the king and grumblins already hold a golden egg, so only add an `egg` when it leaves their hands. To show wind, send feathers, small `deco` pieces or a `trail` of `dot` upwards or downwards. There is no gate sprite: build one from two `pillar_` pieces, or show it with `block_` pieces that move.
 
+## Spoken lines
+
+The kings and the chapter openings are spoken: 254 lines in 60 scenes, made with ElevenLabs `eleven_v4`. The other scenes use the game's own cries.
+
+- A recording is `Art/raw/audio/voice_<scene>_<line>_0.mp3`, one take, without the dash of an ending (`voice_5end_1`). `Tools/build_art.py` levels it and `Tools/import_assets.py` brings it into Unreal.
+- The king is LysucvtFmzi1NVAE0rKp, the bird fjgAVa6FpNYGo4UpjqML, Nib o7bn7T3k6h58H9hn9j3y, the grumblins zauh4pbY6h1ZRErsRiAJ and m2FyY53BxwLLDu7VNDFb, the storyteller jToELStcsaVvWElEPTZn.
+- New words need a new recording. Without one, take `voice` off the cue and the cry comes back.
+- Give a line at least as many `secs` as its recording lasts. Skipping a scene ends the line being said. While somebody speaks, the music and all other sounds are lowered, so a typical line is 13 dB louder than the rest.

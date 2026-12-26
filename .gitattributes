@@ -6,3 +6,5 @@
 *.wav filter=lfs diff=lfs merge=lfs -text
 *.sh text eol=lf
 Art/masters/*.webp filter=lfs diff=lfs merge=lfs -text
+# The spoken lines are small, so they are kept as plain files.
+Art/raw/audio/voice_*.mp3 -filter -diff -merge -text

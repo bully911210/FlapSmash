@@ -86,7 +86,7 @@ The packaged game is not stored in this repository. On the PC it was built on, o
 
 ## Building it
 
-The folders and code keep the working name, FlapSmash. The name players see is set in `Config/DefaultGame.ini`, `Art/masters/logo.webp` and this file.
+The code keeps the working name, FlapSmash. The name players see is set in `Config/DefaultGame.ini`, `Art/masters/logo.webp` and this file.
 
 Open `FlapSmash.uproject` in Unreal Engine 5.9 with the Visual Studio C++ tools installed. Art and sound are stored with Git LFS, so run `git lfs install` before cloning.
 

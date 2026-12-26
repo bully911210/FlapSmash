@@ -1,4 +1,5 @@
 #include "AutoPlayer.h"
+#include "Art.h"
 
 #include "Components/SphereComponent.h"
 #include "FlapGameMode.h"
@@ -56,6 +57,7 @@ void AAutoPlayer::BeginPlay()
 	FParse::Value(Command, TEXT("ShowScreen="), ShowScreen);
 	FParse::Value(Command, TEXT("Page="), ShowPage);
 	FParse::Value(Command, TEXT("Snap="), SnapEvery);
+	FParse::Value(Command, TEXT("SkipAt="), SkipAt);
 	bTour = FParse::Param(Command, TEXT("Tour"));
 	bMouse = FParse::Param(Command, TEXT("Mouse")) || FlapTouch::IsOn();
 	FString Text;
@@ -345,6 +347,22 @@ void AAutoPlayer::TickStories()
 		{
 			StorySnapAt += SnapEvery;
 			FScreenshotRequest::RequestScreenshot(FPaths::ScreenShotDir() / FString::Printf(TEXT("Story_%s_%05d"), *ShowScreen, SnapCount++), true, false);
+		}
+		if (SkipAt > 0.f && Mode->StateClock >= SkipAt)
+		{
+			const bool bSpoke = UArt::Get(this).IsSpeaking();
+			Mode->SkipStory();
+			Mode->SkipStory();
+			const bool bOver = Mode->State != EFlapState::Story;
+			SkipAt = 0.f;
+			FTimerHandle Later; // The line fades out in a tenth of a second.
+			GetWorldTimerManager().SetTimer(Later, FTimerDelegate::CreateWeakLambda(this, [this, bSpoke, bOver]()
+			{
+				UE_LOG(LogAutoPlay, Display, TEXT("SKIP %s scene over=%d, speaking before=%d, after=%d"), *ShowScreen, bOver, bSpoke, UArt::Get(this).IsSpeaking());
+				UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
+			}), 0.5f, false);
+			Current = Shots.Num() + 1;
+			StoriesLeft.Reset();
 		}
 		return;
 	}

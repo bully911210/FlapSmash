@@ -143,6 +143,7 @@ class Scene:
         self.veil_colour, self.title, self.subtitle, self.title_age, self.title_secs = (0.0, 0.0, 0.0), "", "", 0.0, 0.0
         self.flash, self.followed, self.next_cue, self.clock = 0.0, None, 0, 0.0
         self.live, self.once, self.sounds = {}, [], []
+        self.spoken_until = 0.0
         self.centre, self.width = (MIDDLE, 700.0), 1600.0
         self.trauma, self.shock_at, self.shock_age, self.shock_strength = 0.0, (0.0, 0.0), 10.0, 0.0
         self.air_due, self.last_boom = 0.0, -1.0
@@ -153,7 +154,15 @@ class Scene:
     def find(self, name):
         return next((p for p in self.puppets if p.id == name), None)
 
+    def speak(self, name):
+        self.sounds.append((self.clock, name, 1.0, 1.0, 0))
+        file = SFX / f"{name}_0.wav"
+        if file.exists():
+            with wave.open(str(file)) as w:
+                self.spoken_until = self.clock + w.getnframes() / w.getframerate()
+
     def play_sound(self, name, volume=1.0, pitch=1.0):
+        volume *= 0.25 if self.clock < self.spoken_until else 1.0
         self.sounds.append((self.clock, name, volume, pitch * self.rng.uniform(0.94, 1.06), self.rng.randrange(1 << 16)))
 
     def shake(self, amount):
@@ -195,6 +204,8 @@ class Scene:
             self.veil_strength.go(power, secs)
         elif act == "title":
             self.title, self.subtitle, self.title_age, self.title_secs = cue.get("text", ""), cue.get("to", ""), 0.0, secs if secs > 0 else 2.5
+            if cue.get("voice"):
+                self.speak(cue["voice"])
         elif act == "sound":
             self.play_sound(cue.get("how", ""), power, cue.get("pitch", 1.0))
         elif act == "fx":
@@ -222,6 +233,9 @@ class Scene:
         elif act == "say":
             p.says, p.say_age, p.say_cue = cue.get("text", ""), 0.0, cue
             p.say_secs = secs if secs > 0 else 1.2 + len(p.says) * 0.05
+            if cue.get("voice"):
+                self.speak(cue["voice"])
+                return
             bird, king = p.look == "bird", p.look == "king"
             self.play_sound("cry" if bird else "roar" if king else "yelp", (0.35 if king else 0.45) * power,
                             cue.get("pitch", 1.0) * (1.15 if bird else 1.0 if king else 0.9))
