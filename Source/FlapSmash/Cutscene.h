@@ -132,6 +132,7 @@ private:
 		FString Trail;
 		FLinearColor TrailColor = FLinearColor::White;
 		float TrailDue = 0.f;
+		FVector2D TrailSpot = FVector2D::ZeroVector;
 		int32 Holder = INDEX_NONE;
 		FVector2D Grip = FVector2D::ZeroVector;
 		float Rhythm = 0.f;

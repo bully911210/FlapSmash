@@ -547,18 +547,32 @@ void ACutscene::DrawTrail(FPuppet& P, float DeltaSeconds)
 	{
 		return;
 	}
-	for (P.TrailDue += DeltaSeconds; P.TrailDue > 0.02f; P.TrailDue -= 0.02f)
+	// A soft ribbon with bright pieces in it, like the bird's trail in the game. Dropped along the whole path of this frame, so speed leaves no gaps.
+	const EFx Kind = ParticleFor(P.Trail);
+	const float Bright = Kind == EFx::Star || Kind == EFx::Glow ? 1.7f : 1.f;
+	const FVector2D Now = OnSet(P.Middle), Was = P.TrailDue > 0.f ? P.TrailSpot : Now;
+	P.TrailDue += DeltaSeconds;
+	P.TrailSpot = Now;
+	const int32 Pieces = FMath::Clamp(FMath::CeilToInt(float(FVector2D::Distance(Now, Was)) / 14.f), 1, 12);
+	for (int32 i = 0; i < Pieces; ++i)
 	{
-		const EFx Kind = ParticleFor(P.Trail);
 		FParticle Bit;
-		Bit.Position = OnSet(P.Middle) + FVector2D(FMath::FRandRange(-0.2f, 0.2f), FMath::FRandRange(-0.2f, 0.2f)) * P.Def.High;
-		Bit.Velocity = FVector2D(FMath::FRandRange(-40.f, 40.f), FMath::FRandRange(-50.f, 30.f));
-		Bit.Life = FMath::FRandRange(0.4f, 0.9f);
-		Bit.StartSize = FMath::FRandRange(0.2f, 0.45f) * P.Def.High;
+		Bit.Position = FMath::Lerp(Was, Now, (i + 1.f) / Pieces);
+		Bit.Life = 0.6f;
+		Bit.StartSize = 0.45f * P.Def.High;
 		Bit.EndSize = 6.f;
-		Bit.Spin = FMath::FRandRange(-200.f, 200.f);
-		Bit.Color = P.TrailColor.CopyWithNewOpacity(Kind == EFx::Smoke ? 0.4f : 0.75f);
-		Stage->Fx->Emit(Kind, Bit);
+		Bit.Color = P.TrailColor.CopyWithNewOpacity(0.28f);
+		Stage->Fx->Emit(EFx::Dot, Bit);
+		if (FMath::RandHelper(2) == 0)
+		{
+			Bit.Position += FVector2D(FMath::FRandRange(-0.25f, 0.25f), FMath::FRandRange(-0.25f, 0.25f)) * P.Def.High;
+			Bit.Velocity = FVector2D(FMath::FRandRange(-40.f, 40.f), FMath::FRandRange(-60.f, 30.f));
+			Bit.Life = FMath::FRandRange(0.6f, 1.1f);
+			Bit.StartSize = FMath::FRandRange(0.2f, 0.45f) * P.Def.High;
+			Bit.Spin = FMath::FRandRange(-220.f, 220.f);
+			Bit.Color = FLinearColor(P.TrailColor.R * Bright, P.TrailColor.G * Bright, P.TrailColor.B * Bright, Kind == EFx::Smoke ? 0.45f : 0.85f);
+			Stage->Fx->Emit(Kind, Bit);
+		}
 	}
 }
 
