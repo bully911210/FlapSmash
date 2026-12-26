@@ -100,13 +100,6 @@
 			"height": 50
 		},
 		{
-			"material": "target",
-			"x": 2289,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
 			"material": "ice",
 			"x": 2189,
 			"z": 350.0,

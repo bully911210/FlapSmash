@@ -159,6 +159,7 @@ int32 AFlapHUD::LayOut(AFlapGameMode& Mode, float Shape, bool bTouch)
 	const TGuardValue<bool> Only(bOnlyNote, true), Pretend(FlapTouch::bPretend, bTouch);
 	const TGuardValue<float> KeepScale(Scale, 1.f), KeepWide(Wide, 1080.f / Shape), KeepEdge(Edge, bTouch ? NotchRoom : 0.f);
 	Covering.Reset();
+	LaidOutWide = Wide;
 	DrawStatus(Mode);
 	return Covering.Num();
 }
@@ -166,7 +167,7 @@ int32 AFlapHUD::LayOut(AFlapGameMode& Mode, float Shape, bool bTouch)
 bool AFlapHUD::Covers(const FBox2D& OnScreen, FString& By) const
 {
 	constexpr double Sliver = 0.1;
-	const FBox2D Box(OnScreen.Min * FVector2D(Wide, 1080.0), OnScreen.Max * FVector2D(Wide, 1080.0));
+	const FBox2D Box(OnScreen.Min * FVector2D(LaidOutWide, 1080.0), OnScreen.Max * FVector2D(LaidOutWide, 1080.0));
 	const FPart* Found = Covering.FindByPredicate([&Box](const FPart& P) { return P.Area.Intersect(Box) && P.Area.Overlap(Box).GetArea() > Box.GetArea() * Sliver; });
 	By = Found ? Found->Name : FString();
 	return Found != nullptr;

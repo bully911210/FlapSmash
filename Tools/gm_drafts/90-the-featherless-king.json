@@ -29,14 +29,14 @@
 		{
 			"x": 620,
 			"gapZ": 380,
-			"gapSize": 390,
+			"gapSize": 430,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1610,
 			"gapZ": 1080,
-			"gapSize": 480,
+			"gapSize": 520,
 			"travel": 0,
 			"seconds": 0
 		}

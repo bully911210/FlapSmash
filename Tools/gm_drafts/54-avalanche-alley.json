@@ -20,7 +20,7 @@
 		"midLift": 150,
 		"midScale": 0.89
 	},
-	"birds": 3,
+	"birds": 5,
 	"flaps": 4,
 	"rewardId": "smash-amber-bubbles",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 960,
 			"gapZ": 700,
-			"gapSize": 440,
+			"gapSize": 480,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1510,
 			"gapZ": 540,
-			"gapSize": 670,
+			"gapSize": 710,
 			"travel": 0,
 			"seconds": 0
 		}

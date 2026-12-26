@@ -716,7 +716,7 @@
 				"maxVillains": 4
 			},
 			"rounds": 0,
-			"measured": 83,
+			"measured": 77,
 			"archetypes": [
 				"watchtower"
 			],
@@ -758,18 +758,18 @@
 			"slotSeed": 2627,
 			"seed": 2627003,
 			"knobs": {
-				"birds": 4,
+				"birds": 5,
 				"flaps": 3,
 				"gap": 460,
 				"gates": 2,
 				"piston": 80,
 				"seconds": 4.0,
-				"armour": 0.25,
+				"armour": 0,
 				"shelter": -1,
 				"maxVillains": 5
 			},
-			"rounds": 2,
-			"measured": 50,
+			"rounds": 4,
+			"measured": 47,
 			"archetypes": [
 				"keep",
 				"ziggurat"
@@ -823,7 +823,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 0,
-			"measured": 54,
+			"measured": 60,
 			"archetypes": [
 				"balloons",
 				"hut",
@@ -891,7 +891,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 3,
-			"measured": 31,
+			"measured": 33,
 			"archetypes": [
 				"keep",
 				"pyramid"
@@ -944,7 +944,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 3,
-			"measured": 46,
+			"measured": 45,
 			"archetypes": [
 				"court"
 			],
@@ -997,11 +997,11 @@
 				"piston": 50,
 				"seconds": 4.6,
 				"armour": 0,
-				"shelter": 0,
+				"shelter": -1,
 				"maxVillains": 4
 			},
-			"rounds": 0,
-			"measured": 62,
+			"rounds": 1,
+			"measured": 64,
 			"archetypes": [
 				"pyramid",
 				"watchtower"
@@ -1055,7 +1055,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 2,
-			"measured": 67,
+			"measured": 60,
 			"archetypes": [
 				"barrelfort",
 				"watchtower"
@@ -1099,18 +1099,18 @@
 			"slotSeed": 2633,
 			"seed": 2633005,
 			"knobs": {
-				"birds": 3,
+				"birds": 2,
 				"flaps": 3,
-				"gap": 420,
+				"gap": 380,
 				"gates": 2,
 				"piston": 80,
 				"seconds": 4.0,
 				"armour": 0,
-				"shelter": 0,
+				"shelter": -1,
 				"maxVillains": 5
 			},
-			"rounds": 0,
-			"measured": 54,
+			"rounds": 3,
+			"measured": 64,
 			"archetypes": [
 				"balloons",
 				"spire"
@@ -1165,7 +1165,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 2,
-			"measured": 31,
+			"measured": 33,
 			"archetypes": [
 				"aqueduct",
 				"gatehouse"
@@ -1218,7 +1218,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 0,
-			"measured": 35,
+			"measured": 36,
 			"archetypes": [
 				"court"
 			],
@@ -1284,7 +1284,7 @@
 			"slotSeed": 2636,
 			"seed": 2636000,
 			"knobs": {
-				"birds": 4,
+				"birds": 5,
 				"flaps": 3,
 				"gap": 470,
 				"gates": 2,
@@ -1294,8 +1294,8 @@
 				"shelter": -1,
 				"maxVillains": 4
 			},
-			"rounds": 1,
-			"measured": 67,
+			"rounds": 2,
+			"measured": 64,
 			"archetypes": [
 				"bombnest",
 				"gatehouse"
@@ -1350,7 +1350,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 2,
-			"measured": 56,
+			"measured": 58,
 			"archetypes": [
 				"bombnest",
 				"barrelfort"
@@ -1405,7 +1405,7 @@
 				"maxVillains": 4
 			},
 			"rounds": 2,
-			"measured": 52,
+			"measured": 55,
 			"archetypes": [
 				"bombnest",
 				"spire"
@@ -1458,11 +1458,11 @@
 				"piston": 100,
 				"seconds": 3.5,
 				"armour": 0.35,
-				"shelter": 1,
+				"shelter": 0,
 				"maxVillains": 5
 			},
-			"rounds": 3,
-			"measured": 31,
+			"rounds": 4,
+			"measured": 32,
 			"archetypes": [
 				"bombnest",
 				"watchtower"
@@ -1518,7 +1518,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 1,
-			"measured": 38,
+			"measured": 31,
 			"archetypes": [
 				"court"
 			],
@@ -1569,7 +1569,7 @@
 				"maxVillains": 4
 			},
 			"rounds": 1,
-			"measured": 62,
+			"measured": 67,
 			"archetypes": [
 				"cathedral"
 			],
@@ -1620,7 +1620,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 1,
-			"measured": 46,
+			"measured": 45,
 			"archetypes": [
 				"pyramid",
 				"keep"
@@ -1673,7 +1673,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 0,
-			"measured": 69,
+			"measured": 68,
 			"archetypes": [
 				"balloons",
 				"spire"
@@ -1726,7 +1726,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 3,
-			"measured": 35,
+			"measured": 44,
 			"archetypes": [
 				"bombnest"
 			],
@@ -1780,7 +1780,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 2,
-			"measured": 35,
+			"measured": 43,
 			"archetypes": [
 				"court"
 			],
@@ -1835,7 +1835,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 4,
-			"measured": 62,
+			"measured": 48,
 			"archetypes": [
 				"dominoes",
 				"viaduct"
@@ -1887,7 +1887,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 4,
-			"measured": 50,
+			"measured": 52,
 			"archetypes": [
 				"dominoes",
 				"gatehouse"
@@ -1940,7 +1940,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 2,
-			"measured": 48,
+			"measured": 31,
 			"archetypes": [
 				"dominoes",
 				"spire"
@@ -1984,7 +1984,7 @@
 			"knobs": {
 				"birds": 3,
 				"flaps": 3,
-				"gap": 370,
+				"gap": 410,
 				"gates": 2,
 				"piston": 100,
 				"seconds": 3.5,
@@ -1992,7 +1992,7 @@
 				"shelter": 0,
 				"maxVillains": 5
 			},
-			"rounds": 0,
+			"rounds": 1,
 			"measured": 31,
 			"archetypes": [
 				"dominoes",
@@ -2046,7 +2046,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 1,
-			"measured": 31,
+			"measured": 33,
 			"archetypes": [
 				"court"
 			],
@@ -2090,18 +2090,19 @@
 			"slotSeed": 2651,
 			"seed": 7201001,
 			"knobs": {
-				"birds": 3,
+				"birds": 5,
 				"flaps": 4,
-				"gap": 420,
+				"gap": 540,
 				"gates": 2,
 				"piston": 80,
 				"seconds": 4.0,
 				"armour": 0,
-				"shelter": 0,
-				"maxVillains": 5
+				"shelter": -1,
+				"maxVillains": 5,
+				"lower": 100
 			},
-			"rounds": 0,
-			"measured": 33,
+			"rounds": 3,
+			"measured": 61,
 			"archetypes": [
 				"ziggurat",
 				"hut"
@@ -2111,26 +2112,38 @@
 				"z": 850
 			},
 			"estimate": {
-				"wins": 33,
+				"wins": 61,
 				"without": {},
 				"proof": [
 					[
-						18,
-						0.8,
-						3,
-						-7
-					],
-					[
-						26,
-						0.9,
+						38,
+						0.95,
 						3,
 						-6
 					],
 					[
-						29,
+						20,
 						0.75,
 						3,
-						-2
+						-7
+					],
+					[
+						19,
+						0.75,
+						3,
+						-4
+					],
+					[
+						42,
+						0.85,
+						3,
+						-7
+					],
+					[
+						19,
+						1.0,
+						3,
+						-4
 					]
 				]
 			}
@@ -2281,9 +2294,9 @@
 			"slotSeed": 2654,
 			"seed": 7201001,
 			"knobs": {
-				"birds": 3,
+				"birds": 5,
 				"flaps": 4,
-				"gap": 440,
+				"gap": 480,
 				"gates": 2,
 				"piston": 100,
 				"seconds": 3.5,
@@ -2291,8 +2304,8 @@
 				"shelter": 0,
 				"maxVillains": 5
 			},
-			"rounds": 1,
-			"measured": 46,
+			"rounds": 3,
+			"measured": 44,
 			"archetypes": [
 				"dominoes",
 				"ziggurat"
@@ -2357,7 +2370,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 2,
-			"measured": 31,
+			"measured": 35,
 			"archetypes": [
 				"court"
 			],
@@ -2418,7 +2431,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 2,
-			"measured": 54,
+			"measured": 55,
 			"archetypes": [
 				"fuseline",
 				"barrelfort"
@@ -2459,11 +2472,11 @@
 				"armored"
 			],
 			"slotSeed": 2657,
-			"seed": 7201005,
+			"seed": 9203001,
 			"knobs": {
 				"birds": 3,
 				"flaps": 3,
-				"gap": 420,
+				"gap": 310,
 				"gates": 2,
 				"piston": 80,
 				"seconds": 4.0,
@@ -2471,39 +2484,39 @@
 				"shelter": 0,
 				"maxVillains": 5
 			},
-			"rounds": 0,
-			"measured": 50,
+			"rounds": 2,
+			"measured": 64,
 			"archetypes": [
 				"fuseline",
-				"gatehouse"
+				"hut"
 			],
 			"egg": {
-				"x": 940,
+				"x": 920,
 				"z": 350
 			},
 			"estimate": {
-				"wins": 50,
+				"wins": 64,
 				"without": {
-					"fuse": 0
+					"fuse": 1
 				},
 				"proof": [
 					[
-						18,
+						37,
 						0.8,
 						3,
-						-7
+						-5
 					],
 					[
-						26,
-						0.9,
-						3,
-						-6
-					],
-					[
-						29,
-						0.75,
+						18,
+						1.0,
 						3,
 						-2
+					],
+					[
+						30,
+						0.9,
+						3,
+						-8
 					]
 				]
 			}
@@ -2526,46 +2539,45 @@
 				"armored"
 			],
 			"slotSeed": 2658,
-			"seed": 7301005,
+			"seed": 9203006,
 			"knobs": {
 				"birds": 2,
 				"flaps": 3,
-				"gap": 400,
+				"gap": 310,
 				"gates": 2,
 				"piston": 100,
 				"seconds": 3.5,
 				"armour": 0.35,
-				"shelter": 1,
+				"shelter": 0,
 				"maxVillains": 5
 			},
-			"rounds": 2,
-			"measured": 56,
+			"rounds": 0,
+			"measured": 51,
 			"archetypes": [
-				"fuseline",
-				"spire"
+				"fuseline"
 			],
 			"egg": {
-				"x": 1550,
-				"z": 950
+				"x": 970,
+				"z": 550
 			},
 			"estimate": {
-				"wins": 56,
+				"wins": 51,
 				"without": {
-					"fuse": 6,
-					"bounce": 17
+					"fuse": 0,
+					"bounce": 0
 				},
 				"proof": [
 					[
-						21,
+						20,
 						0.9,
 						3,
-						-6
+						-7
 					],
 					[
-						33,
-						0.95,
+						34,
+						0.85,
 						3,
-						-3
+						-2
 					]
 				]
 			}
@@ -2602,7 +2614,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 4,
-			"measured": 44,
+			"measured": 50,
 			"archetypes": [
 				"fuseline",
 				"spire"
@@ -2657,7 +2669,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 1,
-			"measured": 50,
+			"measured": 53,
 			"archetypes": [
 				"court"
 			],
@@ -2774,7 +2786,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 4,
-			"measured": 56,
+			"measured": 57,
 			"archetypes": [
 				"hut",
 				"gatehouse"
@@ -2820,7 +2832,7 @@
 			"knobs": {
 				"birds": 4,
 				"flaps": 3,
-				"gap": 400,
+				"gap": 440,
 				"gates": 2,
 				"piston": 100,
 				"seconds": 3.5,
@@ -2828,8 +2840,8 @@
 				"shelter": -1,
 				"maxVillains": 5
 			},
-			"rounds": 2,
-			"measured": 33,
+			"rounds": 3,
+			"measured": 31,
 			"archetypes": [
 				"balloons",
 				"barrelfort"
@@ -2903,7 +2915,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 0,
-			"measured": 40,
+			"measured": 49,
 			"archetypes": [
 				"fuseline",
 				"spire"
@@ -2948,7 +2960,7 @@
 			"slotSeed": 2665,
 			"seed": 7301012,
 			"knobs": {
-				"birds": 5,
+				"birds": 6,
 				"flaps": 4,
 				"gap": 420,
 				"gates": 2,
@@ -2958,8 +2970,8 @@
 				"shelter": -1,
 				"maxVillains": 6
 			},
-			"rounds": 1,
-			"measured": 29,
+			"rounds": 2,
+			"measured": 33,
 			"archetypes": [
 				"court"
 			],
@@ -3034,7 +3046,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 1,
-			"measured": 62,
+			"measured": 54,
 			"archetypes": [
 				"temple",
 				"ziggurat"
@@ -3094,7 +3106,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 0,
-			"measured": 44,
+			"measured": 49,
 			"archetypes": [
 				"ziggurat",
 				"pyramid"
@@ -3149,7 +3161,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 1,
-			"measured": 48,
+			"measured": 38,
 			"archetypes": [
 				"dominoes",
 				"pyramid"
@@ -3204,7 +3216,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 2,
-			"measured": 19,
+			"measured": 18,
 			"archetypes": [
 				"bombnest",
 				"spire"
@@ -3260,7 +3272,7 @@
 				"maxVillains": 7
 			},
 			"rounds": 0,
-			"measured": 21,
+			"measured": 18,
 			"archetypes": [
 				"court"
 			],
@@ -3317,7 +3329,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 2,
-			"measured": 50,
+			"measured": 45,
 			"archetypes": [
 				"watchtower",
 				"keep"
@@ -3369,7 +3381,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 3,
-			"measured": 38,
+			"measured": 40,
 			"archetypes": [
 				"spire",
 				"viaduct"
@@ -3477,7 +3489,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 1,
-			"measured": 33,
+			"measured": 34,
 			"archetypes": [
 				"fuseline"
 			],
@@ -3533,7 +3545,7 @@
 				"maxVillains": 7
 			},
 			"rounds": 2,
-			"measured": 25,
+			"measured": 24,
 			"archetypes": [
 				"court"
 			],
@@ -3577,18 +3589,18 @@
 			"slotSeed": 2676,
 			"seed": 7201002,
 			"knobs": {
-				"birds": 2,
+				"birds": 3,
 				"flaps": 3,
 				"gap": 450,
 				"gates": 2,
 				"piston": 80,
 				"seconds": 4.0,
 				"armour": 0,
-				"shelter": 0,
+				"shelter": -1,
 				"maxVillains": 5
 			},
-			"rounds": 0,
-			"measured": 46,
+			"rounds": 2,
+			"measured": 57,
 			"archetypes": [
 				"watchtower",
 				"barrelfort"
@@ -3635,7 +3647,7 @@
 			"slotSeed": 2677,
 			"seed": 601002,
 			"knobs": {
-				"birds": 4,
+				"birds": 5,
 				"flaps": 3,
 				"gap": 350,
 				"gates": 2,
@@ -3645,8 +3657,8 @@
 				"shelter": -1,
 				"maxVillains": 6
 			},
-			"rounds": 4,
-			"measured": 31,
+			"rounds": 5,
+			"measured": 38,
 			"archetypes": [
 				"ziggurat",
 				"cathedral"
@@ -3705,7 +3717,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 0,
-			"measured": 42,
+			"measured": 36,
 			"archetypes": [
 				"watchtower"
 			],
@@ -3760,7 +3772,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 0,
-			"measured": 40,
+			"measured": 38,
 			"archetypes": [
 				"bombnest"
 			],
@@ -3876,7 +3888,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 2,
-			"measured": 48,
+			"measured": 51,
 			"archetypes": [
 				"keep",
 				"barrelfort"
@@ -3930,7 +3942,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 2,
-			"measured": 48,
+			"measured": 46,
 			"archetypes": [
 				"viaduct",
 				"spire"
@@ -3985,7 +3997,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 4,
-			"measured": 38,
+			"measured": 30,
 			"archetypes": [
 				"dominoes",
 				"viaduct"
@@ -4041,7 +4053,7 @@
 				"maxVillains": 6
 			},
 			"rounds": 0,
-			"measured": 38,
+			"measured": 40,
 			"archetypes": [
 				"fuseline",
 				"balloons"
@@ -4098,7 +4110,7 @@
 				"maxVillains": 7
 			},
 			"rounds": 1,
-			"measured": 27,
+			"measured": 33,
 			"archetypes": [
 				"court"
 			],
@@ -4156,7 +4168,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 3,
-			"measured": 44,
+			"measured": 41,
 			"archetypes": [
 				"gatehouse"
 			],
@@ -4216,7 +4228,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 0,
-			"measured": 50,
+			"measured": 52,
 			"archetypes": [
 				"twins"
 			],
@@ -4283,7 +4295,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 0,
-			"measured": 25,
+			"measured": 23,
 			"archetypes": [
 				"bombnest",
 				"viaduct"
@@ -4340,7 +4352,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 2,
-			"measured": 17,
+			"measured": 21,
 			"archetypes": [
 				"fuseline"
 			],
@@ -4388,7 +4400,7 @@
 			"knobs": {
 				"birds": 6,
 				"flaps": 1,
-				"gap": 390,
+				"gap": 430,
 				"gates": 2,
 				"piston": 120,
 				"seconds": 3.0,
@@ -4396,8 +4408,8 @@
 				"shelter": -1,
 				"maxVillains": 6
 			},
-			"rounds": 1,
-			"measured": 19,
+			"rounds": 2,
+			"measured": 20,
 			"archetypes": [
 				"court"
 			],
@@ -4457,7 +4469,7 @@
 				"maxVillains": 3
 			},
 			"rounds": 2,
-			"measured": 35,
+			"measured": 36,
 			"archetypes": [
 				"bombnest",
 				"hut"
@@ -4512,7 +4524,7 @@
 				"maxVillains": 3
 			},
 			"rounds": 0,
-			"measured": 42,
+			"measured": 38,
 			"archetypes": [
 				"dominoes",
 				"barrelfort"
@@ -4566,7 +4578,7 @@
 				"maxVillains": 3
 			},
 			"rounds": 1,
-			"measured": 23,
+			"measured": 21,
 			"archetypes": [
 				"fuseline"
 			],
@@ -4613,7 +4625,7 @@
 			"knobs": {
 				"birds": 2,
 				"flaps": 4,
-				"gap": 530,
+				"gap": 570,
 				"gates": 2,
 				"piston": 120,
 				"seconds": 3.0,
@@ -4621,8 +4633,8 @@
 				"shelter": -1,
 				"maxVillains": 3
 			},
-			"rounds": 6,
-			"measured": 17,
+			"rounds": 7,
+			"measured": 27,
 			"archetypes": [
 				"bombnest",
 				"watchtower"
@@ -4680,7 +4692,7 @@
 				"maxVillains": 4
 			},
 			"rounds": 0,
-			"measured": 25,
+			"measured": 24,
 			"archetypes": [
 				"court"
 			],
@@ -4735,7 +4747,7 @@
 				"maxVillains": 4
 			},
 			"rounds": 1,
-			"measured": 46,
+			"measured": 41,
 			"archetypes": [
 				"fuseline"
 			],
@@ -4791,7 +4803,7 @@
 				"maxVillains": 4
 			},
 			"rounds": 1,
-			"measured": 35,
+			"measured": 31,
 			"archetypes": [
 				"bombnest",
 				"keep"
@@ -4836,9 +4848,9 @@
 				"armored"
 			],
 			"slotSeed": 2698,
-			"seed": 2698004,
+			"seed": 9203003,
 			"knobs": {
-				"birds": 2,
+				"birds": 3,
 				"flaps": 3,
 				"gap": 290,
 				"gates": 2,
@@ -4848,27 +4860,39 @@
 				"shelter": 1,
 				"maxVillains": 4
 			},
-			"rounds": 2,
-			"measured": 35,
+			"rounds": 1,
+			"measured": 39,
 			"archetypes": [
 				"fuseline"
 			],
 			"egg": {
-				"x": 2050,
-				"z": 450
+				"x": 1930,
+				"z": 850
 			},
 			"estimate": {
-				"wins": 32,
+				"wins": 39,
 				"without": {
-					"bounce": 4,
-					"fuse": 0
+					"bounce": 3,
+					"fuse": 1
 				},
 				"proof": [
 					[
-						27,
-						0.9,
+						18,
+						0.95,
 						3,
-						-5
+						-8
+					],
+					[
+						23,
+						1.0,
+						3,
+						-4
+					],
+					[
+						27,
+						0.8,
+						3,
+						-7
 					]
 				]
 			}
@@ -4905,7 +4929,7 @@
 				"maxVillains": 5
 			},
 			"rounds": 3,
-			"measured": 17,
+			"measured": 22,
 			"archetypes": [
 				"dominoes",
 				"pyramid"
@@ -4970,7 +4994,7 @@
 				"maxVillains": 4
 			},
 			"rounds": 2,
-			"measured": 21,
+			"measured": 24,
 			"archetypes": [
 				"court"
 			],

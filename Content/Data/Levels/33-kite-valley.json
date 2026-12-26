@@ -20,7 +20,7 @@
 		"midLift": 225,
 		"midScale": 1.23
 	},
-	"birds": 3,
+	"birds": 2,
 	"flaps": 3,
 	"rewardId": "trail-emerald-petals",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 680,
 			"gapZ": 380,
-			"gapSize": 420,
+			"gapSize": 380,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1240,
 			"gapZ": 920,
-			"gapSize": 480,
+			"gapSize": 440,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -91,13 +91,6 @@
 			"z": 185.0,
 			"width": 250,
 			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2205,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
 		},
 		{
 			"material": "ice",

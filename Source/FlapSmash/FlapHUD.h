@@ -124,6 +124,8 @@ private:
 	/** Everything drawn over the level while playing, for the test that no enemy is ever covered. */
 	struct FPart { FBox2D Area; FString Name; };
 	TArray<FPart> Covering;
+	/** How wide the screen of the last LayOut was, which is not always the real one. */
+	float LaidOutWide = 1920.f;
 	bool bNoteParts = false;
 	bool bOnlyNote = false;
 	void Note(const FString& Name, const FVector2D& Centre, const FVector2D& Size);

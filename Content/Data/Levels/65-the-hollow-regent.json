@@ -20,7 +20,7 @@
 		"midLift": 50,
 		"midScale": 1.03
 	},
-	"birds": 5,
+	"birds": 6,
 	"flaps": 4,
 	"rewardId": "royal-trapdoor",
 	"slingX": 0,

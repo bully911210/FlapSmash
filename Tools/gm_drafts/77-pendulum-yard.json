@@ -20,7 +20,7 @@
 		"midLift": -150,
 		"midScale": 1.04
 	},
-	"birds": 4,
+	"birds": 5,
 	"flaps": 3,
 	"rewardId": "smash-coral-starburst",
 	"slingX": 0,
