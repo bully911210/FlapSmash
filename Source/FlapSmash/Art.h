@@ -49,6 +49,7 @@ public:
 	/** Says a recorded line exactly as it was acted. Hush ends the last one early. */
 	void Speak(const FString& Name);
 	void Hush();
+	bool IsSpeaking() const;
 	/** Crossfades to a world's track. Volume can be called again to duck the music. */
 	void Music(const FString& World, float Volume = 0.55f);
 	/** The player's own volume settings, from 0 to 1. */

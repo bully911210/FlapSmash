@@ -117,7 +117,7 @@ void UArt::Play(const FString& Name, float Volume, float Pitch)
 		return;
 	}
 	USoundBase* Pick = Takes[FMath::RandHelper(Takes.Num())];
-	if (IsValid(Voice) && Voice->IsPlaying())
+	if (IsSpeaking())
 	{
 		Volume *= UnderVoice;
 	}
@@ -139,13 +139,17 @@ void UArt::Speak(const FString& Name)
 	Voice = UGameplayStatics::SpawnSound2D(GetWorld(), Line, SoundLevel);
 }
 
+bool UArt::IsSpeaking() const
+{
+	return IsValid(Voice) && Voice->IsPlaying();
+}
+
 void UArt::Hush()
 {
 	if (IsValid(Voice))
 	{
 		Voice->FadeOut(0.1f, 0.f);
 	}
-	Voice = nullptr;
 }
 
 void UArt::SetVolumes(float InMusic, float InSound)
