@@ -1,6 +1,12 @@
-# Levels 26 to 100: what is left to do on the PC
+# Levels 26 to 100: how they were tested
 
-These 75 levels were designed without Unreal. A stand-in test player (`Tools/standin.py`) won every one of them, but **nobody has compiled this code or played these levels in the real game yet**.
+These 75 levels were designed without Unreal, with a stand-in test player (`Tools/standin.py`). On 26 December 2026 they were compiled, played and tuned in the real game:
+
+- The test player played each level 96 times. All 75 are inside their difficulty's win band. Levels 57, 58 and 98 were designed again and 51 was eased to get there.
+- Levels 1 to 25 are unchanged. Each was played 48 times and won, from 94% on level 1 to 12% on level 25.
+- `check_view.py` found no hidden or covered enemy in 7,766 aims over all 100 levels and the Wild Runs.
+
+The steps below repeat this after a change.
 
 ## What changed
 
@@ -39,7 +45,7 @@ These 75 levels were designed without Unreal. A stand-in test player (`Tools/sta
 
 ## What the numbers mean
 
-`Tools/gm_drafts/recipes.json` has an `estimate` for each level: `wins` (win rate in 96 attempts), `without` (win rate with the technique's gadget removed) and `proof` (the shots of its best win). `measured` is empty until the real game has played the level.
+`Tools/gm_drafts/recipes.json` has an `estimate` for each level: `wins` (win rate in 96 attempts), `without` (win rate with the technique's gadget removed) and `proof` (the shots of its best win). `measured` is the win rate in the real game.
 
 On the first 25 levels the stand-in was 11 points off on average and 2 points too kind.
 

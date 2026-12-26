@@ -114,7 +114,7 @@ python Tools/game_master.py ladder all --ship        # draft all 75 and put them
 python Tools/standin.py play 26 27                   # estimate a win rate without Unreal (needs pymunk)
 ```
 
-The stand-in (`Tools/standin.py`) copies the game's rules and its sloppy test player into a small Python physics engine. For each draft it estimates the win rate, and the win rate with the technique's pad, wind, portal or barrel taken away. On the first 25 levels its estimates were 11 points off on average, so the real test player has the last word. What is still to be checked in the game is in `docs/LEVELS-26-100.md`.
+The stand-in (`Tools/standin.py`) copies the game's rules and its sloppy test player into a small Python physics engine. For each draft it estimates the win rate, and the win rate with the technique's pad, wind, portal or barrel taken away. On the first 25 levels its estimates were 11 points off on average, so the real test player has the last word. How the 75 levels were tested in the game is in `docs/LEVELS-26-100.md`.
 
 `python Tools/draw_maps.py 26-50 --sheet 5` draws maps with the real sprites, without starting Unreal (run `Tools/build_art.py` once first).
 
