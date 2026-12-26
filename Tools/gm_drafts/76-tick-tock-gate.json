@@ -20,7 +20,7 @@
 		"midLift": -75,
 		"midScale": 0.91
 	},
-	"birds": 4,
+	"birds": 6,
 	"flaps": 3,
 	"rewardId": "trail-sky-embers",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 600,
 			"gapZ": 560,
-			"gapSize": 460,
+			"gapSize": 500,
 			"travel": 80,
 			"seconds": 4.0
 		},
 		{
 			"x": 1160,
 			"gapZ": 720,
-			"gapSize": 570,
+			"gapSize": 610,
 			"travel": -80,
 			"seconds": 4.0
 		}

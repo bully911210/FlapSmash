@@ -20,7 +20,7 @@
 		"midLift": 0,
 		"midScale": 1.23
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 3,
 	"rewardId": "trail-lime-rings",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 670,
 			"gapZ": 380,
-			"gapSize": 370,
+			"gapSize": 410,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1660,
 			"gapZ": 1080,
-			"gapSize": 460,
+			"gapSize": 500,
 			"travel": 0,
 			"seconds": 0
 		}

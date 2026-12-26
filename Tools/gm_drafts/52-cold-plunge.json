@@ -20,7 +20,7 @@
 		"midLift": 0,
 		"midScale": 0.94
 	},
-	"birds": 5,
+	"birds": 6,
 	"flaps": 4,
 	"rewardId": "smash-ruby-starburst",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 960,
 			"gapZ": 700,
-			"gapSize": 500,
+			"gapSize": 540,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1510,
 			"gapZ": 460,
-			"gapSize": 610,
+			"gapSize": 650,
 			"travel": 0,
 			"seconds": 0
 		}

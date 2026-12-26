@@ -29,14 +29,14 @@
 		{
 			"x": 670,
 			"gapZ": 560,
-			"gapSize": 350,
+			"gapSize": 390,
 			"travel": 100,
 			"seconds": 3.5
 		},
 		{
 			"x": 1230,
 			"gapZ": 720,
-			"gapSize": 460,
+			"gapSize": 500,
 			"travel": -100,
 			"seconds": 3.5
 		}
@@ -99,7 +99,7 @@
 			"height": 50
 		},
 		{
-			"material": "armored",
+			"material": "target",
 			"x": 2134,
 			"z": 443.0,
 			"width": 146,
@@ -113,7 +113,7 @@
 			"height": 132
 		},
 		{
-			"material": "armored",
+			"material": "target",
 			"x": 2340,
 			"z": 263.0,
 			"width": 146,

@@ -20,7 +20,7 @@
 		"midLift": 150,
 		"midScale": 0.97
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 3,
 	"rewardId": "trail-sky-mist",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 680,
 			"gapZ": 380,
-			"gapSize": 420,
+			"gapSize": 460,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1260,
 			"gapZ": 980,
-			"gapSize": 480,
+			"gapSize": 520,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -119,13 +119,6 @@
 			"z": 185.0,
 			"width": 250,
 			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2615,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
 		},
 		{
 			"material": "wood",

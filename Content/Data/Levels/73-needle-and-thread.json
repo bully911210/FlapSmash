@@ -20,7 +20,7 @@
 		"midLift": -125,
 		"midScale": 1.24
 	},
-	"birds": 3,
+	"birds": 2,
 	"flaps": 3,
 	"rewardId": "trail-teal-petals",
 	"slingX": 0,
@@ -66,112 +66,119 @@
 	"blocks": [
 		{
 			"material": "ice",
-			"x": 1955,
+			"x": 1960,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
+			"material": "ice",
+			"x": 2045,
 			"z": 100.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2155,
+			"x": 2245,
 			"z": 100.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2055,
+			"x": 2145,
 			"z": 225.0,
 			"width": 250,
 			"height": 50
 		},
 		{
 			"material": "ice",
-			"x": 1955,
+			"x": 2045,
 			"z": 350.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2155,
+			"x": 2245,
 			"z": 350.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2055,
+			"x": 2145,
 			"z": 475.0,
 			"width": 250,
 			"height": 50
 		},
 		{
 			"material": "armored",
-			"x": 2055,
+			"x": 2145,
 			"z": 573.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "target",
-			"x": 2055,
+			"x": 2145,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "ice",
-			"x": 2365,
+			"x": 2455,
 			"z": 100.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2565,
+			"x": 2655,
 			"z": 100.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2465,
+			"x": 2555,
 			"z": 225.0,
 			"width": 250,
 			"height": 50
 		},
 		{
 			"material": "ice",
-			"x": 2365,
+			"x": 2455,
 			"z": 350.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2565,
+			"x": 2655,
 			"z": 350.0,
 			"width": 50,
 			"height": 200
 		},
 		{
 			"material": "ice",
-			"x": 2465,
+			"x": 2555,
 			"z": 475.0,
 			"width": 250,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2465,
+			"x": 2555,
 			"z": 573.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "barrel",
-			"x": 2260,
+			"x": 2350,
 			"z": 66.0,
 			"width": 116,
 			"height": 132

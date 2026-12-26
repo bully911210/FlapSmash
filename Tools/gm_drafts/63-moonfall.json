@@ -20,7 +20,7 @@
 		"midLift": 50,
 		"midScale": 0.92
 	},
-	"birds": 4,
+	"birds": 5,
 	"flaps": 3,
 	"rewardId": "trail-ruby-mist",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 680,
 			"gapZ": 460,
-			"gapSize": 490,
+			"gapSize": 530,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1306,
 			"gapZ": 1180,
-			"gapSize": 610,
+			"gapSize": 650,
 			"travel": 0,
 			"seconds": 0
 		},

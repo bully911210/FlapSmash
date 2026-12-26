@@ -82,7 +82,7 @@
 			"height": 50
 		},
 		{
-			"material": "armored",
+			"material": "target",
 			"x": 2052,
 			"z": 73.0,
 			"width": 146,
@@ -108,13 +108,6 @@
 			"z": 245.0,
 			"width": 404,
 			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2482,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
 		},
 		{
 			"material": "king",

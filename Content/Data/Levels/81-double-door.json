@@ -20,7 +20,7 @@
 		"midLift": -50,
 		"midScale": 1.05
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 3,
 	"rewardId": "trail-indigo-stars",
 	"slingX": 0,

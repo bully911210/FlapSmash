@@ -20,7 +20,7 @@
 		"midLift": 150,
 		"midScale": 1.16
 	},
-	"birds": 2,
+	"birds": 3,
 	"flaps": 3,
 	"rewardId": "smash-lime-fireworks",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 630,
 			"gapZ": 560,
-			"gapSize": 450,
+			"gapSize": 490,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1190,
 			"gapZ": 870,
-			"gapSize": 550,
+			"gapSize": 590,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -64,7 +64,7 @@
 			"height": 160
 		},
 		{
-			"material": "armored",
+			"material": "target",
 			"x": 2137,
 			"z": 73.0,
 			"width": 146,
@@ -148,13 +148,6 @@
 			"height": 50
 		},
 		{
-			"material": "target",
-			"x": 3043,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
 			"material": "metal",
 			"x": 2913,
 			"z": 384.0,
@@ -178,7 +171,7 @@
 		{
 			"material": "target",
 			"x": 3043,
-			"z": 349.0,
+			"z": 615.0,
 			"width": 146,
 			"height": 146
 		}

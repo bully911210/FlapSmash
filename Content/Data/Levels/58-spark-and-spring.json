@@ -20,7 +20,7 @@
 		"midLift": 50,
 		"midScale": 1.13
 	},
-	"birds": 3,
+	"birds": 2,
 	"flaps": 3,
 	"rewardId": "trail-copper-rings",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 680,
 			"gapZ": 380,
-			"gapSize": 370,
+			"gapSize": 330,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1260,
 			"gapZ": 1040,
-			"gapSize": 430,
+			"gapSize": 390,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -50,92 +50,99 @@
 	],
 	"blocks": [
 		{
+			"material": "metal",
+			"x": 1880,
+			"z": 150.0,
+			"width": 60,
+			"height": 300
+		},
+		{
 			"material": "barrel",
-			"x": 1908,
+			"x": 1998,
 			"z": 66.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "metal",
-			"x": 2021,
+			"x": 2111,
 			"z": 80.0,
 			"width": 70,
 			"height": 160
 		},
 		{
 			"material": "metal",
-			"x": 2371,
+			"x": 2461,
 			"z": 80.0,
 			"width": 70,
 			"height": 160
 		},
 		{
 			"material": "armored",
-			"x": 2137,
+			"x": 2227,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "barrel",
-			"x": 2270,
+			"x": 2360,
 			"z": 66.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "metal",
-			"x": 2196,
+			"x": 2286,
 			"z": 185.0,
 			"width": 420,
 			"height": 50
 		},
 		{
-			"material": "target",
-			"x": 2196,
+			"material": "armored",
+			"x": 2286,
 			"z": 283.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "metal",
-			"x": 2441,
+			"x": 2531,
 			"z": 80.0,
 			"width": 70,
 			"height": 160
 		},
 		{
 			"material": "metal",
-			"x": 2791,
+			"x": 2881,
 			"z": 80.0,
 			"width": 70,
 			"height": 160
 		},
 		{
 			"material": "target",
-			"x": 2675,
+			"x": 2765,
 			"z": 73.0,
 			"width": 146,
 			"height": 146
 		},
 		{
 			"material": "barrel",
-			"x": 2542,
+			"x": 2632,
 			"z": 66.0,
 			"width": 116,
 			"height": 132
 		},
 		{
 			"material": "metal",
-			"x": 2616,
+			"x": 2706,
 			"z": 185.0,
 			"width": 420,
 			"height": 50
 		},
 		{
 			"material": "target",
-			"x": 2616,
+			"x": 2706,
 			"z": 283.0,
 			"width": 146,
 			"height": 146

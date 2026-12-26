@@ -20,7 +20,7 @@
 		"midLift": -25,
 		"midScale": 1.13
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 4,
 	"rewardId": "trail-coral-embers",
 	"slingX": 0,
@@ -29,14 +29,14 @@
 		{
 			"x": 900,
 			"gapZ": 700,
-			"gapSize": 420,
+			"gapSize": 500,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1450,
 			"gapZ": 460,
-			"gapSize": 530,
+			"gapSize": 610,
 			"travel": 0,
 			"seconds": 0
 		}
@@ -149,13 +149,6 @@
 			"height": 50
 		},
 		{
-			"material": "target",
-			"x": 2517,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
 			"material": "ice",
 			"x": 2387,
 			"z": 384.0,
@@ -179,7 +172,7 @@
 		{
 			"material": "target",
 			"x": 2517,
-			"z": 349.0,
+			"z": 615.0,
 			"width": 146,
 			"height": 146
 		}

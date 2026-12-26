@@ -130,13 +130,6 @@
 		{
 			"material": "target",
 			"x": 2695,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
-		},
-		{
-			"material": "target",
-			"x": 2695,
 			"z": 383.0,
 			"width": 146,
 			"height": 146

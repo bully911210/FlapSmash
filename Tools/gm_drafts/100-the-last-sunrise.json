@@ -20,7 +20,7 @@
 		"midLift": 0,
 		"midScale": 1.15
 	},
-	"birds": 5,
+	"birds": 6,
 	"flaps": 4,
 	"rewardId": "royal-daybreak",
 	"slingX": 0,
@@ -86,7 +86,7 @@
 			"height": 50
 		},
 		{
-			"material": "armored",
+			"material": "target",
 			"x": 2192,
 			"z": 73.0,
 			"width": 146,
@@ -140,13 +140,6 @@
 			"z": 245.0,
 			"width": 404,
 			"height": 50
-		},
-		{
-			"material": "target",
-			"x": 2622,
-			"z": 73.0,
-			"width": 146,
-			"height": 146
 		},
 		{
 			"material": "wood",

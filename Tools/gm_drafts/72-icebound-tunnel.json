@@ -20,7 +20,7 @@
 		"midLift": 75,
 		"midScale": 1.27
 	},
-	"birds": 2,
+	"birds": 3,
 	"flaps": 3,
 	"rewardId": "smash-orchid-shockwave",
 	"slingX": 0,

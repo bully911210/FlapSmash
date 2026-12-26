@@ -29,21 +29,21 @@
 		{
 			"x": 660,
 			"gapZ": 470,
-			"gapSize": 290,
+			"gapSize": 270,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1243,
 			"gapZ": 750,
-			"gapSize": 350,
+			"gapSize": 330,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1880,
 			"gapZ": 580,
-			"gapSize": 400,
+			"gapSize": 380,
 			"travel": 0,
 			"seconds": 0
 		}

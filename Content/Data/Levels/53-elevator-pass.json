@@ -20,7 +20,7 @@
 		"midLift": 150,
 		"midScale": 0.92
 	},
-	"birds": 3,
+	"birds": 4,
 	"flaps": 4,
 	"rewardId": "trail-ivory-mist",
 	"slingX": 0,
@@ -29,21 +29,21 @@
 		{
 			"x": 640,
 			"gapZ": 380,
-			"gapSize": 370,
+			"gapSize": 410,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1200,
 			"gapZ": 980,
-			"gapSize": 430,
+			"gapSize": 470,
 			"travel": 0,
 			"seconds": 0
 		},
 		{
 			"x": 1750,
 			"gapZ": 550,
-			"gapSize": 600,
+			"gapSize": 640,
 			"travel": 0,
 			"seconds": 0
 		}

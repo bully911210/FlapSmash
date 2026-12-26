@@ -20,7 +20,7 @@
 		"midLift": 75,
 		"midScale": 1.18
 	},
-	"birds": 3,
+	"birds": 2,
 	"flaps": 3,
 	"rewardId": "trail-silver-rings",
 	"slingX": 0,
